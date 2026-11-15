@@ -9,7 +9,7 @@
   이 파일에서 고치는 곳은 「여기까지 고칩니다」 줄 위까지입니다.
     ① 설정: 무대 방향 · 색 · 글꼴
     ② 장면 목록: 장면마다 시작(초) · 끝(초) · 그리는 함수 그리기(t, 무대)
-       (장면에서 쓰는 모양 CSS는 바로 아래 <style> 안에 씁니다)
+       (장면에서 쓰는 모양 CSS는 바로 아래 style 칸 안에 씁니다)
   「여기까지 고칩니다」 줄 아래는 영상 틀입니다. 고치지 않습니다.
   확인: 주소 끝에 ?check=1 → 점검 모드 · ?t=12 → 12초 화면에서 멈춤 · 둘을 함께 ?check=1&t=12
   도구 설명(무대.글 · 무대.그림 · 진행 · 놓기)과 움직임 조각은 기법모음.md에 있습니다.
@@ -20,17 +20,17 @@
 <script>
 /* ① 설정 */
 var 설정 = {
-  방향: '세로',     /* '세로' 1080×1920 · '가로' 1920×1080 · '정사각' 1080×1080 */
+  방향: '',         /* 사용자가 고른 방향: '가로' 1920×1080 · '세로' 1080×1920 · '정사각' 1080×1080 */
   앱여백: true,     /* 릴스 · 쇼츠처럼 앱 글자가 위아래를 덮는 곳에 올리면 true */
-  색: {             /* 참가자가 정한 색 코드. 예: '#FFFFFF' (색을 더 넣으면 var(--이름)으로 씀) */
+  색: {             /* 참가자가 정한 색 코드. 색의 수와 이름은 자유: 더 넣으면 var(--이름)으로 씀 */
     바탕: '',
     글자: '',
     강조: ''
   },
-  글꼴: '맑은 고딕' /* 컴퓨터에 깔린 글꼴 이름 */
+  글꼴: ''         /* 비우면 운영체제 기본 글꼴(맥 Apple SD Gothic Neo · Windows 맑은 고딕). 다른 글꼴은 컴퓨터에 깔린 이름 */
 };
 
-/* ② 장면 목록. 장면마다 { 시작: 초, 끝: 초, 그리기: function (t, 무대) { ... } }
+/* ② 장면 목록. 장면마다 { 시작: 초, 끝: 초, 바탕색(고르면): '강조', 그리기: function (t, 무대) { ... } }
    t = 이 장면이 시작한 뒤 지난 초. 무대 = 이 장면의 그림판. */
 var 장면들 = [
   {
@@ -51,7 +51,6 @@ var 맨위 = { 그리기: function (t, 무대) {} };
 <!-- ==================== 여기까지 고칩니다 ====================
      이 아래는 영상 틀입니다. 고치지 않습니다. -->
 <style>
-:root{--bar:140px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--글자);font-family:var(--ft-font)}
 #view{position:fixed;left:0;top:0;right:0;bottom:var(--bar)}
@@ -66,12 +65,10 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--글자);font-family:v
 .ft-em{color:var(--강조)}
 .ft-pic{position:absolute}
 .ft-pic>svg{display:block}
-#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:18px;line-height:1.4;text-align:center;padding:0 16px}
-#bar .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
-body.rec #bar,body.rec #ft-panel,body.rec #ft-check{visibility:hidden}
+body.rec #ft-panel,body.rec #ft-check{visibility:hidden}
 #ft-panel{position:fixed;z-index:20;background:#FFFFFF;color:#111111;font:16px/1.45 var(--ft-font);padding:10px 16px;border:3px solid #C62828;overflow:auto}
 #ft-panel.ok{border-color:#2E7D32}
-#ft-panel.side{top:0;right:0;bottom:var(--bar);width:440px}
+#ft-panel.side{top:var(--top);right:0;bottom:var(--bar);width:440px}
 #ft-panel.under{left:0;right:0;bottom:var(--bar);max-height:40vh}
 #ft-panel b{font-size:20px}
 #ft-panel ul{margin:4px 0 0;padding-left:20px}
@@ -80,33 +77,85 @@ body.rec #bar,body.rec #ft-panel,body.rec #ft-check{visibility:hidden}
 .ft-tag.in{bottom:auto;top:0;border-radius:0 0 4px 0}
 .ft-safe{position:absolute;border:4px dashed #1E62D0}
 .ft-safe span{position:absolute;left:8px;top:6px;color:#1E62D0;background:#FFFFFF;font:700 24px/1.2 var(--ft-font);padding:2px 6px}
-@media print{#bar,#ft-panel{display:none}#view{bottom:0}}
-/* ---------- 페이지 꾸밈: 어두운 바탕 · 무대 테두리 · 이름표 · 단추 띠 (영상_틀.html · 완성 예시가 같은 코드) ---------- */
-:root{--pg:#15181C;--pg-band:#0D0F12;--pg-ink:#F2F4F6;--pg-sub:#C3CAD3;--pg-edge:#8A949F;--pg-shadow:rgba(0,0,0,.55);--pg-focus:#8AB4F8;--pg-rec:#FFFFFF}
+@media print{#ft-panel{display:none}}
+/* ---------- 페이지 꾸밈: 편집기 화면 · 위 막대 · 재생 막대 (영상_틀.html · 완성 예시가 같은 코드) ---------- */
+:root{--top:48px;--bar:68px;--pg:#F5F5F7;--pg-band:rgba(255,255,255,.86);--pg-line:#D2D2D7;--pg-seg:#E8E8ED;--pg-seg-on:#DCDCE1;--pg-done:#C7C7CC;--pg-ink:#1D1D1F;--pg-sub:#6E6E73;--pg-lab:#424245;--pg-acc:#1D1D1F;--pg-on-acc:#FFFFFF;--pg-blue:#0071E3;--pg-green:#248A3D;--pg-red:#D70015;--pg-shadow:rgba(0,0,0,.12);--pg-rec:#FFFFFF;--pg-ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--pg-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 html,body{background:var(--pg)}
-#stage-edge{position:absolute;pointer-events:none;box-shadow:0 0 0 1px var(--pg-edge),0 18px 48px var(--pg-shadow)}
-#stage-tag{position:absolute;transform:translateY(-100%);pointer-events:none;white-space:nowrap;font:700 15px/1.2 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--pg-ink);background:var(--pg-band);border:1px solid var(--pg-edge);border-radius:6px;padding:4px 10px}
-#bar{background:var(--pg-band);border-top:1px solid var(--pg-edge);color:var(--pg-ink)}
-#bar #msg{color:var(--pg-sub);text-wrap:balance;word-break:keep-all}
-#bar button{font:inherit;font-weight:700;font-size:20px;min-height:48px;padding:0 24px;border-radius:8px;border:2px solid var(--pg-ink);background:var(--pg-ink);color:var(--pg-band);cursor:pointer}
-#bar button.ghost{background:transparent;color:var(--pg-ink)}
-#bar button:focus-visible{outline:3px solid var(--pg-focus);outline-offset:3px}
+#view{top:var(--top);bottom:var(--bar)}
+#stage-edge{position:absolute;pointer-events:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 12px 40px var(--pg-shadow)}
+#pg-top,#bar,#pg-help,#pg-toast{font-family:var(--pg-ui);letter-spacing:0;color:var(--pg-ink);-webkit-font-smoothing:antialiased}
+#pg-top{position:fixed;left:0;right:0;top:0;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;background:var(--pg-band);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--pg-line);font-size:14px;line-height:1}
+#pg-top svg{flex:none;color:var(--pg-sub)}
+#pg-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#pg-meta{margin-left:auto;color:var(--pg-sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-ico{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pg-sub);display:grid;place-items:center;cursor:pointer;font:600 15px/1 var(--pg-ui)}
+.pg-ico:hover,.pg-ico[aria-expanded="true"]{background:var(--pg-seg-on);color:var(--pg-ink)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--pg-band);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--pg-line);font-size:14px;line-height:1}
+#bar button{cursor:pointer}
+#play{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--pg-ink);color:var(--pg);display:grid;place-items:center}
+#play:hover{background:#424245}
+#play .i-pause,#play.on .i-play{display:none}
+#play.on .i-pause{display:block}
+.pg-ico.pg-txt{width:auto;padding:0 10px;border-radius:15px;font:600 13px/1 var(--pg-ui);font-variant-numeric:tabular-nums}
+#pg-slow[aria-pressed="true"]{background:var(--pg-blue);color:#FFFFFF}
+#pg-clock{flex:none;font:14px/1 var(--pg-mono);font-variant-numeric:tabular-nums;color:var(--pg-sub);white-space:nowrap}
+#pg-now{color:var(--pg-ink)}
+#pg-track{position:relative;flex:1;min-width:120px;height:36px;cursor:pointer;touch-action:none;border-radius:6px;outline-offset:3px}
+.pg-seg{position:absolute;top:5px;bottom:5px;border-radius:5px;overflow:hidden;background:linear-gradient(90deg,var(--pg-done) var(--p,0%),var(--pg-seg) var(--p,0%));box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);color:var(--pg-lab);font:600 14px/26px var(--pg-ui);padding-left:14px;white-space:nowrap}
+.pg-seg.on{background:linear-gradient(90deg,var(--pg-done) var(--p,0%),var(--pg-seg-on) var(--p,0%));box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);color:var(--pg-ink)}
+.pg-seg.tiny{padding:0;color:transparent}
+#pg-head{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--pg-acc);pointer-events:none;border-radius:1px}
+#pg-head::before{content:"";position:absolute;left:-4px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--pg-acc)}
+#save{flex:none;height:36px;padding:0 16px 0 14px;border:0;border-radius:18px;background:var(--pg-blue);color:#FFFFFF;font:700 14px/1 var(--pg-ui);display:flex;align-items:center;gap:7px;white-space:nowrap}
+#save:hover{background:#0077ED}
+#pg-help{position:fixed;z-index:30;top:calc(var(--top) + 8px);right:10px;width:min(360px,calc(100vw - 20px));max-height:calc(100vh - var(--top) - var(--bar) - 16px);overflow:auto;padding:16px 18px;background:var(--pg-band);border:1px solid var(--pg-line);border-radius:12px;box-shadow:0 18px 50px var(--pg-shadow);font-size:14px;line-height:1.55;word-break:keep-all}
+#pg-help{border-radius:14px}
+#pg-help b{display:block;font-size:14px;margin:0 0 4px}
+#pg-help b+ol,#pg-help b+p{margin:0 0 12px;color:var(--pg-lab)}
+#pg-help ol{padding-left:18px}
+#pg-help p:last-child{margin-bottom:0}
+#pg-help kbd{display:inline-block;min-width:22px;padding:2px 6px;margin:0 2px;border:1px solid var(--pg-line);border-bottom-width:2px;border-radius:5px;font:600 14px/1.2 var(--pg-ui);text-align:center;color:var(--pg-ink)}
+#pg-toast{position:fixed;z-index:30;left:50%;bottom:calc(var(--bar) + 14px);transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:6px;padding:10px 6px 10px 16px;background:var(--pg-band);border:1px solid var(--pg-line);border-radius:10px;box-shadow:0 14px 40px var(--pg-shadow);font-size:14px;line-height:1.5;word-break:keep-all}
+#pg-toast #msg{padding-top:6px}
+#pg-top button:focus-visible,#bar button:focus-visible,#pg-track:focus-visible,#pg-toast button:focus-visible{outline:2px solid var(--pg-blue);outline-offset:2px}
+#pg-help[hidden],#pg-toast[hidden]{display:none}
 body.rec{background:var(--pg-rec)}
-body.rec #view{right:0!important;bottom:0!important}
-body.rec #bar,body.rec #stage-edge,body.rec #stage-tag,body.check #stage-tag{visibility:hidden}
-@media print{#stage-edge,#stage-tag{display:none}}
+body.rec #view{top:0!important;right:0!important;bottom:0!important}
+body.rec #pg-top,body.rec #bar,body.rec #stage-edge,body.rec #pg-help,body.rec #pg-toast{visibility:hidden}
+@media (max-width:640px){:root{--bar:104px}#bar{flex-wrap:wrap;align-content:center;gap:8px;padding:0 12px}#pg-track{order:-1;flex:1 0 100%}#save{margin-left:auto;padding:0 12px}#save svg{display:none}#pg-clock{display:none}}
+@media print{#pg-top,#bar,#pg-help,#pg-toast,#stage-edge{display:none}#view{top:0;bottom:0}}
 </style>
 </head>
 <body>
-<div id="view"><div id="stage" role="img"></div><div id="stage-edge" aria-hidden="true"></div><div id="stage-tag" aria-hidden="true"></div></div>
-<div id="bar">
-  <div class="row">
-    <button id="play" type="button">처음부터 재생</button>
-    <button id="save" type="button" class="ghost">영상 파일로 저장</button>
-    <span id="guide">공유 창에서 「이 탭」을 고르세요</span>
-  </div>
-  <div id="msg" role="status">저장이 안 되면 화면 녹화를 씁니다. Windows는 Win + Alt + R, 맥은 Shift + Command + 5에서 「선택 부분 기록」을 고릅니다.</div>
+<div id="view"><div id="stage" role="img"></div><div id="stage-edge" aria-hidden="true"></div></div>
+<!-- ---------- 위 막대 · 재생 막대 · 알림 (영상_틀.html · 완성 예시가 같은 코드) ---------- -->
+<header id="pg-top">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.6v4.8L10.4 8z" fill="currentColor"/></svg>
+  <span id="pg-name">내 영상</span>
+  <span id="pg-meta"></span>
+  <button id="pg-helpbtn" class="pg-ico" type="button" aria-label="저장 방법과 단축키" aria-expanded="false" aria-controls="pg-help" title="저장 방법 · 단축키">?</button>
+</header>
+<div id="pg-help" role="dialog" aria-label="저장 방법과 단축키" hidden>
+  <b>영상 파일로 저장</b>
+  <ol><li>오른쪽 아래 「영상 파일로 저장」을 누릅니다.</li><li>공유 창에서 「이 탭」을 고르고 「공유」를 누릅니다.</li><li>처음부터 끝까지 재생하며 무대만 녹화하고, 끝나면 영상 파일을 내려받습니다.</li></ol>
+  <b>저장이 안 되면</b>
+  <p>화면 녹화를 씁니다. Windows는 Win + Alt + R, 맥은 Shift + Command + 5에서 「선택 부분 기록」을 고릅니다.</p>
+  <b>단축키</b>
+  <p><kbd>스페이스</kbd> 재생 · 멈춤 &nbsp; <kbd>←</kbd><kbd>→</kbd> 1초 이동</p>
+  <b>장면 · 빠르기</b>
+  <p>‹ › 단추로 이전 · 다음 장면의 처음으로 갑니다. 「0.5×」를 누르면 절반 빠르기로 봅니다(저장은 늘 제 빠르기).</p>
 </div>
+<div id="bar" role="toolbar" aria-label="재생">
+  <button id="pg-rew" class="pg-ico" type="button" aria-label="처음으로" title="처음으로"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13.5 3.2v9.6L6 8z" fill="currentColor"/></svg></button>
+  <button id="pg-prev" class="pg-ico" type="button" aria-label="이전 장면" title="이전 장면"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="play" type="button" aria-label="재생" title="재생 · 멈춤 (스페이스)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="i-play" d="M5.5 3.2v11.6L15 9z" fill="currentColor"/><path class="i-pause" d="M4.5 3.5h3v11h-3zM10.5 3.5h3v11h-3z" fill="currentColor"/></svg></button>
+  <button id="pg-next" class="pg-ico" type="button" aria-label="다음 장면" title="다음 장면"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="pg-slow" class="pg-ico pg-txt" type="button" aria-pressed="false" title="느리게 보기 (절반 빠르기)">0.5×</button>
+  <div id="pg-clock"><span id="pg-now">00:00.0</span> / <span id="pg-dur">00:00.0</span></div>
+  <div id="pg-track" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="pg-head"></div></div>
+  <button id="save" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 6.8L8 10l3.2-3.2M3 13.2h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>영상 파일로 저장</button>
+</div>
+<div id="pg-toast" hidden><span id="msg" role="status"></span><button id="pg-x" class="pg-ico" type="button" aria-label="알림 닫기">×</button></div>
 <div id="ft-panel" hidden></div>
 <script>
 (function () {
@@ -164,7 +213,8 @@ if (!Array.isArray(window.장면들)) ERR.push('장면 목록을 읽지 못했�
 var BGD = (window.바탕 && typeof window.바탕 === 'object') ? window.바탕 : {};
 var TOPD = (window.맨위 && typeof window.맨위 === 'object') ? window.맨위 : {};
 var DIRS = { '세로': [1080, 1920], '가로': [1920, 1080], '정사각': [1080, 1080] };
-if (S.방향 && !DIRS[S.방향]) NOTE.push('방향 「' + S.방향 + '」을 몰라 세로로 보입니다.');
+if (!S.방향) NOTE.push('방향을 아직 정하지 않아 세로로 보입니다.');
+else if (!DIRS[S.방향]) NOTE.push('방향 「' + S.방향 + '」을 몰라 세로로 보입니다.');
 var WH = DIRS[S.방향] || DIRS['세로'], W = WH[0], H = WH[1];
 var app = S.앱여백 !== false && H > W;
 var SAFE = { 왼: W / 10, 오른: W - W / 10, 위: app ? H / 8 : H / 10, 아래: app ? H - H / 6 : H - H / 10 };
@@ -181,7 +231,7 @@ window.색 = 색;
 for (k in 색) root.style.setProperty('--' + k, 색[k]);
 var accC = anyCol(색.강조) || { r: 0, g: 0, b: 0 };
 root.style.setProperty('--강조위', ratio({ r: 255, g: 255, b: 255 }, accC) >= ratio({ r: 17, g: 17, b: 17 }, accC) ? '#FFFFFF' : '#111111');
-root.style.setProperty('--ft-font', (S.글꼴 ? '"' + String(S.글꼴).replace(/"/g, '') + '",' : '') + '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif');
+root.style.setProperty('--ft-font', (S.글꼴 ? '"' + String(S.글꼴).replace(/"/g, '') + '",' : '') + '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","맑은 고딕",system-ui,sans-serif');
 
 function lum(c) { function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
 function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
@@ -194,9 +244,17 @@ function layer(name, host) { var d = document.createElement('div'); d.className 
 var bgL = layer('바탕', stage), content = layer('내용', stage);
 var scenes = LIST.map(function (d, i) { return { def: d || {}, i: i, el: layer('장면 ' + (i + 1), content) }; });
 var topL = layer('맨위', content), chkL = layer('점검', stage); chkL.id = 'ft-check';
+/* 장면 바탕색: 장면 칸의 바탕색 '바탕' · '글자'(어두운 면) · '강조'(강조 면) · 색 코드. 그 장면 안의 --바탕 · --글자 · --강조를 바꿔 글과 그림이 같이 뒤집힌다 */
+scenes.forEach(function (sc) {
+  var v = sc.def.바탕색, s = sc.el.style; if (!v || v === '바탕') return;
+  var on = getComputedStyle(root).getPropertyValue('--강조위').trim() || '#FFFFFF';
+  if (v === '글자') { s.setProperty('--바탕', 색.글자); s.setProperty('--글자', 색.바탕); }
+  else if (v === '강조') { s.setProperty('--바탕', 색.강조); s.setProperty('--글자', on); s.setProperty('--강조', on === '#FFFFFF' ? 색.바탕 : 색.글자); }
+  else { var bc = anyCol(v); s.setProperty('--바탕', v); if (bc && ratio(bc, anyCol(색.바탕) || bc) > ratio(bc, anyCol(색.글자) || bc)) s.setProperty('--글자', 색.바탕); }
+  s.backgroundColor = 'var(--바탕)'; s.color = 'var(--글자)';
+});
 var stageBg = col(getComputedStyle(stage).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
 
-function say(s) { msg.textContent = s; }
 var errSeen = {};
 function guard(key, fn) {
   try { fn(); } catch (e) {
@@ -344,53 +402,133 @@ function frame(t) {
   if (i < LAST) f = Math.min(f, clamp((d.끝 - t) / 0.35));
   render(hold(scenes[i]), 0); content.style.opacity = f;
 }
-function play(done) {
-  cancelAnimationFrame(raf);
-  var t0 = performance.now();
-  (function tick() {
-    var t = (performance.now() - t0) / 1000;
-    if (t >= TOTAL) { frame(TOTAL); if (CHECK) liveMarks(TOTAL, true); if (done) done(); return; }
-    frame(t); if (CHECK) liveMarks(t, false);
-    raf = requestAnimationFrame(tick);
-  })();
-}
-var VW = W, VH = H, VT = TOTAL;
-/* ---------- 무대 놓기 · 영상 파일로 저장 (영상_틀.html · 완성 예시가 같은 코드) ---------- */
-var SC = 1, TAGH = 44, PAD = 20, edge = $('stage-edge'), stageTag = $('stage-tag');
-stageTag.textContent = '영상 영역 · ' + VW + '×' + VH;
-/* 무대를 화면 가운데에 맞춘다. 녹화 중에는 창 전체를 쓰고, 화면 픽셀에 딱 맞는 가장 큰 배율로 놓는다 */
+/* 재생 막대가 한 화면을 그린 뒤 부른다: 점검 모드면 빨간 테두리를 다시 잰다 */
+function afterFrame(t, end) { if (CHECK) liveMarks(t, end); }
+var VW = W, VH = H, VT = TOTAL, VS = scenes.map(function (sc) { return [+sc.def.시작, +sc.def.끝]; });
+/* ---------- 무대 놓기 · 재생 막대 · 영상 파일로 저장 (영상_틀.html · 완성 예시가 같은 코드) ---------- */
+/* 앞에서 정해 둔 것: VW · VH(무대 크기) · VT(총 길이) · VS(장면마다 [시작, 끝]) · frame(t) · raf. 점검 모드가 있으면 afterFrame(t, 끝) */
+var SC = 1, PAD = 24, edge = $('stage-edge'), NOWT = 0, PLAYING = false, toastT = 0, body = document.body;
+var track = $('pg-track'), head = $('pg-head'), playBtn = $('play'), helpBox = $('pg-help'), helpBtn = $('pg-helpbtn'), segs = [];
+/* 무대를 위 막대와 재생 막대 사이 가운데에 최대한 크게 놓는다. 녹화 중에는 창 전체를 쓰고, 화면 픽셀에 딱 맞는 가장 큰 배율로 놓는다 */
 function fit() {
-  var cl = document.body.classList, rec = cl.contains('rec'), lab = !rec && !cl.contains('check');
-  var w = view.clientWidth, h = view.clientHeight, pad = rec ? 0 : PAD, top = lab ? TAGH : pad;
-  var s = Math.max(0.01, Math.min((w - 2 * pad) / VW, (h - top - pad) / VH));
+  var rec = body.classList.contains('rec'), w = view.clientWidth, h = view.clientHeight, pad = rec ? 0 : (w < 640 ? 12 : PAD);
+  var s = Math.max(0.01, Math.min((w - 2 * pad) / VW, (h - 2 * pad) / VH));
   if (rec) { var d = window.devicePixelRatio || 1; s = s >= 1 ? Math.floor(s) : Math.max(1, Math.floor(VW * s * d)) / (VW * d); }
   SC = s;
-  var sw = VW * s, sh = VH * s, x = Math.round((w - sw) / 2), y = Math.round(top + (h - top - pad - sh) / 2);
+  var sw = VW * s, sh = VH * s, x = Math.round((w - sw) / 2), y = Math.round((h - sh) / 2);
   stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
   edge.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + sw + 'px;height:' + sh + 'px';
-  stageTag.style.cssText = 'left:' + x + 'px;top:' + (y - 6) + 'px';
+  $('pg-toast').style.left = Math.round(w / 2) + 'px'; /* 알림은 무대 칸 가운데(점검 칸을 빼고) */
 }
+function tc(t) { var d = Math.floor(Math.max(0, t) * 10 + 1e-6), m = Math.floor(d / 600), r = d - m * 600, s = Math.floor(r / 10); return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + '.' + (r % 10); }
+/* 알림: 재생 막대 위에 잠깐 뜬다 */
+function say(s) {
+  var box = $('pg-toast'); $('msg').textContent = s; box.hidden = !s;
+  clearTimeout(toastT); if (s) toastT = setTimeout(function () { box.hidden = true; }, 10000);
+}
+$('pg-x').onclick = function () { clearTimeout(toastT); $('pg-toast').hidden = true; };
+/* 위 막대: 영상 이름(<title>) · 무대 크기 · 길이 */
+$('pg-name').textContent = document.title || '내 영상';
+$('pg-meta').textContent = VW + ' × ' + VH + ' · ' + (Math.round(VT * 10) / 10) + '초';
+$('pg-dur').textContent = tc(VT);
+track.setAttribute('aria-valuemax', String(Math.round(VT * 10) / 10));
+/* 시간선: 장면마다 한 칸(시작 ~ 다음 장면 시작 또는 끝) */
+VS.forEach(function (v, i) {
+  var s = +v[0], e = +v[1], nx = VS[i + 1];
+  if (!(VT > 0) || !isFinite(s) || !isFinite(e) || e <= s) return;
+  if (nx && isFinite(+nx[0]) && +nx[0] > s) e = Math.min(e, +nx[0]);
+  var el = document.createElement('div'); el.className = 'pg-seg'; el.textContent = String(i + 1);
+  el.title = '장면 ' + (i + 1) + ' · ' + (Math.round(s * 10) / 10) + '~' + (Math.round(+v[1] * 10) / 10) + '초';
+  el.style.left = (s / VT * 100) + '%'; el.style.width = 'calc(' + ((e - s) / VT * 100) + '% - 2px)';
+  track.insertBefore(el, head); segs.push({ el: el, s: s, e: e });
+});
+function sizeSegs() { segs.forEach(function (g) { g.el.classList.toggle('tiny', g.el.offsetWidth < 24); }); }
+function ui() {
+  var p = VT > 0 ? Math.max(0, Math.min(1, NOWT / VT)) : 0;
+  $('pg-now').textContent = tc(NOWT);
+  head.style.left = (p * 100) + '%';
+  segs.forEach(function (g, i) {
+    var q = Math.max(0, Math.min(1, (NOWT - g.s) / (g.e - g.s)));
+    g.el.style.setProperty('--p', (q * 100) + '%');
+    g.el.classList.toggle('on', NOWT >= g.s && (NOWT < g.e || (i === segs.length - 1 && NOWT <= g.e)));
+  });
+  playBtn.classList.toggle('on', PLAYING);
+  playBtn.setAttribute('aria-label', PLAYING ? '멈춤' : '재생');
+  track.setAttribute('aria-valuenow', String(Math.round(NOWT * 10) / 10));
+  track.setAttribute('aria-valuetext', tc(NOWT) + ' / ' + tc(VT));
+}
+/* 재생: show(t)가 t초 화면을 그리고 막대를 맞춘다 */
+function show(t, end) { NOWT = Math.max(0, Math.min(VT, t)); frame(NOWT); if (typeof afterFrame === 'function') afterFrame(NOWT, !!end); ui(); }
+function at(t) { NOWT = Math.max(0, Math.min(VT, t)); ui(); }
+var RATE = 1;
+function run(from, done) {
+  cancelAnimationFrame(raf); PLAYING = true;
+  var t0 = performance.now(), f0 = Math.max(0, from), r = body.classList.contains('rec') ? 1 : RATE; /* 녹화는 늘 제 빠르기 */
+  (function tick() {
+    var t = f0 + (performance.now() - t0) / 1000 * r;
+    if (t >= VT) { PLAYING = false; show(VT, true); if (done) done(); return; }
+    show(t, false); raf = requestAnimationFrame(tick);
+  })();
+}
+function play(done) { run(0, done); }
+function pause() { cancelAnimationFrame(raf); PLAYING = false; ui(); }
+function toggle() { if (body.classList.contains('rec')) return; if (PLAYING) pause(); else run(NOWT >= VT - 0.05 ? 0 : NOWT); }
+function seek(t, end) { var was = PLAYING; pause(); show(t, end); if (was) run(NOWT); }
+playBtn.onclick = toggle;
+$('pg-rew').onclick = function () { seek(0, true); };
+/* 이전 · 다음 장면: 장면이 시작하는 순간으로 간다(지금 장면에 0.3초 넘게 들어와 있으면 이전은 그 장면의 처음) */
+function sceneStarts() { return VS.map(function (v) { return +v[0]; }).filter(isFinite).sort(function (a, b) { return a - b; }); }
+$('pg-prev').onclick = function (e) { e.stopPropagation(); var st = sceneStarts(), t = 0; for (var i = st.length - 1; i >= 0; i--) { if (st[i] < NOWT - 0.3) { t = st[i]; break; } } seek(t, true); };
+$('pg-next').onclick = function (e) { e.stopPropagation(); var st = sceneStarts(); for (var i = 0; i < st.length; i++) { if (st[i] > NOWT + 0.05) { seek(st[i], true); return; } } seek(VT, true); };
+/* 느리게 보기: 누를 때마다 절반 빠르기 ↔ 제 빠르기 */
+$('pg-slow').onclick = function (e) { e.stopPropagation(); RATE = RATE === 1 ? 0.5 : 1; this.setAttribute('aria-pressed', RATE === 1 ? 'false' : 'true'); if (PLAYING) run(NOWT); };
+view.addEventListener('click', toggle);
+/* 시간선을 누르거나 끌면 그 시각으로 간다 */
+var drag = false, wasPlaying = false;
+function timeAt(x) { var r = track.getBoundingClientRect(); return VT * Math.max(0, Math.min(1, (x - r.left) / r.width)); }
+track.addEventListener('pointerdown', function (e) {
+  if (e.button || body.classList.contains('rec')) return;
+  drag = true; wasPlaying = PLAYING; pause();
+  try { track.setPointerCapture(e.pointerId); } catch (x) {}
+  show(timeAt(e.clientX), false); e.preventDefault();
+});
+track.addEventListener('pointermove', function (e) { if (drag) show(timeAt(e.clientX), false); });
+function dragEnd() { if (!drag) return; drag = false; show(NOWT, true); if (wasPlaying) run(NOWT); }
+track.addEventListener('pointerup', dragEnd); track.addEventListener('pointercancel', dragEnd);
+/* 도움말(?) 단추 */
+function setHelp(open) { helpBox.hidden = !open; helpBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+helpBtn.onclick = function (e) { e.stopPropagation(); setHelp(helpBox.hidden); };
+document.addEventListener('click', function (e) { if (!helpBox.hidden && !helpBox.contains(e.target)) setHelp(false); });
+/* 단축키: 스페이스 = 재생 · 멈춤, ← → = 1초 이동, Esc = 도움말 닫기 */
+document.addEventListener('keydown', function (e) {
+  if (body.classList.contains('rec') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (!e.repeat) toggle(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); seek(NOWT + (e.key === 'ArrowLeft' ? -1 : 1), true); }
+  else if (e.key === 'Escape') setHelp(false);
+});
+document.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Spacebar') e.preventDefault(); });
 /* 영상 파일로 저장: 공유 창에서 「이 탭」을 고르면 무대만 잘라 처음부터 재생하며 녹화한다 */
 var REC_TYPES = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
 $('save').onclick = async function () {
-  var fb = ' 저장이 안 되면 화면 녹화를 씁니다. Windows는 Win + Alt + R, 맥은 Shift + Command + 5에서 「선택 부분 기록」을 고릅니다.', body = document.body;
+  var fb = ' 저장이 안 되면 화면 녹화를 씁니다. Windows는 Win + Alt + R, 맥은 Shift + Command + 5에서 「선택 부분 기록」을 고릅니다.';
   if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder)) { say('이 브라우저에서는 저장 단추를 쓸 수 없습니다.' + fb); return; }
+  say('공유 창에서 「이 탭」을 고르고 「공유」를 누르세요. 처음부터 끝까지 재생하며 녹화합니다.');
   var stream;
   try {
     stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude', systemAudio: 'exclude', monitorTypeSurfaces: 'exclude' });
   } catch (e) { say('화면 공유 창이 열리지 않았거나 취소했습니다.' + fb); return; }
-  var track = stream.getVideoTracks()[0], rec = null, chunks = [], done = false;
+  var track2 = stream.getVideoTracks()[0], rec = null, chunks = [], done = false;
   function finish() {
     if (done) return; done = true;
     stream.getTracks().forEach(function (k) { k.stop(); });
-    cancelAnimationFrame(raf); body.classList.remove('rec'); fit(); frame(VT);
+    pause(); body.classList.remove('rec'); fit(); show(VT, true);
   }
-  /* 녹화 동안: 단추 띠 · 테두리 · 이름표를 숨기고, 무대 밖을 무대 바탕과 같은 색으로 덮는다 */
+  /* 녹화 동안: 위 막대 · 재생 막대 · 테두리 · 알림을 숨기고, 무대 밖을 무대 바탕과 같은 색으로 덮는다 */
   document.documentElement.style.setProperty('--pg-rec', getComputedStyle(stage).backgroundColor);
-  body.classList.add('rec'); cancelAnimationFrame(raf); fit(); frame(0);
+  setHelp(false); pause(); body.classList.add('rec'); fit(); show(0, false);
   /* 무대만 잘라 녹화(Region Capture). 지원하지 않거나 다른 탭을 고르면 탭 전체를 녹화한다 */
-  if (track && track.cropTo && window.CropTarget && CropTarget.fromElement) {
-    try { await track.cropTo(await CropTarget.fromElement(stage)); } catch (e) {}
+  if (track2 && track2.cropTo && window.CropTarget && CropTarget.fromElement) {
+    try { await track2.cropTo(await CropTarget.fromElement(stage)); } catch (e) {}
   }
   var mime = REC_TYPES.filter(function (m) { return MediaRecorder.isTypeSupported(m); })[0] || '';
   try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : {}); }
@@ -405,7 +543,7 @@ $('save').onclick = async function () {
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     say(ext === 'mp4' ? '영상.mp4를 저장했습니다. 저장 폴더를 확인하세요.' : '이 브라우저는 mp4 저장을 지원하지 않아 webm으로 저장했습니다. 최신 Chrome · Edge에서 열면 mp4로 저장됩니다.');
   };
-  if (track) track.onended = function () { if (rec.state !== 'inactive') rec.stop(); else { finish(); say('화면 공유 창이 열리지 않았거나 취소했습니다.' + fb); } };
+  if (track2) track2.onended = function () { if (rec.state !== 'inactive') rec.stop(); else { finish(); say('화면 공유 창이 열리지 않았거나 취소했습니다.' + fb); } };
   /* 0.5초 기다린 뒤 처음부터 재생하며 녹화하고, 총 길이 + 0.3초 뒤에 멈춘다 */
   setTimeout(function () {
     if (done) return;
@@ -413,9 +551,8 @@ $('save').onclick = async function () {
     play(function () { setTimeout(function () { if (rec.state !== 'inactive') rec.stop(); }, 300); });
   }, 500);
 };
-window.addEventListener('resize', function () { if (CHECK) layoutPanel(); else fit(); });
-fit();
-$('play').onclick = function () { play(); };
+window.addEventListener('resize', function () { if (typeof layoutPanel === 'function' && body.classList.contains('check')) layoutPanel(); else fit(); sizeSegs(); });
+fit(); sizeSegs(); ui();
 window.addEventListener('beforeprint', function () { cancelAnimationFrame(raf); content.style.opacity = 1; render(TOTAL); });
 
 /* ---------- 점검 모드(?check=1) ---------- */
@@ -605,7 +742,7 @@ function startCheck(qt) {
     for (; kf < end; kf++) { render(kf * dt); vals.push(meanLum()); }
     if (kf < n) { setTimeout(step, 0); return; }
     FLASH = { done: true, max: vals.length > 1 ? flashes(vals, dt) : 0 };
-    if (qt != null) { render(qt); var r = inspect(); NOW = { t: qt, probs: r.probs, frozen: true }; marks(r.probs); panel(); }
+    if (qt != null) { render(qt); at(qt); var r = inspect(); NOW = { t: qt, probs: r.probs, frozen: true }; marks(r.probs); panel(); }
     else { render(0); liveMarks(0, true); play(); }
   })();
 }
@@ -615,8 +752,8 @@ var qs = new URLSearchParams(location.search), qv = qs.get('t');
 var qt = (qv !== null && qv !== '' && isFinite(+qv)) ? Math.max(0, +qv) : null;
 if (ERR.length) say(ERR[0]);
 if (qs.get('check') === '1') startCheck(qt);
-else if (qt != null) { render(qt); }
-else if (root.classList.contains('no-anim')) { render(TOTAL); }
+else if (qt != null) { render(qt); at(qt); }
+else if (root.classList.contains('no-anim')) { render(TOTAL); at(TOTAL); }
 else play();
 })();
 </script>

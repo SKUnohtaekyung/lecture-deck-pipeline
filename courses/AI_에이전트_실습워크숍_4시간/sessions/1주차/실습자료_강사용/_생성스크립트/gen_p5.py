@@ -15,8 +15,8 @@ OUT = os.path.join(BASE, '실습5_모션그래픽')
 EX = os.path.join(OUT, '예시')
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, 'templates', 'p5_v3')
-TEXTS = ('품질기준.md', '모션이름표.md')               # 에이전트가 읽는 md(예시 자료는 따로 센다). 기법모음.md는 필요한 절만 읽으므로 합계에서 뺀다
-EXTRA = ('영상_틀.html', '기법모음.md')                 # 읽기 합계에 넣지 않고 폴더로만 복사하는 파일
+TEXTS = ('품질기준.md',)                              # 에이전트가 늘 읽는 md(예시 자료는 따로 센다)
+EXTRA = ('영상_틀.html', '모션이름표.md', '기법모음.md') # 읽기 합계에 넣지 않고 폴더로만 복사하는 파일. 모션이름표 · 기법모음은 필요한 절만 찾아 읽는 라이브러리(2026-11-15 사용자 결정)
 READ_LIMIT = 15 * 1024                                  # 에이전트 읽기 합계 상한(바이트)
 FORBID = ('.html', '.htm', '.js')                       # 2판 원칙: 완성 도구 · 코드 틀을 넣지 않는다
 ALLOW = ('영상_틀.html',)                               # 2026-10-25 사용자 결정 V2 — 배관 틀 하나만 예외
@@ -82,7 +82,7 @@ def main():
     n_files, read_total = check(OUT, TEXTS)
     total = sum(n for _, n in SURVEY)
     pct = round(SURVEY[0][1] / total * 100)
-    print('P5 v4 파일 %d개 · 허용 외 html/js 0개 · 에이전트 읽기 %.1f KB(품질기준 + 모션이름표) · 예시 소개자료 3개 · 체험단 %d명 · 다시 사고 싶다 %d%%' % (
+    print('P5 v4 파일 %d개 · 허용 외 html/js 0개 · 에이전트 읽기 %.1f KB(품질기준) · 예시 소개자료 3개 · 체험단 %d명 · 다시 사고 싶다 %d%%' % (
         n_files, read_total / 1024, total, pct))
 
 
