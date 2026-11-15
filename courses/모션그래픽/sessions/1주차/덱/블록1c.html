@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모션그래픽 · 블록 1c · LLM과 에이전트 ~ 휴식</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 블록1c 전용 — 공용 motion.css는 고치지 않는다 */
+/* 인터뷰 장면: 입력창을 창 아래쪽에 붙이고 로그 영역을 그만큼 늘린다 */
+#iv .cx-comp{bottom:26px}
+#iv .cx-log{bottom:186px}
+.hl{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+.bk{font-weight:800}
+.tg{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:12px;background:var(--card);font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+.p-coral{background:var(--coral);color:var(--on-coral)}
+.ic2{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card)}
+.ic2 svg{width:26px;height:26px;fill:none;stroke:var(--mid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* 넓은 머리 — 제목 · 리드가 한 줄로 길 때 */
+.k-head{position:absolute;left:64px;top:118px;right:64px}
+.k-head h2{margin:12px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.k-head .lead{margin:6px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+
+/* 개념 왼쪽 단(시안 ③을 600px로 넓힘) */
+.cl{position:absolute;left:64px;top:118px;width:632px}
+.cl h2{margin:18px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.cl .lead{margin:10px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+.cl .rows{margin-top:22px;display:flex;flex-direction:column;gap:18px}
+.c-row.w3{grid-template-columns:124px 1fr}
+.keep{margin:20px 0 0;font-size:26px;line-height:1.45;font-weight:700}
+
+/* 1.20 C-LA1 */
+.la-t{display:block;font-size:30px;line-height:1.3;font-weight:750;letter-spacing:-.02em}
+.la-t small{display:block;font-size:22px;line-height:1.3;font-weight:600;color:var(--ink-2);letter-spacing:0;white-space:nowrap}
+.la-llm{position:absolute;left:64px;right:64px;top:284px;height:84px;display:grid;grid-template-columns:200px 1fr 400px;gap:24px;align-items:center}
+.la-llm p,.la-ag p{margin:0;font-size:27px;line-height:1.5;font-weight:500}
+.la-ag{position:absolute;left:64px;right:64px;top:380px;height:178px;border-radius:28px;background:var(--card);display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;padding:14px 28px}
+.la-ag p{margin-top:6px}
+.la-ana{position:absolute;left:64px;right:64px;top:578px;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start}
+.la-ana .pill{margin-top:2px}
+.la-ana p{margin:0;font-size:27px;line-height:1.5;font-weight:500}
+
+/* 1.21 C-LA2 */
+.req.la2-req{left:744px;top:118px}
+.tl{position:absolute;left:64px;right:64px;top:332px;display:flex;flex-direction:column;gap:16px}
+.tl-lane{display:grid;grid-template-columns:150px 1fr;gap:16px;height:156px}
+.tl-name{display:flex;flex-direction:column;justify-content:center;gap:4px;border-top:2px solid var(--line)}
+.tl-name b{font-size:28px;line-height:1.25;font-weight:750}
+.tl-name small{font-size:22px;font-weight:600;color:var(--ink-2)}
+.tl-steps{display:flex;align-items:stretch;gap:8px;min-width:0}
+.tl-step{flex:1;min-width:0;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:2px solid var(--line)}
+.tl-step.ai{background:var(--mint-soft);border-color:var(--mint-soft)}
+.tl-step .who{align-self:flex-start;height:32px;padding:0 12px;border-radius:999px;font-size:22px;font-weight:700;display:inline-flex;align-items:center;background:var(--card)}
+.tl-step.ai .who{background:var(--mint)}
+.tl-step p{margin:0;font-size:24px;line-height:1.35;font-weight:600}
+.tl-arr{flex:none;width:24px;height:24px;align-self:center;fill:none;stroke:var(--ink-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* 1.22 C-14 — 행이 셋이라 본문 단을 넓히고 간격을 줄임 */
+[data-id="C-14"] .c-body{top:344px;width:596px;gap:14px}
+/* 1.22 C-14 — 움직이는 고리(점이 한 바퀴 돌며 칸이 켜짐) */
+.cklp{position:absolute;left:676px;top:112px;width:540px;height:540px;cursor:pointer}
+.ck-tr{position:absolute;inset:0}
+.cklp .nd{position:absolute;width:200px;height:124px;border-radius:28px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .25s ease}
+.cklp .nd svg{width:38px;height:38px;fill:none;stroke:var(--mid);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cklp .nd b{font-size:30px;line-height:1.2;font-weight:750}
+.cklp .nd small{font-size:22px;line-height:1.3;font-weight:600;color:var(--ink-2)}
+.cklp .nd.on{background:var(--mint)}
+.cklp .nd.on svg{stroke:var(--deep)}
+.cklp .nd.on small{color:var(--deep)}
+.ck-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;font-family:inherit;cursor:pointer}
+.ck-go.hit{animation:ck-pop .5s ease-out}
+@keyframes ck-pop{0%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-50%) scale(1.14)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion: reduce){.cklp .nd{transition:none}.ck-go.hit{animation:none}}
+
+/* 1.23 C-LA3 */
+.la3{position:absolute;left:64px;right:64px;top:292px;display:grid;grid-template-columns:280px 420px 1fr}
+.la3 .th{height:44px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--ink-2)}
+.la3 .th svg{width:24px;height:24px;fill:none;stroke:var(--mid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.la3 .th.ag{padding-left:20px}
+.la3 .td{height:72px;display:flex;align-items:center;gap:14px;border-top:2px solid var(--line);font-size:26px;line-height:1.35;font-weight:500}
+.la3 .td.nm{font-weight:750}
+.la3 .td.ag{background:var(--mint-soft);padding-left:20px;font-weight:600;border-top-color:#B5E6CB}
+.la3 .td.last{border-bottom:2px solid var(--line)}
+.la3 .td.ag.last{border-bottom-color:#B5E6CB}
+.la3 .td .ic2{width:44px;height:44px}
+.la3 .td .ic2 svg{width:24px;height:24px}
+.la3-note{position:absolute;left:64px;right:64px;top:578px;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
+.la3-note .ic2{background:var(--coral)}
+.la3-note .ic2 svg{stroke:var(--on-coral)}
+.la3-note .bk{white-space:nowrap}
+.la3-note p{margin:0;font-size:27px;line-height:1.5;font-weight:500}
+
+/* 1.25 M1-W — 다섯 줄 같은 무게(번호 색인 · 규칙선) */
+.ask5{position:absolute;left:64px;right:64px;top:296px}
+.ask5 .th,.ask5 .ar{display:grid;grid-template-columns:84px 548px 1fr;align-items:center}
+.ask5 .th{height:36px;font-size:22px;font-weight:700;color:var(--ink-2)}
+.ask5 .ar{height:66px;border-top:2px solid var(--line)}
+.ask5 .ar:last-child{border-bottom:2px solid var(--line)}
+.ask5 .n{font-size:28px;font-weight:800;color:var(--mid)}
+.ask5 b{font-size:28px;line-height:1.3;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.ask5 code{font-family:var(--mono);font-size:23px;line-height:1.35;font-weight:700;color:var(--ink-2);white-space:nowrap}
+
+/* 1.26 C-MD */
+.md-fig{position:absolute;left:712px;right:64px;top:118px;display:flex;flex-direction:column;gap:10px}
+.mw{background:#FFFFFF;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.mw .hd{height:50px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#E4E9E5;border-bottom:2px solid var(--line)}
+.mw .hd .dots{display:flex;gap:7px}.mw .hd .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.mw .hd b{font-size:22px;font-weight:700;color:var(--ink-2)}
+.md-src{margin:0;padding:12px 22px 14px;font-family:var(--mono);font-size:24px;line-height:1.55;font-weight:700;color:var(--ink);white-space:pre}
+.md-src i{font-style:normal;color:var(--mid);font-weight:800}
+.md-arr{display:flex;align-items:center;gap:12px;height:44px}
+.md-arr svg{width:30px;height:30px;fill:none;stroke:var(--ink-2);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;margin:0 8px 0 18px}
+.md-arr .pill{height:38px}
+.md-arr .pill code{font-family:var(--mono);font-weight:800;color:var(--mid);margin-right:8px}
+.md-out{padding:10px 22px 14px}
+.md-out .h1{display:block;font-size:32px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.md-out .h2{display:block;font-size:26px;line-height:1.5;font-weight:800}
+.md-out ul{margin:2px 0 0;padding:0 0 0 4px;list-style:none}
+.md-out li{font-size:24px;line-height:1.55;font-weight:500}
+.md-out li::before{content:"•";margin-right:10px}
+
+/* 1.27 C-16 */
+.r-head{position:absolute;left:64px;top:118px;width:380px}
+.r-head h2{margin:18px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.r-head .lead{margin:10px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+.r-rows{position:absolute;left:488px;right:64px;top:118px;display:flex;flex-direction:column;gap:10px}
+.cmp{position:absolute;left:64px;right:64px;top:414px;display:grid;grid-template-columns:520px 1fr;gap:20px}
+.cmp-c{border-radius:24px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.cmp-c.no{background:var(--card)}
+.cmp-c.yes{background:var(--mint-soft)}
+.cmp-c .cap2{margin:0;font-size:22px;line-height:1.45;font-weight:600;color:var(--ink-2)}
+.cmp-c.yes .cap2{color:var(--deep)}
+.cmp-rows{display:flex;flex-direction:column;gap:6px}
+.cmp-rows div{display:flex;align-items:center;gap:6px;height:36px}
+.ck{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:10px;background:#FFFFFF;font-size:22px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cmp-rows b{margin-left:8px;font-size:24px;font-weight:800;white-space:nowrap}
+.cmp-yes{display:grid;grid-template-columns:236px 30px 1fr;gap:12px;align-items:center}
+.paper{background:#FFFFFF;border-radius:16px;padding:12px 14px}
+.paper b{display:block;font-family:var(--mono);font-size:22px;font-weight:700;margin-bottom:10px}
+.paper span{display:flex;gap:6px}
+.paper .ck{background:var(--card)}
+.cmp-yes svg{width:30px;height:30px;fill:none;stroke:var(--deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bubs{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.bubs span{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:18px;background:#FFFFFF;font-size:24px;font-weight:800;white-space:nowrap}
+
+/* 1.28 C-16B */
+.tools{position:absolute;left:64px;right:64px;top:238px}
+.tools .tr{display:grid;grid-template-columns:230px 36px 330px 1fr;gap:0 16px;align-items:center;min-height:48px;padding:6px 0;border-top:2px solid var(--line)}
+.tools .tr:last-child{border-bottom:2px solid var(--line)}
+.tools .nm{font-size:26px;font-weight:750}
+.tools svg{width:28px;height:28px;fill:none;stroke:var(--ink-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tools .tgs{display:flex;gap:10px}
+.tools .nt{margin:0;font-size:24px;line-height:1.4;font-weight:500}
+.mw.ag{position:absolute;left:64px;right:64px;top:444px}
+.mw.ag .hd{height:44px}
+.ag-b{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:10px 20px 10px}
+.ag-b b{display:flex;align-items:center;gap:10px;font-size:24px;line-height:1.35;font-weight:800}
+.ag-b b i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.ag-b span{display:block;margin-top:2px;font-size:22px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+
+/* 1.29 PL-1 */
+.pl-l{position:absolute;left:64px;top:118px;width:620px}
+.pl-l h2{margin:12px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.pl-why{position:absolute;left:64px;top:300px;width:620px}
+.pl-why p{margin:0;padding:8px 0;border-top:2px solid var(--line);font-size:26px;line-height:1.45;font-weight:600;display:grid;grid-template-columns:56px 1fr}
+.pl-why p>i{font-style:normal;font-weight:800;color:var(--mid)}
+/* 인터뷰 장면: 시안 ④의 굵기 400 글자를 하한 500으로 올림(시니어 규칙) */
+.cx-top,.cx-side .it,.cx-msg,.cx-in,.cx-tabs,.cx-row .model{font-weight:500}
+.pl-why p:last-child{border-bottom:2px solid var(--line)}
+.req.pl-req{left:708px;top:118px}
+.req .hd .pill{height:36px}
+.pl-both{position:absolute;left:708px;right:64px;top:356px;margin:0;background:var(--card);border-radius:22px;padding:14px 18px;font-size:22px;line-height:1.45;font-weight:600;color:var(--ink)}
+.pl-src{position:absolute;left:64px;right:64px;top:490px}
+.pl-src .t{height:30px;display:flex;align-items:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+.pl-src .cards{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pl-src .cards div{background:var(--card);border-radius:22px;padding:12px 20px 14px}
+.pl-src .cards b{font-size:24px;font-weight:800;margin-right:10px}
+.pl-src .cards small{font-size:22px;font-weight:600;color:var(--ink-2)}
+.pl-src .cards p{margin:4px 0 0;font-size:22px;line-height:1.45;font-weight:500}
+
+/* 1.30 내 주제 카드 */
+.tp-head{position:absolute;left:64px;top:118px;width:520px}
+.tp-head h2{margin:12px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.tp-head .lead{margin:6px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+.tp-card{position:absolute;left:64px;top:334px;width:520px;background:#FFFFFF;border:2px solid var(--line);border-radius:22px;padding:4px 22px 8px}
+.tp-card div{display:grid;grid-template-columns:286px 1fr;gap:12px;align-items:end;height:52px;padding-bottom:10px}
+.tp-card div+div{border-top:2px solid var(--card)}
+.tp-card b{font-size:24px;line-height:1.3;font-weight:700}
+.tp-card i{display:block;height:2px;border-bottom:2px dashed var(--line);margin-bottom:6px}
+.tp-r{position:absolute;left:624px;right:64px;top:118px}
+.tp-r .t{height:30px;display:flex;align-items:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+.genre{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.genre div{background:var(--card);border-radius:20px;padding:10px 18px 12px}
+.genre b{display:block;font-size:24px;line-height:1.35;font-weight:750}
+.genre span{display:block;font-size:22px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+.ori{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ori div{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;border:2px solid var(--line);border-radius:20px;padding:12px 16px;height:124px}
+.ori .fr{justify-self:center;border:3px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.ori .fr svg{width:20px;height:20px;fill:var(--ink)}
+.ori b{display:block;font-size:26px;line-height:1.3;font-weight:750}
+.ori span{display:block;font-size:22px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+
+/* 1.31 쉬는 시간 */
+.brk-bar{position:absolute;left:64px;right:64px;top:316px;height:84px}
+.brk-bar .sg{position:absolute;top:0;height:16px;border-radius:8px;background:var(--card-2)}
+.brk-bar .sg.on{background:var(--mint)}
+.brk-bar .lb{position:absolute;top:34px;font-size:22px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.brk-bar .lb.on{color:var(--ink)}
+.brk-bar .head{position:absolute;top:-14px;width:6px;height:44px;border-radius:3px;background:var(--ink)}
+.brk-t{position:absolute;right:56px;bottom:70px;margin:0;padding:0;border:0;background:none;font:inherit;font-size:220px;line-height:.82;font-weight:750;letter-spacing:-.05em;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.brk-go{position:absolute;left:64px;top:470px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.brk-go p{margin:0;font-size:27px;line-height:1.5;font-weight:500;max-width:460px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mk" viewBox="0 0 36 24"><rect x="1" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.2"/><rect x="9.5" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><rect x="19" y="4" width="16" height="16" rx="4.5" fill="#43E39A"/></symbol>
+</defs></svg>
+
+<!-- ───────── 1.20 C-LA1 ───────── -->
+<div class="cap">1.20 · C-LA1 LLM과 에이전트 · 원본 FRAME 초안 70행 · part-01 C-LA1 · 바꾼 점: 그림 구성 그대로, 모양만 테마로(LLM 딥그린 상자 · 도구 흰 칸 · 되풀이 민트 면 · 형광펜 한 곳) · LLM 정의에 1.12 「다음 말 예측」 연결 · 비유를 1.20~1.23 공통의 「요리책 · 조리 기계」로 · 2026-11-14 개편: 요리 비유는 요리책 · 조리 기계 둘만(냉장고 삭제) · 이 장에서만 사용</div>
+<section class="s" data-id="C-LA1">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.20</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-soft">개념 · 에이전트</span>
+    <h2>LLM과 에이전트</h2>
+    <p class="lead">채팅 앱에서 글로 답하는 것은 LLM, 내 폴더에서 직접 일하는 것은 에이전트입니다</p></div>
+  <div class="la-llm">
+    <b class="la-t">LLM<small>대규모 언어 모델</small></b>
+    <p>앞에서 본 <b class="bk">다음 말 예측</b>으로 글을 이어 써서 답하는 AI입니다.</p>
+    <svg viewBox="0 0 400 64" width="400" height="64" role="img" aria-label="LLM만 쓸 때의 흐름. 글을 넣으면 LLM이 이어질 글을 만들어 내놓습니다.">
+      <rect x="2" y="7" width="76" height="50" rx="14" fill="#FFFFFF" stroke="#B3BEB6" stroke-width="2"/>
+      <text x="40" y="41" font-size="26" font-weight="700" text-anchor="middle" fill="#0C1410">글</text>
+      <path d="M90 32H120M110 23l10 9-10 9" fill="none" stroke="#3A4540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="132" y="4" width="136" height="56" rx="16" fill="#0F3B2C"/>
+      <text x="200" y="42" font-size="28" font-weight="800" text-anchor="middle" fill="#FFFFFF">LLM</text>
+      <path d="M280 32H310M300 23l10 9-10 9" fill="none" stroke="#3A4540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="322" y="7" width="76" height="50" rx="14" fill="#FFFFFF" stroke="#B3BEB6" stroke-width="2"/>
+      <text x="360" y="41" font-size="26" font-weight="700" text-anchor="middle" fill="#0C1410">글</text>
+    </svg>
+  </div>
+  <div class="la-ag" role="group" aria-label="에이전트의 구조. 가운데 LLM, 둘레에 파일 읽기, 파일 쓰기, 명령 실행, 웹 검색 도구 네 개가 연결되고 되풀이 화살표가 돕니다.">
+    <div><b class="la-t">에이전트</b><p>LLM에 <em class="hl">도구와 반복 실행</em>을 붙인 프로그램입니다.</p></div>
+    <svg viewBox="0 0 772 150" width="772" height="150" aria-hidden="true">
+      <ellipse cx="386" cy="75" rx="330" ry="60" fill="none" stroke="#3A4540" stroke-width="3" stroke-dasharray="9 8"/>
+      <path d="M214 31L296 66M214 119L296 84M558 31L476 66M558 119L476 84" fill="none" stroke="#1E6B4E" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#1E6B4E">
+        <path d="M-10 -8 L10 0 L-10 8 Z" transform="translate(386 15)"/>
+        <path d="M-10 -8 L10 0 L-10 8 Z" transform="translate(716 75) rotate(90)"/>
+        <path d="M-10 -8 L10 0 L-10 8 Z" transform="translate(240 129) rotate(185)"/>
+        <path d="M-10 -8 L10 0 L-10 8 Z" transform="translate(56 75) rotate(270)"/>
+      </g>
+      <rect x="326" y="118" width="120" height="32" rx="16" fill="#43E39A"/>
+      <text x="386" y="142" font-size="22" font-weight="800" text-anchor="middle" fill="#0C1410">되풀이</text>
+      <rect x="296" y="47" width="180" height="56" rx="16" fill="#0F3B2C"/>
+      <text x="386" y="85" font-size="28" font-weight="800" text-anchor="middle" fill="#FFFFFF">LLM</text>
+      <g>
+        <rect x="18" y="8" width="196" height="46" rx="14" fill="#FFFFFF"/>
+        <g transform="translate(32 19)" fill="none" stroke="#1E6B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+        <text x="66" y="40" font-size="24" font-weight="700" fill="#0C1410">파일 읽기</text>
+        <rect x="18" y="96" width="196" height="46" rx="14" fill="#FFFFFF"/>
+        <g transform="translate(32 107)" fill="none" stroke="#1E6B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4L16.5 4.5a2 2 0 0 1 3 3L9 18z"/><path d="M14 7l3 3"/></g>
+        <text x="66" y="128" font-size="24" font-weight="700" fill="#0C1410">파일 쓰기</text>
+        <rect x="558" y="8" width="196" height="46" rx="14" fill="#FFFFFF"/>
+        <g transform="translate(572 19)" fill="none" stroke="#1E6B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></g>
+        <text x="606" y="40" font-size="24" font-weight="700" fill="#0C1410">명령 실행</text>
+        <rect x="558" y="96" width="196" height="46" rx="14" fill="#FFFFFF"/>
+        <g transform="translate(572 107)" fill="none" stroke="#1E6B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></g>
+        <text x="606" y="128" font-size="24" font-weight="700" fill="#0C1410">웹 검색</text>
+      </g>
+    </svg>
+  </div>
+  <div class="la-ana"><span class="pill p-card">비유</span><p>LLM은 물으면 레시피를 글로 써 주는 요리책, 에이전트는 내 폴더의 재료로 직접 요리하는 조리 기계와 같습니다.</p></div>
+  <!-- 요리 비유는 이 장 한 번만(요리책 = LLM · 조리 기계 = 에이전트). 1.21 · 1.22는 오늘 실습 말로 설명한다. 사람(요리사) 비유는 쓰지 않는다. -->
+</section>
+
+<!-- ───────── 1.21 C-LA2 ───────── -->
+<div class="cap">1.21 · C-LA2 같은 요청, 다른 결과 · 원본 FRAME 초안 71행 · part-01 C-LA2 · 바꾼 점: 「회의록 5개 → 할 일 표」를 「자료 파일 5개 → 소개 영상」으로 · 요청문 밝은 터미널 · 사람 칸 흰 면 · AI 칸 민트 옅음 · 2026-11-14: 요리 비유 제거(1.20에서만) · 단계 문장 「~합니다」</div>
+<section class="s" data-id="C-LA2">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.21</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head" style="right:auto;width:640px"><span class="pill p-soft">예시 · 에이전트</span>
+    <h2>채팅 앱과 에이전트</h2>
+    <p class="lead">채팅 앱은 답을 받아 내가 옮기고<br>에이전트는 내 폴더에서 직접 만듭니다</p></div>
+  <div class="req la2-req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">같은 요청</span></div>
+    <code><span class="pr">&gt;</span>자료 파일 5개로 소개 영상을 만들어 줘</code></div>
+  <div class="tl" role="group" aria-label="같은 요청을 채팅 앱과 에이전트에 맡겼을 때의 단계. 채팅 앱은 사람이 세 단계, AI가 한 단계를 하고, 에이전트는 AI가 네 단계, 사람이 마지막 한 단계를 합니다.">
+    <div class="tl-lane">
+      <p class="tl-name" style="margin:0"><b>채팅 앱</b><small>내 폴더 밖</small></p>
+      <div class="tl-steps">
+        <div class="tl-step"><span class="who">사람</span><p>자료 5개를 올립니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step ai"><span class="who">AI</span><p>답이나 파일이 옵니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step"><span class="who">사람</span><p>내려받아 내 폴더에 넣습니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step"><span class="who">사람</span><p>고칠 곳이 있으면 다시 올립니다</p></div>
+      </div>
+    </div>
+    <div class="tl-lane">
+      <p class="tl-name" style="margin:0"><b>에이전트</b><small>내 폴더 안</small></p>
+      <div class="tl-steps">
+        <div class="tl-step ai"><span class="who">AI</span><p>파일 5개를 직접 읽습니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step ai"><span class="who">AI</span><p>계획을 보여 줍니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step ai"><span class="who">AI</span><p>영상 파일을 만듭니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step ai"><span class="who">AI</span><p>확인하고 고칩니다</p></div>
+        <svg class="tl-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="tl-step"><span class="who">사람</span><p>결과 파일을 열어 봅니다</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 1.22 C-14 (시안 ③ 바탕 · 움직이는 고리) ───────── -->
+<div class="cap">1.22 · C-14 에이전트 · 원본 FRAME 초안 72행 · 시안 ③ 바탕 · 바꾼 점(2026-11-14): 요리 비유 반복 삭제 · 순환을 파일 읽기 → 할 일 정하기 → 파일 만들기 → 결과 확인으로 · 1.23 핵심 줄 흡수 · 오른쪽 고리를 움직이는 SVG로(장이 열릴 때와 누를 때 한 바퀴 · 점이 읽기 → 계획 → 실행 → 확인을 돌며 칸이 켜짐 · 움직임 줄이기면 정지) · 칸 아이콘은 문서 · 목록 · 파일 만들기 · 확인 표시. FRAME의 「파일을 바꾸기 전에 묻는 방식」 세 도구 칸은 화면에서 빼고 노트로(당일 도구 사양 재확인 대상)</div>
+<section class="s" data-id="C-14">
+  <!-- refs: S28 · S29 · S30 · S72 -->
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.22</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head"><span class="pill p-soft">개념 · 에이전트</span>
+    <h2>에이전트</h2>
+    <p class="lead">「영상 만들어 줘」 한 마디에<br>이 네 단계를 여러 번 돕니다</p></div>
+  <div class="c-body">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>에이전트는 <em>결과를 보며 다음 행동을 정해</em> 읽기 · 계획 · 실행 · 확인을 되풀이하는 AI 프로그램입니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">예시</span><p>폴더의 파일을 읽고, 할 일을 정하고, 파일을 만들고, 결과를 확인합니다.</p></div>
+    <div class="c-row"><span class="pill p-coral lab">주의</span><p>작업 전에 <b class="bk">폴더를 복사</b>해 두고, 결과는 <b class="bk">직접 열어 확인</b>합니다.</p></div>
+    <!-- 2026-11-14: 요리 비유 반복 제거 · 순환을 오늘 실습 말로 · 1.23(뺀 장)의 핵심 한 줄을 주의 행으로 흡수 -->
+  </div>
+  <div class="cklp" id="ck" role="img" aria-label="에이전트가 도는 네 단계. 읽기는 폴더의 파일 읽기, 계획은 할 일 정하기, 실행은 파일 만들기, 확인은 결과 확인이고, 확인 뒤에는 다시 읽기로 돌아갑니다.">
+    <svg class="ck-tr" viewBox="0 0 540 540" width="540" height="540" aria-hidden="true">
+      <circle cx="270" cy="270" r="168" fill="none" stroke="#B3BEB6" stroke-width="4"/>
+      <circle class="ck-prog" cx="270" cy="270" r="168" fill="none" stroke="#1E6B4E" stroke-width="6" stroke-linecap="round" stroke-dasharray="1055.6" stroke-dashoffset="1055.6" transform="rotate(-90 270 270)"/>
+      <g fill="#3A4540">
+        <path d="M-11 -9 L11 0 L-11 9 Z" transform="translate(388.8 151.2) rotate(45)"/>
+        <path d="M-11 -9 L11 0 L-11 9 Z" transform="translate(388.8 388.8) rotate(135)"/>
+        <path d="M-11 -9 L11 0 L-11 9 Z" transform="translate(151.2 388.8) rotate(225)"/>
+        <path d="M-11 -9 L11 0 L-11 9 Z" transform="translate(151.2 151.2) rotate(315)"/>
+      </g>
+      <circle class="ck-tok" cx="270" cy="102" r="15" fill="#43E39A" stroke="#0C1410" stroke-width="3"/>
+    </svg>
+    <div class="nd on" style="left:170px;top:40px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><b>읽기</b><small>폴더 파일 읽기</small></div>
+    <div class="nd" style="left:338px;top:208px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><b>계획</b><small>할 일 정하기</small></div>
+    <div class="nd" style="left:170px;top:376px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></svg><b>실행</b><small>파일 만들기</small></div>
+    <div class="nd" style="left:2px;top:208px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>확인</b><small>결과 확인</small></div>
+    <button class="pill p-mint ck-go" type="button" aria-label="네 단계를 한 바퀴 다시 보기">되풀이</button>
+  </div>
+</section>
+
+<!-- ───────── 1.23 C-LA3 ───────── -->
+<div class="cap">1.23 · C-LA3 일상 예시 · 원본 FRAME 초안 73행 · part-01 C-LA3 · 바꾼 점: 가운데 쌍 「엑셀 정리」를 「영상 고치기」로 · 카드 셋을 규칙선 표(세 줄 × 두 칸)로 · 에이전트 칸 민트 옅음 · 주의 아이콘 코랄 면 · 주의 줄 앞에 1.20 비유(재료를 실제로 씀) 한 마디</div>
+<section class="s" data-id="C-LA3">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.23</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-soft">예시 · 에이전트</span>
+    <h2>여행 · 영상 · 웹페이지로 본 차이</h2>
+    <p class="lead">같은 일을 채팅 앱에 물을 때와 에이전트에 맡길 때 손에 남는 것</p></div>
+  <div class="la3" role="table" aria-label="일상 예시 세 가지. 채팅 앱에 물으면 내 폴더 밖에서 답이나 파일을 받아 내가 옮기고, 에이전트에 맡기면 내 폴더 안의 파일을 직접 만들고 고칩니다.">
+    <div class="th"></div>
+    <div class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>채팅 앱에 물으면</div>
+    <div class="th ag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>에이전트에 맡기면</div>
+
+    <div class="td nm"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>여행 계획</div>
+    <div class="td">일정을 받아 내가 옮긴다</div>
+    <div class="td ag">폴더 안에 일정표 파일이 생긴다</div>
+
+    <div class="td nm"><span class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>영상 고치기</div>
+    <div class="td">고친 영상 파일을 받아 내가 옮긴다</div>
+    <div class="td ag">내 영상 파일을 직접 고친다</div>
+
+    <div class="td nm last"><span class="ic2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>웹페이지 만들기</div>
+    <div class="td last">코드를 받아 내가 파일로 옮긴다</div>
+    <div class="td ag last">폴더 안에 웹페이지 파일을 만든다</div>
+  </div>
+  <div class="la3-note"><span class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+    <p>조리 기계가 재료를 실제로 쓰듯, 에이전트는 내 폴더의 파일을 실제로 바꿉니다. 작업 전에 <b class="bk">폴더를 복사</b>해 두고, 결과는 <b class="bk">직접 열어 확인</b>합니다.</p></div>
+</section>
+
+<!-- ───────── 1.24 인터뷰 장면 (시안 ④ 그대로 · FRAME T1-S 자리) ───────── -->
+<div class="cap">1.24 · 인터뷰 장면(FRAME T1-S 자리) · 원본 시안 ④ 그대로(JS · window.__iv 훅 포함) · 바꾼 점: 단계 이름 「~합니다」 · 이제 블록 1 끝에서 「쉬는 시간 뒤 첫 실습(내용 인터뷰)」 예고로 쓰임(단계 넘김 스크립트 · id · 클래스 그대로) — 장 전체가 에이전트 앱 화면이라 메타 띠 · 장 번호를 두지 않는다. 누르면(→ 키) 한 말씩 · 「대화 순서」는 수업용으로 더한 것</div>
+<section class="s cx" id="iv" data-id="T1-S">
+  <div class="cx-top"><span class="nav"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg></span><span class="menu"><span>파일</span><span>편집</span><span>보기</span><span>도움말</span></span><span class="win"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div>
+  <div class="cx-rail"><span class="ic on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span></div>
+  <aside class="cx-side">
+    <div class="hd">Codex <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></div>
+    <div class="it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>새 채팅</div>
+    <div class="it">프로젝트 <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="it sub on">내영상</div>
+    <div class="it">최근 <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M9 6l6 6-6 6"/></svg></div>
+    <div class="sec">대화 순서</div>
+    <ol class="cx-stages">
+      <li data-s="1" data-until="3"><b>1</b>설명을 요청합니다</li>
+      <li data-s="3" data-until="5"><b>2</b>인터뷰를 받습니다</li>
+      <li data-s="5" data-until="8"><b>3</b>답하고 되묻습니다</li>
+      <li data-s="8" data-until="11"><b>4</b>확인하고 저장합니다</li>
+    </ol>
+    <button class="cx-re" type="button" id="iv-re">처음부터</button>
+  </aside>
+  <div class="cx-main">
+    <div class="cx-empty"><svg viewBox="0 0 48 48"><path d="M15 38c-6 0-10-4-10-9 0-4 3-7 6-8 0-6 5-11 11-11 4 0 8 2 10 6 1 0 2-1 3-1 5 0 9 4 9 9 0 1 0 2-1 3 2 1 3 3 3 5 0 4-3 6-7 6z"/><path d="M17 22l4 4-4 4M24 31h7"/></svg><h3>무엇을 만들까요?</h3></div>
+    <div class="cx-log" id="iv-log">
+      <div class="cx-msg cx-me" data-s="1">품질기준.md를 읽고, 오늘 만들 것과 내가 정할 것을 쉽게 설명해 줘.</div>
+      <div class="cx-msg cx-ai" data-s="2"><p>주제를 소개하는 영상(영상.html)을 만드는 규칙입니다.</p><p><span class="cx-hl">정해진 것</span> 무대 · 저장 단추</p><p><span class="cx-hl">직접 정하실 것</span> 주제 · 보는 사람 · 사실 · 문장 · 방향 · 길이</p></div>
+      <div class="cx-msg cx-me" data-s="3">내가 정할 것을 인터뷰로 채워 줘. 한 번에 질문 세 개씩.</div>
+      <div class="cx-msg cx-ai" data-s="4"><p class="cx-q"><i>①</i>무엇을 소개하나요?</p><p class="cx-q"><i>②</i>누가 보나요?</p><p class="cx-q"><i>③</i>본 사람이 기억할 한 가지는 무엇인가요?</p><p class="cx-an">가게 앞 칠판에 한 줄만 쓸 수 있을 때와 비슷합니다.</p></div>
+      <div class="cx-msg cx-me" data-s="5">① 우리 동네 플리마켓 ② 동네 주민 ③ 이번 토요일 중앙공원에서 열린다</div>
+      <div class="cx-msg cx-ai" data-s="6"><p>하나만 더 묻겠습니다.</p><p class="cx-q"><i>↳</i>어디에 올리나요? 유튜브 · 발표 화면은 가로 16:9, 릴스 · 쇼츠는 세로 9:16입니다.</p></div>
+      <div class="cx-msg cx-me" data-s="7">아파트 게시판 화면에 띄울 거야. 가로로 할게.</div>
+      <div class="cx-msg cx-ai" data-s="8"><p>정리하면 다음과 같습니다.</p><p><span class="cx-hl">소개</span> 동네 플리마켓 · <span class="cx-hl">보는 사람</span> 동네 주민</p><p><span class="cx-hl">기억할 것</span> 토요일 중앙공원 · <span class="cx-hl">방향</span> 가로 16:9</p><p>이대로 AGENTS.md에 저장할까요?</p></div>
+      <div class="cx-msg cx-me" data-s="9">좋아, 저장해 줘.</div>
+      <div class="cx-msg cx-ai" data-s="10"><p>AGENTS.md를 저장했습니다. 다음은 넣을 사실과 길이를 묻겠습니다.</p><span class="cx-file">AGENTS.md <em>새 파일</em></span></div>
+      <div class="cx-think" id="iv-think">생각 중</div>
+    </div>
+    <div class="cx-comp">
+      <div class="cx-tabs"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>이 컴퓨터</span><span><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>내영상</span></div>
+      <div class="cx-box"><div class="cx-in" id="iv-in">무엇이든 요청하세요</div>
+        <div class="cx-row"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="acc"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 10l2 2-2 2M13 14h3"/></svg>나 대신 승인</span><span class="model">GPT Terra <span>High</span> <svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;stroke:#6B716D"><path d="M6 9l6 6 6-6"/></svg></span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="voice"><svg viewBox="0 0 24 24"><path d="M6 10v4M10 7v10M14 9v6M18 11v2"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 1.25 묻는 방법 (시안 ⑤ 그대로 · FRAME M1-W 강조판) ───────── -->
+<div class="cap">1.25 · M1-W 묻는 방법 · 원본 FRAME 초안 81행 · 시안 ⑤ · 바꾼 점: 02 강조 카드를 없애고 다섯 가지를 같은 무게의 규칙선 행(번호 · 방법 · 요청 예)으로 · 「다음」을 누르면 01 → 05가 차례로 나타남(data-steps="5" · 움직임과 키 처리는 조립 단계에서) · 예문 「키프레임이 뭐야?」</div>
+<section class="s" data-id="M1-W">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.25</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-soft">AI와 일하는 방식</span>
+    <h2>AI에게 <em class="hl">묻는 방법</em>을 익힙니다</h2>
+    <p class="lead">과제와 실습에서 이 다섯 가지를 계속 씁니다.</p></div>
+  <div class="ask5" role="list" aria-label="AI에게 묻는 방법 다섯 가지와 요청 예">
+    <div class="th" aria-hidden="true"><span></span><span>방법</span><span>요청 예</span></div>
+    <div class="ar" role="listitem"><span class="n num">01</span><b>모르는 것은 AI에게 묻습니다</b><code>「키프레임이 뭐야? 예를 들어 쉽게 설명해 줘」</code></div>
+    <div class="ar" role="listitem"><span class="n num">02</span><b>일하는 순서를 먼저 묻습니다</b><code>「모션 디자이너의 작업 순서를 쉽게 알려 줘」</code></div>
+    <div class="ar" role="listitem"><span class="n num">03</span><b>요청문도 AI에게 써 달라고 합니다</b><code>「이 일을 시킬 요청문을 네가 써 줘」</code></div>
+    <div class="ar" role="listitem"><span class="n num">04</span><b>AI가 먼저 나에게 질문하게 합니다</b><code>「답하기 전에 나한테 먼저 질문해 줘」</code></div>
+    <div class="ar" role="listitem"><span class="n num">05</span><b>선택지를 받아 내가 고릅니다</b><code>「선택지 세 개를 보여 줘. 내가 고를게」</code></div>
+  </div>
+</section>
+
+<!-- ───────── 1.26 C-MD ───────── -->
+<div class="cap">1.26 · C-MD md 파일 · 원본 FRAME 초안 82행 · part-01 C-MD · 바꾼 점: 예시 「# 점검 앱」을 「# 장면표」(내 주제 영상의 장면표.md)로 · 위 창(적은 그대로) → 아래 창(보이는 모습) 구성은 그대로 · 2026-11-14: 정의를 이름 풀이에서 개념 정의로 · 예로 품질기준.md · 마크다운은 한 번만</div>
+<section class="s" data-id="C-MD">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.26</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="cl"><span class="pill p-soft">개념 · 문서</span>
+    <h2>md 파일</h2>
+    <p class="lead">.md는 무엇일까요?</p>
+    <div class="rows">
+      <div class="c-row w3"><span class="pill p-card lab">정의</span><p>이름이 .md로 끝나는 파일은 # · - 같은 기호로 <em>제목과 목록을 표시한 글 파일</em>입니다.</p></div>
+      <div class="c-row w3"><span class="pill p-card lab">비유</span><p>손으로 쓴 메모에 별표와 밑줄로 중요한 곳을 표시하는 것과 같습니다.</p></div>
+      <div class="c-row w3"><span class="pill p-card lab">예</span><p>방금 확인한 <b class="bk">품질기준.md</b>와 <b class="bk">모션.md</b>가 md 파일입니다. 이 표기법의 이름은 마크다운입니다.</p></div>
+    </div>
+  </div>
+  <div class="md-fig" role="group" aria-label="장면표.md를 적은 그대로의 글과, 그 글이 보이는 모습. 샵 기호는 제목, 빼기 기호는 목록, 별표 두 개는 굵게입니다.">
+    <div class="mw"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><b>장면표.md · 적은 그대로</b></div>
+<pre class="md-src"><i>#</i> 장면표
+<i>##</i> 장면 1 · 첫 문장
+<i>-</i> 이번 토요일 플리마켓
+<i>-</i> 글자는 **크게**</pre></div>
+    <div class="md-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg><span class="pill p-card"><code>#</code>제목</span><span class="pill p-card"><code>-</code>목록</span><span class="pill p-card"><code>**</code>굵게</span></div>
+    <div class="mw"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><b>보이는 모습</b></div>
+      <div class="md-out"><span class="h1">장면표</span><span class="h2">장면 1 · 첫 문장</span><ul><li>이번 토요일 플리마켓</li><li>글자는 <b class="bk">크게</b></li></ul></div></div>
+  </div>
+</section>
+
+<!-- ───────── 1.27 C-16 ───────── -->
+<div class="cap">1.27 · C-16 규칙 파일 · 원본 FRAME 초안 130행 · part-03 C-16 · 바꾼 점: 이름표 「개념 · 하네스」 → 「개념 · 규칙 파일」(하네스는 이 과정에서 풀이하지 않음) · 비교 예의 요청을 대시보드 · 색 · PPT에서 첫 장면 · 색 · mp4로, 조건 칩을 방향 · 글자 · 길이로 · 「참고 지침」 줄은 코랄 「주의」 줄로 · 2026-11-14: 제목 「조건을 한 번만 적어 두는 파일」 · 1.28(뺀 장)의 도구별 이름 한 줄 흡수 · 새 대화에서도 자동으로 읽는다는 사실 한 줄(OpenAI Codex 문서)</div>
+<section class="s" data-id="C-16">
+  <!-- refs: S28 · S29 · S30 -->
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.27</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="r-head"><span class="pill p-soft">개념 · 규칙 파일</span>
+    <h2>조건을 한 번만<br>적어 두는 파일</h2>
+    <p class="lead">요청마다 같은 조건을 다시 적지 않아도 됩니다</p></div>
+  <div class="r-rows">
+    <div class="c-row w3"><span class="pill p-card lab">정의</span><p>규칙 파일은 에이전트가 <em>작업을 시작할 때</em> 먼저 읽는 지시 문서입니다. 새 대화를 열어도 자동으로 읽습니다.</p></div>
+    <div class="c-row w3"><span class="pill p-card lab">비유</span><p>가게 문에 붙인 이용 안내문과 같습니다.</p></div>
+    <div class="c-row w3"><span class="pill p-card lab">이름</span><p>도구마다 읽는 파일 이름이 다릅니다. <span class="tg">AGENTS.md</span> <span class="tg">CLAUDE.md</span> <span class="tg">GEMINI.md</span></p></div>
+    <div class="c-row w3"><span class="pill p-coral lab">주의</span><p>에이전트가 규칙을 어길 때도 있어 <b class="bk">결과를 확인</b>합니다.</p></div>
+  </div>
+  <div class="cmp" role="group" aria-label="규칙 파일이 없을 때와 있을 때. 없으면 요청마다 같은 조건을 다시 적고, 있으면 조건을 파일에 한 번만 적고 요청은 짧게 보냅니다.">
+    <div class="cmp-c no"><span class="pill p-line" style="align-self:flex-start;color:var(--ink-2)">규칙 파일이 없을 때</span>
+      <div class="cmp-rows">
+        <div><span class="ck">방향</span><span class="ck">글자</span><span class="ck">길이</span><b>첫 장면 만들어 줘</b></div>
+        <div><span class="ck">방향</span><span class="ck">글자</span><span class="ck">길이</span><b>색을 바꿔 줘</b></div>
+        <div><span class="ck">방향</span><span class="ck">글자</span><span class="ck">길이</span><b>mp4로 저장해 줘</b></div>
+      </div>
+      <p class="cap2">요청할 때마다 같은 조건을 다시 적습니다.</p></div>
+    <div class="cmp-c yes"><span class="pill p-mint" style="align-self:flex-start">규칙 파일이 있을 때</span>
+      <div class="cmp-yes">
+        <div class="paper"><b>AGENTS.md</b><span><span class="ck">방향</span><span class="ck">글자</span><span class="ck">길이</span></span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
+        <div class="bubs"><span>첫 장면 만들어 줘</span><span>색을 바꿔 줘</span><span>mp4로 저장해 줘</span></div>
+      </div>
+      <p class="cap2">조건은 파일에 한 번만 적고, 요청은 짧게 보냅니다.</p></div>
+  </div>
+</section>
+
+<!-- ───────── 1.28 C-16B ───────── -->
+<div class="cap">1.28 · C-16B 도구별 규칙 파일 이름 · 원본 FRAME 초안 131행 · part-03 C-16B · 바꾼 점: 도구 셋을 규칙선 표로 · Claude Code 줄에 「CLAUDE.md가 없으면 AGENTS.md를 읽는다」 사실 문장 · 실습에서는 AGENTS.md만 · 「안에 적을 것」을 영상용으로(품질 기준 · 내가 정한 것의 예) · 이름표 「하네스」 → 「규칙 파일」</div>
+<section class="s" data-id="C-16B">
+  <!-- refs: S28 · S29 · S30 -->
+  <!-- ⚠ (강사 확인) Antigravity 2.0 앱에서도 AGENTS.md · GEMINI.md가 적용되는지는 문서로 확인하지 못했다(S30 · 출처.md 9번). Claude Code가 AGENTS.md를 읽는 것은 v2.1.277 이상 기준(S29) — 참가자 버전을 미리 확인한다. -->
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.28</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-soft">개념 · 규칙 파일</span>
+    <h2>도구마다 읽는 파일 이름이 다릅니다</h2></div>
+  <div class="tools" role="table" aria-label="도구별 규칙 파일 이름">
+    <div class="tr"><span class="nm">Codex</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span class="tgs"><span class="tg">AGENTS.md</span></span><span></span></div>
+    <div class="tr"><span class="nm">Antigravity</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span class="tgs"><span class="tg">AGENTS.md</span><span class="tg">GEMINI.md</span></span><span></span></div>
+    <div class="tr"><span class="nm">Claude Code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span class="tgs"><span class="tg">CLAUDE.md</span></span><p class="nt">CLAUDE.md가 없으면 <b class="bk">AGENTS.md를 읽습니다</b>.</p></div>
+  </div>
+  <div class="mw ag"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><b>오늘 직접 만들 AGENTS.md · 세 도구 모두 읽는 파일</b></div>
+    <div class="ag-b">
+      <div><b><i>1</i>일하는 순서</b><span>자료를 다 읽고, 계획을 먼저 보여 주고, 모르면 묻는다</span></div>
+      <div><b><i>2</i>결과물 품질 기준</b><span>한 파일 · 글자 크기 · 머무는 시간 · 근거&nbsp;표시</span></div>
+      <div><b><i>3</i>내가 정한 것</b><span>주제 · 보는 사람 · 방향 · 길이</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 1.29 PL-1 ───────── -->
+<div class="cap">1.29 · PL-1 계획 먼저 · 원본 FRAME 초안 106행 · part-02 PL-1 · 바꾼 점: 이름표 「메인 과제 · 제작 전에」 → 「제작 전에」 · 요청 두 줄은 밝은 터미널 · 이유 셋은 규칙선 행 · 공식 문서 두 칸은 아래 줄로 · 「두 도구 모두」 줄은 회색 카드로 · 2026-11-14: 이 장이 2.14(뺀 장)의 「요청 끝에 붙이는 두 줄」을 맡음 · 블록 2 장면표 요청 바로 앞 · 종결 「~합니다」</div>
+<section class="s" data-id="PL-1">
+  <!-- refs: Anthropic Claude Code 문서 「Best practices」 · OpenAI Codex 문서 「Best practices」(출처.md에 아직 없음) -->
+  <!-- ⚠ (강사 확인) 두 도구에 계획 전용 모드가 있다고 화면에 적었다. 켜는 방법은 도구와 버전에 따라 다르므로 리허설에서 확인한 방법만 말한다. 두 문서는 2026년 10월 2일에 확인했다. -->
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.29</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="pl-l"><span class="pill p-soft">제작 전에</span>
+    <h2>만들기 전에<br><em class="hl">계획부터</em> 받습니다</h2></div>
+  <div class="pl-why">
+    <p><i class="num">01</i><span>바로 만들게 하면 <b class="bk">엉뚱한 것</b>을 만들 수 있습니다.</span></p>
+    <p><i class="num">02</i><span>계획은 몇 줄이라 <b class="bk">읽고 고치기</b> 쉽습니다.</span></p>
+    <p><i class="num">03</i><span>다 만든 뒤에 고치는 것보다 빠릅니다.</span></p>
+  </div>
+  <div class="req pl-req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청 끝에 붙이는 두 줄</span><span class="pill p-card">복사</span></div>
+    <code><span class="pr">&gt;</span>만들기 전에 계획을 먼저 보여 줘.<br>내가 승인하기 전에는 아무것도 만들지&nbsp;마.</code></div>
+  <!-- 노트(화면에서 옮김): 두 도구 모두 계획 전용 모드가 있다. 켜는 방식은 도구마다 다르다 — 리허설에서 확인한 방법만 말한다. 공식 문서 두 곳은 2026-10-02 확인. -->
+  <p class="pl-both">계획을 읽고 고칠 곳을 말한 뒤에 승인합니다. 오타 고치기처럼 작고 분명한 일은 바로 시켜도 됩니다.</p>
+  <div class="pl-src"><div class="t">도구를 만든 두 회사의 공식 문서</div>
+    <div class="cards">
+      <div><b>Anthropic</b><small>Claude Code 문서 · Best practices</small><p>살펴보기 → 계획 → 만들기 순서를 권합니다. 곧바로 만들게 하면 다른 문제를 풀어 버릴 수 있다고 설명합니다.</p></div>
+      <div><b>OpenAI</b><small>Codex 문서 · Best practices</small><p>복잡하거나 모호한 일은 먼저 계획하게 하라고 권합니다. 에이전트에게 나를 인터뷰하게 하는 방법도 함께 소개합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 1.30 내 주제 카드 ───────── -->
+<div class="cap">1.30 · 새 장 · 내 주제 카드 확인 · 원본 설계안 §9-3(카드 칸 · 장르 보기 6개) · §9-4(방향 16:9 · 9:16) · 바꾼 점: 신규 — 장르와 방향은 보기로만 두고 어느 쪽도 강조하지 않는다(결정은 참가자)</div>
+<section class="s" data-id="TOPIC">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.30</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="tp-head"><span class="pill p-soft">내 주제</span>
+    <h2>내 주제 카드</h2>
+    <p class="lead">칸이 비어 있어도 됩니다. 실습 2 인터뷰에서 하나씩 정합니다.</p></div>
+  <div class="tp-card" role="group" aria-label="내 주제 카드의 칸 여섯">
+    <div><b>무엇을 소개하나</b><i></i></div>
+    <div><b>누가 보나</b><i></i></div>
+    <div><b>본 사람이 기억할 한 가지</b><i></i></div>
+    <div><b>넣을 사실 3개</b><i></i></div>
+    <div><b>본 사람이 할 행동</b><i></i></div>
+    <div><b>올리는 곳 → 방향</b><i></i></div>
+  </div>
+  <div class="tp-r">
+    <div class="t">장르 보기 · 내 주제와 가까운 것</div>
+    <div class="genre">
+      <div><b>상품 · 가게 소개</b><span>공방 신제품 · 동네 카페</span></div>
+      <div><b>행사 · 모집 안내</b><span>동아리 모집 · 플리마켓</span></div>
+      <div><b>숫자로 말하기</b><span>우리 팀 한 해 · 설문 결과</span></div>
+      <div><b>나 · 우리 소개</b><span>자기소개 · 팀 소개</span></div>
+      <div><b>방법 알려 주기</b><span>레시피 · 사용 안내</span></div>
+      <div><b>공지 · 변경 안내</b><span>영업시간 변경</span></div>
+    </div>
+    <div class="t" style="margin-top:14px">올리는 곳에 따라 방향을 내가 고릅니다</div>
+    <div class="ori">
+      <div><span class="fr" style="width:112px;height:63px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></span><span><b>가로 16:9</b><span>유튜브<br>발표 화면</span></span></div>
+      <div><span class="fr" style="width:54px;height:96px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></span><span><b>세로 9:16</b><span>릴스<br>쇼츠</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 1.31 쉬는 시간 ───────── -->
+<div class="cap">1.31 · 쉬는 시간 10분 · 원본 설계안 §12-3(휴식 10분 × 2 · 2026-11-14 최종) · 쉬는 장의 기준 형식(2.16이 따름) · 2026-11-14: 회복 시간 문구 · 바꾼 점: 신규 — 밝은 바탕 · 세 블록 시간 막대(블록 1 끝에 재생 위치) · 큰 숫자를 누르면 10분 타이머가 줄어든다(누를 때만 움직임)</div>
+<section class="s" data-id="BR-1">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.31</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-card">블록 1 끝</span>
+    <h2>쉬는 시간</h2>
+    <p class="lead">다시 모이면 영상에 넣을 내용을 인터뷰로 정합니다.</p></div>
+  <div class="brk-bar" aria-hidden="true">
+    <div class="sg on" style="left:0;width:26.6%"></div>
+    <div class="sg" style="left:27.7%;width:5.3%"></div>
+    <div class="sg" style="left:34.1%;width:29.2%"></div>
+    <div class="sg" style="left:64.4%;width:5.3%"></div>
+    <div class="sg" style="left:70.8%;width:29.2%"></div>
+    <div class="head" style="left:26.9%"></div>
+    <span class="lb on" style="left:0">1.0 AI와 에이전트</span>
+    <span class="lb" style="left:27.7%">휴식</span>
+    <span class="lb" style="left:34.1%">2.0 영상을 설계합니다</span>
+    <span class="lb" style="left:64.4%">휴식</span>
+    <span class="lb" style="left:70.8%">3.0 만들기 · 점검 · 저장</span>
+  </div>
+  <div class="brk-go"><span class="pill p-line" id="brk-l" style="color:var(--ink)">▶ 숫자를 누르면 시작</span>
+    <p>에이전트 앱과 작업 폴더는 연 채로 둡니다. 설치나 폴더 열기가 안 된 분은 쉬는 시간에 강사와 맞춥니다.</p></div>
+  <button class="brk-t" type="button" id="brk-t" aria-label="쉬는 시간 10분 타이머 — 누르면 시작, 다시 누르면 멈춤">10:00</button>
+</section>
+
+<script>
+/* 인터뷰 장면(시안 ④ 그대로): 누를 때마다 한 말씩(자동 재생 없음 · FRAME 결정). 내 말은 입력창에 먼저 쳐진 뒤 보내진다 */
+(function(){
+  var root=document.getElementById('iv'); if(!root) return;
+  var msgs=[].slice.call(root.querySelectorAll('.cx-msg')), think=document.getElementById('iv-think'), inp=document.getElementById('iv-in');
+  var stages=[].slice.call(root.querySelectorAll('.cx-stages li')), PH='무엇이든 요청하세요';
+  var MAX=10, s=0, timers=[];
+  function clear(){ timers.forEach(clearTimeout); timers=[]; think.classList.remove('on'); inp.textContent=PH; inp.classList.remove('typing'); }
+  function paint(){
+    msgs.forEach(function(m){m.classList.toggle('on', +m.dataset.s<=s);});
+    stages.forEach(function(li){var a=+li.dataset.s,b=+li.dataset.until; li.classList.toggle('on', s>=a&&s<b); li.classList.toggle('done', s>=b);});
+    root.classList.toggle('go', s>0);
+    fit();
+  }
+  function fit(){
+    var log=document.getElementById('iv-log'), H=log.clientHeight-32, used=0;
+    var shown=msgs.filter(function(m){return m.classList.contains('on');});
+    shown.forEach(function(m){m.style.display='';});
+    for(var i=shown.length-1;i>=0;i--){ var h=shown[i].offsetHeight+18; if(used+h>H){ for(var j=i;j>=0;j--) shown[j].style.display='none'; break;} used+=h; }
+  }
+  function next(){
+    if(timers.length||s>=MAX) return; var n=s+1, m=msgs.filter(function(x){return +x.dataset.s===n;})[0];
+    if(m.classList.contains('cx-me')){
+      var t=m.textContent, k=0, step=Math.max(1,Math.ceil(t.length/40)); inp.classList.add('typing'); inp.textContent='';
+      (function type(){ k=Math.min(t.length,k+step); inp.textContent=t.slice(0,k);
+        if(k<t.length){ timers.push(setTimeout(type,22)); } else { timers.push(setTimeout(function(){ timers=[]; inp.textContent=PH; inp.classList.remove('typing'); s=n; paint(); },280)); } })();
+    } else {
+      root.classList.add('go'); think.classList.add('on');
+      timers.push(setTimeout(function(){ timers=[]; think.classList.remove('on'); s=n; paint(); },750));
+    }
+  }
+  function prev(){ clear(); if(s>0){s--;paint();} }
+  document.getElementById('iv-log').addEventListener('click',next);
+  root.querySelector('.cx-box').addEventListener('click',next);
+  document.getElementById('iv-re').addEventListener('click',function(){clear();s=0;paint();});
+  addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();} if(e.key==='ArrowLeft'){prev();} });
+  paint(); window.__iv={go:function(n){clear();s=n;paint();}};
+})();
+
+/* 1.22 에이전트 고리: 장이 열릴 때와 누를 때 한 바퀴(읽기 → 계획 → 실행 → 확인 → 읽기). 움직임 줄이기면 정지 */
+(function(){
+  var root=document.getElementById('ck'); if(!root) return;
+  var nds=[].slice.call(root.querySelectorAll('.nd')), tok=root.querySelector('.ck-tok'), prog=root.querySelector('.ck-prog'), go=root.querySelector('.ck-go');
+  var R=168, CX=270, CY=270, C=2*Math.PI*R, DW=600, MV=1000, SEG=DW+MV, TOTAL=SEG*4, raf=0, t0=0;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)');
+  function mv(x){ var e=x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2; return .7*x+.3*e; } /* 거의 같은 빠르기 — 칸 사이 틈에서 점이 보이게 */
+  function lit(k){ nds.forEach(function(n,i){ n.classList.toggle('on', i===k); }); }
+  function place(q){ var a=(-90+90*q)*Math.PI/180; tok.setAttribute('cx',(CX+R*Math.cos(a)).toFixed(1)); tok.setAttribute('cy',(CY+R*Math.sin(a)).toFixed(1)); prog.setAttribute('stroke-dashoffset',(C*(1-q/4)).toFixed(1)); }
+  function reset(){ if(raf) cancelAnimationFrame(raf); raf=0; go.classList.remove('hit'); lit(0); place(0); }
+  function frame(now){
+    var e=now-t0;
+    if(e>=TOTAL){ place(4); lit(0); go.classList.add('hit'); raf=0; return; }
+    var k=Math.floor(e/SEG), r=e-k*SEG;
+    if(r<DW){ lit(k); place(k); } else { lit(-1); place(k+mv((r-DW)/MV)); }
+    raf=requestAnimationFrame(frame);
+  }
+  function play(){ if(RM.matches) return; reset(); t0=performance.now(); raf=requestAnimationFrame(frame); }
+  root.addEventListener('click', play);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else reset(); }); },{threshold:.6}).observe(root.closest('section'));
+  }
+  reset(); window.__ck={play:play, reset:reset};
+})();
+
+/* 쉬는 시간 타이머: 누를 때만 줄어든다(자동 시작 없음) */
+(function(){
+  var b=document.getElementById('brk-t'), lab=document.getElementById('brk-l'); if(!b) return;
+  var left=600, tick=null;
+  function show(){ var m=Math.floor(left/60), s=left%60; b.textContent=m+':'+(s<10?'0':'')+s; }
+  b.addEventListener('click',function(){
+    if(tick){ clearInterval(tick); tick=null; lab.textContent='▶ 다시 누르면 이어서'; return; }
+    if(left<=0){ left=600; show(); }
+    lab.textContent='❚❚ 누르면 멈춤';
+    tick=setInterval(function(){ left--; show(); if(left<=0){ clearInterval(tick); tick=null; lab.textContent='▶ 누르면 처음부터'; } },1000);
+  });
+})();
+</script>
+</body>
+</html>

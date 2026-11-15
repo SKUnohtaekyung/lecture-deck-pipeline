@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모션그래픽 · 블록 3 · 만들기 · 점검 · 저장</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* ── 블록 2 · 3 공용(블록2.html과 같은 사본 · motion.css는 고치지 않는다) ── */
+button{font:inherit}
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:700;cursor:pointer;white-space:nowrap}
+.k-btn.on{background:var(--mint);border-color:var(--mint)}
+.k-btn:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.k-go{background:transparent;cursor:pointer;color:var(--ink)}
+.k-head{position:absolute;left:64px;top:118px;width:520px}
+.k-head h2{margin:18px 0 0;font-size:52px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.k-head .lead{margin:10px 0 0;font-size:28px;line-height:1.4;font-weight:600;color:var(--mid)}
+.k-band{position:absolute;left:620px;right:64px;top:122px;display:flex;flex-direction:column;gap:18px}
+.k-band .c-row{grid-template-columns:96px 1fr}
+.k-title{position:absolute;left:64px;right:64px;top:118px}
+.k-title h2{margin:16px 0 0;font-size:50px;line-height:1.16;font-weight:750;letter-spacing:-.03em}
+.k-title .lead{margin:10px 0 0;font-size:28px;line-height:1.4;font-weight:600;color:var(--mid)}
+.k-note{margin:0;font-size:24px;line-height:1.45;font-weight:600;color:var(--ink-2)}
+.k-note b{color:var(--ink);font-weight:750}
+.k-term{border-radius:22px;background:#FFFFFF;border:2px solid var(--line);overflow:hidden}
+.k-term .hd{height:50px;display:flex;align-items:center;gap:14px;padding:0 12px 0 18px;background:#E4E9E5;border-bottom:2px solid var(--line)}
+.k-term .dots{display:flex;gap:7px}.k-term .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.k-term .nm{font-size:22px;font-weight:700;color:var(--ink-2);flex:1}
+.k-term code{display:block;padding:16px 24px 18px;font-family:var(--mono);font-size:26px;line-height:1.5;font-weight:700;color:var(--ink)}
+.k-term code .pr{color:var(--mid);margin-right:10px;user-select:none}
+/* 실습 장(pa · pb 어느 쪽이어도 같은 격자 · 블록2.html과 같음) */
+.px{position:absolute;left:64px;right:64px;top:118px;bottom:54px;display:grid;grid-template-columns:minmax(0,1fr) 520px;grid-template-rows:auto minmax(0,1fr) auto;column-gap:40px;row-gap:22px}
+.px-hd{grid-column:1/-1;padding-right:330px}
+.px-hd h2{margin:14px 0 0;font-size:44px;line-height:1.2;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
+.px .steps{position:static;width:auto;gap:14px;align-self:start}
+.px .req{position:static;align-self:start}
+.px .asks{position:static;grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.px .asks .t{white-space:nowrap}
+.px .asks .cs{margin-top:0;gap:8px}
+.px .asks .cs span{padding:0 14px}
+.timer .k-go{height:44px}
+.s .timer{z-index:5}  /* .px 격자가 타이머 단추를 덮어 눌리지 않던 것을 막음 */
+/* 제목 기준선 118px(블록 공통) · motion.css .pr-head 112px를 이 파일 안에서 덮음 */
+.pr-head{top:118px}
+/* 요청문: 고정폭 글꼴의 넓은 낱말 간격을 줄임 · .nl = 의미 단위 줄바꿈(복사하면 한 문장으로 이어짐) · .hang = 둘째 줄부터 > 뒤에 맞춤 */
+.req code,.k-term code{word-spacing:-.2em}
+.req code .nl,.k-term code .nl{display:block}
+.req.hang code{position:relative;padding-left:58px}
+.req.hang code .pr{position:absolute;left:24px;top:20px;margin:0}
+/* 실습 장 오른쪽 칸(요청문 + 그림) · 4줄 격자 */
+.px .rcol{display:flex;flex-direction:column;gap:16px;align-self:start;min-width:0}
+.px .rcol .req{position:static;align-self:stretch}
+.px.x4{grid-template-rows:auto auto minmax(0,1fr) auto}
+.px.x4 .steps{gap:12px}
+.px .wide{grid-column:1/-1;align-self:center}
+/* 장면 줄: 첫 장면만(3.1) · 나머지 장면(3.6) — 장면 수는 예 */
+/* 3.1(P4-REQ): 요청문 상자가 장면 줄 · 「정하게 될 것」 띠와 겹치던 것 — 장면 줄을 왼쪽 칸 단계 아래로 */
+[data-id="P4-REQ"] .px.x4{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+[data-id="P4-REQ"] .px .steps{grid-column:1;grid-row:2}
+[data-id="P4-REQ"] .px .req{grid-column:2;grid-row:2/4}
+[data-id="P4-REQ"] .px .wide{grid-column:1;grid-row:3;align-self:end}
+[data-id="P4-REQ"] .px .asks{grid-row:5}
+.scn{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:12px;height:92px}
+.scn span{border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:750;color:var(--ink-2);border:2px dashed var(--ink-2)}
+.scn span.on{background:var(--mint);border:0;color:var(--ink)}
+.scn span.dn{background:var(--card);border:0;color:var(--ink)}
+.scn span.mk{background:var(--mint-soft);border:0;color:var(--deep)}
+.req-ex{margin:0;font-size:24px;line-height:1.45;font-weight:600;color:var(--ink-2)}
+.req-ex b{color:var(--ink);font-weight:700}
+
+/* 영상.html 아래 띠(영상_틀.html의 실제 단추와 같은 모양 · 처음으로 · 재생 · 시간 · 장면 막대 · 영상 파일로 저장) */
+.vb-cap{margin:0 0 10px;font-size:22px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.vb{display:flex;align-items:center;gap:14px;height:76px;padding:0 20px;border-radius:16px;background:#171B19;color:#E9EDEB}
+.vb .rw{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#A7B0AB}
+.vb .pl{flex:none;position:relative;width:56px;height:56px;border-radius:50%;background:#E9EDEB;color:#111412;display:grid;place-items:center}
+.vb .ck{flex:none;font-family:var(--mono);font-size:22px;color:#A7B0AB;white-space:nowrap}
+.vb .ck b{color:#E9EDEB;font-weight:600}
+.vb .tr{flex:1;min-width:0;height:48px;display:flex;gap:6px}
+.vb .tr span{flex:1;min-width:0;border-radius:8px;background:#222825;color:#C9D0CC;font-size:22px;font-weight:600;display:flex;align-items:center;padding-left:14px}
+.vb .tr span.on{background:linear-gradient(90deg,#1F3A2D 45%,#2D3531 45%);box-shadow:inset 0 0 0 2px rgba(67,227,154,.4);color:#E9EDEB}
+.vb .sv{flex:none;position:relative;height:52px;padding:0 20px 0 16px;border-radius:12px;background:#43E39A;color:#0A1610;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.vb .ring{outline:4px solid var(--mint);outline-offset:6px}
+.vb .pl.ring{margin:0 10px}
+.vb .ring .nb{right:-30px;top:-30px}
+
+/* ── 블록 3 전용 ── */
+:root{--red:#C62828}
+.s em.hl{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+/* 화면 모형(코드로 그림) · 누를 곳 = 민트 테두리 + 번호 */
+.wn{border-radius:20px;background:#FFFFFF;border:2px solid var(--line);overflow:hidden}
+.wn-bar{height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#E4E9E5;border-bottom:2px solid var(--line)}
+.wn-bar .dots{display:flex;gap:7px}.wn-bar .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.wn-addr{flex:1;height:38px;border-radius:999px;background:#FFFFFF;border:2px solid var(--line);display:flex;align-items:center;padding:0 16px;font-size:22px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.wn-addr b{font-weight:800;color:var(--ink)}
+.rg{position:relative;border-radius:10px;box-shadow:0 0 0 4px var(--mint)}
+.nb{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--ink);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #FFFFFF;z-index:2}
+.no-c{flex:none;width:38px;height:38px;border-radius:50%;background:var(--coral);color:var(--on-coral);font-size:22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.ar-r{display:flex;justify-content:center;align-items:center}
+
+/* 3.2 첫 장면만 먼저 · 비유 행 + 단계 다섯(한 것 = 회색 · 지금 = 민트 · 남은 것 = 흰 테두리) */
+.fs-an{position:absolute;left:64px;right:64px;top:318px}
+.fs{position:absolute;left:64px;right:64px;top:410px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.fs li{height:232px;border-radius:24px;background:var(--card);padding:20px 20px;display:flex;flex-direction:column;gap:10px}
+.fs .n{display:flex;align-items:center;gap:10px;height:44px}
+.fs .n i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fs .n .pill{height:36px;padding:0 14px}
+.fs b{font-size:28px;line-height:1.25;font-weight:750}
+.fs span.d{font-size:23px;line-height:1.42;font-weight:600;color:var(--ink-2)}
+.fs li.on{background:var(--mint)} .fs li.on span.d{color:var(--deep)} .fs li.on .n i{background:var(--ink);color:#FFFFFF}
+.fs li.up{background:#FFFFFF;box-shadow:inset 0 0 0 2px var(--line)} .fs li.up .n i{background:var(--card)}
+
+/* 3.4 고쳐 달라고 말하기 */
+.fx-term{position:absolute;left:64px;right:64px;top:296px}
+.fx-term code{font-size:30px}
+.fx-term .sl{background:var(--mint-soft);border-radius:8px;padding:0 6px}
+.fx-sl{position:absolute;left:64px;right:64px;top:442px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fx-sl > div{height:118px;border-radius:24px;background:var(--card);padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fx-sl > div.on{background:var(--mint)}
+.fx-sl b{font-size:28px;font-weight:750}
+.fx-sl span{font-size:22px;line-height:1.35;font-weight:600;color:var(--ink-2)}
+.fx-sl > div.on span{color:var(--deep)}
+.fx-ex{position:absolute;left:64px;right:64px;top:576px;display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;align-items:center}
+.fx-ex .t{font-size:22px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.fx-ex p{margin:0;height:76px;border-radius:20px;border:2px solid var(--line);background:#FFFFFF;display:flex;align-items:center;padding:0 20px;font-size:25px;line-height:1.35;font-weight:600}
+
+/* 3.5 · 3.8 흐름 카드 */
+.fl{position:absolute;left:64px;right:64px;display:grid;align-items:center}
+.fl .cd{border-radius:24px;background:var(--card);padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;height:128px}
+.fl .cd b{font-size:26px;font-weight:750;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fl .cd span{font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.fl .cd.on{background:var(--mint)} .fl .cd.on span{color:var(--deep)}
+.fl .cd.wa{background:#FFE6DB} .fl .cd.wa span{color:var(--on-coral)}
+.nw-req{position:absolute;left:64px;right:64px;top:466px}
+/* 3.4 새 대화 · 번호 카드 넷(번호 모양 하나로 통일 · 코랄 면 없음) */
+.nc{position:absolute;left:64px;right:64px;top:256px;display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch}
+.nc .cd{height:164px;border-radius:24px;background:var(--card);padding:12px 20px;display:flex;flex-direction:column;gap:4px}
+.nc .cd i{flex:none;font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.nc .cd b{font-size:26px;line-height:1.25;font-weight:750}
+.nc .cd span{font-size:22px;line-height:1.38;font-weight:600;color:var(--ink-2)}
+.nc .cd.on{background:var(--mint)} .nc .cd.on span{color:var(--deep)}
+.nc-req{position:absolute;left:64px;right:64px;top:440px}
+.nc-req .req{position:static}
+.src{position:absolute;left:64px;right:64px;top:630px;margin:0;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+
+/* 3.8 잘못 나온 영상 · 정의 · 비유 행 + 결함 칸만 확대해 자른 그림(원본 img/실패비교_v3_v4.png 1400 × 829) · 번호 원을 칸 위에 */
+.ea{position:absolute;left:64px;right:64px;top:192px;display:flex;flex-direction:column;gap:8px}
+.ea .c-row p{font-size:26px;line-height:1.45}
+.ea .ea-one{margin:20px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--ink-2)}
+.ea .ea-one em{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+.ct-row{position:absolute;left:64px;display:flex;gap:14px}
+.ct{position:relative;flex:none;border-radius:12px;background-image:url("img/실패비교_v3_v4.png");background-repeat:no-repeat;box-shadow:inset 0 0 0 2px var(--line)}
+.ct .no-c{position:absolute;box-shadow:0 0 0 3px #FFFFFF}
+.ct-list{position:absolute;left:744px;right:64px;display:flex;flex-direction:column;gap:6px}
+.ct-list .it{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.3;font-weight:600;white-space:nowrap}
+/* 3.8 오답 노트 그림 */
+.on-note{position:absolute;left:64px;right:64px;top:330px;display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:stretch;height:270px}
+.on-note .cd{border-radius:24px;background:var(--card);padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.on-note .cd.on{background:var(--mint)}
+.on-note .cd > b{font-size:28px;font-weight:750}
+.on-note .cd > span{font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.on-note .cd.on > span{color:var(--deep)}
+.on-note .pile{position:relative;flex:1}
+.on-note .pile i{position:absolute;width:118px;height:70px;border-radius:10px;background:#FFFFFF;border:2px solid var(--line)}
+.on-note .pile i::after{content:"";position:absolute;left:14px;right:30px;top:18px;height:8px;border-radius:4px;background:#F2C4B0}
+.on-note .bins{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.on-note .bins div{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
+.on-note .bins div i{height:20px;border-radius:6px;background:var(--coral)}
+.on-note .fix{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.on-note .fix div{height:44px;border-radius:12px;background:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:22px;font-weight:700}
+
+/* 3.10 결과물 · 규칙 */
+.rt{position:absolute;left:64px;right:64px;top:336px;display:grid;grid-template-columns:300px 1fr 1fr;column-gap:12px;row-gap:10px}
+.rt .h{font-size:22px;font-weight:700;color:var(--ink-2);padding:0 4px;display:flex;align-items:flex-end;gap:10px}
+.rt .h b{font-family:var(--mono);color:var(--ink);font-weight:700}
+.rt .p{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.3;font-weight:700;border-top:2px solid var(--line);padding-top:6px}
+.rt .c{border-radius:18px;background:var(--card);padding:10px 18px;font-size:23px;line-height:1.38;font-weight:600;display:flex;align-items:center}
+.rt .c.r{background:var(--mint-soft)}
+
+/* 3.10 점검 받기(설명만 · 요청문은 3.11) · 파일 셋 ↔ 영상.html 견주기 + 결과 세 묶음 */
+.cmp{position:absolute;left:64px;right:64px;top:306px;height:76px;display:flex;align-items:center;gap:12px}
+.cmp .fc{height:60px;padding:0 18px;border-radius:16px;background:#FFFFFF;border:2px solid var(--line);display:flex;align-items:center;font-family:var(--mono);font-size:24px;font-weight:700;white-space:nowrap}
+.cmp .fc.v{background:var(--mint-soft);border-color:var(--mint-soft)}
+.cmp .lk{flex:1;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cmp .lk::before,.cmp .lk::after{content:"";flex:1;height:2px;background:var(--ink-2)}
+.cb{position:absolute;left:64px;right:64px;top:412px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cb .cd{height:236px;border-radius:24px;background:var(--card);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.cb .cd.on{background:var(--mint)}
+.cb .cd b{font-size:30px;line-height:1.2;font-weight:750}
+.cb .cd span{font-size:24px;line-height:1.42;font-weight:600;color:var(--ink-2)}
+.cb .cd.on span{color:var(--deep)}
+.cb .cd small{margin-top:auto;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink);background:rgba(255,255,255,.7);border-radius:12px;padding:8px 14px}
+/* 3.11 실습 6 · 왼쪽 여러 줄 요청문 · 오른쪽 단계 넷 */
+.req.ck6{left:64px;width:704px;top:244px}
+.req.ck6 code{line-height:1.38;padding-top:16px;padding-bottom:18px}
+.req.ck6 code .i2{padding-left:1.25em}
+.req.ck6 code .pr{top:16px}
+.ck6-st{position:absolute;left:800px;right:64px;top:250px;width:auto;gap:24px}
+.ck6-st div{grid-template-columns:48px 1fr;gap:14px;font-size:25px;line-height:1.42}
+/* 3.12 실습 7 · 다운로드 폴더 그림 */
+.dlf{height:68px;border-radius:18px;background:#FFFFFF;border:2px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 10px 0 18px}
+.dlf .hd2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.dlf .row{flex:1;height:48px;border-radius:12px;background:var(--mint-soft);display:flex;align-items:center;gap:12px;padding:0 14px}
+.dlf .row b{font-family:var(--mono);font-size:24px;font-weight:700}
+
+/* 3.13 저장 단추 · 공유 창 */
+.sv-lb{font-size:22px;font-weight:700;color:var(--ink-2);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sv-lb i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--ink);font-size:22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.sv1{position:absolute;left:64px;right:64px;top:192px}
+.sv1 .sv-lb{margin-bottom:12px}
+.sv2{position:absolute;left:64px;top:340px;width:720px}
+.sv2 .wn{width:720px;overflow:visible}
+.sv2 .bd{padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.sv2 .bd > b{font-size:24px;font-weight:750}
+.sv2 .ops{display:flex;gap:12px}
+.sv2 .op.rg{margin-right:48px}
+.sv2 .op{height:48px;border-radius:12px;padding:0 18px;display:flex;align-items:center;font-size:22px;font-weight:600;color:var(--ink-2);background:#F1F3F2}
+.sv2 .op.rg{background:var(--mint-soft);color:var(--ink);font-weight:800}
+.sv2 .op .nb{right:-50px;top:50%;margin-top:-19px}
+.sv2 .btns{display:flex;justify-content:flex-end;gap:12px;margin-top:6px}
+.sv2 .btns > span{height:46px;padding:0 22px;border-radius:12px;border:2px solid var(--line);font-size:22px;font-weight:700;display:flex;align-items:center}
+.sv2 .btns > span.rg{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.sv2 .btns .nb{right:-18px;top:-30px}
+.sv-note{position:absolute;left:64px;top:584px;width:720px;font-size:22px}
+.sv-alt{position:absolute;left:812px;right:64px;top:340px;display:flex;flex-direction:column;gap:12px}
+.sv-alt .hr{display:flex;align-items:center;gap:12px}
+.sv-alt .hr .keys{flex-wrap:nowrap;gap:6px}
+.sv-alt .hr kbd{padding:0 10px}
+.sv-alt .t{font-size:26px;font-weight:750}
+.sv-alt .cd{border-radius:22px;background:var(--card);padding:14px 20px;display:flex;flex-direction:column;gap:8px}
+.sv-alt .cd b{font-size:22px;font-weight:700;color:var(--ink-2)}
+.sv-alt .cd > span{font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.keys{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;flex-wrap:wrap}
+.keys kbd{height:42px;min-width:42px;padding:0 12px;border-radius:10px;background:#FFFFFF;border:2px solid var(--ink-2);box-shadow:0 3px 0 var(--ink-2);font:inherit;font-size:22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+
+/* 3.14 Remotion · 수업 뒤에 설치해 쓰는 도구(영상 + 정의 · 차이 + 필요한 것 + 새 폴더 요청문) */
+.rm-t h2{font-size:48px}
+.rv{position:absolute;left:64px;top:252px;width:420px;height:236px;border-radius:20px;overflow:hidden;background:#0A0D0B;cursor:pointer}
+.rv video{display:block;width:100%;height:100%;object-fit:cover}
+.rm-d{position:absolute;left:516px;right:64px;top:254px;display:flex;flex-direction:column;gap:16px}
+.rm-d .c-row p{font-size:26px;line-height:1.45}
+.rm-need{position:absolute;left:64px;top:510px;width:420px;display:flex;flex-direction:column;gap:12px}
+.rm-need > b{font-size:24px;font-weight:700;color:var(--ink-2)}
+.rm-need .os{display:flex;gap:10px;flex-wrap:wrap}
+.rm-need p{margin:0;font-size:24px;line-height:1.4;font-weight:600}
+.rm-req{position:absolute;left:516px;right:64px;top:446px}
+.rm-req .req{position:static}
+
+/* 3.17 파일 넷 → 영상 */
+.f4{position:absolute;left:64px;right:64px;top:262px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.f4 > div{height:172px;border-radius:24px;background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.f4 .fi{display:flex;align-items:center;gap:10px}
+.f4 .fi svg{flex:none}
+.f4 b{font-family:var(--mono);font-size:24px;font-weight:700}
+.f4 span{font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.f4-ln{position:absolute;left:64px;top:434px;width:1152px;height:84px}
+.f4-out{position:absolute;left:396px;top:518px;width:488px;height:116px;border-radius:28px;background:var(--mint);display:flex;align-items:center;justify-content:center;gap:20px}
+.f4-out b{font-family:var(--mono);font-size:34px;font-weight:700}
+.f4-out span{font-size:24px;font-weight:700;color:var(--deep)}
+
+/* 3.16 ~ 3.18 되짚기 — 밝은 바탕 · 큰 번호 없음 · 「내가 한 것」 순서 · 장마다 구도가 다름(3.16 길 · 3.17 장부 · 3.18 사슬 + 파일 목록) · 장이 열릴 때 한 번 차례로 나타남 */
+.pg{display:block;overflow:visible}
+.pg *{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pg .f{fill:var(--mint);stroke:none}
+.pg .k{fill:var(--ink);stroke:none}
+.fi-ic{flex:none}
+/* 3.16 길: 아이콘 → 번호 마디(선 위) → 한 일 */
+.ra{position:absolute;left:64px;right:64px;top:280px;height:380px;display:grid;grid-template-columns:repeat(4,1fr)}
+.ra .ln{position:absolute;left:144px;right:144px;top:142px;height:4px;border-radius:2px;background:var(--line)}
+.ra .ln i{position:absolute;inset:0;border-radius:2px;background:var(--mint);transform-origin:left center}
+.ra .st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ra .ic{width:100px;height:100px;border-radius:26px;background:var(--card);display:flex;align-items:center;justify-content:center}
+.ra .ic .pg{width:60px;height:60px}
+.ra .nd{margin-top:20px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#FFFFFF;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--paper)}
+.ra b{margin-top:22px;font-size:30px;line-height:1.2;font-weight:750}
+.ra span{margin-top:10px;width:250px;font-size:24px;line-height:1.42;font-weight:600;color:var(--ink-2)}
+.ra .st.on .ic{background:var(--mint)}
+.ra .fn{font-family:var(--mono);font-weight:700;color:var(--ink)}
+/* 3.17 장부: 한 일(왼쪽) → 생긴 파일(오른쪽) */
+.rb{position:absolute;left:64px;right:64px;top:268px}
+.rb .row{display:grid;grid-template-columns:60px minmax(0,1fr) 72px 300px;align-items:center;height:94px;border-top:2px solid var(--line)}
+.rb .row:last-child{border-bottom:2px solid var(--line)}
+.rb .no{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rb .tx b{display:block;font-size:30px;line-height:1.2;font-weight:750}
+.rb .tx span{display:block;margin-top:4px;font-size:23px;line-height:1.35;font-weight:600;color:var(--ink-2)}
+.rb .ar{display:flex;justify-content:center}
+.rb .fl2{height:64px;border-radius:16px;background:var(--mint-soft);display:flex;align-items:center;gap:12px;padding:0 18px}
+.rb .fl2 b{font-family:var(--mono);font-size:26px;font-weight:700}
+.rb .fl2.no-f{background:transparent;padding:0;font-size:23px;font-weight:600;color:var(--ink-2)}
+/* 3.18 사슬(한 일 넷 + 막히면 새 대화 고리) + 오늘 만든 파일 다섯 */
+.rcn{position:absolute;left:64px;right:64px;top:330px;display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr 32px 1fr;align-items:stretch}
+.rcn .cd{height:150px;border-radius:24px;background:var(--card);padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.rcn .cd i{font-style:normal;font-size:22px;font-weight:800;color:var(--mid)}
+.rcn .cd b{font-size:27px;line-height:1.25;font-weight:750}
+.rcn .cd span{font-size:22px;line-height:1.38;font-weight:600;color:var(--ink-2)}
+.rcn .ar-r svg{display:block}
+.rlp{position:absolute;left:360px;top:254px;width:264px;height:78px}
+.rlp svg{position:absolute;left:0;top:30px;width:264px;height:48px;overflow:visible}
+.rlp svg path{fill:none;stroke:var(--ink-2);stroke-width:3;stroke-dasharray:8 8;stroke-linecap:round;stroke-linejoin:round}
+.rlp span{position:absolute;left:0;right:0;top:0;text-align:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+.rlp span em{font-style:normal;background:#FFFFFF;border-radius:999px;padding:2px 14px;box-shadow:inset 0 0 0 2px var(--line)}
+.rfs-t{position:absolute;left:64px;top:514px;margin:0;font-size:24px;font-weight:700;color:var(--ink-2)}
+.rfs{position:absolute;left:64px;right:64px;top:552px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.rfs > div{height:100px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 2px var(--line);padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.rfs .fi{display:flex;align-items:center;gap:10px}
+.rfs b{font-family:var(--mono);font-size:24px;font-weight:700;white-space:nowrap}
+.rfs span{font-size:22px;line-height:1.3;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.rfs > div.on{background:var(--mint);box-shadow:none} .rfs > div.on span{color:var(--deep)}
+@keyframes rcUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes rcGrow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion: no-preference){
+  .rin{animation:rcUp .4s cubic-bezier(.2,.8,.2,1) var(--t,0s) both}
+  .ra .ln i{animation:rcGrow 2.2s cubic-bezier(.4,0,.2,1) .3s both}
+}
+
+/* 3.19 마무리 · 다음에 해 볼 것 */
+.nx{position:absolute;left:64px;right:64px;top:262px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nx > div{height:214px;border-radius:24px;background:var(--card);padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+.nx > div.on{background:var(--mint-soft)}
+.nx .no{font-size:56px;line-height:1;font-weight:750;letter-spacing:-.03em;color:var(--mid)}
+.nx b{margin-top:8px;font-size:28px;font-weight:750}
+.nx span{font-size:24px;line-height:1.42;font-weight:500;color:var(--ink-2)}
+.nx-req{position:absolute;left:64px;right:64px;top:510px}
+.nx-req .req,.nw-req .req{position:static}
+
+/* 3.20 THANK YOU — 표지(검정 · 영어 제목 · 장면 카드 + 시간선)와 짝 · 격자선 · 민트는 카드 한 장 · 카드는 한 번 천천히 흘러와 멈춘다 */
+.ty .ty-bg{position:absolute;inset:0;pointer-events:none}
+.ty .ty-bg svg{position:absolute;left:0;top:0;width:1280px;height:720px}
+.ty .gd{stroke:rgba(180,198,188,.08);stroke-width:2;fill:none}
+.ty .gx{stroke:rgba(180,198,188,.28);stroke-width:2;fill:none}
+.ty .tl{fill:none;stroke:#2F5C4A;stroke-width:3}
+.ty .fr{position:absolute;left:0;top:0;offset-path:path('M1380 -100 C1120 60 860 200 930 380 S1200 620 1400 820');offset-rotate:var(--r);offset-distance:var(--d);border-radius:16px;background:#121815;box-shadow:inset 0 0 0 2px #2F4A3E;overflow:hidden}
+.ty .fr i{position:absolute;display:block;border-radius:4px;background:#2C3A33}
+.ty .fr i.l{background:#4A6658}
+.ty .fr.hero{background:var(--mint);box-shadow:none}
+.ty .fr.hero svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px}
+.ty .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,13,11,.96) 0%,rgba(10,13,11,.8) 36%,rgba(10,13,11,0) 62%)}
+.ty .mk-tr{position:absolute;right:64px;top:40px;z-index:2}
+.ty .eb{position:absolute;left:64px;top:258px;z-index:2;color:var(--on-dark-2)}
+.ty h1{position:absolute;left:58px;top:296px;margin:0;font-size:132px;line-height:1.12;font-weight:800;letter-spacing:-.03em;color:var(--on-dark);z-index:2}
+.ty h1 .ln{display:block;overflow:hidden;padding-bottom:.05em;padding-right:.08em}  /* 오른쪽 여백: 「THANK」의 K 오른쪽 획이 overflow에 잘리던 것을 막음 */
+.ty h1 .ln i{display:inline-block;font-style:normal}
+.ty .sub{position:absolute;left:64px;top:604px;margin:0;font-size:28px;line-height:1.5;font-weight:500;color:var(--on-dark-2);z-index:2}
+@keyframes tyDrift{from{offset-distance:calc(var(--d) - 18%)}}
+@keyframes tyLine{from{stroke-dashoffset:1500}}
+@media (prefers-reduced-motion: no-preference){
+  .ty .fr{animation:tyDrift 16s cubic-bezier(.22,.62,.3,1) both}
+  .ty .tl{stroke-dasharray:1500;animation:tyLine 2.4s cubic-bezier(.3,.6,.3,1) both}
+  .ty h1 .ln i{animation:tyRise 1s cubic-bezier(.16,.84,.24,1) calc(var(--k) * 150ms + 250ms) both}
+  .ty .sub{animation:tyFade .8s ease-out 1s both}
+}
+@keyframes tyRise{from{transform:translateY(105%)}}
+@keyframes tyFade{from{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mk" viewBox="0 0 36 24"><rect x="1" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.2"/><rect x="9.5" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><rect x="19" y="4" width="16" height="16" rx="4.5" fill="#43E39A"/></symbol>
+</defs></svg>
+
+<!-- 3.0 간지 -->
+<div class="cap">3.0 간지 · 원본 FRAME 블록 간지(B2-0 모양) · 설계안 §12-3 3판 블록 이름 · 바꾼 점 시안 ⑨ 모양 그대로 · 재생 위치를 블록 3 시작에</div>
+<section class="s dark" data-id="B3-0">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <p class="dv-no num">3<span>.</span>0</p>
+  <h2 class="dv-t">만들기 · 점검 · 저장</h2>
+  <p class="dv-s">첫 장면 · 고쳐 달라고 말하기 · 점검 받기 · 영상 파일로 저장</p>
+  <div class="scrub" aria-hidden="true">
+    <div class="sg" style="left:0;width:32.5%;background:#2F5C4A"></div>
+    <div class="sg" style="left:33.75%;width:32.5%;background:#2F5C4A"></div>
+    <div class="sg" style="left:67.5%;width:32.5%;background:#26302B"></div>
+    <div class="sg" style="left:67.5%;width:3%;background:var(--mint)"></div>
+    <div class="head" style="left:70.5%"></div>
+    <span class="lb" style="left:0;color:var(--on-dark-2)">1 · AI와 에이전트</span>
+    <span class="lb" style="left:33.75%;color:var(--on-dark-2)">2 · 영상을 설계합니다</span>
+    <span class="lb" style="left:67.5%;color:var(--mint)">3 · 만들기 · 점검 · 저장 · 지금</span>
+  </div>
+</section>
+
+<!-- 3.1 실습 5 요청 -->
+<div class="cap">3.1 실습 5(앞 단계) 첫 장면 요청 · 원본 FRAME P5-2B 5단계(계획 확인 → 「좋아」) · 2026-11-14 개편: 실습 번호 4 → 5 · 요청문 「장면만 채워」 → 「맨 위 설정과 장면 칸을 채워」(품질기준 5단계 「맨 위 칸」 = 설정 + 장면 배열) · 의미 단위 줄바꿈 · 제목 기준선 118px</div>
+<section class="s pb" data-id="P4-REQ">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.1</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="90">01:30</b><button class="pill p-line k-go" type="button">▶ 시작</button></div>
+  <div class="px x4">
+    <div class="px-hd"><span class="rec">실습 5</span>
+      <h2>첫 장면만 만들어 달라고 요청합니다</h2></div>
+    <div class="steps">
+      <div><i>1</i>요청문을 복사해 붙여 넣습니다.</div>
+      <div><i>2</i>첫 장면 계획이 오면 끝까지 읽습니다.</div>
+      <div><i>3</i>맞으면 「좋아」라고 답합니다.</div>
+    </div>
+    <div class="req hang"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
+      <code><span class="pr">&gt;</span>영상_틀.html의 이름을 <span class="nl"></span>영상.html로 바꾸고, <span class="nl"></span>맨 위 설정과 장면 칸을 채워 <span class="nl"></span>첫 장면만 보여 줘.</code></div>
+    <div class="wide"><div class="scn" role="img" aria-label="장면 다섯 개 가운데 1번 첫 장면만 만들고 2번부터 5번은 비워 둔 그림"><span class="on">1 · 첫 장면</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>첫 장면 배치</span><span>그림 주인공</span><span>나타나기</span><span>글자 크기</span></div></div>
+  </div>
+</section>
+
+<!-- 3.2 첫 장면만 먼저 -->
+<div class="cap">3.2 첫 장면만 먼저 · 원본 설계안 §3-1 ③ 표(인터뷰 → 장면표 → 첫 장면 → 나머지 → 점검) · 2026-11-14 개편: 수치 없는 「맡기는 정도」 막대그래프를 빼고 단계 다섯 목록(한 것 회색 · 지금 민트 · 남은 것 흰 테두리)으로 · 점검만 딥그린이던 강조 제거 · 리드(무엇을 하는지) 뒤에 비유 행 · 김밥 비유는 공통 지침 「요리 비유는 1.20 한 번만」에 걸려 시험 인쇄 비유로 바꿈 · 「점검 점검 목록」 겹침 정리</div>
+<section class="s" data-id="FIRST">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.2</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">진행 방식 · 첫 장면 먼저</span>
+    <h2>첫 장면만 먼저 만들게 합니다</h2>
+    <p class="lead">첫 장면 하나를 보고 고친 뒤, 마음에 들면 나머지 장면을 맡깁니다.</p></div>
+  <div class="fs-an c-row"><span class="pill p-card lab">비유</span><p>전단지를 천 장 찍기 전에 한 장을 먼저 뽑아 보는 것과 같습니다.</p></div>
+  <ol class="fs" aria-label="영상을 만드는 단계 다섯. 인터뷰와 장면표는 끝났고, 지금은 첫 장면 단계다. 나머지 장면과 점검이 남았다.">
+    <li><span class="n"><i>1</i></span><b>인터뷰</b><span class="d">값을 내가 정합니다</span></li>
+    <li><span class="n"><i>2</i></span><b>장면표</b><span class="d">계획을 읽고 승인합니다</span></li>
+    <li class="on"><span class="n"><i>3</i><span class="pill p-card">지금</span></span><b>첫 장면</b><span class="d">하나만 보고 고칩니다</span></li>
+    <li class="up"><span class="n"><i>4</i></span><b>나머지 장면</b><span class="d">한 번에 맡깁니다</span></li>
+    <li class="up"><span class="n"><i>5</i></span><b>점검</b><span class="d">결과를 읽고 고칠 곳을 내가 정합니다</span></li>
+  </ol>
+</section>
+
+<!-- 3.3 고쳐 달라고 말하기 -->
+<div class="cap">3.3 고쳐 달라고 말하기 · 원본 FRAME P5-3 10단계 요청 틀 · 채운 예 그대로 · M2-4(고칠 곳은 하나씩) · 바꾼 점 칸 셋을 단색 카드로 풀고 〈어떻게〉 칸(민트)에 모션이름표의 이름을 둠</div>
+<section class="s" data-id="FIX">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.3</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">진행 방식 · 고쳐 달라고 말하기</span>
+    <h2>고칠 곳은 한 번에 하나씩 말합니다</h2>
+    <p class="lead">미용실에서 「앞머리만 조금」이라고 하듯, 한 곳씩 말하면 바뀐 곳이 바로 보입니다.</p></div>
+  <div class="k-term fx-term"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청 틀</span></div>
+    <code><span class="pr">&gt;</span><span class="sl">〈장면〉</span>의 <span class="sl">〈무엇〉</span>을 <span class="sl">〈어떻게〉</span> 바꿔 줘.</code></div>
+  <div class="fx-sl">
+    <div><b>〈장면〉</b><span>번호로 말합니다 · 2번 장면</span></div>
+    <div><b>〈무엇〉</b><span>글자 · 숫자 · 그림 · 바탕</span></div>
+    <div class="on"><b>〈어떻게〉</b><span>움직임 이름 · 숫자세기 · 밑줄긋기</span></div>
+  </div>
+  <div class="fx-ex"><span class="t">채운 예</span>
+    <p>「2번 장면의 글자를 더 크게 바꿔 줘.」</p>
+    <p>「4번 장면의 숫자를 숫자세기로 바꿔 줘.」</p></div>
+</section>
+
+<!-- 3.4 두 번 안 되면 새 대화 -->
+<div class="cap">3.4 두 번 고쳐도 안 되면 새 대화 · 자리: 컨텍스트 「중간 유실」 장 바로 뒤 · 근거 Claude Code 권장 「after two failed corrections, /clear and write a better prompt」 · OpenAI Codex 「Keep one chat per coherent unit of work」 · 2026-11-14 개편: 제목을 권고 문장으로(숫자로 시작하지 않게 「같은 곳을」을 앞에) · 출처 없는 리드(「대화가 길어질수록 …」)는 앞 장이 근거를 맡아 뺌 · 카드 넷 모두 같은 번호 원 · 팔레트 밖 옅은 코랄 면 제거 · 명사형 종결 → 「~합니다」 · 요청문을 파일 셋 + 장면 번호로(〈N〉 한 곳만 바꿈) · 출처 줄 다시 넣음(두 회사 같은 권고 · 도구 중립)</div>
+<section class="s" data-id="NEWCHAT">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.4</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">진행 방식 · 새 대화</span>
+    <h2>같은 곳을 두 번 고쳐도 안 되면 새 대화를 엽니다</h2></div>
+  <div class="nc">
+    <div class="cd rin" style="--t:.1s"><i>1</i><b>고쳐 달라고 합니다</b><span>그대로입니다</span></div>
+    <div class="ar-r"><svg width="30" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd rin" style="--t:.25s"><i>2</i><b>한 번 더 말합니다</b><span>또 그대로입니다</span></div>
+    <div class="ar-r"><svg width="30" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd rin" style="--t:.4s"><i>3</i><b>새 대화를 엽니다</b><span>같은 폴더에서 엽니다</span></div>
+    <div class="ar-r"><svg width="30" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd on rin" style="--t:.55s"><i>4</i><b>파일을 읽게 합니다</b><span>정한 것은 파일에 남아 있습니다</span></div>
+  </div>
+  <div class="nc-req"><div class="req hang"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">새 대화의 첫 요청</span><span class="pill p-card">복사</span></div>
+    <code><span class="pr">&gt;</span>AGENTS.md · design.md · 장면표.md를 읽고, <span class="nl"></span>영상.html의 〈N〉번 장면부터 이어서 고쳐 줘.</code></div></div>
+  <p class="src">출처 Anthropic Claude Code 권장 · OpenAI Codex 안내</p>
+</section>
+
+<!-- 3.5 실습 5 보기 -->
+<div class="cap">3.5 실습 5 첫 장면 보기 · 원본 FRAME P5-2B 5단계(영상.html을 더블클릭해 열어 봄) · P5-3 10단계 요청 틀 · 2026-11-14 개편: 실습 번호 4 → 5 · 뺀 장 3.3 「고칠 곳은 한 번에 하나씩 말합니다」를 단계 3 + 채운 예로 흡수 · 틀에 없는 「처음부터 재생」 글자 단추 대신 영상_틀.html 실제 아래 띠(처음으로 · 재생 원 단추 · 시간 · 장면 막대 · 영상 파일로 저장)를 그려 재생 단추에 민트 테두리 · 열면 처음부터 재생된다(틀이 열릴 때 play) · 아래 빈 공간을 띠 그림으로 채움</div>
+<section class="s pb" data-id="P4-SEE">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.5</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="480">08:00</b><button class="pill p-line k-go" type="button">▶ 시작</button></div>
+  <div class="px x4">
+    <div class="px-hd"><span class="rec">실습 5</span>
+      <h2>첫 장면을 보고 고칠 곳 하나를 말합니다</h2></div>
+    <div class="steps">
+      <div><i>1</i>영상.html을 더블클릭해 열고 끝까지 봅니다.</div>
+      <div><i>2</i>다시 볼 때는 아래 띠의 재생 단추를 누릅니다.</div>
+      <div><i>3</i>고칠 곳은 한 번에 하나씩 요청 틀로 보냅니다.</div>
+      <div><i>4</i>영상.html을 다시 열어 바뀐 곳을 봅니다.</div>
+    </div>
+    <div class="rcol">
+      <div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청 틀</span><span class="pill p-card">복사</span></div>
+        <code><span class="pr">&gt;</span>〈장면〉의 〈무엇〉을 〈어떻게〉 바꿔 줘.</code></div>
+      <p class="req-ex">채운 예 · <b>2번 장면의 글자를 더 크게 바꿔 줘.</b></p>
+    </div>
+    <div class="wide">
+      <div class="vb" role="img" aria-label="영상.html 아래 띠. 왼쪽부터 처음으로 단추, 둥근 재생 단추, 시간, 장면 번호 막대, 영상 파일로 저장 단추가 있고 재생 단추에 민트 테두리와 번호 2가 있다.">
+        <span class="rw"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13.5 3.2v9.6L6 8z" fill="currentColor"/></svg></span>
+        <span class="pl ring"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.5 3.2v11.6L15 9z" fill="currentColor"/></svg><span class="nb">2</span></span>
+        <span class="ck"><b>00:03.2</b> / 00:20.0</span>
+        <span class="tr"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></span>
+        <span class="sv"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 6.8L8 10l3.2-3.2M3 13.2h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>영상 파일로 저장</span>
+      </div>
+    </div>
+    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>고칠 곳 하나</span><span>글자 크기</span><span>색</span><span>나타나기</span><span>움직임 이름</span></div></div>
+  </div>
+</section>
+
+<!-- 3.6 나머지 장면 맡기기 -->
+<div class="cap">3.6 나머지 장면 맡기기(실습 번호 없음) · 원본 FRAME P5-2B 6단계 요청문 그대로 · 2026-11-14 개편: 실습 번호를 떼고 「실습」 표시만 · 타이머 2분 → 3분 · 단계 2 「다 만들어질 때까지 기다립니다」</div>
+<section class="s pb" data-id="P5-REQ">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.6</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="180">03:00</b><button class="pill p-line k-go" type="button">▶ 시작</button></div>
+  <div class="px x4">
+    <div class="px-hd"><span class="rec">실습</span>
+      <h2>나머지 장면을 한 번에 맡깁니다</h2></div>
+    <div class="steps">
+      <div><i>1</i>첫 장면이 마음에 들면 요청문을 보냅니다.</div>
+      <div><i>2</i>다 만들어질 때까지 기다립니다.</div>
+      <div><i>3</i>다 되면 영상.html을 다시 열어 처음부터 봅니다.</div>
+    </div>
+    <div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
+      <code><span class="pr">&gt;</span>좋아. 나머지 장면도 만들어 줘.</code></div>
+    <div class="wide"><div class="scn" role="img" aria-label="장면 다섯 개 가운데 1번 첫 장면은 이미 승인했고 2번부터 5번을 한 번에 만드는 그림"><span class="dn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6" fill="none" stroke="#0C1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>1 · 첫 장면</span><span class="mk">2</span><span class="mk">3</span><span class="mk">4</span><span class="mk">5</span></div></div>
+    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>첫 장면 승인</span><span>나머지를 맡길지</span></div></div>
+  </div>
+</section>
+
+<!-- 3.7 오류 분석 -->
+<div class="cap">3.7 오류 분석 · 원본 글쓰기방향 §4 정의 · 비유 초안 그대로 · 설계안 §3-1 ⑥(DeepLearning.AI 「Agentic AI」 오류 분석 단원 · 많이 틀리는 곳부터) · 바꾼 점 새 장 · 모으기 → 나누기 → 고치기를 오답 노트 그림 카드 셋으로</div>
+<section class="s" data-id="ERR">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.7</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-head"><span class="pill p-soft">개념 · 오류 분석</span>
+    <h2>오류 분석</h2>
+    <p class="lead">고쳐도 또 틀린다면, 틀린 것을 먼저 모아 봅니다</p></div>
+  <div class="k-band">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>오류 분석은 잘못 나온 결과를 모아 <em>어디서 틀렸는지</em> 나누는 일입니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>틀린 문제를 오답 노트에 모아 유형별로 나누는 것과 같습니다.</p></div>
+  </div>
+  <div class="on-note" role="img" aria-label="오류 분석의 흐름. 잘못 나온 화면을 모으고, 줄바꿈 · 겹침 · 같은 배치처럼 종류별로 나누고, 많이 나온 종류부터 고친다.">
+    <div class="cd"><b>모으기</b><span>잘못 나온 화면을 캡처해 모읍니다</span>
+      <div class="pile"><i style="left:6px;top:20px;transform:rotate(-6deg)"></i><i style="left:70px;top:8px;transform:rotate(4deg)"></i><i style="left:130px;top:28px;transform:rotate(-2deg)"></i></div></div>
+    <div class="ar-r"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd"><b>나누기</b><span>종류별로 몇 번 나왔는지 셉니다</span>
+      <div class="bins"><div><i style="width:120px"></i>같은 배치</div><div><i style="width:76px"></i>줄바꿈</div><div><i style="width:40px"></i>겹침</div></div></div>
+    <div class="ar-r"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd on"><b>고치기</b><span>많이 나온 종류부터 고칩니다</span>
+      <div class="fix"><div><span class="no-c" style="width:30px;height:30px">1</span>같은 배치</div></div></div>
+  </div>
+</section>
+
+<!-- 3.8 실패 비교 -->
+<div class="cap">3.8 잘못 나온 영상 두 판 + 오류 분석 정의(뺀 장 3.7 흡수) · 원본 tmp/frame-실습5-v4/D/cmp/compare.png(→ 덱/img/실패비교_v3_v4.png) · 정의 · 비유는 글쓰기방향 §4 초안 그대로 · 2026-11-14 개편: 여섯 칸 전체(칸 글자 약 10px)를 버리고 결함이 드러나는 칸만 CSS 배경 위치로 잘라 확대(위 줄 3칸 0.9배 · 아래 줄 4칸 0.6배 — 아래 줄은 「글이 작고 같은 배치」가 결함이라 작게 여러 칸) · 코랄 번호 원을 칸 위에 직접 얹고 오른쪽 목록 번호와 맞춤 · 이름표 없음 · 제목 118px</div>
+<section class="s" data-id="ERR-CMP">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.8</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><h2 style="margin:0">잘못 나온 영상 두 판</h2></div>
+  <div class="ea"><p class="ea-one">잘못 나온 화면을 모아 <em>어디서 틀렸는지</em> 번호로 나눠 봅니다.</p></div>
+  <div class="ct-row" style="top:304px"><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 1. 「계획은 세웠는데」의 「데,」가 다음 줄로 떨어져 낱말이 끊겼다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:0.0px -119.7px"><span class="no-c" style="left:-12px;top:-12px">1</span></div><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 4. 문서 아이콘과 원 그래프가 글자 위에 겹쳤다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:-630.9px -117.0px"><span class="no-c" style="left:-12px;top:-12px">2</span></div><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 5. 그림 자리에 짙은 네모 상자만 있다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:-841.5px -72.0px"><span class="no-c" style="left:-12px;top:-12px">3</span></div></div>
+  <div class="ct-row" style="top:484px"><div class="ct" role="img" aria-label="틀로 만든 판의 장면 1. 위에 작은 글, 아래에 휴대폰 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:0.0px -279.0px"><span class="no-c" style="left:-12px;top:-12px">4</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 2. 위에 작은 글, 아래에 시계 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-140.4px -279.0px"><span class="no-c" style="left:-12px;top:-12px">5</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 3. 위에 작은 글, 아래에 체크 목록 그림. 빈자리가 크다." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-281.4px -279.0px"><span class="no-c" style="left:-12px;top:-12px">6</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 4. 위에 작은 글, 아래에 체크 막대 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-422.4px -279.0px"></div></div>
+  <div class="ct-list" style="top:304px"><span class="pill p-card" style="align-self:flex-start">위 · 영상_틀.html 없이 만든 판</span>
+    <div class="it"><span class="no-c">1</span>장면 1 · 낱말이 중간에서 끊김</div>
+    <div class="it"><span class="no-c">2</span>장면 4 · 글과 그림이 겹침</div>
+    <div class="it"><span class="no-c">3</span>장면 5 · 그림 대신 네모 상자</div></div>
+  <div class="ct-list" style="top:484px"><span class="pill p-card" style="align-self:flex-start">아래 · 영상_틀.html로 만든 판</span>
+    <div class="it"><span class="no-c">4</span>여섯 장면이 모두 같은 배치</div>
+    <div class="it"><span class="no-c">5</span>시계 · 체크 같은 흔한 아이콘</div>
+    <div class="it"><span class="no-c">6</span>글이 작고 빈자리가 큼</div></div>
+</section>
+
+<!-- 3.9 어떻게 말할지 -->
+<div class="cap">3.9 무엇이 문제이고 어떻게 말할지 · 원본 설계안 §3-1 ⑥(결과물을 고치는 말과 규칙을 고치는 말이 다르다 · v4는 품질기준 「연출 하한」으로 고침) · 바꾼 점 새 장 · 3.8의 번호 1 · 4 · 6을 예로 · 규칙 칸은 민트 옅음</div>
+<section class="s" data-id="ERR-SAY">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.9</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">오류 분석 · 말하기</span>
+    <h2>결과물을 고칠지, 규칙을 고칠지</h2>
+    <p class="lead">한 장면만 틀렸으면 결과물을 고칩니다.<br>여러 장면에서 같은 실수가 나오면 규칙을 고칩니다.</p></div>
+  <div class="rt">
+    <div class="h">문제</div><div class="h">결과물을 고치는 말 · <b>영상.html</b></div><div class="h">규칙을 고치는 말 · <b>AGENTS.md</b></div>
+    <div class="p"><span class="no-c">1</span>낱말 중간에서 줄이 바뀜</div><div class="c">「1번 장면 둘째 줄을 낱말 단위로 바꿔 줘.」</div><div class="c r">「줄은 낱말 단위로 바꾼다고 AGENTS.md에 적어 줘.」</div>
+    <div class="p"><span class="no-c">4</span>같은 배치가 이어짐</div><div class="c">「3번 장면은 그림을 왼쪽에 두게 바꿔 줘.」</div><div class="c r">「같은 배치를 두 장면 넘게 쓰지 않는다고 적어 줘.」</div>
+    <div class="p"><span class="no-c">6</span>글이 작고 빈자리가 큼</div><div class="c">「2번 장면의 글자를 더 크게 바꿔 줘.」</div><div class="c r">「제목은 화면 높이의 10분의 1 이상이라고 적어 줘.」</div>
+  </div>
+</section>
+
+<!-- 3.10 점검 받기 -->
+<div class="cap">3.10 에이전트에게 점검 받기(설명만) · 2026-11-14 개편: 요청문을 빼고 3.11에만 둠 · 이 장은 무엇을 견주는지(파일 셋 ↔ 영상.html)와 결과 세 묶음 「고칠 것 · 내가 정할 것 · 확실하지 않은 곳」의 뜻 + 예만 · 「내가 고칠 것」은 손으로 고친다는 뜻으로 읽혀 「고칠 것」으로 · 제목 118px</div>
+<section class="s" data-id="CHECK">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.10</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">진행 방식 · 점검 받기</span>
+    <h2>에이전트에게 점검을 받습니다</h2>
+    <p class="lead">정해 둔 파일과 영상을 장면마다 견주게 하고, 결과를 세 묶음으로 받습니다.</p></div>
+  <div class="cmp" role="img" aria-label="AGENTS.md, design.md, 장면표.md 세 파일과 영상.html을 장면마다 견주는 그림">
+    <span class="fc">AGENTS.md</span><span class="fc">design.md</span><span class="fc">장면표.md</span>
+    <span class="lk">장면마다 견줍니다</span>
+    <span class="fc v">영상.html</span>
+  </div>
+  <div class="cb">
+    <div class="cd on rin" style="--t:.1s"><b>고칠 것</b><span>정해 둔 것과 다르게 만들어진 곳</span><small>예 · 3번 장면 글이 잘림</small></div>
+    <div class="cd rin" style="--t:.25s"><b>내가 정할 것</b><span>아직 아무도 정하지 않은 값</span><small>예 · 끝 문장을 두 줄로 할지</small></div>
+    <div class="cd rin" style="--t:.4s"><b>확실하지 않은 곳</b><span>파일만 읽어서는 알 수 없는 곳</span><small>예 · 글이 충분히 오래 보이는지</small></div>
+  </div>
+</section>
+
+<!-- 3.11 실습 6 점검 -->
+<div class="cap">3.11 실습 6 전체 점검 · 원본 FRAME P5-2B 7단계(사실이 장면표와 같고 넣지 않을 것 없음) · 2026-11-14 개편: 실습 번호 5 → 6 · 요청문 묶음 이름을 「고칠 것」 「내가 정할 것」 「확실하지 않은 곳」으로(단계 2~4도 같은 이름) · 45~50자 줄을 32자 안팎 의미 단위로 다시 끊음(둘째 줄은 &gt; 뒤에 맞춤) · 요청문 왼쪽 · 단계 오른쪽으로 옮겨 아래 빈 공간을 없앰</div>
+<section class="s pb" data-id="P5-CHK">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.11</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="720">12:00</b><button class="pill p-line k-go" type="button">▶ 시작</button></div>
+  <div class="pr-head"><span class="rec">실습 6</span>
+    <h2>전체를 점검받고 하나씩 고칩니다</h2></div>
+  <div class="req hang ck6"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
+    <code><span class="pr">&gt;</span>AGENTS.md · design.md · 장면표.md와 <span class="nl"></span>영상.html을 장면마다 견주어 점검해 줘.<br>1. 숫자 · 이름 · 날짜 · 문장이 내가 정한 것과 같은지<br>2. 글이 읽을 만큼 오래 보이고, 잘리거나 겹치지 않는지<br>3. 길이 · 화면 방향 · 장면 수가 맞고, <span class="nl"></span><span class="i2">넣지 말라고 한 것이 없는지</span><br>4. 내가 말하지 않았는데 네가 정한 것이 있는지<br>결과는 「고칠 것」 「내가 정할 것」 <span class="nl"></span>「확실하지 않은 곳」으로 나눠 알려 줘.</code></div>
+  <div class="steps ck6-st">
+    <div><i>1</i>요청문을 복사해 붙여 넣습니다.</div>
+    <div><i>2</i>「고칠 것」은 하나씩 고쳐 달라고 합니다.</div>
+    <div><i>3</i>「내가 정할 것」은 내가 골라 답합니다.</div>
+    <div><i>4</i>「확실하지 않은 곳」은 영상을 열어 직접 봅니다.</div>
+  </div>
+</section>
+
+<!-- 3.12 실습 7 저장 -->
+<div class="cap">3.12 실습 7 영상 파일로 저장 · 원본 FRAME P5-3 8 · 9단계 요청문 그대로 · 2026-11-14 개편: 실습 번호 6 → 7 · 영상_틀.html 저장은 브라우저 다운로드(a.download)라 「다운로드 폴더에 영상.mp4가 생깁니다」 · mp4를 못 만드는 브라우저는 webm이라 「Chrome이나 Edge로 엽니다」 · 공유 창 문구는 틀과 같게 「「이 탭」을 고르고 「공유」를 누릅니다」 · 칩 「저장할 폴더」는 다운로드 폴더로 정해져 있어 뺌 · 빈 공간을 다운로드 폴더 그림으로 채움</div>
+<section class="s pb" data-id="P6-SAVE">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.12</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="480">08:00</b><button class="pill p-line k-go" type="button">▶ 시작</button></div>
+  <div class="px">
+    <div class="px-hd"><span class="rec">실습 7</span>
+      <h2>영상 파일로 저장합니다</h2></div>
+    <div class="steps">
+      <div><i>1</i>영상.html을 Chrome이나 Edge로 엽니다.</div>
+      <div><i>2</i>아래 띠의 「영상 파일로 저장」을 누릅니다.</div>
+      <div><i>3</i>공유 창에서 「이 탭」을 고르고 「공유」를 누릅니다.</div>
+      <div><i>4</i>재생이 끝나면 다운로드 폴더에 영상.mp4가 생깁니다.</div>
+    </div>
+    <div class="rcol">
+      <div class="req hang"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
+        <code><span class="pr">&gt;</span>저장 단추를 누를게. <span class="nl"></span>저장이 안 되면 원인과 <span class="nl"></span>다른 방법을 알려 줘.</code></div>
+      <div class="dlf" role="img" aria-label="다운로드 폴더 안에 영상.mp4 파일이 생긴 모습"><span class="hd2"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 6.8L8 10l3.2-3.2M3 13.2h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>다운로드 ›</span>
+        <span class="row"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>영상.mp4</b></span></div>
+    </div>
+    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>파일 이름</span><span>올릴 곳</span></div></div>
+  </div>
+</section>
+
+<!-- 3.13 누를 곳 -->
+<div class="cap">3.13 저장 단추와 공유 창 · 원본 FRAME P5-3(단추 → 「이 탭」 → 영상.mp4) · 2026-11-14 개편: ① 옛 캡처 img/저장단추_띠.png는 틀에 없는 「처음부터 재생」 글자 단추가 있어 버리고 영상_틀.html 실제 아래 띠(처음으로 · 재생 원 단추 · 시간 · 장면 막대 · 영상 파일로 저장)를 코드로 그림 · ②③ 안내를 틀과 같게 「「이 탭」을 고르고 「공유」를 누릅니다」 · 아래 줄: Chrome · Edge = mp4, 그 밖 = webm, 다운로드 폴더 · 화면 녹화: Win+Alt+R 저장 폴더는 미확인이라 단정 빼고 「녹화 파일이 저장된 폴더를 확인합니다」 · 맥은 .mov 한 줄 · 「선택 부분 기록」 한국어 표기는 미확인이라 뺌 · 제목 118px(이름표 없음)</div>
+<section class="s" data-id="SAVE-WHERE">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.13</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><h2 style="margin:0">저장 단추와 공유 창</h2></div>
+  <div class="sv1">
+    <div class="sv-lb"><i>1</i>영상.html 아래 띠에서 「영상 파일로 저장」을 누릅니다</div>
+    <div class="vb" role="img" aria-label="영상.html 아래 띠. 왼쪽부터 처음으로 단추, 둥근 재생 단추, 시간, 장면 번호 막대, 영상 파일로 저장 단추가 있고 영상 파일로 저장 단추에 민트 테두리와 번호 1이 있다.">
+        <span class="rw"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13.5 3.2v9.6L6 8z" fill="currentColor"/></svg></span>
+        <span class="pl"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.5 3.2v11.6L15 9z" fill="currentColor"/></svg></span>
+        <span class="ck"><b>00:00.0</b> / 00:20.0</span>
+        <span class="tr"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span>
+        <span class="sv ring"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 6.8L8 10l3.2-3.2M3 13.2h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>영상 파일로 저장<span class="nb">1</span></span>
+      </div>
+  </div>
+  <div class="sv2">
+    <div class="sv-lb"><i>2</i>공유 창에서 「이 탭」을 고르고 <i>3</i>「공유」를 누릅니다</div>
+    <div class="wn" role="img" aria-label="브라우저 공유 창 모형. 이 탭 칸과 공유 단추에 민트 테두리와 번호가 있다."><div class="bd"><b>공유할 화면을 고르세요</b>
+      <div class="ops"><span class="op rg">이 탭<span class="nb">2</span></span><span class="op">다른 창</span><span class="op">전체 화면</span></div>
+      <div class="btns"><span>취소</span><span class="rg">공유<span class="nb">3</span></span></div></div></div>
+  </div>
+  <!-- note: 공유 창의 모양과 단추 이름은 브라우저마다 다르다. 리허설 때 쓸 브라우저로 확인해 말로 짚는다. 저장은 브라우저 다운로드라 기본 다운로드 폴더에 생긴다. -->
+  <p class="k-note sv-note">Chrome · Edge는 영상.mp4를, 다른 브라우저는 webm 파일을 다운로드 폴더에 만듭니다.</p>
+  <div class="sv-alt">
+    <span class="t">안 되면 화면 녹화</span>
+    <div class="cd"><div class="hr"><b>Windows</b><div class="keys"><kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></div></div><span>녹화 파일이 저장된 폴더를 확인합니다</span></div>
+    <div class="cd"><div class="hr"><b>맥</b><div class="keys"><kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>5</kbd></div></div><span>녹화 파일은 .mov 형식입니다</span></div>
+  </div>
+</section>
+
+<!-- 3.14 Remotion · 수업 뒤에 설치해 쓰는 도구 -->
+<div class="cap">3.14 Remotion · 블록2 2.5(뺀 장) 흡수 · 2026-11-14 개편: 제목 「Remotion은 수업 뒤에 설치해 쓰는 도구입니다」 · 정의(Remotion 공식: 프레임 번호와 빈 캔버스를 주고 웹 코드로 그리게 하는 도구) · 「오늘은 녹화, Remotion은 렌더」를 문장 한 줄로 · 요청문 교체 — 오늘 실습 폴더 규칙(품질기준 「설치형 도구를 청해도 영상.html로」)이 Remotion을 거절하므로 새 폴더 · 새 대화에서, 설치 전에 무엇을 왜 설치하는지 먼저 보이게 · 영상 poster를 0프레임(빈 검은 상자) → media/모션그래픽_소개_end.png · 확인 안 된 「macOS 15 이상」 칩 빼고 「맥 · Windows PC」 · 무료 조건 「개인 · 3명 이하 팀 무료」(remotion.dev license FAQ) · 영상은 장이 열릴 때 처음부터 한 번 재생(스크립트 그대로)</div>
+<section class="s" data-id="RM">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.14</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title rm-t"><span class="pill p-soft">도구 · Remotion</span>
+    <h2>Remotion은 수업 뒤에 설치해 쓰는 도구입니다</h2></div>
+  <div class="rv"><video src="media/모션그래픽_소개.mp4" muted playsinline preload="auto" poster="media/모션그래픽_소개_end.png" aria-label="Remotion으로 만든 모션그래픽 소개 영상 9.5초"></video></div>
+  <div class="rm-d">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>Remotion은 웹 코드로 장면을 짜고, 프레임을 한 장씩 그려 mp4로 렌더하는 도구입니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">차이</span><p>오늘은 화면을 녹화해 저장했고, Remotion은 한 장씩 렌더해 저장합니다.</p></div>
+  </div>
+  <div class="rm-need"><b>필요한 것</b>
+    <div class="os"><span class="pill p-card">맥</span><span class="pill p-card">Windows PC</span></div>
+    <p>개인 · 3명 이하 팀 무료</p></div>
+  <div class="rm-req"><div class="req hang"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">새 폴더를 열고 새 대화에서</span><span class="pill p-card">복사</span></div>
+    <code><span class="pr">&gt;</span>이 폴더에 Remotion 새 프로젝트를 만들어 줘. <span class="nl"></span>설치하기 전에 무엇을 왜 설치하는지 먼저 보여 줘.</code></div></div>
+  <!-- note: 설치 중 승인 창이 뜨면 내용을 읽고 허용한다. 쓰는 조건: 개인(개인 · 상업 용도 모두) · 3명 이하 조직 · 비영리는 무료, 4명 이상 회사는 유료 사용권(remotion.dev/docs/license/faq). 왼쪽 영상은 이 강의 소개용으로 Remotion으로 만들었다. -->
+</section>
+
+<!-- 3.15 마무리 · 오늘 만든 것 -->
+<div class="cap">3.15 마무리 ① 오늘 만든 것 · 원본 FRAME F-04(오늘 가져가는 것) · 설계안 §3-1 ⑤ 파일 표 · 바꾼 점 「파일 넷 → 영상」 분해도(디자인방향 §2 레퍼런스 ①) · 결과물 영상.mp4만 민트 면</div>
+<section class="s" data-id="F-FILES">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.15</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">마무리 · 오늘 만든 것</span>
+    <h2>오늘 만든 파일 넷과 영상</h2></div>
+  <div class="f4">
+    <div><span class="fi"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>AGENTS.md</b></span><span>내가 정한 규칙 · 에이전트가 대화마다 읽습니다</span></div>
+    <div><span class="fi"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>design.md</b></span><span>색 · 글자 · 움직임</span></div>
+    <div><span class="fi"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>장면표.md</b></span><span>장면마다 시간 · 글 · 움직임</span></div>
+    <div><span class="fi"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>영상.html</b></span><span>영상 그 자체 · 더블클릭하면 열립니다</span></div>
+  </div>
+  <svg class="f4-ln" viewBox="0 0 1152 84" aria-hidden="true"><path d="M136 0V34H1016M424 0V34M728 0V34M1016 0V34M576 34V76" fill="none" stroke="#3A4540" stroke-width="3" stroke-linejoin="round"/><path d="M565 66L576 79L587 66" fill="none" stroke="#3A4540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="f4-out"><b>영상.mp4</b><span>어디서나 재생되는 파일</span></div>
+</section>
+
+<!-- 3.16 되짚기 · 블록 1 -->
+<div class="cap">3.16 되짚기 · 블록 1 · 2026-11-14 개편(사용자 결정: 블록마다 한 장 유지): 검정 바탕 · 큰 「1.0」 · 같은 아이콘 카드 · 01~05 시간선(간지처럼 읽히고 세 장이 같은 구도)을 버리고 밝은 바탕 · 구도 「길」(아이콘 → 선 위 번호 마디 → 한 일) · 개념 나열 대신 내가 실제로 한 것 순서: 설치 → 폴더 열기 → 첫 요청(네 칸) → 원문과 대조 · 슬로건식 한 줄(「확률로 한 조각씩」 「결정은 내가」) 뺌 · 장이 열릴 때 선이 한 번 채워지고 칸이 차례로 나타남(움직임 줄이기면 처음부터 다 보임)</div>
+<section class="s" data-id="F-SUM1">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.16</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">되짚기 · 블록 1</span>
+    <h2>앱을 설치하고 첫 요청을 보냈습니다</h2></div>
+  <div class="ra" role="img" aria-label="블록 1에서 한 일 네 단계: 에이전트 앱 설치, 실습 폴더 열기, 요청문 네 칸으로 첫 요청, 받은 설명을 품질기준.md와 대조">
+    <div class="ln"><i></i></div>
+    <div class="st rin" style="--t:.2s"><span class="ic"><svg class="pg" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="8" y="44" width="48" height="12" rx="6"/><path d="M32 6V36M20 25L32 37L44 25"/><path d="M8 44V54A4 4 0 0 0 12 58H52A4 4 0 0 0 56 54V44"/></svg></span><span class="nd">1</span><b>설치</b><span>에이전트 앱을 내 컴퓨터에 설치했습니다</span></div>
+    <div class="st rin" style="--t:.7s"><span class="ic"><svg class="pg" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 14A4 4 0 0 1 8 10H24L30 17H56A4 4 0 0 1 60 21V50A4 4 0 0 1 56 54H8A4 4 0 0 1 4 50Z"/><rect class="f" x="12" y="28" width="40" height="18" rx="4"/></svg></span><span class="nd">2</span><b>폴더 열기</b><span>실습 폴더를 앱에서 열었습니다</span></div>
+    <div class="st rin" style="--t:1.2s"><span class="ic"><svg class="pg" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="32" y="32" width="26" height="24" rx="2"/><rect x="6" y="8" width="52" height="48" rx="7"/><path d="M32 8V56M6 32H58"/></svg></span><span class="nd">3</span><b>첫 요청</b><span>요청문 네 칸을 채워 보냈습니다</span></div>
+    <div class="st on rin" style="--t:1.7s"><span class="ic"><svg class="pg" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 4H34L44 14V58H8Z"/><path d="M15 22H36M15 31H36M15 40H28"/><circle class="f" cx="46" cy="46" r="13"/><path d="M40 46L44.5 50.5L52 42"/></svg></span><span class="nd">4</span><b>원문과 대조</b><span>받은 설명을 <span class="fn">품질기준.md</span>와 맞춰 봤습니다</span></div>
+  </div>
+</section>
+
+<!-- 3.17 되짚기 · 블록 2 -->
+<div class="cap">3.17 되짚기 · 블록 2 · 2026-11-14 개편: 밝은 바탕 · 구도 「장부」(왼쪽 한 일 → 오른쪽 그 자리에서 생긴 파일) · 순서 인터뷰 → AGENTS.md → 새 대화 → design.md → 장면표 승인 · 결과 파일 셋이 어디서 생겼는지 한 줄씩 · 줄이 차례로 나타남</div>
+<section class="s" data-id="F-SUM2">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.17</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">되짚기 · 블록 2</span>
+    <h2>인터뷰에 답해 파일 셋을 만들었습니다</h2></div>
+  <div class="rb">
+    <div class="row rin" style="--t:.1s"><span class="no">1</span><span class="tx"><b>내용 인터뷰에 답했습니다</b><span>무엇을 · 누구에게 · 왜 알릴지</span></span><span class="ar"><svg width="34" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fl2"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>AGENTS.md</b></span></div>
+    <div class="row rin" style="--t:.4s"><span class="no">2</span><span class="tx"><b>새 대화를 열었습니다</b><span>작업이 바뀌어 대화를 새로 시작했습니다</span></span><span></span><span class="fl2 no-f">파일은 그대로 남아 있습니다</span></div>
+    <div class="row rin" style="--t:.7s"><span class="no">3</span><span class="tx"><b>디자이너 인터뷰에 답했습니다</b><span>색 · 글자 · 움직임</span></span><span class="ar"><svg width="34" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fl2"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>design.md</b></span></div>
+    <div class="row rin" style="--t:1s"><span class="no">4</span><span class="tx"><b>장면표를 읽고 승인했습니다</b><span>장면마다 시간 · 글 · 움직임</span></span><span class="ar"><svg width="34" height="28" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fl2"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>장면표.md</b></span></div>
+  </div>
+</section>
+
+<!-- 3.18 되짚기 · 블록 3 -->
+<div class="cap">3.18 되짚기 · 블록 3 + 오늘 만든 파일(뺀 장 3.15 흡수) · 2026-11-14 개편: 밝은 바탕 · 구도 「사슬 + 목록」(위: 한 일 넷 + 고침 단계 위 점선 고리 「막히면 새 대화」 / 아래: 오늘 만든 파일 다섯과 생긴 자리) · 순서 첫 장면 → 하나씩 고침 → 점검 → 영상.mp4 · 결과물 영상.mp4만 민트 면</div>
+<section class="s" data-id="F-SUM3">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.18</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">되짚기 · 블록 3</span>
+    <h2>영상을 만들고 영상.mp4로 저장했습니다</h2></div>
+  <div class="rlp rin" style="--t:.9s" aria-hidden="true"><span><em>막히면 새 대화</em></span><svg viewBox="0 0 264 48"><path d="M214 46V14H50V46"/><path d="M42 36L50 46L58 36"/></svg></div>
+  <div class="rcn">
+    <div class="cd rin" style="--t:.1s"><i>1</i><b>첫 장면</b><span>첫 장면만 보고 「좋아」</span></div>
+    <div class="ar-r"><svg width="28" height="26" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd rin" style="--t:.35s"><i>2</i><b>하나씩 고침</b><span>고칠 곳을 한 번에 하나씩</span></div>
+    <div class="ar-r"><svg width="28" height="26" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd rin" style="--t:.6s"><i>3</i><b>점검</b><span>세 묶음으로 받고 처리</span></div>
+    <div class="ar-r"><svg width="28" height="26" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 14H28M19 4L30 14L19 24" fill="none" stroke="#3A4540" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="cd rin" style="--t:.85s"><i>4</i><b>저장</b><span>「영상 파일로 저장」</span></div>
+  </div>
+  <p class="rfs-t">오늘 만든 파일</p>
+  <div class="rfs">
+    <div class="rin" style="--t:1.1s"><span class="fi"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>AGENTS.md</b></span><span>내용 인터뷰</span></div>
+    <div class="rin" style="--t:1.2s"><span class="fi"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>design.md</b></span><span>디자이너 인터뷰</span></div>
+    <div class="rin" style="--t:1.3s"><span class="fi"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>장면표.md</b></span><span>장면표 승인</span></div>
+    <div class="rin" style="--t:1.4s"><span class="fi"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>영상.html</b></span><span>첫 장면 · 고침</span></div>
+    <div class="on rin" style="--t:1.5s"><span class="fi"><svg class="fi-ic" width="24" height="30" viewBox="0 0 26 32" aria-hidden="true"><path d="M3 2h13l7 7v21H3z" fill="#FFFFFF" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 2v7h7" fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linejoin="round"/></svg><b>영상.mp4</b></span><span>저장 단추</span></div>
+  </div>
+</section>
+
+<!-- 3.19 마무리 · 다음에 해 볼 것 -->
+<div class="cap">3.19 마무리 · 다음에 해 볼 것 · 2026-11-14 개편: 3.4 요청문이 「파일 셋 + 장면 번호」로 바뀌어 같은 한 줄 반복은 없음 · 03의 한 줄은 품질기준 「이어가기」 신호 문장 그대로 유지 · 제목 118px · 원본 FRAME F-04(새 일에는 같은 순서로) · 품질기준.md 「이어가기」(승인된 것은 다시 묻지 않음) · 바꾼 점 사용자 요청 2026-11-14: 이어가기를 한 줄 안내로 줄임 · 레퍼런스 ④ 01 · 02 · 03 번호 카드 · 2차: 02 카드에서 「같은 주제」 되풀이를 뺌 · 터미널을 .req로(복사)</div>
+<section class="s" data-id="F-NEXT">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.19</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="k-title"><span class="pill p-soft">마무리 · 다음에 해 볼 것</span>
+    <h2>수업 뒤에 혼자 해 볼 것</h2></div>
+  <div class="nx">
+    <div><span class="no num">01</span><b>다른 주제로</b><span>새 폴더에 받은 파일을 넣고 실습&nbsp;1부터 다시 합니다.</span></div>
+    <div><span class="no num">02</span><b>같은 주제, 다른 모양</b><span>세로 화면이나 다른 색으로 다시 만듭니다.</span></div>
+    <div class="on"><span class="no num">03</span><b>이어서 하기</b><span>같은 폴더에서 새 대화를 열고 아래 한 줄을 보냅니다.</span></div>
+  </div>
+  <div class="nx-req"><div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">이어서 할 때 보내는 한 줄</span><span class="pill p-card">복사</span></div>
+    <code><span class="pr">&gt;</span>AGENTS.md를 읽고 이어서 해 줘.</code></div></div>
+</section>
+
+<!-- 3.20 THANK YOU -->
+<div class="cap">THANK YOU · 2026-11-14 개편: 「THANK」의 K 오른쪽 획이 .ln overflow:hidden + 자간에 잘리던 것을 .ln padding-right .08em로 해결 · 사용자 요청 2026-11-14(2차) · 표지(블록1a 1.0 COVER)와 짝: 검정 · 이름표 → 영어 제목 두 줄(줄마다 올라옴) → 한 줄 · 오른쪽 위 마크 삭제(사용자 2026-11-14 3차) · 바꾼 점 three.js 대신 SVG · CSS(격자선 · 표지와 같은 방향의 시간선 · 장면 카드 일곱 장이 시간선을 따라 16초 동안 한 번 천천히 흘러와 멈춤 · 움직임 줄이기면 처음부터 멈춘 자리) · 민트는 재생 카드 한 장 · 장식은 전면 aria-hidden · 장 번호 없음(표지와 같음)</div>
+<section class="s dark ty" data-id="THANKS">
+  <div class="ty-bg" aria-hidden="true">
+    <svg viewBox="0 0 1280 720"><path class="gd" d="M128 0V720M256 0V720M384 0V720M512 0V720M640 0V720M768 0V720M896 0V720M1024 0V720M1152 0V720M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280"/><path class="gx" d="M247 120H265M256 111V129M1015 120H1033M1024 111V129M631 360H649M640 351V369M375 600H393M384 591V609M1143 480H1161M1152 471V489"/><path class="tl" d="M1380 -100 C1120 60 860 200 930 380 S1200 620 1400 820"/></svg>
+    <span class="fr" style="--d:23%;--r:-8deg;width:96px;height:54px"><i class="l" style="left:14%;top:26%;width:52%;height:14%"></i><i style="left:14%;top:54%;width:32%;height:12%"></i></span>
+    <span class="fr" style="--d:30%;--r:7deg;width:70px;height:124px"><i class="l" style="left:16%;top:16%;width:60%;height:7%"></i><i style="left:16%;top:30%;width:40%;height:6%"></i></span>
+    <span class="fr" style="--d:41%;--r:-5deg;width:120px;height:120px"><svg viewBox="0 0 100 100" style="position:absolute;left:20%;top:20%;width:60%;height:60%"><path d="M50 12A38 38 0 1 1 16 67" fill="none" stroke="#4A6658" stroke-width="11" stroke-linecap="round"/></svg></span>
+    <span class="fr hero" style="--d:52%;--r:3deg;width:220px;height:124px"><svg viewBox="0 0 44 44"><path d="M14 9L36 22L14 35Z" fill="#0C1410"/></svg></span>
+    <span class="fr" style="--d:66%;--r:-6deg;width:100px;height:178px"><i class="l" style="left:14%;top:14%;width:62%;height:6%"></i><i style="left:14%;top:26%;width:44%;height:5%"></i><i style="left:14%;top:70%;width:72%;height:14%"></i></span>
+    <span class="fr" style="--d:82%;--r:5deg;width:240px;height:135px"><i class="l" style="left:22%;top:58%;width:12%;height:26%"></i><i style="left:42%;top:44%;width:12%;height:40%"></i><i style="left:62%;top:30%;width:12%;height:54%"></i></span>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <span class="pill p-line eb">AI 에이전트 실습</span>
+  <h1 aria-label="Thank you"><span class="ln"><i style="--k:0">THANK</i></span><span class="ln"><i style="--k:1">YOU</i></span></h1>
+  <p class="sub">내 주제의 짧은 소개 영상을 처음부터 만들었습니다.</p>
+</section>
+
+<script>
+(function(){
+  function fmt(s){ s=Math.max(0,s); var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  /* 타이머: 누르면 시작 · 다시 누르면 멈춤(시간 압박 문구 없음 · 숫자만) */
+  function timer(numEl, btn){
+    var left=+numEl.dataset.sec, iv=null, label=btn.textContent;
+    btn.addEventListener('click', function(){
+      if(iv){ clearInterval(iv); iv=null; btn.textContent=label; return; }
+      if(left<=0) left=+numEl.dataset.sec;
+      iv=setInterval(function(){ left--; numEl.textContent=fmt(left); if(left<=0){clearInterval(iv); iv=null;} },1000);
+      btn.textContent='Ⅱ 멈춤';
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.timer'), function(t){ timer(t.querySelector('b'), t.querySelector('.k-go')); });
+
+  /* 3.14 영상: 장이 보이면 처음부터 한 번 재생 · 끝나면 마지막 장면에서 멈춤 · 다른 장으로 가면 멈춤 · 움직임 줄이기면 저절로 재생하지 않음 · 누르면 다시 재생 */
+  var rv=document.querySelector('[data-id="RM"] video');
+  if(rv){
+    rv.parentElement.addEventListener('click',function(){ rv.currentTime=0; var p=rv.play(); if(p&&p.catch) p.catch(function(){}); });
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting){ rv.currentTime=0; var p=rv.play(); if(p&&p.catch) p.catch(function(){}); } else rv.pause();
+      }); },{threshold:.6}).observe(rv);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>

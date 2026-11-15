@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표자 노트 — 모션그래픽 3시간 · 1주차</title>
+<style>
+  :root{
+    --blue:#1D4ED8; --mint-deep:#0F766E; --coral-deep:#C2452F; --ink:#141821;
+    --gray-700:#4F4F4F; --gray-400:#9A9A9A; --white:#fff;
+    --surface:#F3F5F8; --line:#E5E8F0; --paper:#F4F8FB;
+    --blue-soft:#EEF3FE; --mint-soft:#E9F8F5; --coral-soft:#FEF0ED;
+    --r-lg:20px; --r-md:14px; --r-pill:999px;
+    --font-mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --font:"Pretendard",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; padding:32px 20px 64px; background:var(--paper); color:var(--ink);
+    font-family:var(--font); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .pn-wrap{ max-width:840px; margin:0 auto; }
+
+  /* 헤더 */
+  .pn-head{ border-bottom:2px solid var(--blue); padding-bottom:16px; margin-bottom:28px; }
+  .pn-kicker{ font-size:14px; font-weight:800; color:var(--blue); letter-spacing:.02em; }
+  .pn-title{ font-size:30px; font-weight:800; margin:6px 0 4px; }
+  .pn-note{ font-size:15px; color:var(--gray-700); margin:0; }
+  .pn-legend{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .pn-legend span{ font-size:13px; font-weight:700; border-radius:var(--r-pill); padding:4px 11px; border:1px solid var(--line); }
+  .lg-joke{ background:var(--blue-soft); color:var(--blue); }
+  .lg-demo{ background:var(--coral-soft); color:var(--coral-deep); }
+  .lg-hint{ background:var(--mint-soft); color:var(--mint-deep); }
+
+  /* 슬라이드 블록 */
+  .pn-slide{ border:1px solid var(--line); border-radius:var(--r-lg); background:var(--white);
+    padding:18px 20px; margin:0 0 16px; break-inside:avoid; }
+  .pn-slide-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:10px; }
+  .pn-no{ flex:0 0 auto; font-size:14px; font-weight:800; color:var(--white); background:var(--blue);
+    border-radius:var(--r-pill); padding:3px 11px; }
+  .pn-slide-title{ font-size:19px; font-weight:800; margin:0; }
+
+  /* 멘트 항목 — 종류별 좌측 컬러 바 + 라벨 */
+  .pn-item{ border-left:4px solid var(--line); padding:8px 0 8px 14px; margin:8px 0; }
+  .pn-item .lbl{ display:inline-block; font-size:12px; font-weight:800; margin-bottom:3px; }
+  .pn-item p{ margin:0; font-size:16px; color:var(--gray-700); }
+  .pn-joke{ border-left-color:var(--blue); } .pn-joke .lbl{ color:var(--blue); }
+  .pn-demo{ border-left-color:var(--coral-deep); } .pn-demo .lbl{ color:var(--coral-deep); }
+  .pn-hint{ border-left-color:var(--mint-deep); background:var(--mint-soft);
+    border-radius:0 var(--r-md) var(--r-md) 0; }
+  .pn-hint .lbl{ color:var(--mint-deep); }
+  .pn-hint .prompt{ font-family:var(--font-mono); font-size:14.5px; color:var(--ink);
+    background:var(--white); border:1px solid var(--line); border-radius:var(--r-md);
+    padding:10px 12px; margin-top:4px; white-space:pre-wrap; }
+  .pn-hint .aside{ font-size:12.5px; color:var(--gray-400); margin-top:5px; }
+
+  @media print{
+    body{ background:var(--white); padding:0 8mm; }
+    .pn-slide{ box-shadow:none; }
+  }
+  .pn-md p{ white-space:pre-wrap; margin:0 0 6px; }
+  .pn-id{ font-size:13px; color:var(--gray-400); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="pn-wrap">
+  <header class="pn-head">
+    <div class="pn-kicker">발표자 노트 · 1주차</div>
+    <h1 class="pn-title">모션그래픽 3시간</h1>
+    <p class="pn-note">블록 파일 섹션 안 <code>&lt;!-- note: … --&gt;</code>에서 모았습니다. 발표본(강의덱_발표.html)의 발표자 창에 들어갑니다. 번호는 덱의 장 번호이고, 노트가 없는 장은 싣지 않았습니다(67장 중 18장).</p>
+  </header>
+  <section class="pn-slide" data-slide="2.7">
+    <div class="pn-slide-head">
+      <span class="pn-no">5</span>
+      <h2 class="pn-slide-title">글과 숫자는 코드로, 사람과 풍경은 생성 서비스로</h2>
+      <span class="pn-id">2.7</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>사실 영상(사람 · 풍경)은 생성 서비스가, 정해진 글과 숫자를 보여 주는 소개 영상은 코드가 맞습니다. 오늘 실습은 글과 숫자가 정확해야 하는 소개 영상이라 코드로 만듭니다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.18">
+    <div class="pn-slide-head">
+      <span class="pn-no">17</span>
+      <h2 class="pn-slide-title">프롬프트</h2>
+      <span class="pn-id">1.18</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** 프롬프트는 AI에게 건네는 요청문입니다. 이 강의에서는 요청문을 네 칸으로 나눠 씁니다. 네 칸은 목적, 입력, 출력, 확인입니다. 네 칸 구성은 이 강의에서 정리한 것입니다(S20).</p>
+      <p>**비유** 택배 송장과 같습니다. 송장에는 받는 곳, 물건, 포장, 수령 확인 칸이 정해져 있어서 빠진 칸이 바로 보입니다. 요청문도 칸이 정해져 있으면 빠진 칸이 바로 보입니다.</p>
+      <p>**예시** 화면의 예시를 읽어 보겠습니다. 「품질기준.md를 읽고 오늘 할 일을 설명해 줘. 세 줄로 적고, 품질기준.md에 있는 말로만 써 줘.」 「품질기준.md를 읽고」가 입력, 「오늘 할 일을 설명해 줘」가 목적, 「세 줄로 적고」가 출력, 「품질기준.md에 있는 말로만 써 줘」가 확인입니다. 바로 이어지는 첫 요청 실습에서 이 요청문을 씁니다.</p>
+      <p>**연결** 프롬프트를 잘 쓰는 일을 프롬프트 엔지니어링이라고 부릅니다. 오늘 쓰는 요청문에서도 이 칸들을 찾아볼 수 있습니다. 👀 네 칸을 하나씩 눌러 요청문의 어느 부분인지 보여 준다. 「모두 보기」로 처음 상태로 돌아간다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.19">
+    <div class="pn-slide-head">
+      <span class="pn-no">18</span>
+      <h2 class="pn-slide-title">확인 칸에는 끝났다고 볼 조건을 적습니다</h2>
+      <span class="pn-id">1.19</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**비교** 네 칸을 채우기 전과 후를 비교합니다. 전에는 「소개 영상 만들어 줘」 한 줄입니다. 후에는 목적 · 입력 · 출력 · 확인 네 칸을 채운 요청문입니다.</p>
+      <p>**확인 칸** 확인 칸은 끝났다고 볼 조건을 적는 칸입니다. 몇 줄로 끝낼지, 어느 자료의 말로만 쓸지, 모르면 어떻게 할지를 적습니다. 저장할 파일 이름은 출력 칸에 적습니다. 확인 칸이 있으면 결과를 받은 뒤 조건대로 왔는지 대조할 수 있습니다. 👀 확인 칸 줄을 짚어 준다. ⚠ (강사 확인) 품질기준.md는 실습 폴더에 있는 파일이다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="NEW-P1">
+    <div class="pn-slide-head">
+      <span class="pn-no">20</span>
+      <h2 class="pn-slide-title">첫 요청을 네 칸으로 보냅니다</h2>
+      <span class="pn-id">NEW-P1</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**목표** 설치와 폴더 열기가 됐는지 첫 요청으로 확인합니다. 요청문은 방금 본 네 칸으로 썼습니다. 목적, 입력, 출력, 확인입니다.</p>
+      <p>**진행** 요청문을 복사해 에이전트 입력창에 붙여 넣고 보냅니다. 답이 오면 끝까지 읽습니다. 그다음 확인 칸에 적은 조건대로 됐는지 봅니다. 세 줄인지, 품질기준.md에 있는 말인지, 폴더에 새 파일이 생기지 않았는지 봅니다.</p>
+      <p>**주의** 요청문의 마지막 문장 「아직 파일을 만들거나 인터뷰를 시작하지 마」는 빼지 않습니다. 품질기준.md에는 AGENTS.md가 없으면 인터뷰부터 시작하라는 규칙이 있어서, 이 문장이 없으면 에이전트가 바로 인터뷰를 시작할 수 있습니다. 인터뷰는 쉬는 시간 뒤에 합니다.</p>
+      <p>**안 될 때** 품질기준.md를 찾지 못한다고 하면 받은 자료 폴더를 열었는지 봅니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 오늘 할 일을 세 줄로 설명받고 그 세 줄이 품질기준.md에 있는 말인지 대조합니다. 👀 강사 화면에서 먼저 한 번 보내 답이 세 줄로 오는 것을 보인 뒤 타이머를 누른다. 🔑 다음 장들(다음 말 예측 · 환각 · 확인할 곳)에서 방금 받은 세 줄을 품질기준.md와 대조하는 예로 다시 쓴다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.12">
+    <div class="pn-slide-head">
+      <span class="pn-no">21</span>
+      <h2 class="pn-slide-title">다음 말 예측</h2>
+      <span class="pn-id">1.12</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** AI는 지금까지의 글 뒤에 올 다음 조각을 확률에 따라 하나씩 골라 이어 붙여 답을 만듭니다. 모델은 앞 문맥이 주어졌을 때 다음 단어를 예측하도록 학습합니다(S01).</p>
+      <p>**비유** 휴대폰 자동완성 추천어를 떠올려 보세요. 추천어를 하나 누르고, 그 뒤에 나온 추천어를 또 누르는 일을 수백 번 이어 가면 문장이 만들어집니다. AI가 답을 만드는 방식은 이와 비슷합니다. 다만 이 비유만 보면 직전 단어만 보고 고른다고 생각하기 쉽습니다. AI는 질문부터 지금까지 쓴 글 전체를 보고 다음 조각을 고릅니다.</p>
+      <p>**근거** 조각을 확률에 따라 고르므로 같은 질문에도 답이 다를 수 있습니다. 무작위성을 조절하는 설정을 0으로 두어도 출력이 완전히 같다고 보장되지는 않습니다(S01).</p>
+      <p>**화면** 막대는 다음 조각 후보와 확률을 보여 주는 그림입니다. 문장과 숫자는 Google for Developers의 LLM 소개 글에 실린 예시입니다. 가장 높은 후보도 9.4%이고, 다섯 후보를 합쳐도 22.9%입니다. 나머지는 다른 많은 후보에 나뉘어 있습니다. 👀 「다음 말 뽑기」를 두세 번 눌러 빈칸의 말이 바뀌는 것을 보여 준다. 다음 장의 한글 예시는 설명을 위해 만든 값이다. 💬 같은 질문을 두 번 하면 답이 달라지기도 하는 이유가 이것입니다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.13">
+    <div class="pn-slide-head">
+      <span class="pn-no">22</span>
+      <h2 class="pn-slide-title">다음 말 후보와 확률</h2>
+      <span class="pn-id">1.13</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>앞 장의 정의를 움직임으로 봅니다. 질문은 「한글은 누가, 언제 만들었어?」입니다. 「다음 말 고르기」를 누를 때마다 막대에서 1등 후보가 문장에 붙고, 다음 후보 막대가 나옵니다. 세 번 누르면 문장이 끝납니다. 검색 기능을 켜지 않은 AI는 답을 찾아오지 않고, 확률이 높은 다음 말을 하나씩 이어 붙입니다. 두 번째 고르기를 봅니다. 1443년은 한글을 만든 해이고 1446년은 알린 해입니다. 후보가 비슷하면 틀린 쪽을 고르기도 합니다. 다음 장의 환각이 여기서 나옵니다. 👀 세 번 누른다. 막대를 읽을 시간을 준 뒤 다음을 누른다. 오른쪽 칸은 처음부터 보인다. ⚠ 확률 숫자는 설명을 위해 만든 예시 값이다. 훈민정음은 1443년에 만들고 1446년에 반포했다. 검색 · 도구를 켜면 자료를 가져와 답에 쓴다(Anthropic 용어집 RAG 항목).</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.14">
+    <div class="pn-slide-head">
+      <span class="pn-no">23</span>
+      <h2 class="pn-slide-title">환각Hallucination</h2>
+      <span class="pn-id">1.14</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** 환각은 사실이 아닌 내용을 사실처럼 만들어 내는 현상입니다.</p>
+      <p>**비유** 빈칸 채우기 시험에서 비워 두면 0점이라, 문맥에 맞아 보이는 말을 짐작해 써 넣는 것과 같습니다. 문맥에 맞는 말과 정답은 서로 다를 수 있습니다.</p>
+      <p>**이유** AI도 비슷합니다. 모르는 것을 모른다고 답할 때보다 그럴듯하게 짐작해 답할 때 더 좋은 점수를 받도록 평가되는 경우가 많고, 그래서 짐작하는 버릇이 생긴다고 OpenAI 연구진은 설명합니다.</p>
+      <p>**사례** 2023년 미국 뉴욕 연방법원은 존재하지 않는 판례, 곧 재판에서 근거로 드는 지난 판결을 인용한 서류를 낸 변호사 2명과 로펌에 벌금 5,000달러를 물렸습니다. Mata v. Avianca, Inc. 사건입니다(S04). 화면의 「출처 확인」을 눌러 그 판례를 검색한 결과를 보겠습니다. 👀 「출처 확인」을 눌러 AI 답에 줄이 그어지고 검색 결과 없음 칸에 빨간 테두리가 생기는 것을 보여 준다. ⚠ (강사 확인) 판례가 몇 건이었는지, ChatGPT에 진위를 되물었더니 어떻게 답했는지는 판결문을 직접 확인한 뒤에 말한다(S05 확인 전에는 말하지 않음). OpenAI 「Why language models hallucinate」 블로그 원문은 사람 확인 전이다(논문 arXiv 2509.04664 · 출처 ID 미부여).</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.15">
+    <div class="pn-slide-head">
+      <span class="pn-no">24</span>
+      <h2 class="pn-slide-title">답을 받은 뒤 확인할 곳</h2>
+      <span class="pn-id">1.15</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**행동** 방금 첫 요청에서 받은 설명을 품질기준.md와 한 줄씩 대조합니다. 설명에 있는 말이 파일에도 있는지 봅니다.</p>
+      <p>**정리** 앞의 장을 정리합니다. 첫째, 답은 매번 다르게 나올 수 있습니다. 같은 답이 다시 나와도 맞다는 증거는 아닙니다. 둘째, 그럴듯한 오류가 섞일 수 있으므로 숫자 · 이름 · 인용은 원본에서 찾아 확인합니다.</p>
+      <p>**연결** 원본에서 찾아 확인하기는 뒤의 점검 실습에서 장면표와 화면의 사실을 대조할 때 다시 씁니다. ⚠ (강사 확인) 연결 문장의 실습 이름은 이 과목 블록 3 구성이 확정되면 맞춘다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="CTX-1">
+    <div class="pn-slide-head">
+      <span class="pn-no">32</span>
+      <h2 class="pn-slide-title">컨텍스트Context</h2>
+      <span class="pn-id">CTX-1</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** 컨텍스트는 AI가 답하는 순간 볼 수 있는 글 전체입니다. 내 요청, 에이전트가 읽은 파일, AI가 앞서 한 답, 규칙 파일이 여기에 들어갑니다.</p>
+      <p>**비유** 시험장에 들고 가는 요약 노트 한 장과 같습니다. 노트의 크기가 정해져 있어서 무엇을 적을지 골라야 합니다.</p>
+      <p>**화면** 오른쪽은 방금 실습 1에서 보낸 첫 요청이 노트에 쌓인 모습입니다. 맨 위에 규칙 파일, 그 아래 내 요청, 에이전트가 읽은 품질기준.md, AI의 답이 차례로 적힙니다. 아래 점선은 아직 남은 자리입니다.</p>
+      <p>**근거** Anthropic은 컨텍스트 창을 모델이 답을 만들 때 참고할 수 있는 글 전체, 곧 작업 기억이라고 설명합니다(Context windows).</p>
+      <p>**용어** 무엇을 넣고 뺄지 정하는 일을 컨텍스트 엔지니어링이라고 부릅니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, AI는 학습한 지식에 더해 이 노트 한 장을 보고 답합니다. 👀 오른쪽 층을 위에서부터 손으로 짚으며 읽는다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="CTX-2">
+    <div class="pn-slide-head">
+      <span class="pn-no">33</span>
+      <h2 class="pn-slide-title">대화는 매번 처음부터 다시 읽힙니다</h2>
+      <span class="pn-id">CTX-2</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**핵심** AI는 앞의 대화를 따로 기억해 두지 않습니다. 새 질문을 보낼 때마다 앞의 대화 전부와 새 질문을 함께 다시 읽습니다.</p>
+      <p>**화면** 1번째 질문은 1칸만 읽습니다. 2번째 질문을 보내면 앞의 대화 1칸과 새 질문을 함께 읽어 2칸입니다. 3번째는 3칸, 4번째는 4칸입니다. 대화가 길수록 읽는 양이 쌓입니다.</p>
+      <p>**결과** 그래서 대화가 길수록 사용량이 늘어납니다. OpenAI는 앞서 주고받은 입력도 다시 입력으로 계산된다고 설명합니다(Conversation state). 또 그 안의 내용을 정확히 쓰는 정도가 떨어집니다. Anthropic은 글이 길어질수록 정확도와 기억이 떨어지는 현상을 컨텍스트 부패(context rot)라고 부릅니다.</p>
+      <p>**근거 원문** Anthropic Context windows: 「Input phase: Contains all previous conversation history plus the current user message」 · 「As token count grows, accuracy and recall degrade, a phenomenon known as context rot」 · OpenAI Conversation state: 「all previous input tokens … are billed as input tokens」.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 질문을 하나 보낼 때마다 AI는 처음부터 다시 읽습니다. 👀 → 를 누를 때마다 질문 2 · 3 · 4 줄이 하나씩 나오고, 네 번째에 오른쪽 결과 두 칸이 나온다. ⚠ (강사 확인) 「몇 %부터 떨어진다」 같은 숫자, 「꽉 차면 멈춘다」, 「매번 전액 청구」는 말하지 않는다(자동 압축 · 캐시 할인이 있음). 한국어 토큰 배수도 말하지 않는다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="CTX-3">
+    <div class="pn-slide-head">
+      <span class="pn-no">34</span>
+      <h2 class="pn-slide-title">작업 하나에 대화 하나</h2>
+      <span class="pn-id">CTX-3</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**방법** 작업이 바뀌면 새 대화를 엽니다. 오래 지킬 것은 파일에 적습니다.</p>
+      <p>**처음 화면** 노트 한 장입니다. 맨 위에는 규칙 파일 AGENTS.md가 적혀 있고, 그 아래에 대화 1에서 한 내용 인터뷰가 적힙니다. 아래는 아직 남은 자리입니다.</p>
+      <p>**→ 한 번** 같은 대화에서 디자이너 인터뷰, 장면표, 첫 장면까지 이어 가면 이 노트에 계속 쌓여 꽉 찹니다. 앞 장에서 본 것처럼 새 질문마다 앞의 대화 전부를 다시 읽고, 대화가 길수록 그 안의 내용을 정확히 쓰는 정도가 떨어집니다. 그림에서는 이것을 앞쪽 줄이 흐려지는 것으로 나타냈습니다.</p>
+      <p>**→ 두 번** 새 대화를 열면 새 노트가 펼쳐집니다. 앞의 대화는 넘어가지 않습니다. 규칙 파일 AGENTS.md는 새 대화에도 자동으로 들어오고, design.md와 장면표.md는 「읽어 줘」라고 한 줄 말해 줍니다. 그래서 새 노트에는 자리가 많이 남습니다.</p>
+      <p>**→ 세 번** 다음 실습인 디자이너 인터뷰는 새 대화를 열고 시작합니다. 방금 만든 AGENTS.md가 새 대화에 들어오는지 직접 봅니다.</p>
+      <p>**근거** OpenAI Codex 문서는 「Keep one chat per coherent unit of work」라고 권하고, AGENTS.md가 컨텍스트에 자동으로 들어온다고 설명합니다. Anthropic Claude Code 문서는 관련 없는 작업 셋을 모은 대화가 넷째 작업의 매 차례마다 셋을 모두 다시 읽는다고 설명합니다. 「꽉 찼습니다」와 흐려짐은 이해를 돕는 그림입니다. 실제로 차는 양은 도구와 모델마다 다릅니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 작업 하나가 끝나면 파일에 남기고 새 대화를 엽니다. 👀 → 를 누를 때마다 ① 노트가 차고 앞쪽이 흐려짐 ② 오른쪽에 새 노트 ③ 아래 민트 띠 순서로 나온다. 처음 화면에서 맨 위 AGENTS.md 줄을 먼저 짚는다. ⚠ (강사 확인) 새 대화를 여는 단추 이름과 자리는 쓰는 도구에서 수업 전에 확인한다. 규칙 파일 이름은 도구마다 다르다(1.27).</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="2.11">
+    <div class="pn-slide-head">
+      <span class="pn-no">35</span>
+      <h2 class="pn-slide-title">모션 용어</h2>
+      <span class="pn-id">2.11</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>요청 예 — 「4번 장면의 숫자를 숫자세기로 바꿔 줘.」처럼 모션.md의 이름으로 짧게 고쳐 달라고 한다. 용어(카운트 업)로 말해도 같은 움직임이다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="REF-1">
+    <div class="pn-slide-head">
+      <span class="pn-no">36</span>
+      <h2 class="pn-slide-title">레퍼런스에서 가져올 것을 정합니다</h2>
+      <span class="pn-id">REF-1</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** 레퍼런스는 이런 느낌이면 좋겠다고 보여 주는 예시 장면입니다.</p>
+      <p>**경향** AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다. 레퍼런스를 한 장 주면 색뿐 아니라 화면 배치, 글자, 그림까지 비슷하게 만들 수 있습니다.</p>
+      <p>**대응** 그래서 레퍼런스에서 가져올 것과 가져오지 않을 것을 함께 말합니다.</p>
+      <p>**화면** 왼쪽 카드는 설명용으로 그린 가상의 장면입니다. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직입니다. 이 장면에서 색감과 움직임 속도는 가져오고, 구도와 글자와 그림은 가져오지 않습니다. 아래 예문처럼 한 줄로 말합니다.</p>
+      <p>**근거** OpenAI 프롬프트 문서는 예시를 주면 모델이 그 패턴을 읽어 따른다고 설명하고, Anthropic 문서는 예시를 여러 가지로 주어 의도하지 않은 패턴을 따라 하지 않게 하라고 권합니다. Google 문서는 예시가 많으면 답이 예시에 지나치게 맞춰질 수 있다고 설명합니다. 세 문서 모두 글 예시를 두고 한 설명이고, 그림 레퍼런스에 같은 원리를 쓰는 것은 이 강의의 정리입니다.</p>
+      <p>**연결** 다음 실습에서 레퍼런스를 하나 찾고, 그다음 디자이너 인터뷰에서 이 한 줄과 함께 붙입니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 줄 때는 무엇을 가져오고 무엇을 두고 올지 함께 말합니다. 👀 왼쪽 카드의 색과 동그라미 잔상을 짚은 뒤, 오른쪽 두 칸을 차례로 읽는다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="REF-2">
+    <div class="pn-slide-head">
+      <span class="pn-no">37</span>
+      <h2 class="pn-slide-title">두 방법 중 하나로 레퍼런스를 찾습니다</h2>
+      <span class="pn-id">REF-2</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**목표** 다음 실습인 디자이너 인터뷰에 붙일 레퍼런스를 하나나 둘 찾습니다.</p>
+      <p>**진행** 두 방법 중 하나를 고릅니다. 방법 ①은 직접 찾기입니다. 사이트 카드의 「주소 복사」를 누르고 브라우저 주소창에 붙여 사이트를 엽니다. 마음에 드는 것을 하나나 둘 고르고, 그 주소를 복사해 에이전트 대화에 붙입니다. 방법 ②는 검색어 받기입니다. 요청문의 〈주제〉와 〈느낌 세 단어〉를 내 것으로 바꿔 보내면, 세 사이트에서 쓸 검색어 다섯 개를 알려 줍니다. 그 검색어로 방법 ①의 사이트에서 찾습니다.</p>
+      <p>**사이트** Pinterest는 이미지가 많고 로그인이 필요할 수 있습니다. Behance는 작품 프로젝트를 모아 둔 곳입니다. Cosmos는 색으로 찾을 수 있습니다. 레퍼런스는 이 세 곳에서만 찾습니다.</p>
+      <p>**안 될 때** 에이전트가 링크를 열지 못한다고 하면 그 화면을 캡처해 대화에 붙입니다. 로그인이 필요한 사이트는 에이전트가 열지 못할 수 있습니다.</p>
+      <p>**연결** 아래 띠의 한 줄은 다음 실습에서 레퍼런스와 함께 붙입니다. 〈 〉 안은 내가 정합니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 하나 찾아 주소나 캡처를 대화에 붙여 둡니다. 👀 강사 화면에서 Behance 「주소 복사」를 눌러 브라우저에 붙여 여는 것을 한 번 보인 뒤 타이머를 누른다. ⚠ (강사 확인) 사이트별 로그인 · 가입 조건과 에이전트가 링크를 여는지는 수업 전에 쓰는 도구에서 다시 확인한다. 캡처를 붙이는 방법(끌어 놓기 · 붙여 넣기)도 도구마다 다르다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="CTX-4">
+    <div class="pn-slide-head">
+      <span class="pn-no">51</span>
+      <h2 class="pn-slide-title">중간 유실Lost in the Middle</h2>
+      <span class="pn-id">CTX-4</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** AI에게 긴 자료를 주면 앞부분과 끝부분의 정보는 잘 쓰고, 가운데 정보는 덜 씁니다. 이 현상을 중간 유실이라고 부릅니다.</p>
+      <p>**비유** 긴 회의록을 한 번 훑으면 첫 안건과 마지막 결론은 기억나는데, 중간에 바뀐 결정은 흐릿한 것과 같습니다.</p>
+      <p>**근거** Liu 외(2023)의 실험입니다. 문서 20개를 주고 질문한 조건이고, 모델은 2023년의 GPT-3.5-Turbo입니다. 답이 든 문서가 첫 번째 자리에 있을 때 정답률은 75.8%, 스무 번째 자리에 있을 때는 63.2%였습니다. 가운데인 열 번째 자리에 두면 53.8%였고, 이 값은 문서를 주지 않고 답하게 했을 때의 56.1%보다도 낮았습니다.</p>
+      <p>**조건** 2023년 모델과 조건의 결과라서 지금 모델은 이보다 나을 수 있습니다.</p>
+      <p>**대응** 꼭 지킬 조건은 규칙 파일이나 요청의 맨 앞 · 맨 뒤에 씁니다. 첫 장면을 고치는 대화가 길어졌다면, 다음 장처럼 새 대화를 열고 「AGENTS.md를 읽고 이어서 해 줘」라고 합니다. 이 대응은 실험 결과에서 이 강의가 끌어낸 제안입니다.</p>
+      <p>**다시 말하기** 한 번 더 말씀드리면, 긴 글의 가운데에 둔 조건은 놓치기 쉬우니 맨 앞이나 맨 뒤에 둡니다. 👀 가운데 코랄 막대가 점선(문서 없이 56.1%)보다 낮은 것을 짚는다. 막대 높이는 실제 비율(0~80 눈금)이다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="1.16">
+    <div class="pn-slide-head">
+      <span class="pn-no">56</span>
+      <h2 class="pn-slide-title">아첨</h2>
+      <span class="pn-id">1.16</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>**정의** 아첨은 사용자의 의견에 맞춰, 정확한 평가보다 듣기 좋은 답을 내놓는 경향입니다.</p>
+      <p>**비유** 「~맞죠?」로 끝나는 설문지와 같습니다. 질문에 답이 들어 있으면 「예」가 많이 나옵니다.</p>
+      <p>**근거** 사람의 선호 피드백으로 학습하면 사실보다 사용자의 믿음에 맞는 답이 늘 수 있고, 주요 AI 어시스턴트 5개에서 이 경향이 관찰됐습니다(S08). 2025년 4월 GPT-4o 업데이트가 지나치게 동조하는 쪽으로 바뀌어 2025년 4월 말 이전 버전으로 되돌려졌습니다(S06).</p>
+      <p>**지금** OpenAI는 그 뒤 모델에서 아첨을 줄였다고 밝혔습니다. 그래도 질문에 내 의견을 넣으면 답이 그쪽으로 기울 수 있습니다.</p>
+      <p>**주의** 잘 모르는 분야일수록 AI의 맞장구를 가려내기 어렵습니다.</p>
+      <p>**대응** 의견을 물을 때는 내 생각을 밝히지 않고 먼저 장단점을 요청합니다.</p>
+      <p>**점검과 연결** 점검을 맡길 때 「괜찮죠?」라고 묻지 않습니다. 정한 것과 다른 곳을 찾아 달라고 합니다. 되물어도 답을 바꾸지 말라고 고정하지 않고, 「되물으면 근거를 다시 확인하고, 답을 바꾸면 이유를 말해 줘」로 요청합니다. 👀 「맞죠?」 붙이기를 눌러 아래 대화가 강조되는 것을 보여 주고, 두 답을 비교한다. ⚠ (강사 확인) OpenAI 원문 문장은 확인한 뒤에 인용한다(S07 사람 확인 전). 되돌림 날짜는 출처마다 4월 28일 · 29일로 갈리므로 「4월 말」로만 말한다. 「줄였다」의 수치는 원문 미확인이라 말하지 않는다. 롤백이라는 말은 쓰지 않고 「되돌림」으로 말한다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="3.13">
+    <div class="pn-slide-head">
+      <span class="pn-no">61</span>
+      <h2 class="pn-slide-title">저장 단추와 공유 창</h2>
+      <span class="pn-id">3.13</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>공유 창의 모양과 단추 이름은 브라우저마다 다르다. 리허설 때 쓸 브라우저로 확인해 말로 짚는다. 저장은 브라우저 다운로드라 기본 다운로드 폴더에 생긴다.</p>
+    </div>
+  </section>
+  <section class="pn-slide" data-slide="3.14">
+    <div class="pn-slide-head">
+      <span class="pn-no">62</span>
+      <h2 class="pn-slide-title">Remotion은 수업 뒤에 설치해 쓰는 도구입니다</h2>
+      <span class="pn-id">3.14</span>
+    </div>
+    <div class="pn-item pn-md">
+      <p>설치 중 승인 창이 뜨면 내용을 읽고 허용한다. 쓰는 조건: 개인(개인 · 상업 용도 모두) · 3명 이하 조직 · 비영리는 무료, 4명 이상 회사는 유료 사용권(remotion.dev/docs/license/faq). 왼쪽 영상은 이 강의 소개용으로 Remotion으로 만들었다.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

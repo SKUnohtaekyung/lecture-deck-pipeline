@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션그래픽 · 블록 1 개념 앞부분</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 블록1b 전용 — 공용 motion.css는 고치지 않는다. 접두어 bb- */
+.s em.hl,.s .hl{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+.bb-btn{height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);font:inherit;font-size:22px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}
+.bb-btn:hover{background:var(--mint-soft)}
+.bb-link{height:48px;padding:0 6px;border:0;background:none;color:var(--ink-2);font:inherit;font-size:22px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;white-space:nowrap}
+.bb-btn:focus-visible,.bb-link:focus-visible,.bb-chip:focus-visible,.bb-copy:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.bb-lab{font-size:22px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.bb-wh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.bb-btns{display:flex;align-items:center;gap:10px}
+.bb-top{position:absolute;left:64px;right:64px;top:118px}
+.bb-h2{margin:18px 0 0;font-size:50px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.bb-h2row{display:flex;align-items:flex-end;gap:24px;margin-top:18px}
+.bb-h2row .bb-h2{margin:0}
+.bb-h2row .bb-lead{margin:0 0 6px;font-size:28px;line-height:1.3;font-weight:600;color:var(--mid)}
+.bb-h2row .bb-btn{margin-left:auto;margin-bottom:4px}
+.bb-ent{font-size:26px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:14px}
+.bb-src{margin:0;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.bb-x{color:#B42318}
+.s .req code{font-family:"D2Coding",Consolas,"Cascadia Mono",PretendardV,Pretendard,"Malgun Gothic",monospace}
+
+/* ── C-01 다음 말 예측 ── */
+.bb-w600{width:600px}
+.bb-keep{margin:0;padding-top:14px;border-top:2px solid var(--line);font-size:24px;line-height:1.45;font-weight:500}
+.bb-c01w{position:absolute;left:704px;right:64px;top:118px;border-radius:28px;background:var(--card);padding:16px 22px 18px}
+.bb-sent{margin:6px 0 0;font-size:26px;line-height:1.42;font-weight:700}
+.bb-en{margin:4px 0 0;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.bb-slot b{display:none;font-weight:800;color:var(--ink)}
+.bb-slot b.on{display:inline;background:#FFFFFF;border-radius:8px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bb-mt{display:block;margin-top:12px}
+.bb-bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bb-bar{display:grid;grid-template-columns:176px 1fr 70px;align-items:center;gap:12px;height:36px}
+.bb-bar span{font-size:22px;font-weight:600;color:var(--ink)}
+.bb-bar i{display:block;height:24px;border-radius:8px;background:var(--paper)}
+.bb-bar u{display:block;height:100%;border-radius:8px;background:#8FA399}
+.bb-bar b{font-size:22px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bb-axis{display:grid;grid-template-columns:176px 1fr 70px;gap:12px;height:30px}
+.bb-axis div{position:relative;border-top:2px solid var(--ink-2)}
+.bb-axis em{position:absolute;top:2px;font-style:normal;font-size:22px;font-weight:600;line-height:1.2;color:var(--ink-2);transform:translateX(-50%)}
+.bb-axis em:first-child{transform:none}.bb-axis em:last-child{transform:translateX(-100%)}
+.bb-bar.on span{font-weight:800}
+.bb-bar.on u{background:var(--mint)}
+.bb-c01w .bb-src{margin-top:8px}
+
+/* ── C-01B 하나씩 고릅니다 ── */
+.bb-q{position:absolute;left:64px;right:64px;top:254px;display:flex;align-items:center;gap:16px}
+.bb-q .qt{font-size:28px;font-weight:700}
+.bb-q .nt{margin-left:auto;font-size:22px;font-weight:600;color:var(--ink-2)}
+.bb-line{position:absolute;left:64px;right:64px;top:314px;height:76px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px}
+.bb-line .tx{display:flex;align-items:center;gap:10px;font-size:40px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.bb-tok{display:none;padding:0 8px;border-radius:10px;background:var(--mint-soft)}
+.bb-tok.on{display:inline-block}
+.bb-cur{display:inline-block;width:4px;height:44px;border-radius:2px;background:var(--ink)}
+.bb-line .bb-btn{margin-left:auto}
+.bb-stage{position:absolute;left:64px;top:414px;width:636px}
+.bb-set{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.bb-set.on{display:flex}
+.bb-cand{display:grid;grid-template-columns:210px 1fr 80px;align-items:center;gap:14px;height:52px}
+.bb-cand span{font-size:26px;font-weight:600}
+.bb-cand i{display:block;height:30px;border-radius:10px;background:var(--card)}
+.bb-cand u{display:block;height:100%;border-radius:10px;background:#8FA399}
+.bb-cand b{font-size:26px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bb-cand.win span{font-weight:800}
+.bb-cand.win u{background:var(--mint)}
+.bb-take{position:absolute;left:744px;right:64px;top:414px;border-radius:28px;background:var(--mint-soft);padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.bb-take p{margin:0;font-size:24px;line-height:1.45;font-weight:500;color:var(--ink)}
+.bb-take b{font-weight:800}
+
+/* ── C-04 환각 ── */
+.bb-case{position:absolute;left:704px;right:64px;top:118px;border-radius:28px;background:var(--card);padding:20px 24px}
+.bb-caseh{display:flex;align-items:center;gap:14px}
+.bb-caseh b{font-size:22px;font-weight:700}
+.bb-case p{margin:10px 0 0;font-size:24px;line-height:1.45;font-weight:500}
+.bb-case .bb-src{margin-top:6px}
+.bb-chk{position:absolute;left:704px;right:64px;top:378px}
+.bb-ai{margin:10px 0 0;padding:10px 18px;border-radius:18px;background:#FFFFFF;border:2px solid var(--line);font-size:24px;line-height:1.45;font-weight:800;transition:background .25s}
+.bb-ai s{text-decoration:none}
+.bb-ai1{font-weight:500}
+.bb-res{margin-top:10px;border-radius:20px;background:var(--card);padding:12px 18px;display:flex;flex-direction:column;gap:2px;transition:box-shadow .25s}
+.bb-res .bb-x{font-size:26px;font-weight:800;line-height:1.35}
+[data-slide="C-04"][data-state="1"] .bb-ai s{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#B42318}
+[data-slide="C-04"][data-state="1"] .bb-res{box-shadow:inset 0 0 0 4px #B42318;background:#FFFFFF}
+
+/* ── C-05 확인할 곳 ── */
+.bb-ls{position:absolute;left:64px;right:64px;top:262px;margin:0;padding:0;list-style:none}
+.bb-ls li{padding:24px 0;border-top:2px solid var(--line);font-size:32px;line-height:1.4;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.bb-ls li:first-child{font-weight:700}
+
+/* ── C-06 아첨 ── */
+.bb-def6{position:absolute;left:64px;right:64px;top:262px}
+.bb-chat{position:absolute;left:64px;width:560px;top:334px;display:flex;flex-direction:column;gap:12px}
+.bb-ex{border-radius:24px;background:var(--card);padding:14px 20px;transition:background .25s,box-shadow .25s}
+.bb-me{display:table;margin:0 0 0 auto;background:#FFFFFF;border-radius:18px;padding:6px 16px;font-size:24px;line-height:1.45;font-weight:700}
+.bb-say{margin:8px 0 0;font-size:24px;line-height:1.45;font-weight:500}
+[data-slide="C-06"][data-state="1"] .bb-ex.b{background:var(--mint-soft);box-shadow:inset 0 0 0 3px var(--mid)}
+.bb-facts{position:absolute;left:664px;right:64px;top:326px;margin:0;display:flex;flex-direction:column;gap:10px}
+.bb-facts div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
+.bb-facts dt{margin-top:-2px}
+.bb-facts dd{margin:0;font-size:24px;line-height:1.45;font-weight:500}
+.bb-facts dd b{font-weight:800}
+
+/* ── C-06B 요청문 ── */
+.req.bb-r6{left:64px;right:64px;top:254px}
+.req.bb-r6 code{font-size:24px;line-height:1.45;padding:14px 24px 18px}
+.bb-copy{border:0;cursor:pointer;font-family:inherit}
+.bb-3{position:absolute;left:64px;right:64px;top:540px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.bb-3 p{margin:0;padding-top:12px;border-top:2px solid var(--line);font-size:24px;line-height:1.45;font-weight:500}
+.bb-3 .tg{font-weight:800;color:var(--mid);margin-right:10px}
+.bb-3 b{font-weight:800}
+
+/* ── C-07 프롬프트 ── */
+.bb-pk{position:absolute;left:676px;right:64px;top:118px}
+.bb-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bb-chip{height:64px;border-radius:20px;border:0;background:var(--card);display:flex;align-items:center;gap:14px;padding:0 20px;font:inherit;font-size:28px;font-weight:750;color:var(--ink);cursor:pointer;transition:background .2s}
+.bb-chip svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--deep);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bb-chip.on{background:var(--mint)}
+.req.bb-r7{position:relative;left:auto;right:auto;top:auto;margin-top:18px}
+.req.bb-r7 code{font-size:26px}
+.bb-seg{border-radius:8px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .2s}
+.bb-seg i{font-style:normal;color:var(--mid)}
+.bb-seg.on{background:var(--mint-soft);box-shadow:0 0 0 2px var(--mid)}
+
+/* ── C-08 확인 칸 ── */
+.req.bb-post{left:64px;right:64px;top:268px;box-shadow:0 0 0 4px var(--mid)}
+.req.bb-post code{font-size:28px}
+.bb-ck{border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .2s}
+.bb-ck{background:var(--mint-soft)}
+.bb-band{position:absolute;left:64px;right:64px;top:578px;height:76px;border-radius:24px;background:var(--mint-soft);display:flex;align-items:center;gap:16px;padding:0 24px}
+.bb-band .tl{font-size:22px;font-weight:700;color:var(--deep);white-space:nowrap}
+.bb-band .it{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;white-space:nowrap}
+.bb-band .it svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--deep);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bb-band .dot{font-size:24px;font-weight:800;color:var(--ink-2)}
+
+@media (prefers-reduced-motion: reduce){.bb-ai,.bb-res,.bb-ex,.bb-chip,.bb-seg,.bb-ck,.req.bb-pre,.req.bb-post{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mk" viewBox="0 0 36 24"><rect x="1" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.2"/><rect x="9.5" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><rect x="19" y="4" width="16" height="16" rx="4.5" fill="#43E39A"/></symbol>
+</defs></svg>
+
+<!-- ═══ 1.12 C-01 ═══ -->
+<div class="cap">1.12 · 막대 눈금 0 · 5 · 10% 표기(막대 폭은 0~10% 축 기준) · 영어 원문은 출처 줄로 · 정의 「다음 조각(낱말 한두 개)」 · 답이 다른 이유(확률에 따라 고르기 때문) · C-01 다음 말 예측 · 원본 FRAME part-01 C-01 · 시안 ③ 개념 장 모양 · 「다음 말 뽑기」 위젯 유지 · 막대 이름은 한글만(영어는 예문 한 줄로) · 「다섯 후보의 합 22.9%」는 노트로</div>
+<section class="s" data-slide="C-01" data-w="draw" data-state="1">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.12</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head bb-w600"><span class="pill p-soft">개념 · AI의 원리</span>
+    <h2>다음 말 예측</h2>
+    <p class="lead">AI 답이 몇 글자씩 차례로 나타나는 까닭</p></div>
+  <div class="c-body bb-w600" style="top:306px;gap:18px">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>AI는 지금까지의 글 뒤에 올 다음 조각(낱말 한두 개)을 <em>확률에 따라</em> 하나씩 골라 이어 붙여 답을 만듭니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>휴대폰 자동완성 추천어를 수백 번 이어서 누르는 것과 비슷합니다.</p></div>
+    <p class="bb-keep">고를 때 AI는 <b>지금까지의 글 전체</b>를 봅니다. 확률에 따라 고르기 때문에 같은 질문에도 답이 다를 수 있습니다.</p>
+  </div>
+  <div class="bb-c01w">
+    <div class="bb-wh"><span class="bb-lab">지금까지의 글</span><span class="bb-btns"><button class="bb-btn" type="button" data-next>다음 말 뽑기</button><button class="bb-link" type="button" data-reset>처음으로</button></span></div>
+    <p class="bb-sent" aria-live="polite">지붕에 빗소리가 들리면, 나는 부엌에서 <span class="bb-slot"><b data-show="1">수프를 끓인다</b><b data-show="2">웅크린다</b><b data-show="3">주전자를 데운다</b></span>.</p>
+    <span class="bb-lab bb-mt">빈칸에 올 후보와 확률</span>
+    <div class="bb-bars" role="img" aria-label="빈칸에 올 후보와 확률. 눈금은 0퍼센트에서 10퍼센트. 수프를 끓인다 9.4퍼센트, 주전자를 데운다 5.2퍼센트, 웅크린다 3.6퍼센트, 낮잠을 잔다 2.5퍼센트, 쉰다 2.2퍼센트.">
+      <div class="bb-bar" data-hl="1"><span>수프를 끓인다</span><i><u style="width:94%"></u></i><b>9.4%</b></div>
+      <div class="bb-bar" data-hl="3"><span>주전자를 데운다</span><i><u style="width:52%"></u></i><b>5.2%</b></div>
+      <div class="bb-bar" data-hl="2"><span>웅크린다</span><i><u style="width:36%"></u></i><b>3.6%</b></div>
+      <div class="bb-bar"><span>낮잠을 잔다</span><i><u style="width:25%"></u></i><b>2.5%</b></div>
+      <div class="bb-bar"><span>쉰다</span><i><u style="width:22%"></u></i><b>2.2%</b></div>
+      <div class="bb-axis" aria-hidden="true"><span></span><div><em style="left:0">0%</em><em style="left:50%">5%</em><em style="left:100%">10%</em></div><span></span></div>
+    </div>
+    <p class="bb-src">출처 Google for Developers 예시. 영어 원문 When I hear rain on my roof, I cook soup in my kitchen.</p>
+  </div>
+  <!-- note: **정의** AI는 지금까지의 글 뒤에 올 다음 조각을 확률에 따라 하나씩 골라 이어 붙여 답을 만듭니다. 모델은 앞 문맥이 주어졌을 때 다음 단어를 예측하도록 학습합니다(S01). **비유** 휴대폰 자동완성 추천어를 떠올려 보세요. 추천어를 하나 누르고, 그 뒤에 나온 추천어를 또 누르는 일을 수백 번 이어 가면 문장이 만들어집니다. AI가 답을 만드는 방식은 이와 비슷합니다. 다만 이 비유만 보면 직전 단어만 보고 고른다고 생각하기 쉽습니다. AI는 질문부터 지금까지 쓴 글 전체를 보고 다음 조각을 고릅니다. **근거** 조각을 확률에 따라 고르므로 같은 질문에도 답이 다를 수 있습니다. 무작위성을 조절하는 설정을 0으로 두어도 출력이 완전히 같다고 보장되지는 않습니다(S01). **화면** 막대는 다음 조각 후보와 확률을 보여 주는 그림입니다. 문장과 숫자는 Google for Developers의 LLM 소개 글에 실린 예시입니다. 가장 높은 후보도 9.4%이고, 다섯 후보를 합쳐도 22.9%입니다. 나머지는 다른 많은 후보에 나뉘어 있습니다.
+       👀 「다음 말 뽑기」를 두세 번 눌러 빈칸의 말이 바뀌는 것을 보여 준다. 다음 장의 한글 예시는 설명을 위해 만든 값이다.
+       💬 같은 질문을 두 번 하면 답이 달라지기도 하는 이유가 이것입니다. -->
+  <!-- refs: S01 · Google for Developers 「Introduction to Large Language Models」 -->
+</section>
+
+<!-- ═══ 1.13 C-01B ═══ -->
+<div class="cap">1.13 · 제목을 1.12 정의와 다른 말(다음 말 후보와 확률)로 · C-01B 하나씩 고릅니다 · 원본 FRAME part-01 C-01B · §7 보완 「검색 기능을 켜지 않은 AI는 …」(화면 · 노트) · 결론 칸을 처음부터 보이게 해 누르기 전에도 읽힘 · 누를 때마다 한 말씩(세 번)</div>
+<section class="s" data-slide="C-01B" data-w="steps" data-state="0">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.13</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bb-top"><span class="pill p-soft">개념 · AI의 원리</span>
+    <h2 class="bb-h2"><span class="hl">다음 말 후보</span>와 확률</h2></div>
+  <div class="bb-q"><span class="pill p-card">질문</span><span class="qt">한글은 누가, 언제 만들었어?</span><span class="nt">확률 숫자는 설명을 위한 예시입니다.</span></div>
+  <div class="bb-line">
+    <span class="tx" aria-live="polite"><span>한글은</span><span class="bb-tok" data-s="1">세종대왕이</span><span class="bb-tok" data-s="2">1443년에</span><span class="bb-tok" data-s="3">만들었습니다.</span><span class="bb-cur" aria-hidden="true"></span></span>
+    <button class="bb-btn" type="button" data-next>다음 말 고르기</button>
+  </div>
+  <div class="bb-stage">
+    <span class="bb-lab">다음에 올 말의 후보</span>
+    <div class="bb-set" data-set="0"><div class="bb-cand win"><span>세종대왕이</span><i><u style="width:88%"></u></i><b>88%</b></div><div class="bb-cand"><span>조선 시대에</span><i><u style="width:7%"></u></i><b>7%</b></div><div class="bb-cand"><span>집현전 학자들이</span><i><u style="width:4%"></u></i><b>4%</b></div></div>
+    <div class="bb-set" data-set="1"><div class="bb-cand win"><span>1443년에</span><i><u style="width:54%"></u></i><b>54%</b></div><div class="bb-cand"><span>1446년에</span><i><u style="width:38%"></u></i><b>38%</b></div><div class="bb-cand"><span>직접</span><i><u style="width:6%"></u></i><b>6%</b></div></div>
+    <div class="bb-set" data-set="2"><div class="bb-cand win"><span>만들었습니다.</span><i><u style="width:81%"></u></i><b>81%</b></div><div class="bb-cand"><span>반포했습니다.</span><i><u style="width:12%"></u></i><b>12%</b></div><div class="bb-cand"><span>창제했습니다.</span><i><u style="width:6%"></u></i><b>6%</b></div></div>
+  </div>
+  <div class="bb-take">
+    <p><b>검색 기능을 켜지 않은 AI</b>는 답을 찾아오지 않고, 확률이 높은 다음 말을 하나씩 이어 붙입니다.</p>
+    <p><b>1443년</b>(만든 해)과 <b>1446년</b>(알린 해)처럼 후보가 비슷하면 틀린 쪽을 고르기도 합니다.</p>
+  </div>
+  <!-- note: 앞 장의 정의를 움직임으로 봅니다. 질문은 「한글은 누가, 언제 만들었어?」입니다. 「다음 말 고르기」를 누를 때마다 막대에서 1등 후보가 문장에 붙고, 다음 후보 막대가 나옵니다. 세 번 누르면 문장이 끝납니다. 검색 기능을 켜지 않은 AI는 답을 찾아오지 않고, 확률이 높은 다음 말을 하나씩 이어 붙입니다. 두 번째 고르기를 봅니다. 1443년은 한글을 만든 해이고 1446년은 알린 해입니다. 후보가 비슷하면 틀린 쪽을 고르기도 합니다. 다음 장의 환각이 여기서 나옵니다.
+       👀 세 번 누른다. 막대를 읽을 시간을 준 뒤 다음을 누른다. 오른쪽 칸은 처음부터 보인다.
+       ⚠ 확률 숫자는 설명을 위해 만든 예시 값이다. 훈민정음은 1443년에 만들고 1446년에 반포했다. 검색 · 도구를 켜면 자료를 가져와 답에 쓴다(Anthropic 용어집 RAG 항목). -->
+  <!-- refs: S01 -->
+</section>
+
+<!-- ═══ 1.14 C-04 ═══ -->
+<div class="cap">1.14 · 부제 단순화(판례가 풀이보다 먼저 나오지 않게) · 이유 줄 인라인 24px 제거 · C-04 환각 Hallucination · 원본 FRAME part-01 C-04 · §7 「이유」 한 줄 더함(OpenAI 연구진) · 판례 풀이 줄 · 제재 → 벌금 · 「출처 확인」 토글은 흐리게 하지 않고 줄 긋기 + 빨간 테두리</div>
+<section class="s" data-slide="C-04" data-w="toggle" data-state="0">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.14</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head bb-w600"><span class="pill p-soft">개념 · AI의 경향</span>
+    <h2>환각<span class="bb-ent">Hallucination</span></h2>
+    <p class="lead">없는 사실을 그럴듯하게 지어냅니다</p></div>
+  <div class="c-body bb-w600" style="top:306px;gap:16px">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>환각은 사실이 아닌 내용을 <em>사실처럼</em> 만들어 내는 현상입니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>빈칸 채우기 시험에서 비워 두면 0점이라, 문맥에 맞아 보이는 말을 짐작해 써 넣는 것과 같습니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">이유</span><p>AI도 「모릅니다」보다 짐작한 답이 점수를 더 받게 평가되는 경우가 많다고 OpenAI 연구진은 설명합니다.</p></div>
+  </div>
+  <div class="bb-case">
+    <div class="bb-caseh"><span class="pill p-mint">사례</span><b>2023년 · 미국 뉴욕 연방법원</b></div>
+    <p>존재하지 않는 <b>판례</b>(재판에서 근거로 드는 지난 판결)를 인용한 서류를 낸 변호사 2명과 로펌에 벌금 5,000달러를 물렸습니다.</p>
+    <p class="bb-src">출처 Mata v. Avianca, Inc.(2023) 사건 정리</p>
+  </div>
+  <div class="bb-chk">
+    <div class="bb-wh"><span class="bb-lab">AI 답 · 예시 화면</span><button class="bb-btn" type="button" data-toggle data-labels="출처 확인|처음 상태로" aria-pressed="false">출처 확인</button></div>
+    <p class="bb-ai"><span class="bb-ai1">네, 비슷한 경우를 다룬 판결이 있습니다.</span><br><s>「○○ 대 △△ 항공」 판결입니다.</s></p>
+    <div class="bb-res"><span class="bb-lab">판례 검색 「○○ 대 △△ 항공」</span><b class="bb-x">✕ 검색 결과 없음</b></div>
+  </div>
+  <!-- note: **정의** 환각은 사실이 아닌 내용을 사실처럼 만들어 내는 현상입니다. **비유** 빈칸 채우기 시험에서 비워 두면 0점이라, 문맥에 맞아 보이는 말을 짐작해 써 넣는 것과 같습니다. 문맥에 맞는 말과 정답은 서로 다를 수 있습니다. **이유** AI도 비슷합니다. 모르는 것을 모른다고 답할 때보다 그럴듯하게 짐작해 답할 때 더 좋은 점수를 받도록 평가되는 경우가 많고, 그래서 짐작하는 버릇이 생긴다고 OpenAI 연구진은 설명합니다. **사례** 2023년 미국 뉴욕 연방법원은 존재하지 않는 판례, 곧 재판에서 근거로 드는 지난 판결을 인용한 서류를 낸 변호사 2명과 로펌에 벌금 5,000달러를 물렸습니다. Mata v. Avianca, Inc. 사건입니다(S04). 화면의 「출처 확인」을 눌러 그 판례를 검색한 결과를 보겠습니다.
+       👀 「출처 확인」을 눌러 AI 답에 줄이 그어지고 검색 결과 없음 칸에 빨간 테두리가 생기는 것을 보여 준다.
+       ⚠ (강사 확인) 판례가 몇 건이었는지, ChatGPT에 진위를 되물었더니 어떻게 답했는지는 판결문을 직접 확인한 뒤에 말한다(S05 확인 전에는 말하지 않음). OpenAI 「Why language models hallucinate」 블로그 원문은 사람 확인 전이다(논문 arXiv 2509.04664 · 출처 ID 미부여). -->
+  <!-- refs: S04 · S05 · (신규 · ID 미부여) OpenAI 「Why Language Models Hallucinate」 arXiv 2509.04664 · Anthropic 「Reduce hallucinations」 가이드 -->
+</section>
+
+<!-- ═══ 1.15 C-05 ═══ -->
+<div class="cap">1.15 · C-05 답을 받은 뒤 확인할 곳 · 실습 1(첫 요청) 바로 뒤로 이동 · 첫 줄 = 방금 받은 설명을 품질기준.md와 한 줄씩 대조 · 번호 · 아이콘 · 화살표 장식 제거 → 글 목록 · 「같은 답이 나와도 원본에서 다시 확인합니다」</div>
+<section class="s" data-slide="C-05">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.15</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bb-top"><span class="pill p-soft">개념 · AI의 경향</span>
+    <h2 class="bb-h2">답을 받은 뒤 확인할 곳</h2></div>
+  <ul class="bb-ls">
+    <li>방금 받은 설명이 품질기준.md에 있는 말인지 <em class="hl">한 줄씩 대조합니다.</em></li>
+    <li>답은 매번 다르게 나올 수 있습니다. 같은 답이 나와도 원본에서 다시 확인합니다.</li>
+    <li>그럴듯한 오류가 섞일 수 있습니다. 숫자 · 이름 · 인용은 원본에서 찾아 확인합니다.</li>
+  </ul>
+  <!-- note: **행동** 방금 첫 요청에서 받은 설명을 품질기준.md와 한 줄씩 대조합니다. 설명에 있는 말이 파일에도 있는지 봅니다. **정리** 앞의 장을 정리합니다. 첫째, 답은 매번 다르게 나올 수 있습니다. 같은 답이 다시 나와도 맞다는 증거는 아닙니다. 둘째, 그럴듯한 오류가 섞일 수 있으므로 숫자 · 이름 · 인용은 원본에서 찾아 확인합니다. **연결** 원본에서 찾아 확인하기는 뒤의 점검 실습에서 장면표와 화면의 사실을 대조할 때 다시 씁니다.
+       ⚠ (강사 확인) 연결 문장의 실습 이름은 이 과목 블록 3 구성이 확정되면 맞춘다. -->
+  <!-- refs: Anthropic 「Reduce hallucinations」 가이드(중요한 정보는 확인) -->
+</section>
+
+<!-- ═══ 1.16 C-06 ═══ -->
+<div class="cap">1.16 · 블록 3 점검 직전으로 이동(1.17 핵심 흡수) · 부제 · 주의 줄 · 점검 대응 줄 추가 · C-06 아첨 · 원본 FRAME part-01 C-06 · 좌우 반반 대화 비교를 위아래 두 대화로 · 「맞죠?」 붙이기 토글은 아래 대화를 민트 옅음 + 테두리로 강조(흐리게 하지 않음) · §7 되돌림 날짜 · 「줄였다고 밝혔습니다」는 노트</div>
+<section class="s" data-slide="C-06" data-w="toggle" data-state="0">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.16</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bb-top"><span class="pill p-soft">개념 · AI의 경향</span>
+    <div class="bb-h2row"><h2 class="bb-h2">아첨</h2><p class="bb-lead">AI가 내 말에 맞춰 답하는 경향</p><button class="bb-btn" type="button" data-toggle data-labels="「맞죠?」 붙이기|「맞죠?」 빼기" aria-pressed="false">「맞죠?」 붙이기</button></div></div>
+  <div class="c-row bb-def6"><span class="pill p-card lab">정의</span><p>아첨은 사용자의 의견에 맞춰, 정확한 평가보다 <em>듣기 좋은 답</em>을 내놓는 경향입니다.</p></div>
+  <div class="bb-chat" role="group" aria-label="같은 문단에 대한 질문 두 개와 AI 답 두 개. 위는 이 문단 어때 라고 묻고, 아래는 맞죠 를 붙여 묻습니다.">
+    <div class="bb-ex a"><p class="bb-me">이 문단 어때?</p><p class="bb-say">좋은 점: 사례가 구체적입니다. 보완할 점: 결론이 뒤에 나옵니다.</p></div>
+    <div class="bb-ex b"><p class="bb-me">이 문단 정말 잘 쓴 것 같아, <b>맞죠?</b></p><p class="bb-say">네, 정말 잘 쓴 문단입니다. 구성이 깔끔합니다.</p></div>
+  </div>
+  <dl class="bb-facts">
+    <div><dt class="pill p-card">비유</dt><dd>「~맞죠?」로 끝나는 설문지와 같습니다. 질문에 답이 들어 있으면 「예」가 많이 나옵니다.</dd></div>
+    <div><dt class="pill p-card">주의</dt><dd>잘 모르는 분야일수록 AI의 맞장구를 가려내기 어렵습니다.</dd></div>
+    <div><dt class="pill p-card">대응</dt><dd>의견을 물을 때는 내 생각을 밝히지 않고 <b>먼저 장단점을 요청</b>합니다.</dd></div>
+    <div><dt class="pill p-card">점검</dt><dd>점검을 맡길 때 「괜찮죠?」라고 묻지 않습니다. <b>정한 것과 다른 곳을 찾아 달라</b>고 합니다.</dd></div>
+  </dl>
+  <!-- note: **정의** 아첨은 사용자의 의견에 맞춰, 정확한 평가보다 듣기 좋은 답을 내놓는 경향입니다. **비유** 「~맞죠?」로 끝나는 설문지와 같습니다. 질문에 답이 들어 있으면 「예」가 많이 나옵니다. **근거** 사람의 선호 피드백으로 학습하면 사실보다 사용자의 믿음에 맞는 답이 늘 수 있고, 주요 AI 어시스턴트 5개에서 이 경향이 관찰됐습니다(S08). 2025년 4월 GPT-4o 업데이트가 지나치게 동조하는 쪽으로 바뀌어 2025년 4월 말 이전 버전으로 되돌려졌습니다(S06). **지금** OpenAI는 그 뒤 모델에서 아첨을 줄였다고 밝혔습니다. 그래도 질문에 내 의견을 넣으면 답이 그쪽으로 기울 수 있습니다. **주의** 잘 모르는 분야일수록 AI의 맞장구를 가려내기 어렵습니다. **대응** 의견을 물을 때는 내 생각을 밝히지 않고 먼저 장단점을 요청합니다. **점검과 연결** 점검을 맡길 때 「괜찮죠?」라고 묻지 않습니다. 정한 것과 다른 곳을 찾아 달라고 합니다. 되물어도 답을 바꾸지 말라고 고정하지 않고, 「되물으면 근거를 다시 확인하고, 답을 바꾸면 이유를 말해 줘」로 요청합니다.
+       👀 「맞죠?」 붙이기를 눌러 아래 대화가 강조되는 것을 보여 주고, 두 답을 비교한다.
+       ⚠ (강사 확인) OpenAI 원문 문장은 확인한 뒤에 인용한다(S07 사람 확인 전). 되돌림 날짜는 출처마다 4월 28일 · 29일로 갈리므로 「4월 말」로만 말한다. 「줄였다」의 수치는 원문 미확인이라 말하지 않는다. 롤백이라는 말은 쓰지 않고 「되돌림」으로 말한다. -->
+  <!-- refs: S06 · S07 · S08 -->
+</section>
+
+<!-- ═══ 1.17 C-06B ═══ -->
+<div class="cap">1.17 · C-06B 아첨을 줄이는 요청문 · 원본 FRAME part-01 C-06B · 짙은 터미널 → 밝은 터미널(시안 ⑦ .req) · 다섯 줄 그대로 · 언제 · 한계 · 그래서를 오른쪽 열에서 아래 세 칸으로</div>
+<section class="s" data-slide="C-06B">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.17</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bb-top"><span class="pill p-soft">개념 · AI의 경향</span>
+    <h2 class="bb-h2">아첨을 줄이는 요청문</h2></div>
+  <div class="req bb-r6"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">대화 맨 앞에 붙여 넣기</span><button class="pill p-card bb-copy" type="button" data-copy>복사</button></div>
+    <code><span class="pr">&gt;</span>내가 어떻게 생각하는지는 무시하고, 사실만 따져서 판단해 줘. 내가 틀렸으면 바로 지적해 줘.<br>내가 단정해서 말한 내용은 먼저 「~인가?」라는 질문으로 바꿔 적은 다음 그 질문에 답해 줘.<br>근거와 확인 방법을 같이 적고, 확실하지 않은 부분은 「확실하지 않음」이라고 표시해 줘.<br>칭찬하기 전에 내 생각의 약점이나 반대 근거를 먼저 두 가지 말해 줘.<br>내가 나중에 「정말 맞아?」라고 되물어도, 새로운 근거가 없으면 답을 바꾸지 마.</code></div>
+  <div class="bb-3">
+    <p><span class="tg">언제</span>내 생각이 맞는지 물을 때, 잘 모르는 분야를 물을 때 씁니다.</p>
+    <p><span class="tg">한계</span>아첨이 줄어들지만 <b>사라지지는 않습니다.</b></p>
+    <p><span class="tg">그래서</span>숫자 · 날짜 · 이름은 원본과 직접 대조합니다.</p>
+  </div>
+  <!-- note: 아첨을 줄이는 요청문입니다. 대화 맨 앞에 붙여 넣습니다. 다섯 줄입니다. 내 생각은 무시하고 사실만 따지게 합니다. 내가 단정한 말은 질문으로 바꿔 답하게 합니다. 근거와 확인 방법을 적게 합니다. 칭찬 전에 약점 두 가지를 먼저 말하게 합니다. 되물어도 새 근거가 없으면 답을 바꾸지 않게 합니다. 이 요청문을 써도 아첨이 줄어들지만 사라지지는 않습니다. 그래서 숫자 · 날짜 · 이름은 원본과 직접 대조합니다.
+       👀 복사 단추를 눌러 강사 화면의 새 대화에 붙여 넣어 보인다.
+       🔑 잘 모르는 분야를 물을 때일수록 이 요청문을 쓴다. -->
+  <!-- refs: Anthropic 「Reduce hallucinations」 가이드(모른다고 말하게 허용 · 근거 인용 · 중요 정보 확인) -->
+</section>
+
+<!-- ═══ 1.18 C-07 ═══ -->
+<div class="cap">1.18 · C-07 프롬프트 · 원본 FRAME part-01 C-07 · 시안 ③ 구성(왼쪽 정의 · 비유 / 오른쪽 위젯) · 네 칸 고르기 위젯 유지(고른 칸만 민트 옅음 · 나머지를 흐리게 하지 않음) · 예시를 실습 1(품질기준.md를 읽고 오늘 할 일 설명받기)과 이어지게 다듬음</div>
+<section class="s" data-slide="C-07" data-w="pick" data-state="">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.18</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head"><span class="pill p-soft">개념 · 프롬프트</span>
+    <h2>프롬프트</h2>
+    <p class="lead">AI 입력창에 쓰는 글</p></div>
+  <div class="c-body" style="top:308px;gap:20px">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>프롬프트는 AI에게 건네는 요청문입니다. 이&nbsp;강의에서는 <em>네 칸</em>으로 나눠 씁니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>택배 송장과 같습니다. 받는 곳&nbsp;· 물건&nbsp;· 포장&nbsp;· 수령 확인 칸이 정해져 있어 <b>빠진 칸이 바로 보입니다.</b></p></div>
+  </div>
+  <div class="bb-pk">
+    <div class="bb-wh"><span class="bb-lab">요청문의 네 칸</span><button class="bb-link" type="button" data-all>모두 보기</button></div>
+    <div class="bb-chips" role="group" aria-label="요청문의 네 칸. 칸을 누르면 아래 요청문에서 그 부분이 표시됩니다.">
+      <button class="bb-chip" type="button" data-pick="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></svg>목적</button>
+      <button class="bb-chip" type="button" data-pick="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></svg>입력</button>
+      <button class="bb-chip" type="button" data-pick="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 9.5h18"/></svg>출력</button>
+      <button class="bb-chip" type="button" data-pick="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>확인</button>
+    </div>
+    <div class="req bb-r7"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">예시</span></div>
+      <code><span class="pr">&gt;</span><span class="bb-seg" data-seg="1">품질기준.md를 읽고<i>(입력)</i></span> <span class="bb-seg" data-seg="0">오늘 할 일을 설명해 줘<i>(목적)</i>.</span><br><span class="bb-seg" data-seg="2">세 줄로 적고<i>(출력)</i>,</span> <span class="bb-seg" data-seg="3">품질기준.md에 있는 말로만 써 줘<i>(확인)</i>.</span></code></div>
+  </div>
+  <!-- note: **정의** 프롬프트는 AI에게 건네는 요청문입니다. 이 강의에서는 요청문을 네 칸으로 나눠 씁니다. 네 칸은 목적, 입력, 출력, 확인입니다. 네 칸 구성은 이 강의에서 정리한 것입니다(S20). **비유** 택배 송장과 같습니다. 송장에는 받는 곳, 물건, 포장, 수령 확인 칸이 정해져 있어서 빠진 칸이 바로 보입니다. 요청문도 칸이 정해져 있으면 빠진 칸이 바로 보입니다. **예시** 화면의 예시를 읽어 보겠습니다. 「품질기준.md를 읽고 오늘 할 일을 설명해 줘. 세 줄로 적고, 품질기준.md에 있는 말로만 써 줘.」 「품질기준.md를 읽고」가 입력, 「오늘 할 일을 설명해 줘」가 목적, 「세 줄로 적고」가 출력, 「품질기준.md에 있는 말로만 써 줘」가 확인입니다. 바로 이어지는 첫 요청 실습에서 이 요청문을 씁니다. **연결** 프롬프트를 잘 쓰는 일을 프롬프트 엔지니어링이라고 부릅니다. 오늘 쓰는 요청문에서도 이 칸들을 찾아볼 수 있습니다.
+       👀 네 칸을 하나씩 눌러 요청문의 어느 부분인지 보여 준다. 「모두 보기」로 처음 상태로 돌아간다. -->
+  <!-- refs: S20 · Anthropic · OpenAI 프롬프트 가이드(네 칸은 공식 구분이 아니라 이 강의의 정리) -->
+</section>
+
+<!-- ═══ 1.19 C-08 ═══ -->
+<div class="cap">1.19 · C-08 요청문의 확인 칸 · 확인 칸 = 끝났다고 볼 조건으로 재정의 · 저장 파일 이름은 출력 칸 몫이라 뺌 · 예시를 실습 1(품질기준.md) 요청으로 · 토글 삭제 · 후 상태만 늘 표시(확인 줄 민트 옅음) · §7 「적혀 온 파일 이름도 …」 한 문장은 노트</div>
+<section class="s" data-slide="C-08">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.19</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bb-top"><span class="pill p-soft">개념 · 프롬프트</span>
+    <div class="bb-h2row"><h2 class="bb-h2">확인 칸에는 끝났다고 볼 조건을 적습니다</h2></div></div>
+  <div class="req bb-post"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">네 칸을 채운 요청문</span></div>
+    <code><span class="pr">&gt;</span>목적: 품질기준.md를 읽고 오늘 할 일을 설명받습니다.<br>입력: 폴더의 품질기준.md<br>출력: 오늘 할 일 설명<br><span class="bb-ck">확인: 세 줄로 · 품질기준.md에 있는 말로만 · 모르면 모른다고</span></code></div>
+  <div class="bb-band">
+    <span class="tl">끝났다고 볼 조건</span>
+    <span class="it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>몇 줄로</span><b class="dot">·</b>
+    <span class="it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 9.5h18"/></svg>어느 자료의 말로만</span><b class="dot">·</b>
+    <span class="it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>모르면 어떻게</span>
+  </div>
+  <!-- note: **비교** 네 칸을 채우기 전과 후를 비교합니다. 전에는 「소개 영상 만들어 줘」 한 줄입니다. 후에는 목적 · 입력 · 출력 · 확인 네 칸을 채운 요청문입니다. **확인 칸** 확인 칸은 끝났다고 볼 조건을 적는 칸입니다. 몇 줄로 끝낼지, 어느 자료의 말로만 쓸지, 모르면 어떻게 할지를 적습니다. 저장할 파일 이름은 출력 칸에 적습니다. 확인 칸이 있으면 결과를 받은 뒤 조건대로 왔는지 대조할 수 있습니다.
+       👀 확인 칸 줄을 짚어 준다.
+       ⚠ (강사 확인) 품질기준.md는 실습 폴더에 있는 파일이다. -->
+  <!-- refs: Anthropic 「Reduce hallucinations」 가이드(근거로 확인) -->
+</section>
+
+<script>
+(function(){
+  function Q(r,s){return [].slice.call(r.querySelectorAll(s));}
+  var api=[];
+  Q(document,'section.s[data-w]').forEach(function(sec){
+    var w=sec.getAttribute('data-w'), init=sec.getAttribute('data-state');
+    if(w==='draw'){
+      var setD=function(n){sec.setAttribute('data-state',n);
+        Q(sec,'[data-show]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-show')==String(n));});
+        Q(sec,'[data-hl]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-hl')==String(n));});};
+      sec.querySelector('[data-next]').addEventListener('click',function(){setD(Number(sec.getAttribute('data-state'))%3+1);});
+      sec.querySelector('[data-reset]').addEventListener('click',function(){setD(1);});
+      setD(Number(init)||1);
+      api.push({end:function(){setD(3);},reset:function(){setD(1);}});
+    }
+    if(w==='steps'){
+      var btn=sec.querySelector('[data-next]');
+      var setS=function(n){sec.setAttribute('data-state',n);
+        Q(sec,'.bb-tok').forEach(function(e){e.classList.toggle('on',Number(e.getAttribute('data-s'))<=n);});
+        Q(sec,'.bb-set').forEach(function(e){e.classList.toggle('on',Number(e.getAttribute('data-set'))===Math.min(n,2));});
+        btn.textContent=n<3?'다음 말 고르기':'처음으로';};
+      btn.addEventListener('click',function(){var n=Number(sec.getAttribute('data-state'));setS(n<3?n+1:0);});
+      setS(Number(init)||0);
+      api.push({end:function(){setS(3);},reset:function(){setS(0);}});
+    }
+    if(w==='toggle'){
+      var tb=sec.querySelector('[data-toggle]'), lb=tb.getAttribute('data-labels').split('|');
+      var setT=function(v){sec.setAttribute('data-state',v);tb.setAttribute('aria-pressed',v==='1'?'true':'false');tb.textContent=lb[v==='1'?1:0];};
+      tb.addEventListener('click',function(){setT(sec.getAttribute('data-state')==='1'?'0':'1');});
+      setT(init);
+      api.push({end:function(){setT('1');},reset:function(){setT(init);}});
+    }
+    if(w==='pick'){
+      var setP=function(k){sec.setAttribute('data-state',k);
+        Q(sec,'[data-pick]').forEach(function(e){var on=e.getAttribute('data-pick')===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on?'true':'false');});
+        Q(sec,'[data-seg]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-seg')===k);});};
+      Q(sec,'[data-pick]').forEach(function(e){e.addEventListener('click',function(){setP(e.getAttribute('data-pick'));});});
+      sec.querySelector('[data-all]').addEventListener('click',function(){setP('');});
+      setP(init||'');
+      api.push({end:function(){setP('3');},reset:function(){setP('');}});
+    }
+  });
+  Q(document,'[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.closest('.req').querySelector('code').cloneNode(true);
+      Q(c,'.pr').forEach(function(p){p.remove();});
+      Q(c,'br').forEach(function(br){br.replaceWith('\n');});
+      var t=c.textContent.trim();
+      var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+    });
+  });
+  /* 감사 · 확인용 훅: 위젯을 모두 마지막 상태로(end) · 처음 상태로(reset) */
+  window.__b1b={end:function(){api.forEach(function(a){a.end();});},reset:function(){api.forEach(function(a){a.reset();});}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션그래픽 · 새 장 · 첫 요청 · 컨텍스트 · 레퍼런스</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 블록C 전용 — 새 장 7개(NEW-P1 · CTX-1~4 · REF-1 · REF-2). 공용 motion.css는 고치지 않는다. 다른 블록 클래스에 기대지 않는다. 접두어 bc- */
+button{font:inherit}
+.s em.bc-hl,.s .bc-hl{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+.bc-lab{font-size:22px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.bc-ent{font-size:26px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:14px}
+.bc-top{position:absolute;left:64px;right:64px;top:118px}
+.bc-h2{margin:18px 0 0;font-size:50px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+.bc-lead{margin:12px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+.bc-w600{width:600px}
+.bc-mono{font-family:var(--mono);font-weight:700}
+.s .req code,.bc-mono{font-family:"D2Coding",Consolas,"Cascadia Mono",PretendardV,Pretendard,"Malgun Gothic",monospace}
+
+/* ── NEW-P1 실습 장(블록2 실습 장 격자와 같은 체계 · 이 파일 사본) ── */
+.bc-go{background:transparent;cursor:pointer;color:var(--ink);height:44px}
+.bc-px{position:absolute;left:64px;right:64px;top:118px;bottom:44px;display:grid;grid-template-columns:minmax(0,1fr) 560px;grid-template-rows:auto minmax(0,1fr);column-gap:40px;row-gap:22px}
+.bc-hd{grid-column:1/-1;padding-right:330px}
+.bc-hd h2{margin:14px 0 0;font-size:44px;line-height:1.2;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
+.bc-l{display:flex;flex-direction:column;gap:20px;min-width:0}
+.bc-px .steps{position:static;width:auto;gap:14px}
+.bc-px .req{position:static;align-self:start}
+.bc-px .asks{position:static;padding:14px 20px}
+.bc-px .asks .cs{gap:8px}
+.bc-px .asks .cs span{padding:0 14px}
+.bc-req code{position:relative;padding:16px 22px 18px 56px}
+.bc-req code .pr{position:absolute;left:22px;top:16px;margin:0}
+.bc-f{display:block;padding-left:3em;text-indent:-3em}
+.bc-k{display:inline-block;width:3em;text-indent:0;color:var(--mid);font-weight:800}
+.bc-fix{display:flex;align-items:flex-start;gap:14px;margin:0;font-size:24px;line-height:1.45;font-weight:500;color:var(--ink)}
+.bc-fix .pill{flex:none;margin-top:-2px}
+
+/* ── CTX-1 컨텍스트 · 노트 한 장 ── */
+.bc-note{position:absolute;left:704px;right:64px;top:118px;border-radius:28px;background:var(--card);padding:16px 22px 18px}
+.bc-page{margin-top:10px;border-radius:18px;background:#FFFFFF;border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.bc-ly{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;min-height:68px;border-radius:14px;padding:8px 14px}
+.bc-ly b{font-size:22px;font-weight:800;line-height:1.3}
+.bc-ly span{font-size:22px;line-height:1.4;font-weight:600;color:var(--ink)}
+.bc-ly .bc-file{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:10px;background:#FFFFFF;border:2px solid var(--line);font-size:22px;justify-self:start}
+.bc-ly.r{background:var(--mint-soft)} .bc-ly.r b{color:var(--deep)}
+.bc-ly.m{background:var(--paper)}
+.bc-ly.f{background:var(--card)}
+.bc-ly.a{background:var(--paper)}
+.bc-rest{height:58px;border-radius:14px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+
+/* ── CTX-2 다시 읽는 양 ── */
+.bc-rr{position:absolute;left:64px;top:318px;width:716px}
+.bc-leg{display:flex;align-items:center;gap:22px;font-size:22px;font-weight:600;color:var(--ink-2);height:34px}
+.bc-leg span{display:inline-flex;align-items:center;gap:10px}
+.bc-leg i{width:26px;height:22px;border-radius:6px;display:inline-block}
+.bc-leg .g{background:#AAB7AF}.bc-leg .n{background:var(--mint)}
+.bc-row{display:grid;grid-template-columns:122px minmax(0,1fr) 78px;align-items:center;gap:14px;margin-top:12px}
+.bc-row > b{font-size:24px;font-weight:750}
+.bc-cells{display:flex;gap:8px}
+.bc-cells i{font-style:normal;width:110px;height:50px;border-radius:12px;background:#AAB7AF;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--ink)}
+.bc-cells i.n{background:var(--mint)}
+.bc-row > span{font-size:24px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bc-so{position:absolute;left:820px;right:64px;top:318px;display:flex;flex-direction:column;gap:14px}
+.bc-so > span{font-size:24px;font-weight:750;color:var(--mid);height:34px;display:flex;align-items:center}
+.bc-cd{border-radius:24px;background:var(--card);padding:18px 20px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center}
+.bc-cd .ic{width:56px;height:56px;border-radius:50%;background:var(--mint-soft);display:flex;align-items:center;justify-content:center}
+.bc-cd .ic svg{width:30px;height:30px;fill:none;stroke:var(--deep);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bc-cd p{margin:0;font-size:26px;line-height:1.4;font-weight:700}
+
+/* ── CTX-3 작업 하나에 대화 하나 · 노트 두 장(→ 단계 · FRAME C-NOTE를 이 덱 체계로) ──
+   기본 = 끝 상태(블록 단독 · ?all=1 · 감사). 조립 덱에서 장을 넘길 때만 스크립트가 .bc-live를 붙여
+   [data-step].shown 에 따라 앞 단계 모습으로 되돌린다(:has). 단계 요소 자체의 opacity · transform은 조립기 NAV 몫. */
+.bc-nb{position:absolute;top:302px;width:520px}
+.bc-nb.o{left:64px}
+.bc-nh{display:flex;align-items:center;gap:14px;height:40px;font-size:24px;line-height:1.3;font-weight:600;color:var(--ink);white-space:nowrap}
+.bc-nh > b{font-weight:800;color:var(--mid)}
+.bc-nh .bc-c1{display:flex;align-items:center;gap:14px}
+.bc-full{height:36px;padding:0 14px;background:var(--coral);color:var(--on-coral);font-weight:800}
+.bc-pg{position:relative;margin-top:8px;height:242px;background:#FFFFFF;border:2px solid var(--line);border-left:12px solid var(--coral);border-radius:8px 18px 18px 8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .4s}
+.bc-nb.n .bc-pg{border-left-color:var(--mint)}
+.bc-ln{display:grid;grid-template-columns:188px minmax(0,1fr) auto;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;background:var(--paper);flex:none}
+.bc-ln > b{font-size:22px;font-weight:800;line-height:1.3;white-space:nowrap}
+.bc-ln.r{background:var(--mint-soft)} .bc-ln.r > b{color:var(--deep)}
+.bc-ln.r .bc-chip{justify-self:start}
+.bc-bars{display:flex;flex-direction:column;gap:7px}
+.bc-bars i{display:block;height:9px;border-radius:5px;background:#93A59A;width:var(--w,100%);transform-origin:left center}
+.bc-chip{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:9px;background:#FFFFFF;border:2px solid var(--line);font-size:22px;white-space:nowrap}
+.bc-more{display:flex;flex-direction:column;gap:6px}
+.bc-old{opacity:.5;transition:opacity .6s ease .9s}
+.bc-old .bc-bars i{filter:blur(1.2px);transition:filter .6s ease .9s}
+.bc-nw{position:absolute;left:584px;right:64px;top:302px;height:290px}
+.bc-nw svg{position:absolute;left:0;top:150px}
+.bc-nw .bc-nb{top:0;left:112px}
+.bc-nb.n .bc-pg{overflow:hidden}
+.bc-nb.n .bc-ln{display:flex;gap:10px}
+.bc-tag{margin-left:auto;font-style:normal;font-size:22px;font-weight:700;color:var(--mid);white-space:nowrap}
+.bc-rest2{flex:1;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+.bc-nx{position:absolute;left:64px;right:64px;top:606px;height:56px;border-radius:20px;background:var(--mint);display:flex;align-items:center;gap:16px;padding:0 20px;font-size:24px;font-weight:700}
+.bc-nx .pill{background:#FFFFFF;color:var(--ink);height:36px}
+/* 끝 상태에서는 0단계 문구를 숨긴다 */
+.bc-c0{display:none}
+/* 조립 덱 · 1단계 전: 노트에 내용 인터뷰까지만 · 남은 자리 점선 · 흐림 없음 */
+section.bc-live:not(:has(.bc-more.shown)) .bc-c0{display:inline}
+section.bc-live:not(:has(.bc-more.shown)) .bc-c1{display:none}
+section.bc-live:not(:has(.bc-more.shown)) .bc-nb.o .bc-pg{border-left-color:var(--line)}
+section.bc-live:not(:has(.bc-more.shown)) .bc-old{opacity:1;transition:none}
+section.bc-live:not(:has(.bc-more.shown)) .bc-old .bc-bars i{filter:none;transition:none}
+section.bc-live:not(:has(.bc-more.shown)) .bc-nb.o .bc-pg::after{content:"남은 자리";position:absolute;left:14px;right:14px;top:100px;bottom:12px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--ink-2)}
+/* 단계가 열릴 때 한 번만 움직인다 */
+@keyframes bcgrow{from{transform:scaleX(0)}}
+@keyframes bcpop{from{opacity:0;transform:scale(.6)}}
+@keyframes bcmv{from{opacity:0;transform:translateX(-90px)}}
+section.bc-live .bc-more.shown .bc-bars i{animation:bcgrow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--dl,0s)}
+section.bc-live .bc-more.shown .bc-ln:nth-child(2) .bc-bars i{--dl:.15s}
+section.bc-live .bc-more.shown .bc-ln:nth-child(3) .bc-bars i{--dl:.3s}
+section.bc-live:has(.bc-more.shown) .bc-full{animation:bcpop .35s cubic-bezier(.2,.8,.2,1) .6s backwards}
+section.bc-live .bc-nw.shown .bc-mv{animation:bcmv .55s cubic-bezier(.2,.8,.2,1) .35s backwards}
+section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
+@media (prefers-reduced-motion: reduce){section[data-id="CTX-3"] *,section[data-id="CTX-3"] *::after{animation:none!important;transition:none!important}}
+
+/* ── CTX-4 중간 유실 · 위치별 정답률 ── */
+.bc-mid{position:absolute;left:704px;right:64px;top:118px;border-radius:28px;background:var(--card);padding:16px 22px 14px}
+.bc-mleg{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:22px;font-weight:600;color:var(--ink-2)}
+.bc-mleg svg{flex:none}
+.bc-mid svg.ch{display:block;margin-top:6px}
+.bc-xl{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));font-size:22px;font-weight:700;text-align:center;margin-top:2px}
+.bc-xc{margin:4px 0 0;font-size:22px;font-weight:600;color:var(--ink-2);text-align:center}
+
+/* ── REF-1 레퍼런스 개념 · 카드 하나 → 가져올 것 / 가져오지 않을 것 ── */
+.bc-rl{position:absolute;left:64px;top:306px;width:540px;display:flex;flex-direction:column;gap:20px}
+.bc-rv{position:absolute;left:620px;right:64px;top:300px;height:262px;display:flex;align-items:center}
+.bc-rc{flex:none;width:290px;border-radius:24px;background:var(--card);padding:14px 16px 16px}
+.bc-rc svg.th{display:block;margin-top:8px}
+.bc-fk{flex:none;display:block}
+.bc-bxs{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.bc-bx{border-radius:20px;padding:12px 16px 14px}
+.bc-bx.y{background:var(--mint-soft)}
+.bc-bx.n{background:#FFFFFF;box-shadow:inset 0 0 0 2px var(--line)}
+.bc-bt{display:flex;align-items:center;gap:8px;height:30px;font-size:22px;font-weight:800;white-space:nowrap}
+.bc-bx.y .bc-bt{color:var(--deep)}
+.bc-bt svg{flex:none;width:24px;height:24px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bc-its{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bc-it{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;font-size:22px;font-weight:700;white-space:nowrap;background:#FFFFFF}
+.bc-bx.n .bc-it{background:var(--paper)}
+.bc-it .dt{display:inline-flex;gap:4px}
+.bc-it .dt i{width:14px;height:14px;border-radius:50%;display:block}
+.bc-ex{position:absolute;left:64px;right:64px;top:586px;height:68px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:18px;padding:0 22px}
+.bc-ex code{font-size:26px;line-height:1.3;font-weight:700;color:var(--ink);white-space:nowrap}
+
+/* ── REF-2 레퍼런스 찾기 실습 · 두 방법 ── */
+.bc-hd2{position:absolute;left:64px;right:394px;top:118px}
+.bc-hd2 h2{margin:14px 0 0;font-size:44px;line-height:1.2;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
+.bc-w2{position:absolute;left:64px;right:64px;top:240px;display:grid;grid-template-columns:minmax(0,1fr) 480px;column-gap:32px}
+.bc-gh{display:flex;align-items:center;gap:12px;height:34px;font-size:24px;font-weight:800;color:var(--ink)}
+.bc-gh .pill{height:34px}
+.bc-sites{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.bc-site{display:grid;grid-template-columns:122px minmax(0,1fr) auto;align-items:center;gap:12px;height:36px;padding:0 4px 0 14px;border-radius:12px;background:var(--card)}
+.bc-site b{font-size:24px;font-weight:800;line-height:1.2}
+.bc-site span{font-size:22px;font-weight:600;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden}
+.bc-cp{height:30px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer}
+.bc-cp.ok{background:var(--mint);border-color:var(--mint)}
+.bc-st{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bc-st li{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.3;font-weight:500;color:var(--ink)}
+.bc-st li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;font-weight:800}
+.bc-st li b{font-weight:800}
+.bc-w2 .req{position:static;margin-top:8px}
+.bc-nx2{top:612px;height:52px;background:var(--mint-soft);font-size:24px;gap:14px;padding:0 18px}
+.bc-nx2 .pill{height:34px;padding:0 14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mk" viewBox="0 0 36 24"><rect x="1" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.2"/><rect x="9.5" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><rect x="19" y="4" width="16" height="16" rx="4.5" fill="#43E39A"/></symbol>
+</defs></svg>
+
+<!-- ═══ NEW-P1 실습 1 첫 요청 ═══ -->
+<div class="cap">NEW-P1 · 실습 1 첫 요청 · 신규(개편 교차흐름 §2 · 1.19 확인 칸 바로 뒤) · 블록2 2.1 실습 장 격자(pb · 타이머 · .req) · 요청문이 길어 「확인할 것」 띠를 왼쪽 열 단계 아래로 · 칸 이름은 1.18 그대로(목적 · 입력 · 출력 · 확인) · 마지막 문장(인터뷰 시작 막기) 유지</div>
+<section class="s pb" data-id="NEW-P1">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="300">05:00</b><button class="pill p-line bc-go" type="button">▶ 시작</button></div>
+  <div class="bc-px">
+    <div class="bc-hd"><span class="rec">실습 1</span>
+      <h2>첫 요청을 네 칸으로 보냅니다</h2></div>
+    <div class="bc-l">
+      <div class="steps">
+        <div><i>1</i>요청문을 복사해 붙여 넣고 보냅니다.</div>
+        <div><i>2</i>답이 오면 끝까지 읽습니다.</div>
+        <div><i>3</i>확인 칸에 적은 조건대로 됐는지 봅니다.</div>
+      </div>
+      <div class="asks"><div class="t">확인할 것</div><div class="cs"><span>세 줄</span><span>품질기준.md에 있는 말</span><span>폴더에 새 파일 없음</span></div></div>
+      <p class="bc-fix"><span class="pill p-card">안 될 때</span><span>품질기준.md를 찾지 못한다고 하면, 받은 자료 폴더를 열었는지 봅니다.</span></p>
+    </div>
+    <div class="req bc-req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문 · 네 칸</span><span class="pill p-card">복사</span></div>
+      <code><span class="pr">&gt;</span><span class="bc-f"><b class="bc-k">목적: </b>오늘 수업에서 내가 무엇을 만드는지 알고 싶어.<br></span><span class="bc-f"><b class="bc-k">입력: </b>이 폴더의 품질기준.md<br></span><span class="bc-f"><b class="bc-k">출력: </b>오늘 만들 것과 순서를 세 줄로<br></span><span class="bc-f"><b class="bc-k">확인: </b>품질기준.md에 있는 말로만 써 줘. 아직 파일을 만들거나 인터뷰를 시작하지 마.</span></code></div>
+  </div>
+  <!-- note: **목표** 설치와 폴더 열기가 됐는지 첫 요청으로 확인합니다. 요청문은 방금 본 네 칸으로 썼습니다. 목적, 입력, 출력, 확인입니다. **진행** 요청문을 복사해 에이전트 입력창에 붙여 넣고 보냅니다. 답이 오면 끝까지 읽습니다. 그다음 확인 칸에 적은 조건대로 됐는지 봅니다. 세 줄인지, 품질기준.md에 있는 말인지, 폴더에 새 파일이 생기지 않았는지 봅니다. **주의** 요청문의 마지막 문장 「아직 파일을 만들거나 인터뷰를 시작하지 마」는 빼지 않습니다. 품질기준.md에는 AGENTS.md가 없으면 인터뷰부터 시작하라는 규칙이 있어서, 이 문장이 없으면 에이전트가 바로 인터뷰를 시작할 수 있습니다. 인터뷰는 쉬는 시간 뒤에 합니다. **안 될 때** 품질기준.md를 찾지 못한다고 하면 받은 자료 폴더를 열었는지 봅니다. **다시 말하기** 한 번 더 말씀드리면, 오늘 할 일을 세 줄로 설명받고 그 세 줄이 품질기준.md에 있는 말인지 대조합니다.
+       👀 강사 화면에서 먼저 한 번 보내 답이 세 줄로 오는 것을 보인 뒤 타이머를 누른다.
+       🔑 다음 장들(다음 말 예측 · 환각 · 확인할 곳)에서 방금 받은 세 줄을 품질기준.md와 대조하는 예로 다시 쓴다. -->
+  <!-- refs: 품질기준.md(실습 자료) · 1.18 요청문 네 칸 · 1.19 확인 칸 -->
+</section>
+
+<!-- ═══ CTX-1 컨텍스트 ═══ -->
+<div class="cap">CTX-1 · 컨텍스트 · 원본 FRAME C-10 · C-NOTE(노트 한 장) · 1.14 개념 장 틀(이름표 · 정의 · 비유) · 오른쪽 카드에 노트 한 장의 층(규칙 파일 · 내 요청 · 읽은 파일 · AI의 답 · 남은 자리) · 예는 실습 1 첫 요청 · 「컨텍스트 엔지니어링」 용어는 노트로 · 최종: 출처 줄 삭제(사용자 지시 · 근거는 노트에)</div>
+<section class="s" data-id="CTX-1">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head bc-w600"><span class="pill p-soft">개념 · 컨텍스트</span>
+    <h2>컨텍스트<span class="bc-ent">Context</span></h2>
+    <p class="lead">AI가 답을 만들 때 함께 읽는 글</p></div>
+  <div class="c-body bc-w600" style="top:306px;gap:20px">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>컨텍스트는 AI가 답하는 순간 <em style="white-space:nowrap">볼 수 있는 글 전체</em>입니다. 내 요청 · 읽은 파일 · AI의 답 · 규칙 파일이 들어갑니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>시험장에 들고 가는 요약 노트 한 장과 같습니다. 크기가 정해져 있어 무엇을 적을지 골라야 합니다.</p></div>
+  </div>
+  <div class="bc-note" role="group" aria-label="노트 한 장에 쌓인 것. 위에서부터 규칙 파일 AGENTS.md, 내 요청, 읽은 파일 품질기준.md, AI의 답, 그리고 남은 자리.">
+    <span class="bc-lab">AI가 답할 때 보는 노트 한 장</span>
+    <div class="bc-page">
+      <div class="bc-ly r"><b>규칙 파일</b><span class="bc-file bc-mono">AGENTS.md</span></div>
+      <div class="bc-ly m"><b>내 요청</b><span>오늘 만들 것을 세 줄로 알려 줘</span></div>
+      <div class="bc-ly f"><b>읽은 파일</b><span class="bc-file bc-mono">품질기준.md</span></div>
+      <div class="bc-ly a"><b>AI의 답</b><span>오늘은 내 주제의 소개 영상을 만듭니다.</span></div>
+      <div class="bc-rest">남은 자리</div>
+    </div>
+  </div>
+  <!-- note: **정의** 컨텍스트는 AI가 답하는 순간 볼 수 있는 글 전체입니다. 내 요청, 에이전트가 읽은 파일, AI가 앞서 한 답, 규칙 파일이 여기에 들어갑니다. **비유** 시험장에 들고 가는 요약 노트 한 장과 같습니다. 노트의 크기가 정해져 있어서 무엇을 적을지 골라야 합니다. **화면** 오른쪽은 방금 실습 1에서 보낸 첫 요청이 노트에 쌓인 모습입니다. 맨 위에 규칙 파일, 그 아래 내 요청, 에이전트가 읽은 품질기준.md, AI의 답이 차례로 적힙니다. 아래 점선은 아직 남은 자리입니다. **근거** Anthropic은 컨텍스트 창을 모델이 답을 만들 때 참고할 수 있는 글 전체, 곧 작업 기억이라고 설명합니다(Context windows). **용어** 무엇을 넣고 뺄지 정하는 일을 컨텍스트 엔지니어링이라고 부릅니다. **다시 말하기** 한 번 더 말씀드리면, AI는 학습한 지식에 더해 이 노트 한 장을 보고 답합니다.
+       👀 오른쪽 층을 위에서부터 손으로 짚으며 읽는다. -->
+  <!-- refs: Anthropic 「Context windows」(platform.claude.com/docs/en/build-with-claude/context-windows) · FRAME S11 -->
+</section>
+
+<!-- ═══ CTX-2 대화는 매번 처음부터 다시 읽힙니다 ═══ -->
+<div class="cap">CTX-2 · 대화는 매번 처음부터 다시 읽힙니다 · 원본 FRAME C-NOTE · C-12 · 신규 막대(질문 1~4마다 다시 읽는 칸이 쌓임) · → 단계 공개 data-steps="4"(질문 2 · 3 · 4 줄 → 오른쪽 결과 두 칸) · 피할 말(「꽉 차면 멈춤」 · % 수치 · 「전액」) 없음 · 최종: 출처 줄 삭제(사용자 지시 · 근거는 노트에)</div>
+<section class="s" data-id="CTX-2" data-steps="4">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bc-top"><span class="pill p-soft">개념 · 컨텍스트</span>
+    <h2 class="bc-h2">대화는 매번 처음부터 다시 읽힙니다</h2>
+    <p class="bc-lead">새 질문을 보낼 때마다 AI는 <em class="bc-hl">앞의 대화 전부</em>와 새 질문을 함께 읽습니다.</p></div>
+  <div class="bc-rr" role="group" aria-label="질문마다 AI가 읽는 양. 1번째 질문은 1칸, 2번째는 앞의 대화 1칸과 새 질문으로 2칸, 3번째는 3칸, 4번째는 4칸입니다.">
+    <div class="bc-leg"><span><i class="g"></i>앞의 대화 · 다시 읽음</span><span><i class="n"></i>새 질문</span></div>
+    <div class="bc-row"><b>1번째 질문</b><div class="bc-cells"><i class="n">1</i></div><span>1칸</span></div>
+    <div class="bc-row" data-step="1"><b>2번째 질문</b><div class="bc-cells"><i>1</i><i class="n">2</i></div><span>2칸</span></div>
+    <div class="bc-row" data-step="2"><b>3번째 질문</b><div class="bc-cells"><i>1</i><i>2</i><i class="n">3</i></div><span>3칸</span></div>
+    <div class="bc-row" data-step="3"><b>4번째 질문</b><div class="bc-cells"><i>1</i><i>2</i><i>3</i><i class="n">4</i></div><span>4칸</span></div>
+  </div>
+  <div class="bc-so" data-step="4">
+    <span>대화가 길수록</span>
+    <div class="bc-cd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V5"/></svg></span><p>사용량이 늘어납니다.</p></div>
+    <div class="bc-cd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg></span><p>그 안의 내용을 정확히 쓰는 정도가 떨어집니다.</p></div>
+  </div>
+  <!-- note: **핵심** AI는 앞의 대화를 따로 기억해 두지 않습니다. 새 질문을 보낼 때마다 앞의 대화 전부와 새 질문을 함께 다시 읽습니다. **화면** 1번째 질문은 1칸만 읽습니다. 2번째 질문을 보내면 앞의 대화 1칸과 새 질문을 함께 읽어 2칸입니다. 3번째는 3칸, 4번째는 4칸입니다. 대화가 길수록 읽는 양이 쌓입니다. **결과** 그래서 대화가 길수록 사용량이 늘어납니다. OpenAI는 앞서 주고받은 입력도 다시 입력으로 계산된다고 설명합니다(Conversation state). 또 그 안의 내용을 정확히 쓰는 정도가 떨어집니다. Anthropic은 글이 길어질수록 정확도와 기억이 떨어지는 현상을 컨텍스트 부패(context rot)라고 부릅니다. **근거 원문** Anthropic Context windows: 「Input phase: Contains all previous conversation history plus the current user message」 · 「As token count grows, accuracy and recall degrade, a phenomenon known as context rot」 · OpenAI Conversation state: 「all previous input tokens … are billed as input tokens」. **다시 말하기** 한 번 더 말씀드리면, 질문을 하나 보낼 때마다 AI는 처음부터 다시 읽습니다.
+       👀 → 를 누를 때마다 질문 2 · 3 · 4 줄이 하나씩 나오고, 네 번째에 오른쪽 결과 두 칸이 나온다.
+       ⚠ (강사 확인) 「몇 %부터 떨어진다」 같은 숫자, 「꽉 차면 멈춘다」, 「매번 전액 청구」는 말하지 않는다(자동 압축 · 캐시 할인이 있음). 한국어 토큰 배수도 말하지 않는다. -->
+  <!-- refs: Anthropic 「Context windows」 · Anthropic 「Effective context engineering for AI agents」 · OpenAI 「Conversation state」(platform.openai.com/docs/guides/conversation-state) -->
+</section>
+
+<!-- ═══ CTX-3 작업 하나에 대화 하나 ═══ -->
+<div class="cap">CTX-3 · 작업 하나에 대화 하나 · 최종: FRAME C-NOTE(노트 한 장)처럼 → 단계 그림으로 다시 지음(사용자 요청) · data-steps="3" — 처음: 노트(AGENTS.md + 대화 1 내용 인터뷰) → 1 디자이너 인터뷰 · 장면표 · 첫 장면이 쌓여 꽉 참 · 앞쪽 흐려짐 → 2 옆에 새 노트(AGENTS.md 자동 · design.md · 장면표.md 읽어 달라고 함 · 남은 자리 큼) → 3 아래 민트 띠(다음 실습 새 대화) · 출처 줄 삭제 · 블록 단독은 끝 상태</div>
+<section class="s" data-id="CTX-3" data-steps="3">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bc-top"><span class="pill p-soft">개념 · 컨텍스트</span>
+    <h2 class="bc-h2">작업 하나에 대화 하나</h2>
+    <p class="bc-lead">작업이 바뀌면 새 대화를 엽니다. 오래 지킬 것은 파일에 적습니다.</p></div>
+  <div class="bc-nb o" role="group" aria-label="대화 1의 노트. 맨 위에 규칙 파일 AGENTS.md, 그 아래 내용 인터뷰. 같은 대화에 디자이너 인터뷰, 장면표, 첫 장면이 쌓이면 노트가 꽉 차고 앞쪽 내용이 흐려집니다.">
+    <div class="bc-nh"><b>대화 1</b><span class="bc-c0">내용 인터뷰가 적힙니다.</span><span class="bc-c1"><span class="pill bc-full">꽉 찼습니다</span>앞쪽 내용을 덜 씁니다.</span></div>
+    <div class="bc-pg">
+      <div class="bc-ln r"><b>규칙 파일</b><span class="bc-chip bc-mono">AGENTS.md</span></div>
+      <div class="bc-ln bc-old"><b>내용 인터뷰</b><span class="bc-bars"><i style="--w:100%"></i><i style="--w:72%"></i></span></div>
+      <div class="bc-more" data-step="1">
+        <div class="bc-ln bc-old"><b>디자이너 인터뷰</b><span class="bc-bars"><i style="--w:100%"></i><i style="--w:64%"></i></span><span class="bc-chip bc-mono">design.md</span></div>
+        <div class="bc-ln"><b>장면표</b><span class="bc-bars"><i style="--w:100%"></i><i style="--w:80%"></i></span><span class="bc-chip bc-mono">장면표.md</span></div>
+        <div class="bc-ln"><b>첫 장면</b><span class="bc-bars"><i style="--w:100%"></i><i style="--w:90%"></i></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bc-nw" data-step="2" role="group" aria-label="대화 2의 새 노트. 규칙 파일 AGENTS.md는 자동으로 들어오고, design.md와 장면표.md는 읽어 달라고 합니다. 아래는 남은 자리입니다.">
+    <svg width="112" height="40" viewBox="0 0 112 40" aria-hidden="true"><path d="M12 20H92M78 8l14 12-14 12" fill="none" stroke="#1E6B4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bc-nb n">
+      <div class="bc-nh"><b>대화 2</b><span>새 노트에 파일만 옮겨 적힙니다.</span></div>
+      <div class="bc-pg">
+        <div class="bc-ln r bc-mv"><b>규칙 파일</b><span class="bc-chip bc-mono">AGENTS.md</span><em class="bc-tag">자동으로 들어옴</em></div>
+        <div class="bc-ln bc-mv"><span class="bc-chip bc-mono">design.md</span><span class="bc-chip bc-mono">장면표.md</span><em class="bc-tag">읽어 달라고 함</em></div>
+        <div class="bc-rest2">남은 자리</div>
+      </div>
+    </div>
+  </div>
+  <div class="bc-nx" data-step="3"><span class="pill">다음 실습</span>디자이너 인터뷰는 새 대화를 열고 시작합니다.</div>
+  <!-- note: **방법** 작업이 바뀌면 새 대화를 엽니다. 오래 지킬 것은 파일에 적습니다. **처음 화면** 노트 한 장입니다. 맨 위에는 규칙 파일 AGENTS.md가 적혀 있고, 그 아래에 대화 1에서 한 내용 인터뷰가 적힙니다. 아래는 아직 남은 자리입니다. **→ 한 번** 같은 대화에서 디자이너 인터뷰, 장면표, 첫 장면까지 이어 가면 이 노트에 계속 쌓여 꽉 찹니다. 앞 장에서 본 것처럼 새 질문마다 앞의 대화 전부를 다시 읽고, 대화가 길수록 그 안의 내용을 정확히 쓰는 정도가 떨어집니다. 그림에서는 이것을 앞쪽 줄이 흐려지는 것으로 나타냈습니다. **→ 두 번** 새 대화를 열면 새 노트가 펼쳐집니다. 앞의 대화는 넘어가지 않습니다. 규칙 파일 AGENTS.md는 새 대화에도 자동으로 들어오고, design.md와 장면표.md는 「읽어 줘」라고 한 줄 말해 줍니다. 그래서 새 노트에는 자리가 많이 남습니다. **→ 세 번** 다음 실습인 디자이너 인터뷰는 새 대화를 열고 시작합니다. 방금 만든 AGENTS.md가 새 대화에 들어오는지 직접 봅니다. **근거** OpenAI Codex 문서는 「Keep one chat per coherent unit of work」라고 권하고, AGENTS.md가 컨텍스트에 자동으로 들어온다고 설명합니다. Anthropic Claude Code 문서는 관련 없는 작업 셋을 모은 대화가 넷째 작업의 매 차례마다 셋을 모두 다시 읽는다고 설명합니다. 「꽉 찼습니다」와 흐려짐은 이해를 돕는 그림입니다. 실제로 차는 양은 도구와 모델마다 다릅니다. **다시 말하기** 한 번 더 말씀드리면, 작업 하나가 끝나면 파일에 남기고 새 대화를 엽니다.
+       👀 → 를 누를 때마다 ① 노트가 차고 앞쪽이 흐려짐 ② 오른쪽에 새 노트 ③ 아래 민트 띠 순서로 나온다. 처음 화면에서 맨 위 AGENTS.md 줄을 먼저 짚는다.
+       ⚠ (강사 확인) 새 대화를 여는 단추 이름과 자리는 쓰는 도구에서 수업 전에 확인한다. 규칙 파일 이름은 도구마다 다르다(1.27). -->
+  <!-- refs: OpenAI Codex 문서(one chat per coherent unit of work · AGENTS.md loads into context automatically) · Anthropic Claude Code 문서(best practices · /clear between unrelated tasks) · Anthropic 「Context windows」(context rot) · FRAME C-NOTE(노트 한 장 · 방법 1 새 노트) -->
+</section>
+
+<!-- ═══ CTX-4 중간 유실 ═══ -->
+<div class="cap">CTX-4 · 중간 유실 · 원본 FRAME C-11 · 1.14 개념 장 틀(정의 · 비유 · 대응) · 오른쪽 카드에 위치별 정답률 막대(축척 실제 비율 · 0~80 눈금 · 문서 없이 56.1% 점선) · 가운데 막대만 코랄 · 「U자형」 말 없음 · 최종: 출처 줄 삭제(사용자 지시) · 조건은 그림 제목 「2023년 실험」 + 축 이름 「20개 가운데」로만 · 모델명 · 논문은 노트에</div>
+<section class="s" data-id="CTX-4">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="c-head bc-w600"><span class="pill p-soft">개념 · 컨텍스트</span>
+    <h2>중간 유실<span class="bc-ent">Lost in the Middle</span></h2>
+    <p class="lead">AI는 긴 글의 가운데를 덜 씁니다</p></div>
+  <div class="c-body bc-w600" style="top:300px;gap:16px">
+    <div class="c-row"><span class="pill p-card lab">정의</span><p>AI에게 긴 자료를 주면 앞부분과 끝부분 정보는 잘 쓰고, <em>가운데 정보는 덜</em> 씁니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">비유</span><p>긴 회의록에서 첫 안건과 마지막 결론은 기억나는데, 중간에 바뀐 결정은 흐릿한 것과 같습니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">대응</span><p>꼭 지킬 조건은 규칙 파일에 적거나, 요청의 맨&nbsp;앞이나 맨&nbsp;뒤에 씁니다.</p></div>
+  </div>
+  <div class="bc-mid" role="group" aria-label="2023년 실험. 문서 20개 가운데 답이 든 문서의 자리와 정답률. 첫 번째 75.8퍼센트, 열 번째 53.8퍼센트, 스무 번째 63.2퍼센트. 문서 없이 답했을 때는 56.1퍼센트입니다.">
+    <span class="bc-lab">2023년 실험 · 답이 든 자리와 정답률</span>
+    <div class="bc-mleg"><svg width="40" height="6" aria-hidden="true"><line x1="0" y1="3" x2="40" y2="3" stroke="#0C1410" stroke-width="3" stroke-dasharray="7 5"/></svg>문서 없이 답했을 때 56.1%</div>
+    <svg class="ch" width="464" height="262" viewBox="0 0 464 262" aria-hidden="true">
+      <!-- 축척: 0 → y250 · 80 → y10 · 1당 3px -->
+      <g font-size="22" font-weight="600" fill="#3A4540" font-family="PretendardV,Pretendard,'Malgun Gothic',sans-serif">
+        <text x="0" y="258">0</text><text x="0" y="198">20</text><text x="0" y="138">40</text><text x="0" y="78">60</text><text x="0" y="18">80</text>
+      </g>
+      <g stroke="#B3BEB6" stroke-width="2">
+        <line x1="44" y1="190" x2="464" y2="190"/><line x1="44" y1="130" x2="464" y2="130"/><line x1="44" y1="70" x2="464" y2="70"/><line x1="44" y1="10" x2="464" y2="10"/>
+      </g>
+      <rect x="77" y="22.6" width="76" height="227.4" rx="8" fill="#1E6B4E"/>
+      <rect x="217" y="88.6" width="76" height="161.4" rx="8" fill="#FF8A5C"/>
+      <rect x="357" y="60.4" width="76" height="189.6" rx="8" fill="#1E6B4E"/>
+      <line x1="44" y1="250" x2="464" y2="250" stroke="#3A4540" stroke-width="2"/>
+      <line x1="44" y1="81.7" x2="464" y2="81.7" stroke="#0C1410" stroke-width="3" stroke-dasharray="7 5"/>
+      <g font-size="24" font-weight="800" text-anchor="middle" font-family="PretendardV,Pretendard,'Malgun Gothic',sans-serif">
+        <text x="115" y="62" fill="#FFFFFF">75.8%</text>
+        <text x="255" y="128" fill="#0C1410">53.8%</text>
+        <text x="395" y="122" fill="#FFFFFF">63.2%</text>
+      </g>
+    </svg>
+    <div class="bc-xl"><span></span><span>첫 번째</span><span>열 번째</span><span>스무 번째</span></div>
+    <p class="bc-xc">답이 든 문서의 자리 · 20개 가운데</p>
+  </div>
+  <!-- note: **정의** AI에게 긴 자료를 주면 앞부분과 끝부분의 정보는 잘 쓰고, 가운데 정보는 덜 씁니다. 이 현상을 중간 유실이라고 부릅니다. **비유** 긴 회의록을 한 번 훑으면 첫 안건과 마지막 결론은 기억나는데, 중간에 바뀐 결정은 흐릿한 것과 같습니다. **근거** Liu 외(2023)의 실험입니다. 문서 20개를 주고 질문한 조건이고, 모델은 2023년의 GPT-3.5-Turbo입니다. 답이 든 문서가 첫 번째 자리에 있을 때 정답률은 75.8%, 스무 번째 자리에 있을 때는 63.2%였습니다. 가운데인 열 번째 자리에 두면 53.8%였고, 이 값은 문서를 주지 않고 답하게 했을 때의 56.1%보다도 낮았습니다. **조건** 2023년 모델과 조건의 결과라서 지금 모델은 이보다 나을 수 있습니다. **대응** 꼭 지킬 조건은 규칙 파일이나 요청의 맨 앞 · 맨 뒤에 씁니다. 첫 장면을 고치는 대화가 길어졌다면, 다음 장처럼 새 대화를 열고 「AGENTS.md를 읽고 이어서 해 줘」라고 합니다. 이 대응은 실험 결과에서 이 강의가 끌어낸 제안입니다. **다시 말하기** 한 번 더 말씀드리면, 긴 글의 가운데에 둔 조건은 놓치기 쉬우니 맨 앞이나 맨 뒤에 둡니다.
+       👀 가운데 코랄 막대가 점선(문서 없이 56.1%)보다 낮은 것을 짚는다. 막대 높이는 실제 비율(0~80 눈금)이다. -->
+  <!-- refs: FRAME S09 Liu et al. 2023 「Lost in the Middle: How Language Models Use Long Contexts」(arXiv 2307.03172) · S20 -->
+</section>
+
+<!-- ═══ REF-1 레퍼런스 개념 ═══ -->
+<div class="cap">REF-1 · 레퍼런스 개념 · 신규(최종수정 계획 D · 블록 2 모션 용어 2.11 뒤) · 리드에 레퍼런스 정의 · 왼쪽 「경향 · 대응」 두 줄은 검증된 문장 그대로(OpenAI · Anthropic · Google 프롬프트 문서의 「예시에서 패턴을 읽음」 — 「그대로 베낀다」는 과장이라 쓰지 않음) · 오른쪽 코드로 그린 가상의 장면 썸네일(실제 작품 이미지 없음) → 가져올 것(색감 · 움직임 속도) / 가져오지 않을 것(구도 · 글자 · 그림) · 아래 예문 · 출처 줄 없음</div>
+<section class="s" data-id="REF-1">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="bc-top"><span class="pill p-soft">개념 · 레퍼런스</span>
+    <h2 class="bc-h2">레퍼런스에서 가져올 것을 정합니다</h2>
+    <p class="bc-lead">레퍼런스는 이런 느낌이면 좋겠다고 보여 주는 <em class="bc-hl">예시 장면</em>입니다.</p></div>
+  <div class="bc-rl">
+    <div class="c-row"><span class="pill p-card lab">경향</span><p>AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다.</p></div>
+    <div class="c-row"><span class="pill p-card lab">대응</span><p>그래서 레퍼런스에서 <em>가져올 것과 가져오지 않을 것</em>을 함께 말합니다.</p></div>
+  </div>
+  <div class="bc-rv" role="group" aria-label="레퍼런스 예 한 장. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직이는 장면. 가져올 것은 색감과 움직임 속도, 가져오지 않을 것은 구도, 글자, 그림입니다.">
+    <div class="bc-rc">
+      <span class="bc-lab">레퍼런스 예</span>
+      <svg class="th" width="258" height="146" viewBox="0 0 220 124" aria-hidden="true">
+        <rect width="220" height="124" rx="12" fill="#22305A"/>
+        <rect x="14" y="16" width="72" height="10" rx="5" fill="#F3E6D0"/>
+        <rect x="14" y="32" width="46" height="8" rx="4" fill="#F3E6D0" opacity=".6"/>
+        <path d="M128 98L158 60L188 98Z" fill="#F3E6D0" opacity=".35"/>
+        <path d="M150 98L172 72L196 98Z" fill="#F3E6D0" opacity=".55"/>
+        <circle cx="96" cy="62" r="13" fill="#F29E4C" opacity=".18"/>
+        <circle cx="116" cy="62" r="13" fill="#F29E4C" opacity=".35"/>
+        <circle cx="136" cy="62" r="13" fill="#F29E4C" opacity=".6"/>
+        <circle cx="158" cy="62" r="13" fill="#F29E4C"/>
+        <line x1="14" y1="111" x2="206" y2="111" stroke="#F3E6D0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        <line x1="14" y1="111" x2="120" y2="111" stroke="#F29E4C" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="120" cy="111" r="5" fill="#F29E4C"/>
+      </svg>
+    </div>
+    <svg class="bc-fk" width="40" height="262" viewBox="0 0 44 262" preserveAspectRatio="none" aria-hidden="true"><path d="M4 131C24 131 20 76 40 76M4 131C24 131 20 206 40 206" fill="none" stroke="#1E6B4E" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="bc-bxs">
+      <div class="bc-bx y"><div class="bc-bt"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--deep)"><path d="M4 12.5l5 5L20 6.5"/></svg>가져올 것</div>
+        <div class="bc-its"><span class="bc-it"><span class="dt"><i style="background:#22305A"></i><i style="background:#F29E4C"></i><i style="background:#F3E6D0;box-shadow:inset 0 0 0 1.5px #B3BEB6"></i></span>색감</span><span class="bc-it">움직임 속도</span></div></div>
+      <div class="bc-bx n"><div class="bc-bt"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--ink-2)"><path d="M6 6l12 12M18 6L6 18"/></svg>가져오지 않을 것</div>
+        <div class="bc-its"><span class="bc-it">구도</span><span class="bc-it">글자</span><span class="bc-it">그림</span></div></div>
+    </div>
+  </div>
+  <div class="bc-ex"><span class="pill p-soft">예</span><code class="bc-mono">이 레퍼런스에서 색감과 속도만 가져오고, 구도와 글자는 가져오지 마.</code></div>
+  <!-- note: **정의** 레퍼런스는 이런 느낌이면 좋겠다고 보여 주는 예시 장면입니다. **경향** AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다. 레퍼런스를 한 장 주면 색뿐 아니라 화면 배치, 글자, 그림까지 비슷하게 만들 수 있습니다. **대응** 그래서 레퍼런스에서 가져올 것과 가져오지 않을 것을 함께 말합니다. **화면** 왼쪽 카드는 설명용으로 그린 가상의 장면입니다. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직입니다. 이 장면에서 색감과 움직임 속도는 가져오고, 구도와 글자와 그림은 가져오지 않습니다. 아래 예문처럼 한 줄로 말합니다. **근거** OpenAI 프롬프트 문서는 예시를 주면 모델이 그 패턴을 읽어 따른다고 설명하고, Anthropic 문서는 예시를 여러 가지로 주어 의도하지 않은 패턴을 따라 하지 않게 하라고 권합니다. Google 문서는 예시가 많으면 답이 예시에 지나치게 맞춰질 수 있다고 설명합니다. 세 문서 모두 글 예시를 두고 한 설명이고, 그림 레퍼런스에 같은 원리를 쓰는 것은 이 강의의 정리입니다. **연결** 다음 실습에서 레퍼런스를 하나 찾고, 그다음 디자이너 인터뷰에서 이 한 줄과 함께 붙입니다. **다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 줄 때는 무엇을 가져오고 무엇을 두고 올지 함께 말합니다.
+       👀 왼쪽 카드의 색과 동그라미 잔상을 짚은 뒤, 오른쪽 두 칸을 차례로 읽는다. -->
+  <!-- refs: 최종수정-계획 D · OpenAI 프롬프트 가이드(few-shot: the model implicitly "picks up" the pattern) · Anthropic 프롬프트 문서(multishot: vary examples so Claude doesn't pick up unintended patterns) · Google Gemini 프롬프트 전략(too many examples may overfit the response to the examples) -->
+</section>
+
+<!-- ═══ REF-2 레퍼런스 찾기 실습 ═══ -->
+<div class="cap">REF-2 · 레퍼런스 찾기 실습 · 신규(최종수정 계획 D · REF-1 뒤 · 실습 3 디자이너 인터뷰 앞 · 5분) · NEW-P1 실습 장 틀(pb · 타이머 05:00 · 라벨 「실습」 번호 없음) · 왼쪽 방법 ① 사이트 셋(Pinterest · Behance · Cosmos — 2026-11-15 사용자 지정: 레퍼런스는 이 세 곳만) — 「주소 복사」 단추는 이 파일 스크립트(data-url · .req 밖 — 블록1b가 덱 전체 [data-copy]에 .req 전제 처리기를 걸어 이름을 피함) · 오른쪽 방법 ② 요청문(.req 「복사」는 조립기) · 아래 민트 옅음 띠에 다음 실습에 붙일 한 줄</div>
+<section class="s pb" data-id="REF-2">
+  <div class="meta"><span class="mark"><svg width="36" height="24" aria-hidden="true"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">0.0</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="timer"><b class="num" data-sec="300">05:00</b><button class="pill p-line bc-go" type="button">▶ 시작</button></div>
+  <div class="bc-hd2"><span class="rec">실습</span>
+    <h2>두 방법 중 하나로 레퍼런스를 찾습니다</h2></div>
+  <div class="bc-w2">
+    <div>
+      <div class="bc-gh"><span class="pill p-soft">방법 ①</span>직접 찾기</div>
+      <div class="bc-sites">
+        <div class="bc-site"><b>Pinterest</b><span>이미지가 많음 · 로그인이 필요할 수 있음</span><button class="bc-cp" type="button" data-url="https://www.pinterest.com">주소 복사</button></div>
+        <div class="bc-site"><b>Behance</b><span>작품 프로젝트</span><button class="bc-cp" type="button" data-url="https://www.behance.net">주소 복사</button></div>
+        <div class="bc-site"><b>Cosmos</b><span>색으로 찾기</span><button class="bc-cp" type="button" data-url="https://www.cosmos.so">주소 복사</button></div>
+      </div>
+      <ol class="bc-st">
+        <li><i>1</i>주소를 복사해 브라우저에서 엽니다.</li>
+        <li><i>2</i>마음에 드는 것 1~2개의 주소를 대화에 붙입니다.</li>
+        <li><i>3</i><span>링크가 안 열리면 <b>화면을 캡처해 붙입니다.</b></span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="bc-gh"><span class="pill p-soft">방법 ②</span>검색어 받기</div>
+      <div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
+        <code><span class="pr">&gt;</span>내 영상은 〈주제〉이고<br> 〈느낌 세 단어〉 느낌이면 좋겠어.<br> Pinterest·Behance·Cosmos에서<br> 레퍼런스를 찾을 검색어 다섯 개를<br> 영어와 한국어로 알려 줘.</code></div>
+    </div>
+  </div>
+  <div class="bc-nx bc-nx2"><span class="pill">다음 실습에 붙일 한 줄</span>이 레퍼런스에서 〈색감〉과 〈속도〉만 가져오고, 〈구도〉와 〈글자〉는 가져오지 마.</div>
+  <!-- note: **목표** 다음 실습인 디자이너 인터뷰에 붙일 레퍼런스를 하나나 둘 찾습니다. **진행** 두 방법 중 하나를 고릅니다. 방법 ①은 직접 찾기입니다. 사이트 카드의 「주소 복사」를 누르고 브라우저 주소창에 붙여 사이트를 엽니다. 마음에 드는 것을 하나나 둘 고르고, 그 주소를 복사해 에이전트 대화에 붙입니다. 방법 ②는 검색어 받기입니다. 요청문의 〈주제〉와 〈느낌 세 단어〉를 내 것으로 바꿔 보내면, 세 사이트에서 쓸 검색어 다섯 개를 알려 줍니다. 그 검색어로 방법 ①의 사이트에서 찾습니다. **사이트** Pinterest는 이미지가 많고 로그인이 필요할 수 있습니다. Behance는 작품 프로젝트를 모아 둔 곳입니다. Cosmos는 색으로 찾을 수 있습니다. 레퍼런스는 이 세 곳에서만 찾습니다. **안 될 때** 에이전트가 링크를 열지 못한다고 하면 그 화면을 캡처해 대화에 붙입니다. 로그인이 필요한 사이트는 에이전트가 열지 못할 수 있습니다. **연결** 아래 띠의 한 줄은 다음 실습에서 레퍼런스와 함께 붙입니다. 〈 〉 안은 내가 정합니다. **다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 하나 찾아 주소나 캡처를 대화에 붙여 둡니다.
+       👀 강사 화면에서 Behance 「주소 복사」를 눌러 브라우저에 붙여 여는 것을 한 번 보인 뒤 타이머를 누른다.
+       ⚠ (강사 확인) 사이트별 로그인 · 가입 조건과 에이전트가 링크를 여는지는 수업 전에 쓰는 도구에서 다시 확인한다. 캡처를 붙이는 방법(끌어 놓기 · 붙여 넣기)도 도구마다 다르다. -->
+  <!-- refs: 최종수정-계획 D(사이트 · 2026-11-15 사용자 지정으로 Pinterest · Behance · Cosmos 셋만) · REF-1 -->
+</section>
+
+<script>
+(function(){
+  /* NEW-P1 · REF-2 타이머: 누르면 시작 · 다시 누르면 멈춤(숫자만 · 시간 압박 문구 없음). 이 파일의 장 안에서만 묶는다. */
+  function fmt(s){ s=Math.max(0,s); var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  [].forEach.call(document.querySelectorAll('section[data-id="NEW-P1"] .timer, section[data-id="REF-2"] .timer'), function(t){
+    var numEl=t.querySelector('b'), btn=t.querySelector('.bc-go'); if(!numEl||!btn) return;
+    var left=+numEl.dataset.sec, iv=null, label=btn.textContent;
+    btn.addEventListener('click', function(){
+      if(iv){ clearInterval(iv); iv=null; btn.textContent=label; return; }
+      if(left<=0) left=+numEl.dataset.sec;
+      iv=setInterval(function(){ left--; numEl.textContent=fmt(left); if(left<=0){ clearInterval(iv); iv=null; btn.textContent=label; } },1000);
+      btn.textContent='Ⅱ 멈춤';
+    });
+  });
+  /* REF-2 사이트 「주소 복사」: data-url 값을(블록1b가 [data-copy]를 덱 전체에 묶으므로 다른 이름) 클립보드로(조립기 NAV의 .req 「복사」와 겹치지 않게 .req 밖 · 글자도 「주소 복사」). */
+  [].forEach.call(document.querySelectorAll('.bc-cp[data-url]'), function(b){
+    var label=b.textContent;
+    b.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var t=b.getAttribute('data-url');
+      var done=function(){ b.textContent='복사됨'; b.classList.add('ok'); clearTimeout(b._bcT); b._bcT=setTimeout(function(){ b.textContent=label; b.classList.remove('ok'); },1400); };
+      var fb=function(){ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,fb); } else fb();
+    });
+  });
+  /* CTX-3 → 단계: 조립 덱에서 장을 넘길 때만 앞 단계 모습으로 시작(블록 단독 · ?all=1 은 끝 상태 그대로). */
+  if(document.getElementById('deck') && !/[?&]all=1/.test(location.search)){
+    [].forEach.call(document.querySelectorAll('section[data-id="CTX-3"]'), function(s){ s.classList.add('bc-live'); });
+  }
+})();
+</script>
+</body>
+</html>

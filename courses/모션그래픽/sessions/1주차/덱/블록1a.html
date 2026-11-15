@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모션그래픽 · 블록 1a</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 블록 1a 전용 — 공용 motion.css는 고치지 않는다 */
+:root{--mono2:"D2Coding",Consolas,PretendardV,Pretendard,"Malgun Gothic",sans-serif} /* 파일 이름: 한글은 Pretendard로 받는다 */
+
+/* 공통 머리: 이름표 → 제목 → 리드(제목은 늘 118px에서 시작) */
+.b1-hd{position:absolute;left:64px;right:64px;top:118px}
+.b1-hd .pills{display:flex;gap:10px}
+.b1-hd h2{margin:18px 0 0;font-size:48px;line-height:1.16;font-weight:750;letter-spacing:-.03em}
+.b1-hd .lead{margin:12px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--mid)}
+.mk{background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
+.tag{font-family:var(--mono2);font-weight:700;font-size:max(22px,.92em);background:var(--card);border-radius:10px;padding:1px 10px;white-space:nowrap}
+
+/* 넘길 때 한 번만 · 움직임 줄이기면 처음부터 보인다 */
+@media (prefers-reduced-motion: no-preference){
+  .js-anim .s:not(.cv) .fx{opacity:0;transform:translateY(14px);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+  .js-anim .s.in .fx{opacity:1;transform:none}
+}
+
+/* ── 1.1 오늘 만드는 것 ── */
+.b1-out{position:absolute;left:64px;right:64px;top:300px;display:flex;align-items:flex-end;gap:16px}
+.b1-out .gl{font-size:22px;font-weight:700;color:var(--ink-2);margin-bottom:8px;line-height:1.3}
+.b1-out .files{display:flex;gap:12px}
+.b1-out .fc{width:208px;height:96px;border-radius:20px;background:var(--card);padding:13px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.b1-out .fc b{font-family:var(--mono2);font-size:24px;font-weight:700;line-height:1.2}
+.b1-out .fc span{font-size:22px;font-weight:600;color:var(--ink-2);line-height:1.3}
+.b1-out .ar{width:48px;height:96px;display:flex;align-items:center;justify-content:center;flex:none}
+.b1-out .mp4{width:204px;height:96px;border-radius:20px;background:var(--mint);padding:13px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.b1-out .mp4 b{font-family:var(--mono2);font-size:26px;font-weight:700;line-height:1.2;color:var(--ink)}
+.b1-out .mp4 span{font-size:22px;font-weight:600;color:var(--ink);line-height:1.3}
+.b1-ex{position:absolute;left:64px;right:64px;top:446px}
+.b1-ex .gl{font-size:22px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.b1-ex .row{display:flex;gap:26px;margin-top:8px}
+.b1-ex .ex{display:flex;gap:16px;align-items:flex-start}
+.b1-ex video{display:block;height:176px;border-radius:12px;background:var(--card);object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(12,20,16,.08)}
+.b1-ex .w169{width:313px} .b1-ex .w916{width:99px}
+.b1-ex .tx{width:180px}
+.b1-ex .tx b{display:block;font-size:24px;line-height:1.3;font-weight:750}
+.b1-ex .tx span{display:block;margin-top:6px;font-size:22px;line-height:1.35;font-weight:600;color:var(--ink-2)}
+
+/* ── 1.3 도구별 사용 조건 ── */
+.b1-tbl{position:absolute;left:64px;top:252px;width:1152px;border-collapse:collapse}
+.b1-tbl th{font-size:22px;font-weight:700;color:var(--ink-2);text-align:left;padding:0 16px 12px;border-bottom:2px solid var(--ink-2)}
+.b1-tbl td{font-size:24px;line-height:1.35;font-weight:500;padding:13px 16px;border-bottom:2px solid var(--line);vertical-align:middle}
+.b1-tbl td b{font-size:26px;font-weight:750}
+.b1-tbl td small{display:block;font-size:22px;font-weight:600;color:var(--ink-2)}
+.b1-tbl .ok,.b1-tbl .no{display:inline-flex;vertical-align:-6px;margin-right:10px}
+.b1-note{position:absolute;left:64px;right:64px;top:594px;height:64px;border-radius:22px;background:var(--card);display:flex;align-items:center;gap:16px;padding:0 26px;font-size:24px;font-weight:600}
+
+/* ── 1.2 순서: 블록 카드 + 가로 시간 막대 ── */
+.b1-toc{position:absolute;left:64px;right:64px;top:118px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.b1-toc .hr{display:flex;align-items:center;justify-content:space-between}
+.b1-toc .no{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.b1-toc .tt{margin-top:10px;font-size:30px;font-weight:700;line-height:1.3}
+.b1-toc ul{list-style:none;margin:12px 0 0;padding:0}
+.b1-toc li{font-size:24px;line-height:1.4;font-weight:500;color:var(--ink-2);padding:5px 0;border-top:2px solid var(--line);white-space:nowrap}
+.b1-toc li b{color:var(--ink);font-weight:700}
+.b1-tl{position:absolute;left:64px;top:392px;width:1152px;height:128px}
+.b1-tl .bl{position:absolute;top:0;height:30px;border-bottom:3px solid var(--ink-2);font-size:22px;font-weight:700;line-height:26px;color:var(--ink)}
+.b1-tl .bar{position:absolute;top:36px;height:56px;border-radius:14px;background:var(--card)}
+.b1-tl .rs{position:absolute;top:36px;height:56px;display:flex;align-items:center;justify-content:center} /* 휴식: 빗금 대신 막대 사이 빈칸 + 찻잔 표시 */
+.b1-tl .rs i{width:50px;height:50px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.b1-tl .pr{position:absolute;top:44px;height:40px;border-radius:10px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
+.b1-tl .tk{position:absolute;top:100px;font-size:22px;font-weight:700;color:var(--ink-2);transform:translateX(-50%);white-space:nowrap}
+.b1-tl .tk.l{transform:none} .b1-tl .tk.r{transform:translateX(-100%)}
+
+/* ── 1.4 모델과 추론 강도 ── */
+.b1-say{position:absolute;left:64px;right:64px;top:240px;margin:0;font-size:34px;line-height:1.36;font-weight:750;letter-spacing:-.02em}
+.b1-say small{font-size:28px;font-weight:600;color:var(--mid);margin-left:8px}
+.b1-arrs{position:absolute;left:64px;top:340px;width:520px;display:flex;flex-direction:column;gap:16px}
+.b1-arr{border-radius:22px;background:var(--card);padding:14px 22px 16px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.b1-arr i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-top:2px}
+.b1-arr b{display:block;font-size:26px;line-height:1.35;font-weight:750}
+.b1-arr p{margin:2px 0 0;font-size:24px;line-height:1.4;font-weight:600;color:var(--ink)}
+.b1-chart{position:absolute;left:616px;top:332px;width:600px}
+.b1-chart svg{display:block}
+.b1-keep{position:absolute;left:64px;right:64px;top:602px;height:56px;margin:0;border-radius:22px;background:var(--mint-soft);display:flex;align-items:center;padding:0 26px;font-size:26px;line-height:1.3;font-weight:650;color:var(--ink)}
+
+/* ── 1.5 작업공간 · 폴더 · 파일(겹친 상자) ── */
+.b1-ws{position:absolute;left:64px;right:64px;top:244px;border:3px dashed var(--mid);border-radius:28px;padding:12px 26px 14px}
+.b1-ws .h{display:flex;align-items:baseline;gap:16px;font-size:24px;line-height:1.4;font-weight:500}
+.b1-ws .h b{font-size:26px;font-weight:750;color:var(--mid);white-space:nowrap}
+.b1-fd{margin-top:12px;border-radius:22px;background:var(--card);padding:14px 22px 14px}
+.b1-fd .h b{color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.b1-fd .fl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.b1-fd .fi{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.b1-fd .fi code{height:42px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;font-family:var(--mono2);font-size:22px;font-weight:700;background:#FFFFFF;color:var(--ink);white-space:nowrap;justify-self:start}
+.b1-fd .fi span{font-size:24px;line-height:1.35;font-weight:600;color:var(--ink)}
+.b1-fd .df{margin:10px 0 0;font-size:24px;line-height:1.4;font-weight:500}
+.b1-fd .df b{font-weight:750;margin-right:12px}
+.b1-ask{position:absolute;left:64px;right:64px;top:612px;margin:0;display:flex;align-items:center;gap:14px;font-size:30px;line-height:1.3;font-weight:750;color:var(--ink)}
+.b1-ask .tag{font-size:28px}
+
+/* ── 설치 장: 번호 단계 + 실제 화면 캡처(민트 테두리 · 번호) ── */
+.b1-steps{position:absolute;left:64px;top:258px;width:476px;display:flex;flex-direction:column;gap:18px}
+.b1-steps .st{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.b1-steps i,.b1-num{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:none}
+.b1-steps p{margin:5px 0 0;font-size:26px;line-height:1.42;font-weight:500}
+.b1-steps .b1-aside{margin:4px 0 0;padding-top:16px;border-top:2px solid var(--line);font-size:26px;line-height:1.42;font-weight:600}
+.b1-steps small{display:block;margin-top:2px;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.b1-shot{position:absolute;left:576px;top:254px;width:640px;height:372px;border-radius:20px;background-color:#FFFFFF;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--line)}
+.b1-shotcap{position:absolute;left:576px;top:638px;width:640px;margin:0;font-size:22px;line-height:1.25;font-weight:600;color:var(--ink-2)}
+.ring{position:absolute;border:4px solid var(--mint);border-radius:12px;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);pointer-events:none}
+.rno{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--ink);box-shadow:0 0 0 2px var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;pointer-events:none}
+
+/* ── 1.9 설치 세 단계 한눈에 ── */
+.b1-three{position:absolute;left:64px;right:64px;top:256px;display:grid;grid-template-columns:repeat(3,360px);gap:36px}
+.b1-three .th{width:360px;height:214px;border-radius:18px;background-repeat:no-repeat;background-color:#FFFFFF;box-shadow:0 0 0 2px var(--line)}
+.b1-three .lb{display:flex;align-items:center;gap:14px;margin-top:18px}
+.b1-three .lb b{font-size:27px;font-weight:750;line-height:1.3}
+.b1-three-ar{position:absolute;top:340px;width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.b1-band{position:absolute;left:64px;right:64px;top:584px;height:72px;border-radius:22px;background:var(--mint-soft);display:flex;align-items:center;gap:16px;padding:0 28px;font-size:26px;font-weight:600;color:var(--ink)}
+
+/* ── 1.10 자료 받기 ── */
+.b1-o3{position:absolute;left:656px;right:64px;top:256px}
+.b1-flow{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.b1-flow .nd{display:flex;flex-direction:column;align-items:center;gap:6px}
+.b1-flow .ic{width:60px;height:60px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
+.b1-flow .ic svg{width:30px;height:30px;fill:none;stroke:var(--mid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.b1-flow .nd b{font-size:22px;font-weight:800;color:var(--mid)}
+.b1-win{margin-top:0;height:340px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 2px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.b1-win .bar{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;background:#E4E9E5;border-bottom:2px solid var(--line)}
+.b1-win .bar .dots{display:flex;gap:7px}.b1-win .bar .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.b1-win .bar b{font-size:22px;font-weight:700;color:var(--ink-2)}
+.b1-win .bd{flex:1;display:grid;grid-template-columns:262px 1fr}
+.b1-win .sd{background:#F3F5F4;border-right:2px solid var(--line);padding:10px 12px}
+.b1-win .sd .t{font-size:22px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.b1-win .sd .fo{position:relative;margin-top:6px;height:38px;border-radius:10px;background:var(--mint);display:flex;align-items:center;gap:8px;padding:0 10px;font-size:22px;font-weight:800}
+.b1-win .sd .fo svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.b1-win .sd ul{list-style:none;margin:4px 0 0;padding:0 0 0 22px}
+.b1-win .sd li{font-family:var(--mono2);font-size:22px;font-weight:700;line-height:1.3;color:var(--ink)}
+.b1-win .mn{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 16px}
+.b1-win .mn .t{font-size:22px;font-weight:700;color:var(--ink-2)}
+.b1-win .mn .in{height:46px;border-radius:14px;box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;padding:0 14px;font-size:22px;font-weight:500;color:var(--ink-2)}
+.b1-win .rno{right:-6px;top:-1px}
+
+/* 오늘 만들 영상(표지 다음 · Remotion 20초) */
+#today-video{background:var(--black);color:var(--on-dark)}
+#today-video .tv-f{position:absolute;left:142px;top:90px;width:996px;height:560px;border-radius:24px;overflow:hidden;background:#151B18;box-shadow:0 0 0 2px #2A352F;clip-path:circle(0% at 50% 50%);transition:clip-path .95s cubic-bezier(.2,.8,.2,1)}
+#today-video.play .tv-f{clip-path:circle(75% at 50% 50%)}
+/* 재생 단추: 누르기 전에는 영상이 안 보이고, 누르면 단추 자리에서 화면이 퍼지며 처음부터 재생 */
+#today-video .tv-go{position:absolute;left:640px;top:370px;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;border:0;padding:0;background:var(--mint);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#today-video .tv-go svg{margin-left:10px}
+#today-video .tv-go::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--mint);opacity:.5}
+@media (prefers-reduced-motion: no-preference){#today-video .tv-go::after{animation:tvRing 1.8s ease-out infinite}}
+@keyframes tvRing{from{transform:scale(.9);opacity:.6}to{transform:scale(1.35);opacity:0}}
+#today-video .tv-hint{position:absolute;left:0;right:0;top:478px;text-align:center;font-size:26px;font-weight:700;color:var(--on-dark-2);transition:opacity .3s}
+#today-video.play .tv-go{transform:scale(.4);opacity:0;pointer-events:none}
+#today-video.play .tv-hint{opacity:0}
+@media (prefers-reduced-motion: reduce){#today-video .tv-f,#today-video .tv-go{transition:none}}
+#today-video video{width:100%;height:100%;object-fit:cover;display:block}
+#today-video .tv-k{position:absolute;left:142px;top:32px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;color:var(--on-dark-2)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mk" viewBox="0 0 36 24"><rect x="1" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.2"/><rect x="9.5" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><rect x="19" y="4" width="16" height="16" rx="4.5" fill="#43E39A"/></symbol>
+</defs></svg>
+
+<!-- ═════ 1.0 표지 ═════ -->
+<div class="cap">1.0 · FRAME COVER · 시안 ① 그대로(three.js 모듈 · importmap · aria-hidden 캔버스) — 영어 제목 · 「AI 에이전트 실습」 이름표 · 배우는 것 한 줄</div>
+<section class="s dark cv" data-slide="COVER">
+  <div id="gl" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <span class="mark mk-tr"><svg width="36" height="24"><use href="#mk"/></svg></span>
+  <span class="pill p-line eb">AI 에이전트 실습</span>
+  <h1 aria-label="Motion Graphics"><span class="ln"><i style="--d:0">MOTION</i></span><span class="ln"><i style="--d:1">GRAPHICS</i></span></h1>
+  <p class="sub">내 주제의 짧은 소개 영상을 처음부터 만듭니다.</p>
+</section>
+
+<div class="cap">1.0b 오늘 만들 영상 · 신규 · Remotion으로 만든 20초 영상 재생(누르면 처음부터)</div>
+<section class="s dark" id="today-video">
+  <div class="tv-k"><span class="pill p-line" style="color:var(--mint)">오늘 만들 영상</span><span>이런 짧은 소개 영상을 처음부터 만듭니다</span></div>
+  <div class="tv-f"><video src="media/오늘_만들_영상.mp4" poster="media/오늘_만들_영상_poster.png" muted playsinline preload="auto"></video></div>
+  <button class="tv-go" type="button" aria-label="오늘 만들 영상 재생"><svg width="58" height="64" viewBox="0 0 58 64" aria-hidden="true"><path d="M4 4L54 32L4 60Z" fill="#0A0D0B" stroke="#0A0D0B" stroke-width="6" stroke-linejoin="round"/></svg></button>
+  <div class="tv-hint">눌러서 재생</div>
+</section>
+
+
+<!-- ═════ 1.1 오늘 만드는 것 ═════ -->
+<div class="cap">1.1 · 제목·리드를 표지 문장과 다른 말로(내용과 모양은 내가 정하고 화면은 AI 에이전트가 만든다) · FRAME M1-0 「오늘 만드는 것 두 가지」 · 두 가지(앱 · 실습 결과물) → 소개 영상 하나 · 결과물 = 영상.mp4 + 파일 넷 · 장르 · 방향이 다른 예 셋(가상 이름 · Remotion으로 만든 4초 반복 영상, 원본 tmp/remotion-mg/src/Examples.jsx)</div>
+<section class="s" data-slide="M1-0">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.1</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">오늘 만드는 것</span></div>
+    <h2>내용과 모양은 내가 정합니다</h2>
+    <p class="lead">화면은 <span class="mk" style="color:var(--ink)">AI 에이전트가 만들고</span>, 결과는 영상 하나입니다.</p></div>
+  <div class="b1-out fx">
+    <div><div class="gl">만드는 파일 넷</div>
+      <div class="files">
+        <div class="fc"><b>AGENTS.md</b><span>내가 정한 내용</span></div>
+        <div class="fc"><b>design.md</b><span>색 · 글자 · 움직임</span></div>
+        <div class="fc"><b>장면표.md</b><span>장면마다 시간 · 글</span></div>
+        <div class="fc"><b>영상.html</b><span>영상을 그리는 화면</span></div>
+      </div></div>
+    <div class="ar" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><path d="M8 24h30M28 13l11 11-11 11" fill="none" stroke="#0C1410" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><div class="gl">가져가는 영상</div>
+      <div class="mp4"><b>영상.mp4</b><span>저장한 영상 파일</span></div></div>
+  </div>
+  <div class="b1-ex fx">
+    <div class="gl">예 · 주제도 화면 모양도 다른 세 편(가상)</div>
+    <div class="row">
+      <div class="ex">
+        <video class="w169" src="media/예시_ExMarket.mp4" poster="media/예시_ExMarket_poster.png" muted loop autoplay playsinline aria-label="가로 영상 예: 토요 플리마켓 안내. 제목이 올라오고 밑줄이 그려지며 가게 세 칸이 솟아오른다."></video>
+        <div class="tx"><b>토요 플리마켓</b><span>행사 안내<br>가로 16:9</span></div>
+      </div>
+      <div class="ex">
+        <video class="w916" src="media/예시_ExBoard.mp4" poster="media/예시_ExBoard_poster.png" muted loop autoplay playsinline aria-label="세로 영상 예: 한결공방 나무 도마. 도마가 올라오고 나뭇결이 그려진다."></video>
+        <div class="tx"><b>나무 도마</b><span>상품 소개<br>세로 9:16</span></div>
+      </div>
+      <div class="ex">
+        <video class="w916" src="media/예시_ExWalk.mp4" poster="media/예시_ExWalk_poster.png" muted loop autoplay playsinline aria-label="세로 영상 예: 걷기 모임 1년. 숫자가 0에서 365까지 올라가고 막대가 자란다."></video>
+        <div class="tx"><b>걷기 모임 1년</b><span>숫자로 말하기<br>세로 9:16</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 1.2 순서 ═════ -->
+<div class="cap">1.2 · 가로 시간 막대 추가(0:00~3:00 · 블록 50·55·55분 · 휴식 10분 × 2 빗금 · 실습 구간 민트) · 블록 내용에 레퍼런스 추가 · 3열 카드는 위로 줄임 · 큰 「순서」 유지 — 메타 오른쪽만 장 번호로</div>
+<section class="s" data-slide="O-01">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.2</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-toc fx">
+    <div><div class="hr"><div class="no num">1.0</div><span class="pill p-card">50분</span></div><div class="tt">AI와 에이전트</div>
+      <ul><li>도구 · 설치 · 폴더</li><li>에이전트 · 요청문</li><li><b>실습 1</b> 첫 요청 · 환각</li></ul></div>
+    <div><div class="hr"><div class="no num">2.0</div><span class="pill p-card">55분</span></div><div class="tt">영상을 설계합니다</div>
+      <ul><li><b>실습 2</b> 내용 인터뷰</li><li>컨텍스트 · 레퍼런스</li><li><b>실습 3 · 4</b> 디자이너 · 장면표</li></ul></div>
+    <div><div class="hr"><div class="no num">3.0</div><span class="pill p-card">55분</span></div><div class="tt">만들기 · 점검 · 저장</div>
+      <ul><li><b>실습 5</b> 첫 장면</li><li><b>실습 6</b> 점검</li><li><b>실습 7</b> 저장</li></ul></div>
+  </div>
+  <div class="b1-tl fx" role="img" aria-label="세 시간 시간표. 블록 1은 0시간 0분부터 50분, 휴식 10분, 블록 2는 1시간부터 1시간 55분, 휴식 10분, 블록 3은 2시간 5분부터 3시간. 실습 구간은 민트색으로 표시한다.">
+    <div class="bl" style="left:0;width:316px">블록 1 · 50분</div>
+    <div class="bl" style="left:384px;width:348px">블록 2 · 55분</div>
+    <div class="bl" style="left:800px;width:352px">블록 3 · 55분</div>
+    <div class="bar" style="left:0;width:320px"></div>
+    <div class="rs" style="left:320px;width:64px" title="휴식 10분"><i><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 9h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="#F1F3F0"/><path d="M20 11h2.5a3.5 3.5 0 0 1 0 7H20" fill="none" stroke="#F1F3F0" stroke-width="2.6"/><path d="M8 2.5c-1.2 1.4 1.2 2.6 0 4M13 2.5c-1.2 1.4 1.2 2.6 0 4" fill="none" stroke="#43E39A" stroke-width="2.2" stroke-linecap="round"/></svg></i></div>
+    <div class="bar" style="left:384px;width:352px"></div>
+    <div class="rs" style="left:736px;width:64px" title="휴식 10분"><i><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 9h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="#F1F3F0"/><path d="M20 11h2.5a3.5 3.5 0 0 1 0 7H20" fill="none" stroke="#F1F3F0" stroke-width="2.6"/><path d="M8 2.5c-1.2 1.4 1.2 2.6 0 4M13 2.5c-1.2 1.4 1.2 2.6 0 4" fill="none" stroke="#43E39A" stroke-width="2.2" stroke-linecap="round"/></svg></i></div>
+    <div class="bar" style="left:800px;width:352px"></div>
+    <div class="pr" style="left:38px;width:64px">설치</div>
+    <div class="pr" style="left:166px;width:90px">실습 1</div>
+    <div class="pr" style="left:262px;width:52px">카드</div>
+    <div class="pr" style="left:390px;width:68px">실습 2</div>
+    <div class="pr" style="left:466px;width:100px">레퍼런스</div>
+    <div class="pr" style="left:574px;width:68px">실습 3</div>
+    <div class="pr" style="left:650px;width:68px">실습 4</div>
+    <div class="pr" style="left:806px;width:72px">실습 5</div>
+    <div class="pr" style="left:940px;width:72px">실습 6</div>
+    <div class="pr" style="left:1046px;width:72px">실습 7</div>
+    <div class="tk l" style="left:0">0:00</div>
+    <div class="tk" style="left:320px">0:50</div>
+    <div class="tk" style="left:384px">1:00</div>
+    <div class="tk" style="left:736px">1:55</div>
+    <div class="tk" style="left:800px">2:05</div>
+    <div class="tk r" style="left:1152px">3:00</div>
+  </div>
+  <div class="rule" style="top:540px"></div>
+  <h2 class="giant">순서</h2>
+  <div class="toc-note"><i style="width:36px;height:36px;border-radius:50%;background:var(--ink);display:inline-grid;place-items:center;vertical-align:middle;margin-right:10px"><svg width="20" height="19" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 9h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="#F1F3F0"/><path d="M20 11h2.5a3.5 3.5 0 0 1 0 7H20" fill="none" stroke="#F1F3F0" stroke-width="2.6"/></svg></i>휴식 10분 × 2</div>
+</section>
+
+<!-- ═════ 1.3 도구별 사용 조건 ═════ -->
+<!-- refs: S28 · S29 · S30 · S31 -->
+<!-- ⚠ (강사 확인) 무료 사용 한도는 제공처가 바꿀 수 있으므로, 수업 당일 다시 확인한 내용을 말한다(FRAME 출처.md 10번). -->
+<div class="cap">1.3 · FRAME O-02 「도구별 사용 조건」 · 표 문구 그대로 · Netlify 줄 뺌(이 과정은 공개 단계 없음) · 표를 전면 폭 규칙선 표로 · 요금제 머리에 ✓ 뜻 · 한도 재확인은 주석에만</div>
+<section class="s" data-slide="O-02">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.3</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">준비</span></div>
+    <h2>도구별 사용 조건</h2></div>
+  <table class="b1-tbl fx">
+    <colgroup><col style="width:250px"><col style="width:420px"><col style="width:300px"><col style="width:182px"></colgroup>
+    <thead><tr><th>도구</th><th>요금제 · ✓ 무료로 사용 가능</th><th>운영체제</th><th>읽는 파일</th></tr></thead>
+    <tbody>
+      <tr><td><b>Codex</b><small>(ChatGPT 앱)</small></td><td><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#1E6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ChatGPT 모든 플랜에 포함, Free는 사용 제한</td><td>Windows · macOS</td><td><span class="tag">AGENTS.md</span></td></tr>
+      <tr><td><b>Claude Code</b><small>(데스크톱 앱)</small></td><td><span class="no" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#B8321F" stroke-width="3" stroke-linecap="round"/></svg></span>Free 플랜에는 없음, Pro 이상</td><td>Windows · macOS</td><td><span class="tag">CLAUDE.md</span></td></tr>
+      <tr><td><b>Antigravity</b><small>(2.0 앱)</small></td><td><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#1E6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>개인 무료 플랜, 주간 사용 한도</td><td>Windows&nbsp;10&nbsp;이상<br>macOS&nbsp;12&nbsp;이상</td><td><span class="tag">AGENTS.md</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═════ 1.4 모델과 추론 강도 ═════ -->
+<!-- ⚠ (강사 확인) 그림은 개념 그림이다(눈금 수치 없음). 설정 메뉴의 이름과 고를 수 있는 모델은 도구와 요금제마다 다르다. -->
+<div class="cap">1.4 · 선 둘만(Astra 큰 모델 · Luna 작은 모델) · 한마디 「모델은 누가 일하는가(실력) · 추론 강도는 얼마나 오래 생각하는가(시간)」 · 화살표 둘(모델 바꾸기 = 위아래 · 추론 강도 올리기 = 같은 선 오른쪽 위) · Luna 10분의 1 띠와 출처 줄 삭제 · 실습 1 직전 자리 → 입력창에서 고르는 한 줄(GPT Terra High)</div>
+<section class="s" data-slide="O-02B">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.4</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">준비</span></div>
+    <h2>모델과 추론 강도는 다른 설정입니다</h2></div>
+  <p class="b1-say fx">모델은 <span class="mk">누가 일하는가</span><small>실력</small><br>추론 강도는 <span class="mk">얼마나 오래 생각하는가</span><small>시간</small></p>
+  <div class="b1-arrs fx">
+    <div class="b1-arr"><i>1</i><div><b>모델을 바꾸면</b><p>선이 바뀝니다(위아래).</p></div></div>
+    <div class="b1-arr"><i>2</i><div><b>추론 강도를 올리면</b><p>같은 선에서 오른쪽 위로 갑니다.<br>점수와 비용이 함께 오릅니다.</p></div></div>
+  </div>
+  <div class="b1-chart fx">
+    <svg viewBox="0 0 600 262" width="600" height="262" role="img" aria-label="개념 그림. 큰 모델 Astra의 선이 작은 모델 Luna의 선보다 위에 있다. 모델을 바꾸면 선이 위아래로 바뀌고, 추론 강도를 올리면 같은 선에서 오른쪽 위로 가며 점수와 비용이 함께 오른다." font-family="PretendardV,Pretendard,'Malgun Gothic',sans-serif">
+      <line x1="44" y1="30" x2="44" y2="222" stroke="#3A4540" stroke-width="2"/>
+      <line x1="44" y1="222" x2="590" y2="222" stroke="#3A4540" stroke-width="2"/>
+      <text x="52" y="24" font-size="22" font-weight="700" fill="#3A4540">점수</text>
+      <text x="317" y="252" font-size="22" font-weight="700" fill="#3A4540" text-anchor="middle">비용 → (점은 추론 강도 낮음에서 높음)</text>
+      <polyline points="150,96 230,70 320,52 420,40 550,32" fill="none" stroke="#0C1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#0C1410" stroke="#F1F3F0" stroke-width="3"><circle cx="150" cy="96" r="7.5"/><circle cx="230" cy="70" r="7.5"/><circle cx="320" cy="52" r="7.5"/><circle cx="420" cy="40" r="7.5"/><circle cx="550" cy="32" r="7.5"/></g>
+      <text x="586" y="66" font-size="22" font-weight="750" fill="#0C1410" text-anchor="end">Astra · 큰 모델</text>
+      <polyline points="90,206 150,172 215,150 275,134 335,122" fill="none" stroke="#D9632F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7"/>
+      <g fill="#D9632F" stroke="#F1F3F0" stroke-width="3"><circle cx="90" cy="206" r="7.5"/><circle cx="150" cy="172" r="7.5"/><circle cx="215" cy="150" r="7.5"/><circle cx="275" cy="134" r="7.5"/><circle cx="335" cy="122" r="7.5"/></g>
+      <text x="352" y="130" font-size="22" font-weight="750" fill="#0C1410">Luna · 작은 모델</text>
+      <g stroke="#1E6B4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M150 110V158M139 122l11-12 11 12M139 146l11 12 11-12"/><path d="M232 178L318 156M304 151l14 5-8 12"/></g>
+      <g font-size="22" font-weight="800" text-anchor="middle" fill="#0C1410"><circle cx="120" cy="134" r="15" fill="#43E39A"/><text x="120" y="142">1</text><circle cx="262" cy="190" r="15" fill="#43E39A"/><text x="262" y="198">2</text></g>
+    </svg>
+  </div>
+  <p class="b1-keep fx">보내기 전에 입력창에서 모델과 추론 강도를 고릅니다. 오늘 표기는 GPT Terra High입니다.</p>
+</section>
+
+<!-- ═════ 1.5 작업공간 · 폴더 · 파일 ═════ -->
+<!-- refs: S66 · S70 -->
+<div class="cap">1.5 · 자료 받아 폴더 연 바로 뒤로 이동 · 정의 유지(작업공간 ⊃ 폴더 ⊃ 파일) · 열린 폴더 안 파일 셋(품질기준.md · 모션.md · 영상_틀.html)에 한 줄씩 · 만들 파일 줄과 폴더 밖 허락 줄 삭제 · 맨 아래 「이름 끝의 .md는 무엇일까요?」로 다음 장(md 파일)에 잇는다</div>
+<section class="s" data-slide="O-02C">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.5</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">준비</span></div>
+    <h2>작업공간 · 폴더 · 파일</h2></div>
+  <div class="b1-ws fx">
+    <div class="h"><span><b>작업공간</b>은 에이전트 앱에서 <span class="mk">지금 열어 둔 폴더</span>입니다. 다른 폴더를 열면 작업공간도 바뀝니다.</span></div>
+    <div class="b1-fd">
+      <div class="h"><b><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6.5h6.5l2 2.5H21v10.5H3z" fill="none" stroke="#0C1410" stroke-width="2.5" stroke-linejoin="round"/></svg>폴더 · 내영상</b><span>파일을 담는 위치입니다. 지금 열린 폴더에는 파일 셋이 있습니다.</span></div>
+      <div class="fl">
+        <div class="fi"><code>품질기준.md</code><span>일하는 순서와 기준</span></div>
+        <div class="fi"><code>모션.md</code><span>움직임 이름과 기법</span></div>
+        <div class="fi"><code>영상_틀.html</code><span>영상을 그릴 빈 무대</span></div>
+      </div>
+      <p class="df"><b>파일</b>실제 결과물입니다. 문서 · 웹페이지 · 그림이 모두 파일입니다.</p>
+    </div>
+  </div>
+  <p class="b1-ask fx"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><path d="M8 24h30M28 13l11 11-11 11" fill="none" stroke="#0C1410" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>이름 끝의 <span class="tag">.md</span>는 무엇일까요?</p>
+</section>
+
+<!-- ═════ 1.6 설치 1/3 ═════ -->
+<div class="cap">1.6 · FRAME DL-1 「ChatGPT 데스크톱 앱을 내려받습니다」 · 문장 그대로 · FRAME 실제 캡처(dl1.png)를 잘라 씀 · 빨간 동그라미 → 민트 테두리 + 단계 번호 원(1 · 2)</div>
+<section class="s" data-slide="DL-1">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.6</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">설치 1/3</span></div>
+    <h2>ChatGPT 데스크톱 앱을 내려받습니다</h2></div>
+  <div class="b1-steps">
+    <div class="st"><i>1</i><p>브라우저에서 <span class="tag">chatgpt.com/download</span>를 엽니다</p></div>
+    <div class="st"><i>2</i><p><span class="tag">Windows용 다운로드</span>를 누릅니다<small>맥은 macOS용 단추를 누릅니다</small></p></div>
+    <p class="b1-aside">Codex는 <span class="mk">컴퓨터에 설치하는 이 앱</span> 안에 있습니다.</p>
+  </div>
+  <div class="b1-shot fx" role="img" aria-label="chatgpt.com/ko-KR/download 주소와 Windows용 다운로드 단추에 민트 테두리를 친 ChatGPT 데스크톱 다운로드 화면" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl1.png');background-size:700px auto;background-position:0 0">
+    <div aria-hidden="true">
+      <i class="ring" style="left:52px;top:0px;width:138px;height:32px"></i><span class="rno" style="left:198px;top:-4px">1</span>
+      <i class="ring" style="left:358px;top:253px;width:104px;height:44px"></i><span class="rno" style="left:308px;top:256px">2</span>
+    </div>
+  </div>
+  <p class="b1-shotcap">다운로드 화면입니다. 민트 테두리는 주소와 누를 단추입니다.</p>
+</section>
+
+<!-- ═════ 1.7 설치 2/3 ═════ -->
+<div class="cap">1.7 · 제목 피동 제거 · 맥 설치 한 줄 추가 · FRAME DL-2 · 문장 그대로 · FRAME 실제 캡처(dl2.png) 창 부분만 잘라 씀 · 민트 테두리 + 번호 원(2 · 3)</div>
+<section class="s" data-slide="DL-2">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.7</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">설치 2/3</span></div>
+    <h2>Microsoft Store에서 설치합니다</h2></div>
+  <div class="b1-steps">
+    <div class="st"><i>1</i><p>단추를 누르면 Microsoft Store 창이 열립니다</p></div>
+    <div class="st"><i>2</i><p><span class="tag">ChatGPT · OpenAI</span>인지 확인합니다</p></div>
+    <div class="st"><i>3</i><p><span class="tag">업데이트 확인 중</span> 다음에 설치가 이어집니다. 끝날 때까지 기다립니다</p></div>
+    <p class="b1-aside">맥은 내려받은 파일을 열고 앱을 응용 프로그램 폴더로 옮깁니다.</p>
+  </div>
+  <div class="b1-shot fx" role="img" aria-label="Microsoft Store 창에서 ChatGPT · OpenAI 앱 이름과 업데이트 확인 중 줄에 민트 테두리를 친 화면" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl2.png');background-size:878px auto;background-position:-125px -75px">
+    <div aria-hidden="true">
+      <i class="ring" style="left:146px;top:96px;width:118px;height:62px"></i><span class="rno" style="left:272px;top:106px">2</span>
+      <i class="ring" style="left:52px;top:184px;width:154px;height:42px"></i><span class="rno" style="left:214px;top:185px">3</span>
+    </div>
+  </div>
+  <p class="b1-shotcap">Microsoft Store 창입니다. 민트 테두리는 앱 이름과 진행 상태입니다.</p>
+</section>
+
+<!-- ═════ 1.8 설치 3/3 ═════ -->
+<div class="cap">1.8 · 단축키 Alt+3 · 「왼쪽 위」 삭제 · 캡처 잘림 조정 · FRAME DL-3 「앱을 열고 Codex로 바꿉니다」 · 문장 그대로 · FRAME 실제 캡처(dl3.png) 왼쪽 위를 잘라 씀 · 민트 테두리 + 번호 원(3) · 캡션 끝 문장 「여기서 Codex를 고릅니다」는 단계 3과 겹쳐 뺌</div>
+<section class="s" data-slide="DL-3">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.8</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">설치 3/3</span></div>
+    <h2>앱을 열고 Codex로 바꿉니다</h2></div>
+  <div class="b1-steps">
+    <div class="st"><i>1</i><p>설치된 ChatGPT 앱을 엽니다<small>시작 메뉴의 ChatGPT</small></p></div>
+    <div class="st"><i>2</i><p>ChatGPT 계정으로 로그인합니다</p></div>
+    <div class="st"><i>3</i><p><span class="tag">ChatGPT</span> 메뉴를 눌러 <span class="tag">Codex</span>를 고릅니다</p></div>
+  </div>
+  <div class="b1-shot fx" role="img" aria-label="설치한 ChatGPT 앱 첫 화면에서 ChatGPT 메뉴에 민트 테두리를 친 화면. 여기서 Codex를 고른다" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl3.png');background-size:609px auto;background-position:15px 0">
+    <div aria-hidden="true">
+      <i class="ring" style="left:60px;top:38px;width:92px;height:34px"></i><span class="rno" style="left:160px;top:38px">3</span>
+    </div>
+  </div>
+  <p class="b1-shotcap">앱 첫 화면입니다. 민트 테두리는 ChatGPT 메뉴입니다.</p>
+</section>
+
+<!-- ═════ 1.9 설치 세 단계 한눈에 ═════ -->
+<div class="cap">1.9 · FRAME DL-ALL 「설치 세 단계 한눈에」 · 문장 그대로 · 캡처 셋을 같은 자리에서 잘라 씀 · 칸 사이 화살표 · 민트 띠 → 민트 옅음 띠(먹 글자)</div>
+<section class="s" data-slide="DL-ALL">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.9</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">설치</span></div>
+    <h2>설치 세 단계 한눈에</h2></div>
+  <div class="b1-three fx">
+    <div><div class="th" role="img" aria-label="chatgpt.com/ko-KR/download 다운로드 화면" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl1.png');background-size:442px auto;background-position:-32px 0"></div>
+      <div class="lb"><span class="b1-num">1</span><b>내려받기</b></div></div>
+    <div><div class="th" role="img" aria-label="Microsoft Store의 ChatGPT 설치 창" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl2.png');background-size:494px auto;background-position:-71px -42px"></div>
+      <div class="lb"><span class="b1-num">2</span><b>Store에서 설치</b></div></div>
+    <div><div class="th" role="img" aria-label="설치한 ChatGPT 앱 첫 화면" style="background-image:url('../../../../AI_에이전트_실습워크숍_4시간/sessions/1주차/자료/img/dl3.png');background-size:533px auto;background-position:-21px -19px"></div>
+      <div class="lb"><span class="b1-num">3</span><b>앱을 열고 Codex</b></div></div>
+  </div>
+  <span class="b1-three-ar" aria-hidden="true" style="left:420px"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0C1410" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="b1-three-ar" aria-hidden="true" style="left:816px"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0C1410" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div class="b1-band"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#0F3B2C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></g></svg><span>오늘은 <b>설치한 ChatGPT 앱</b>에서 합니다.</span></div>
+</section>
+
+<!-- ═════ 1.10 자료 받기 ═════ -->
+<!-- refs: S28 · S29 · S30 -->
+<!-- ⚠ (강사 확인) Windows 오른쪽 버튼 메뉴에 뜨는 정확한 이름(「압축 풀기」 또는 「모두 압축 풀기」)은 강사 PC에서 확인한 뒤 화면 문구를 맞춘다. 내영상.zip의 실제 내용(받은 파일 셋)은 준비물 확정 뒤 대조한다. -->
+<div class="cap">1.10 · 위쪽 1~4 아이콘 흐름 삭제(왼쪽 단계와 중복) · 메뉴 문구 · 줄바꿈 · 표기 맥 · FRAME O-03 「자료를 받아 압축을 풀고 에이전트 앱에서 폴더를 엽니다」 · 단계 문장 그대로 · 메인과제_AI습관점검(.zip) → 내영상(.zip) · 왼쪽 40% 색 면 → 종이 위 흐름 아이콘 + 앱 화면 모형 · 연 폴더에 민트 면 + 번호 원 4 · 폴더 안 파일 prd.md → 받은 파일 셋(품질기준.md · 모션.md · 영상_틀.html)</div>
+<section class="s" data-slide="O-03">
+  <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.10</span></span></div>
+  <div class="rule" style="top:86px"></div>
+  <div class="b1-hd"><div class="pills"><span class="pill p-soft">자료 받기</span><span class="pill p-card">5분</span></div>
+    <h2>자료를 받아 압축을 풀고 에이전트 앱에서 폴더를 엽니다</h2></div>
+  <div class="b1-steps" style="width:552px">
+    <div class="st"><i>1</i><p>채팅에 올라온 링크로 <span class="tag">내영상.zip</span>을 내려받습니다.</p></div>
+    <div class="st"><i>2</i><p>내려받은 파일의 압축을 풉니다.<small>Windows는 오른쪽 버튼 → 압축 풀기<br>맥은 파일을 두 번 누릅니다</small></p></div>
+    <div class="st"><i>3</i><p>설치한 에이전트 앱을 엽니다.</p></div>
+    <div class="st"><i>4</i><p>앱의 폴더 열기 메뉴로 압축을 푼 <span class="tag">내영상</span> 폴더를 엽니다.<small>메뉴 이름은 도구마다 다릅니다.</small></p></div>
+  </div>
+  <div class="b1-o3 fx">
+    <div class="b1-win" role="img" aria-label="에이전트 앱 화면 모형. 왼쪽 작업 폴더에 내영상 폴더가 열려 있다">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>에이전트 앱 · 화면 모형</b></div>
+      <div class="bd">
+        <div class="sd"><div class="t">작업 폴더</div>
+          <div class="fo"><svg viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21v10.5H3z"/></svg>내영상<span class="rno" aria-hidden="true">4</span></div>
+          <ul><li>품질기준.md</li><li>모션.md</li><li>영상_틀.html</li></ul></div>
+        <div class="mn"><div class="t">새 대화</div><div class="in">메시지 입력</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* 넘길 때 한 번만: 장이 화면에 들어오면 .in을 붙이고 다시 지우지 않는다 */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-anim');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.35});
+  [].forEach.call(document.querySelectorAll('section.s'),function(s){io.observe(s);});
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/* 표지 3D — 시안 ① 그대로. three.js를 CDN에서 읽는다. 배포본에서는 파일로 넣어 단일 파일로 만든다. */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('gl'); const W=1280,H=720;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(W,H,false); renderer.domElement.style.width=W+'px'; renderer.domElement.style.height=H+'px';
+renderer.setClearColor(0x0A0D0B,1); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0A0D0B,9,30);
+const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100); cam.position.set(0,0.4,13);
+const target=new THREE.Vector3(0.9,0,0); const MINT=0x43E39A;
+const curve=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(10,5,-20),new THREE.Vector3(6.5,2.6,-11),new THREE.Vector3(3.6,0.8,-4),
+  new THREE.Vector3(3.2,-0.3,1.5),new THREE.Vector3(5.2,-1.4,6),new THREE.Vector3(9,-2.6,10)],false,'catmullrom',0.5);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,400,0.014,8,false),new THREE.MeshBasicMaterial({color:MINT,transparent:true,opacity:.55})));
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+const glass=new THREE.MeshPhysicalMaterial({color:0x111714,roughness:.22,metalness:.35,clearcoat:1,clearcoatRoughness:.08});
+const mintMat=new THREE.MeshStandardMaterial({color:MINT,roughness:.35,metalness:.05,emissive:MINT,emissiveIntensity:.22});
+const lineMint=new THREE.LineBasicMaterial({color:MINT,transparent:true,opacity:.9});
+const lineDim=new THREE.LineBasicMaterial({color:0x5E7A6C,transparent:true,opacity:.55});
+const inkMat=new THREE.MeshBasicMaterial({color:0x2C3A33}), mintFlat=new THREE.MeshBasicMaterial({color:MINT,side:THREE.DoubleSide});
+const N=16, frames=[], sizes=[[1.92,1.08],[1.08,1.92],[1.5,1.5],[1.92,1.08]];
+for(let i=0;i<N;i++){
+  const [w,h]=sizes[i%4], hero=(i%5===2), g=new THREE.Group();
+  const geo=new THREE.ExtrudeGeometry(rr(w,h,.12),{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:8}); geo.center();
+  g.add(new THREE.Mesh(geo,hero?mintMat:glass));
+  const pts=rr(w,h,.12).getPoints(48).map(p=>new THREE.Vector3(p.x,p.y,.046));
+  g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),hero?lineDim:(i%3===0?lineMint:lineDim)));
+  const c=new THREE.Group(); c.position.z=.05;
+  if(hero){ const t=new THREE.Shape(); t.moveTo(-.18,-.22); t.lineTo(.26,0); t.lineTo(-.18,.22); t.lineTo(-.18,-.22); c.add(new THREE.Mesh(new THREE.ShapeGeometry(t),new THREE.MeshBasicMaterial({color:0x0C1410}))); }
+  else if(i%3===0){ const a=new THREE.Mesh(new THREE.PlaneGeometry(w*.55,.09),mintFlat); a.position.set(-w*.12,.08,0); const b=new THREE.Mesh(new THREE.PlaneGeometry(w*.35,.07),inkMat); b.position.set(-w*.22,-.1,0); c.add(a,b); }
+  else if(i%3===1){ c.add(new THREE.Mesh(new THREE.RingGeometry(.22,.3,48,1,0,Math.PI*1.4),mintFlat)); }
+  else { for(let j=0;j<3;j++){ const bh=.18+j*.14, b=new THREE.Mesh(new THREE.PlaneGeometry(.16,bh),j===2?mintFlat:inkMat); b.position.set(-.24+j*.24,-.25+bh/2,0); c.add(b);} }
+  g.add(c); g.userData={u:i/N,tilt:(i%2?1:-1)*.22}; scene.add(g); frames.push(g);
+}
+const dGeo=new THREE.OctahedronGeometry(.08), dMat=new THREE.MeshBasicMaterial({color:MINT}), dias=[];
+for(let i=0;i<N;i++){ const d=new THREE.Mesh(dGeo,dMat); d.userData={u:(i+.5)/N}; scene.add(d); dias.push(d); }
+scene.add(new THREE.AmbientLight(0xffffff,.25));
+const key=new THREE.DirectionalLight(0xffffff,1.1); key.position.set(-4,6,8); scene.add(key);
+const rim=new THREE.PointLight(MINT,40,30,2); rim.position.set(6,1,4); scene.add(rim);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let mx=0,my=0;
+host.parentElement.addEventListener('pointermove',e=>{const r=host.parentElement.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5;});
+function place(t){
+  const sp=.022;
+  frames.forEach((g,i)=>{ const u=(g.userData.u+t*sp)%1; g.position.copy(curve.getPointAt(u)); g.lookAt(cam.position);
+    g.rotateZ(g.userData.tilt+Math.sin(t*.6+i)*.12); g.rotateY(Math.sin(t*.5+i*1.3)*.35); g.scale.setScalar(.55+u*.9); });
+  dias.forEach((d,i)=>{ const u=(d.userData.u+t*sp)%1; d.position.copy(curve.getPointAt(u)); d.rotation.set(t*1.2+i,t*.8,0); });
+  cam.position.x=Math.sin(t*.13)*.5+mx*.8; cam.position.y=.4+Math.sin(t*.17)*.25-my*.5; cam.lookAt(target);
+}
+const clock=new THREE.Clock();
+function loop(){ place(clock.getElapsedTime()+6); renderer.render(scene,cam); requestAnimationFrame(loop); }
+if(reduce){ place(8); renderer.render(scene,cam); } else loop();
+window.__cv={ok:true};
+</script>
+<script>
+/* 오늘 만들 영상: 단추를 누르면 화면이 퍼지고 처음부터 재생 · 장을 떠나면 처음 상태로 */
+(function(){
+  var s=document.getElementById('today-video'); if(!s) return;
+  var v=s.querySelector('video'), b=s.querySelector('.tv-go'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function reset(){ s.classList.remove('play'); try{ v.pause(); v.currentTime=0; }catch(e){} }
+  b.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; s.classList.add('play'); setTimeout(function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }, rm?0:380); });
+  v.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; v.play(); });
+  var was=s.classList.contains('cur');
+  new MutationObserver(function(){ var now=s.classList.contains('cur'); if(was&&!now) reset(); was=now; }).observe(s,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>
