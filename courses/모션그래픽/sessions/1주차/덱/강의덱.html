@@ -135,22 +135,28 @@
 .b1-win .mn .in{height:46px;border-radius:14px;box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;padding:0 14px;font-size:22px;font-weight:500;color:var(--ink-2)}
 .b1-win .rno{right:-6px;top:-1px}
 
-/* 오늘 만들 영상(표지 다음 · Remotion 20초) */
+/* 오늘 만들 영상(표지 다음 · 강사가 만든 가로 20초 + 오늘 키트로 만든 세로 24초 나란히 · 단추마다 따로 재생) */
 #today-video{background:var(--black);color:var(--on-dark)}
-#today-video .tv-f{position:absolute;left:142px;top:90px;width:996px;height:560px;border-radius:24px;overflow:hidden;background:#151B18;box-shadow:0 0 0 2px #2A352F;clip-path:circle(0% at 50% 50%);transition:clip-path .95s cubic-bezier(.2,.8,.2,1)}
-#today-video.play .tv-f{clip-path:circle(75% at 50% 50%)}
+#today-video .tv-w{position:absolute;--g:156px}
+#today-video .tv-w.l{left:98px;top:132px;width:760px;height:428px}
+#today-video .tv-w.r{left:902px;top:96px;width:281px;height:500px;--g:112px}
+#today-video .tv-f{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#151B18;box-shadow:0 0 0 2px #2A352F;clip-path:circle(0% at 50% 50%);transition:clip-path .95s cubic-bezier(.2,.8,.2,1)}
+#today-video .tv-w.play .tv-f{clip-path:circle(75% at 50% 50%)}
 /* 재생 단추: 누르기 전에는 영상이 안 보이고, 누르면 단추 자리에서 화면이 퍼지며 처음부터 재생 */
-#today-video .tv-go{position:absolute;left:640px;top:370px;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;border:0;padding:0;background:var(--mint);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
-#today-video .tv-go svg{margin-left:10px}
+#today-video .tv-go{position:absolute;left:50%;top:50%;width:var(--g);height:var(--g);margin:calc(var(--g) / -2) 0 0 calc(var(--g) / -2);border-radius:50%;border:0;padding:0;background:var(--mint);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#today-video .tv-go svg{width:37%;height:auto;margin-left:6%}
 #today-video .tv-go::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--mint);opacity:.5}
 @media (prefers-reduced-motion: no-preference){#today-video .tv-go::after{animation:b0_tvRing 1.8s ease-out infinite}}
 @keyframes b0_tvRing{from{transform:scale(.9);opacity:.6}to{transform:scale(1.35);opacity:0}}
-#today-video .tv-hint{position:absolute;left:0;right:0;top:478px;text-align:center;font-size:26px;font-weight:700;color:var(--on-dark-2);transition:opacity .3s}
-#today-video.play .tv-go{transform:scale(.4);opacity:0;pointer-events:none}
-#today-video.play .tv-hint{opacity:0}
+#today-video .tv-hint{position:absolute;left:0;right:0;top:calc(50% + var(--g) / 2 + 26px);text-align:center;font-size:26px;font-weight:700;color:var(--on-dark-2);transition:opacity .3s}
+#today-video .tv-w.play .tv-go{transform:scale(.4);opacity:0;pointer-events:none}
+#today-video .tv-w.play .tv-hint{opacity:0}
 @media (prefers-reduced-motion: reduce){#today-video .tv-f,#today-video .tv-go{transition:none}}
 #today-video video{width:100%;height:100%;object-fit:cover;display:block}
-#today-video .tv-k{position:absolute;left:142px;top:32px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;color:var(--on-dark-2)}
+#today-video .tv-k{position:absolute;left:98px;top:32px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;color:var(--on-dark-2)}
+#today-video .tv-tag{position:absolute;top:614px;font-size:24px;font-weight:700;color:var(--on-dark);white-space:nowrap;line-height:1.3}
+#today-video .tv-tag.l{left:98px}
+#today-video .tv-tag.r{right:97px;color:var(--mint)}
 
 }
 
@@ -811,6 +817,7 @@ button{font:inherit}
 .scn span.mk{background:var(--mint-soft);border:0;color:var(--deep)}
 .req-ex{margin:0;font-size:24px;line-height:1.45;font-weight:600;color:var(--ink-2)}
 .req-ex b{color:var(--ink);font-weight:700}
+.req-ex .e2{display:inline-block;padding-left:3.65em}
 
 /* 영상.html 아래 띠(영상_틀.html의 실제 단추와 같은 모양 · 처음으로 · 재생 · 시간 · 장면 막대 · 영상 파일로 저장) */
 .vb-cap{margin:0 0 10px;font-size:22px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:10px}
@@ -889,7 +896,7 @@ button{font:inherit}
 /* 3.8 잘못 나온 영상 · 정의 · 비유 행 + 결함 칸만 확대해 자른 그림(원본 img/실패비교_v3_v4.png 1400 × 829) · 번호 원을 칸 위에 */
 .ea{position:absolute;left:64px;right:64px;top:192px;display:flex;flex-direction:column;gap:8px}
 .ea .c-row p{font-size:26px;line-height:1.45}
-.ea .ea-one{margin:20px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--ink-2)}
+.ea .ea-one{margin:10px 0 0;font-size:28px;line-height:1.45;font-weight:600;color:var(--ink-2)}
 .ea .ea-one em{font-style:normal;background:linear-gradient(transparent 52%,var(--mint) 52%,var(--mint) 92%,transparent 92%);padding:0 2px}
 .ct-row{position:absolute;left:64px;display:flex;gap:14px}
 .ct{position:relative;flex:none;border-radius:12px;background-image:url("img/실패비교_v3_v4.png");background-repeat:no-repeat;box-shadow:inset 0 0 0 2px var(--line)}
@@ -913,11 +920,11 @@ button{font:inherit}
 .on-note .fix div{height:44px;border-radius:12px;background:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:22px;font-weight:700}
 
 /* 3.10 결과물 · 규칙 */
-.rt{position:absolute;left:64px;right:64px;top:336px;display:grid;grid-template-columns:300px 1fr 1fr;column-gap:12px;row-gap:10px}
+.rt{position:absolute;left:64px;right:64px;top:330px;display:grid;grid-template-columns:300px 1fr 1fr;column-gap:12px;row-gap:6px}
 .rt .h{font-size:22px;font-weight:700;color:var(--ink-2);padding:0 4px;display:flex;align-items:flex-end;gap:10px}
 .rt .h b{font-family:var(--mono);color:var(--ink);font-weight:700}
 .rt .p{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.3;font-weight:700;border-top:2px solid var(--line);padding-top:6px}
-.rt .c{border-radius:18px;background:var(--card);padding:10px 18px;font-size:23px;line-height:1.38;font-weight:600;display:flex;align-items:center}
+.rt .c{border-radius:18px;background:var(--card);padding:5px 16px;font-size:22px;line-height:1.3;font-weight:600;display:flex;align-items:center}
 .rt .c.r{background:var(--mint-soft)}
 
 /* 3.10 점검 받기(설명만 · 요청문은 3.11) · 파일 셋 ↔ 영상.html 견주기 + 결과 세 묶음 */
@@ -935,9 +942,10 @@ button{font:inherit}
 .cb .cd small{margin-top:auto;font-size:22px;line-height:1.4;font-weight:600;color:var(--ink);background:rgba(255,255,255,.7);border-radius:12px;padding:8px 14px}
 /* 3.11 실습 6 · 왼쪽 여러 줄 요청문 · 오른쪽 단계 넷 */
 .req.ck6{left:64px;width:704px;top:244px}
-.req.ck6 code{line-height:1.38;padding-top:16px;padding-bottom:18px}
+.req.ck6 .hd{height:46px}
+.req.ck6 code{font-size:24px;line-height:1.28;padding-top:12px;padding-bottom:14px}
 .req.ck6 code .i2{padding-left:1.25em}
-.req.ck6 code .pr{top:16px}
+.req.ck6 code .pr{top:12px}
 .ck6-st{position:absolute;left:800px;right:64px;top:250px;width:auto;gap:24px}
 .ck6-st div{grid-template-columns:48px 1fr;gap:14px;font-size:25px;line-height:1.42}
 /* 3.12 실습 7 · 다운로드 폴더 그림 */
@@ -1227,19 +1235,19 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
 .bc-rc svg.th{display:block;margin-top:8px}
 .bc-fk{flex:none;display:block}
 .bc-bxs{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-.bc-bx{border-radius:20px;padding:12px 16px 14px}
+.bc-bx{border-radius:20px;padding:12px 12px 14px}
 .bc-bx.y{background:var(--mint-soft)}
 .bc-bx.n{background:#FFFFFF;box-shadow:inset 0 0 0 2px var(--line)}
 .bc-bt{display:flex;align-items:center;gap:8px;height:30px;font-size:22px;font-weight:800;white-space:nowrap}
 .bc-bx.y .bc-bt{color:var(--deep)}
 .bc-bt svg{flex:none;width:24px;height:24px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .bc-its{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.bc-it{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;font-size:22px;font-weight:700;white-space:nowrap;background:#FFFFFF}
+.bc-it{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-radius:999px;font-size:22px;font-weight:700;white-space:nowrap;background:#FFFFFF}
 .bc-bx.n .bc-it{background:var(--paper)}
-.bc-it .dt{display:inline-flex;gap:4px}
-.bc-it .dt i{width:14px;height:14px;border-radius:50%;display:block}
+.bc-it .dt{display:inline-flex;gap:3px}
+.bc-it .dt i{width:12px;height:12px;border-radius:50%;display:block}
 .bc-ex{position:absolute;left:64px;right:64px;top:586px;height:68px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:18px;padding:0 22px}
-.bc-ex code{font-size:26px;line-height:1.3;font-weight:700;color:var(--ink);white-space:nowrap}
+.bc-ex code{font-size:26px;line-height:1.25;font-weight:700;color:var(--ink);white-space:nowrap}
 
 /* ── REF-2 레퍼런스 찾기 실습 · 두 방법 ── */
 .bc-hd2{position:absolute;left:64px;right:394px;top:118px}
@@ -1273,9 +1281,18 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
 </section></div>
 <div class="blk-b0"><section class="s dark" id="today-video">
   <div class="tv-k"><span class="pill p-line" style="color:var(--mint)">오늘 만들 영상</span><span>이런 짧은 소개 영상을 처음부터 만듭니다</span></div>
-  <div class="tv-f"><video src="media/오늘_만들_영상.mp4" poster="media/오늘_만들_영상_poster.png" muted playsinline preload="auto"></video></div>
-  <button class="tv-go" type="button" aria-label="오늘 만들 영상 재생"><svg width="58" height="64" viewBox="0 0 58 64" aria-hidden="true"><path d="M4 4L54 32L4 60Z" fill="#0A0D0B" stroke="#0A0D0B" stroke-width="6" stroke-linejoin="round"/></svg></button>
-  <div class="tv-hint">눌러서 재생</div>
+  <div class="tv-w l">
+    <div class="tv-f"><video src="media/오늘_만들_영상.mp4" poster="media/오늘_만들_영상_poster.png" muted playsinline preload="auto"></video></div>
+    <button class="tv-go" type="button" aria-label="강사가 따로 만든 영상 재생"><svg width="58" height="64" viewBox="0 0 58 64" aria-hidden="true"><path d="M4 4L54 32L4 60Z" fill="#0A0D0B" stroke="#0A0D0B" stroke-width="6" stroke-linejoin="round"/></svg></button>
+    <div class="tv-hint">눌러서 재생</div>
+  </div>
+  <div class="tv-w r">
+    <div class="tv-f"><video src="media/키트로_만든_영상.mp4" poster="media/키트로_만든_영상_poster.png" muted playsinline preload="auto"></video></div>
+    <button class="tv-go" type="button" aria-label="오늘 키트로 만든 영상 재생"><svg width="58" height="64" viewBox="0 0 58 64" aria-hidden="true"><path d="M4 4L54 32L4 60Z" fill="#0A0D0B" stroke="#0A0D0B" stroke-width="6" stroke-linejoin="round"/></svg></button>
+    <div class="tv-hint">눌러서 재생</div>
+  </div>
+  <div class="tv-tag l">강사가 따로 만든 영상(Remotion)</div>
+  <div class="tv-tag r">고친 키트로 만든 예시</div>
 </section></div>
 <div class="blk-b0"><section class="s" data-slide="M1-0">
   <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">1.1</span></span></div>
@@ -2140,7 +2157,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
     <div class="c-row"><span class="pill p-card lab">경향</span><p>AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다.</p></div>
     <div class="c-row"><span class="pill p-card lab">대응</span><p>그래서 레퍼런스에서 <em>가져올 것과 가져오지 않을 것</em>을 함께 말합니다.</p></div>
   </div>
-  <div class="bc-rv" role="group" aria-label="레퍼런스 예 한 장. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직이는 장면. 가져올 것은 색감과 움직임 속도, 가져오지 않을 것은 구도, 글자, 그림입니다.">
+  <div class="bc-rv" role="group" aria-label="레퍼런스 예 한 장. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직이는 장면. 가져올 것은 색감과 움직임 방식과 전환 방식, 가져오지 않을 것은 구도, 글자, 그림입니다.">
     <div class="bc-rc">
       <span class="bc-lab">레퍼런스 예</span>
       <svg class="th" width="258" height="146" viewBox="0 0 220 124" aria-hidden="true">
@@ -2161,13 +2178,13 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
     <svg class="bc-fk" width="40" height="262" viewBox="0 0 44 262" preserveAspectRatio="none" aria-hidden="true"><path d="M4 131C24 131 20 76 40 76M4 131C24 131 20 206 40 206" fill="none" stroke="#1E6B4E" stroke-width="3" stroke-linecap="round"/></svg>
     <div class="bc-bxs">
       <div class="bc-bx y"><div class="bc-bt"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--deep)"><path d="M4 12.5l5 5L20 6.5"/></svg>가져올 것</div>
-        <div class="bc-its"><span class="bc-it"><span class="dt"><i style="background:#22305A"></i><i style="background:#F29E4C"></i><i style="background:#F3E6D0;box-shadow:inset 0 0 0 1.5px #B3BEB6"></i></span>색감</span><span class="bc-it">움직임 속도</span></div></div>
+        <div class="bc-its"><span class="bc-it"><span class="dt"><i style="background:#22305A"></i><i style="background:#F29E4C"></i><i style="background:#F3E6D0;box-shadow:inset 0 0 0 1.5px #B3BEB6"></i></span>색감</span><span class="bc-it">움직임 방식</span><span class="bc-it">전환 방식</span></div></div>
       <div class="bc-bx n"><div class="bc-bt"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--ink-2)"><path d="M6 6l12 12M18 6L6 18"/></svg>가져오지 않을 것</div>
         <div class="bc-its"><span class="bc-it">구도</span><span class="bc-it">글자</span><span class="bc-it">그림</span></div></div>
     </div>
   </div>
-  <div class="bc-ex"><span class="pill p-soft">예</span><code class="bc-mono">이 레퍼런스에서 색감과 속도만 가져오고, 구도와 글자는 가져오지 마.</code></div>
-  <!-- note: **정의** 레퍼런스는 이런 느낌이면 좋겠다고 보여 주는 예시 장면입니다. **경향** AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다. 레퍼런스를 한 장 주면 색뿐 아니라 화면 배치, 글자, 그림까지 비슷하게 만들 수 있습니다. **대응** 그래서 레퍼런스에서 가져올 것과 가져오지 않을 것을 함께 말합니다. **화면** 왼쪽 카드는 설명용으로 그린 가상의 장면입니다. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직입니다. 이 장면에서 색감과 움직임 속도는 가져오고, 구도와 글자와 그림은 가져오지 않습니다. 아래 예문처럼 한 줄로 말합니다. **근거** OpenAI 프롬프트 문서는 예시를 주면 모델이 그 패턴을 읽어 따른다고 설명하고, Anthropic 문서는 예시를 여러 가지로 주어 의도하지 않은 패턴을 따라 하지 않게 하라고 권합니다. Google 문서는 예시가 많으면 답이 예시에 지나치게 맞춰질 수 있다고 설명합니다. 세 문서 모두 글 예시를 두고 한 설명이고, 그림 레퍼런스에 같은 원리를 쓰는 것은 이 강의의 정리입니다. **연결** 다음 실습에서 레퍼런스를 하나 찾고, 그다음 디자이너 인터뷰에서 이 한 줄과 함께 붙입니다. **다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 줄 때는 무엇을 가져오고 무엇을 두고 올지 함께 말합니다.
+  <div class="bc-ex"><span class="pill p-soft">예</span><code class="bc-mono">이 레퍼런스에서 색감과 움직임 방식만 가져와.<br>구도 · 글자 · 그림은 가져오지 마.</code></div>
+  <!-- note: **정의** 레퍼런스는 이런 느낌이면 좋겠다고 보여 주는 예시 장면입니다. **경향** AI는 준 예시에서 패턴을 읽어 그대로 따라 하는 경향이 있습니다. 레퍼런스를 한 장 주면 색뿐 아니라 화면 배치, 글자, 그림까지 비슷하게 만들 수 있습니다. **대응** 그래서 레퍼런스에서 가져올 것과 가져오지 않을 것을 함께 말합니다. **화면** 왼쪽 카드는 설명용으로 그린 가상의 장면입니다. 짙은 남색 바탕에 주황 동그라미가 잔상을 남기며 움직입니다. 이 장면에서 색감과 움직임 방식과 전환 방식은 가져오고, 구도와 글자와 그림은 가져오지 않습니다. 사진 한 장으로는 움직임이 보이지 않으니, 어떻게 움직이는지와 장면이 어떻게 바뀌는지는 말로도 적습니다. 아래 예문처럼 한 줄로 말합니다. **근거** OpenAI 프롬프트 문서는 예시를 주면 모델이 그 패턴을 읽어 따른다고 설명하고, Anthropic 문서는 예시를 여러 가지로 주어 의도하지 않은 패턴을 따라 하지 않게 하라고 권합니다. Google 문서는 예시가 많으면 답이 예시에 지나치게 맞춰질 수 있다고 설명합니다. 세 문서 모두 글 예시를 두고 한 설명이고, 그림 레퍼런스에 같은 원리를 쓰는 것은 이 강의의 정리입니다. **연결** 다음 실습에서 레퍼런스를 하나 찾고, 그다음 디자이너 인터뷰에서 이 한 줄과 함께 붙입니다. **다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 줄 때는 무엇을 가져오고 무엇을 두고 올지 함께 말합니다.
        👀 왼쪽 카드의 색과 동그라미 잔상을 짚은 뒤, 오른쪽 두 칸을 차례로 읽는다. -->
   <!-- refs: 최종수정-계획 D · OpenAI 프롬프트 가이드(few-shot: the model implicitly "picks up" the pattern) · Anthropic 프롬프트 문서(multishot: vary examples so Claude doesn't pick up unintended patterns) · Google Gemini 프롬프트 전략(too many examples may overfit the response to the examples) -->
 </section></div>
@@ -2197,7 +2214,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
         <code><span class="pr">&gt;</span>내 영상은 〈주제〉이고<br> 〈느낌 세 단어〉 느낌이면 좋겠어.<br> Pinterest·Behance·Cosmos에서<br> 레퍼런스를 찾을 검색어 다섯 개를<br> 영어와 한국어로 알려 줘.</code></div>
     </div>
   </div>
-  <div class="bc-nx bc-nx2"><span class="pill">다음 실습에 붙일 한 줄</span>이 레퍼런스에서 〈색감〉과 〈속도〉만 가져오고, 〈구도〉와 〈글자〉는 가져오지 마.</div>
+  <div class="bc-nx bc-nx2"><span class="pill">다음 실습에 붙일 한 줄</span>이 레퍼런스에서 〈색감〉과 〈움직임 방식〉만 가져오고, 〈구도〉와 〈글자〉는 가져오지 마.</div>
   <!-- note: **목표** 다음 실습인 디자이너 인터뷰에 붙일 레퍼런스를 하나나 둘 찾습니다. **진행** 두 방법 중 하나를 고릅니다. 방법 ①은 직접 찾기입니다. 사이트 카드의 「주소 복사」를 누르고 브라우저 주소창에 붙여 사이트를 엽니다. 마음에 드는 것을 하나나 둘 고르고, 그 주소를 복사해 에이전트 대화에 붙입니다. 방법 ②는 검색어 받기입니다. 요청문의 〈주제〉와 〈느낌 세 단어〉를 내 것으로 바꿔 보내면, 세 사이트에서 쓸 검색어 다섯 개를 알려 줍니다. 그 검색어로 방법 ①의 사이트에서 찾습니다. **사이트** Pinterest는 이미지가 많고 로그인이 필요할 수 있습니다. Behance는 작품 프로젝트를 모아 둔 곳입니다. Cosmos는 색으로 찾을 수 있습니다. 레퍼런스는 이 세 곳에서만 찾습니다. **안 될 때** 에이전트가 링크를 열지 못한다고 하면 그 화면을 캡처해 대화에 붙입니다. 로그인이 필요한 사이트는 에이전트가 열지 못할 수 있습니다. **연결** 아래 띠의 한 줄은 다음 실습에서 레퍼런스와 함께 붙입니다. 〈 〉 안은 내가 정합니다. **다시 말하기** 한 번 더 말씀드리면, 레퍼런스를 하나 찾아 주소나 캡처를 대화에 붙여 둡니다.
        👀 강사 화면에서 Behance 「주소 복사」를 눌러 브라우저에 붙여 여는 것을 한 번 보인 뒤 타이머를 누른다.
        ⚠ (강사 확인) 사이트별 로그인 · 가입 조건과 에이전트가 링크를 여는지는 수업 전에 쓰는 도구에서 다시 확인한다. 캡처를 붙이는 방법(끌어 놓기 · 붙여 넣기)도 도구마다 다르다. -->
@@ -2218,7 +2235,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
     </div>
     <div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
       <code><span class="pr">&gt;</span>AGENTS.md를 읽고,<br> 모션 디자이너가 이런 영상을 만들 때<br> 어떤 순서로 정하는지 쉽게 설명해 줘.<br> 그다음 그 순서대로 내가 하나씩<br> 정하게 물어봐 줘.</code></div>
-    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>레퍼런스</span><span>첫인상 세 단어</span><span>색</span><span>글자</span><span>그림</span><span>움직임</span><span>넘기기</span><span>피할 느낌</span></div></div>
+    <div class="asks"><div class="t">정하게 될 것(예)</div><div class="cs"><span>레퍼런스</span><span>첫인상 세 단어</span><span>색</span><span>글자</span><span>그림</span><span>움직임 · 세기</span><span>넘기기</span><span>피할 느낌</span></div></div>
   </div>
 </section></div>
 <div class="blk-b3"><section class="s">
@@ -2445,7 +2462,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
     <div class="rcol">
       <div class="req"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청 틀</span><span class="pill p-card">복사</span></div>
         <code><span class="pr">&gt;</span>〈장면〉의 〈무엇〉을 〈어떻게〉 바꿔 줘.</code></div>
-      <p class="req-ex">채운 예 · <b>2번 장면의 글자를 더 크게 바꿔 줘.</b></p>
+      <p class="req-ex">채운 예 · <b>2번 장면의 글자를 더 크게 바꿔 줘.</b><br><span class="e2"><b>1번 장면의 움직임을 한 단계 세게 바꿔 줘.</b></span></p>
     </div>
     <div class="wide">
       <div class="vb" role="img" aria-label="영상.html 아래 띠. 왼쪽부터 처음으로 단추, 둥근 재생 단추, 시간, 장면 번호 막대, 영상 파일로 저장 단추가 있고 재생 단추에 민트 테두리와 번호 2가 있다.">
@@ -2539,7 +2556,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
   <div class="meta"><span class="mark"><svg width="36" height="24"><use href="#mk"/></svg>모션그래픽</span><span class="r"><span class="secno num">3.9</span></span></div>
   <div class="rule" style="top:86px"></div>
   <div class="k-title"><h2 style="margin:0">잘못 나온 영상 두 판</h2></div>
-  <div class="ea"><p class="ea-one">잘못 나온 화면을 모아 <em>어디서 틀렸는지</em> 번호로 나눠 봅니다.</p></div>
+  <div class="ea"><p class="ea-one">잘못 나온 화면을 모아 <em>어디서 틀렸는지</em> 번호로 나눠 봅니다.<br>정지 화면에 안 보이는 것도 있습니다: 움직임이 약한 영상.</p></div>
   <div class="ct-row" style="top:304px"><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 1. 「계획은 세웠는데」의 「데,」가 다음 줄로 떨어져 낱말이 끊겼다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:0.0px -119.7px"><span class="no-c" style="left:-12px;top:-12px">1</span></div><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 4. 문서 아이콘과 원 그래프가 글자 위에 겹쳤다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:-630.9px -117.0px"><span class="no-c" style="left:-12px;top:-12px">2</span></div><div class="ct" role="img" aria-label="틀 없이 만든 판의 장면 5. 그림 자리에 짙은 네모 상자만 있다." style="width:203px;height:160px;background-size:1260.0px 746.1px;background-position:-841.5px -72.0px"><span class="no-c" style="left:-12px;top:-12px">3</span></div></div>
   <div class="ct-row" style="top:484px"><div class="ct" role="img" aria-label="틀로 만든 판의 장면 1. 위에 작은 글, 아래에 휴대폰 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:0.0px -279.0px"><span class="no-c" style="left:-12px;top:-12px">4</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 2. 위에 작은 글, 아래에 시계 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-140.4px -279.0px"><span class="no-c" style="left:-12px;top:-12px">5</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 3. 위에 작은 글, 아래에 체크 목록 그림. 빈자리가 크다." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-281.4px -279.0px"><span class="no-c" style="left:-12px;top:-12px">6</span></div><div class="ct" role="img" aria-label="틀로 만든 판의 장면 4. 위에 작은 글, 아래에 체크 막대 그림." style="width:136px;height:162px;background-size:840.0px 497.4px;background-position:-422.4px -279.0px"></div></div>
   <div class="ct-list" style="top:304px"><span class="pill p-card" style="align-self:flex-start">위 · 영상_틀.html 없이 만든 판</span>
@@ -2562,6 +2579,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
     <div class="p"><span class="no-c">1</span>낱말 중간에서 줄이 바뀜</div><div class="c">「1번 장면 둘째 줄을 낱말 단위로 바꿔 줘.」</div><div class="c r">「줄은 낱말 단위로 바꾼다고 AGENTS.md에 적어 줘.」</div>
     <div class="p"><span class="no-c">4</span>같은 배치가 이어짐</div><div class="c">「3번 장면은 그림을 왼쪽에 두게 바꿔 줘.」</div><div class="c r">「같은 배치를 두 장면 넘게 쓰지 않는다고 적어 줘.」</div>
     <div class="p"><span class="no-c">6</span>글이 작고 빈자리가 큼</div><div class="c">「2번 장면의 글자를 더 크게 바꿔 줘.」</div><div class="c r">「제목은 화면 높이의 10분의 1 이상이라고 적어 줘.」</div>
+    <div class="p"><span class="no-c">7</span>영상 전체가 거의 안 움직임</div><div class="c">「1번 장면의 움직임을 한 단계 세게 바꿔 줘.」</div><div class="c r">「장면이 바뀔 때 화면의 절반 이상 바뀐다고 적어 줘.」</div>
   </div>
 </section></div>
 <div class="blk-b1"><section class="s" data-slide="C-06" data-w="toggle" data-state="0">
@@ -2609,7 +2627,7 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
   <div class="pr-head"><span class="rec">실습 6</span>
     <h2>전체를 점검받고 하나씩 고칩니다</h2></div>
   <div class="req hang ck6"><div class="hd"><span class="dots"><i></i><i></i><i></i></span><span class="nm">요청문</span><span class="pill p-card">복사</span></div>
-    <code><span class="pr">&gt;</span>AGENTS.md · design.md · 장면표.md와 <span class="nl"></span>영상.html을 장면마다 견주어 점검해 줘.<br>1. 숫자 · 이름 · 날짜 · 문장이 내가 정한 것과 같은지<br>2. 글이 읽을 만큼 오래 보이고, 잘리거나 겹치지 않는지<br>3. 길이 · 화면 방향 · 장면 수가 맞고, <span class="nl"></span><span class="i2">넣지 말라고 한 것이 없는지</span><br>4. 내가 말하지 않았는데 네가 정한 것이 있는지<br>결과는 「고칠 것」 「내가 정할 것」 <span class="nl"></span>「확실하지 않은 곳」으로 나눠 알려 줘.</code></div>
+    <code><span class="pr">&gt;</span>AGENTS.md · design.md · 장면표.md와 <span class="nl"></span>영상.html을 장면마다 견주어 점검해 줘.<br>1. 숫자 · 이름 · 날짜 · 문장이 내가 정한 것과 같은지<br>2. 글이 읽을 만큼 오래 보이고, 잘리거나 겹치지 않는지<br>3. 길이 · 화면 방향 · 장면 수가 맞고, <span class="nl"></span><span class="i2">넣지 말라고 한 것이 없는지</span><br>4. 내가 말하지 않았는데 네가 정한 것이 있는지<br>5. 장면마다 움직이는 크기를 숫자로 알려 주고, <span class="nl"></span><span class="i2">내가 고른 세기보다 약한 곳이 있는지</span><br>결과는 「고칠 것」 「내가 정할 것」 <span class="nl"></span>「확실하지 않은 곳」으로 나눠 알려 줘.</code></div>
   <div class="steps ck6-st">
     <div><i>1</i>요청문을 복사해 붙여 넣습니다.</div>
     <div><i>2</i>「고칠 것」은 하나씩 고쳐 달라고 합니다.</div>
@@ -2795,15 +2813,18 @@ section.bc-live .bc-nw.shown .bc-mv + .bc-mv{animation-delay:.5s}
 
 })();</script><script>(function(){
 
-/* 오늘 만들 영상: 단추를 누르면 화면이 퍼지고 처음부터 재생 · 장을 떠나면 처음 상태로 */
+/* 오늘 만들 영상: 영상마다 단추를 누르면 화면이 퍼지고 처음부터 재생 · 장을 떠나면 둘 다 처음 상태로 */
 (function(){
   var s=document.getElementById('today-video'); if(!s) return;
-  var v=s.querySelector('video'), b=s.querySelector('.tv-go'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function reset(){ s.classList.remove('play'); try{ v.pause(); v.currentTime=0; }catch(e){} }
-  b.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; s.classList.add('play'); setTimeout(function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }, rm?0:380); });
-  v.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; v.play(); });
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches, ws=[].slice.call(s.querySelectorAll('.tv-w'));
+  function reset(w){ var v=w.querySelector('video'); w.classList.remove('play'); try{ v.pause(); v.currentTime=0; }catch(e){} }
+  ws.forEach(function(w){
+    var v=w.querySelector('video'), b=w.querySelector('.tv-go');
+    b.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; w.classList.add('play'); setTimeout(function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }, rm?0:380); });
+    v.addEventListener('click',function(e){ e.stopPropagation(); v.currentTime=0; v.play(); });
+  });
   var was=s.classList.contains('cur');
-  new MutationObserver(function(){ var now=s.classList.contains('cur'); if(was&&!now) reset(); was=now; }).observe(s,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){ var now=s.classList.contains('cur'); if(was&&!now) ws.forEach(reset); was=now; }).observe(s,{attributes:true,attributeFilter:['class']});
 })();
 
 })();</script><script>(function(){

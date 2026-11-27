@@ -17,9 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, 'templates', 'p5_v3')
 TEXTS = ('품질기준.md',)                              # 에이전트가 늘 읽는 md(예시 자료는 따로 센다)
 EXTRA = ('영상_틀.html', '모션이름표.md', '기법모음.md') # 읽기 합계에 넣지 않고 폴더로만 복사하는 파일. 모션이름표 · 기법모음은 필요한 절만 찾아 읽는 라이브러리(2026-11-15 사용자 결정)
-READ_LIMIT = 15 * 1024                                  # 에이전트 읽기 합계 상한(바이트)
+READ_LIMIT = 24 * 1024                                  # 에이전트 읽기 합계 상한(바이트). Codex가 AGENTS.md를 읽는 한도가 32KiB(넘으면 경고 없이 잘림)라, 품질기준이 AGENTS.md로 옮겨진 뒤 사용자가 정한 것까지 합쳐 그 안에 들어오게 24KB(plans/모션품질-FRAME개편/조사_Codex읽기한도.md · 게이트1 F5)
 FORBID = ('.html', '.htm', '.js')                       # 2판 원칙: 완성 도구 · 코드 틀을 넣지 않는다
-ALLOW = ('영상_틀.html',)                               # 2026-10-25 사용자 결정 V2 — 배관 틀 하나만 예외
+ALLOW = ('영상_틀.html',)                               # 2026-10-25 사용자 결정 V2 — 배관 틀 하나만 예외(2026-11-26: 세기표 · 카메라 · 전환 이름 · 움직임 견본이 든 틀로 교체했으나 파일은 여전히 하나)
 
 
 def read_tpl(path):
@@ -34,7 +34,7 @@ def check(out, read_names):
     bad = [p for p in files if p.lower().endswith(FORBID) and os.path.basename(p) not in ALLOW]
     assert not bad, 'html · js 파일이 들어 있다: %s' % bad
     total = sum(os.path.getsize(os.path.join(out, n)) for n in read_names)
-    assert total <= READ_LIMIT, '에이전트 읽기 합계 %d바이트가 15KB를 넘는다' % total
+    assert total <= READ_LIMIT, '에이전트 읽기 합계 %d바이트가 %dKB를 넘는다' % (total, READ_LIMIT // 1024)
     return len(files), total
 
 

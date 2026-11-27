@@ -7,12 +7,12 @@
 <!--
   ==================== 여기부터 고칩니다 ====================
   이 파일에서 고치는 곳은 「여기까지 고칩니다」 줄 위까지입니다.
-    ① 설정: 무대 방향 · 색 · 글꼴
+    ① 설정: 무대 방향 · 색 · 글꼴 · 세기
     ② 장면 목록: 장면마다 시작(초) · 끝(초) · 그리는 함수 그리기(t, 무대)
        (장면에서 쓰는 모양 CSS는 바로 아래 style 칸 안에 씁니다)
   「여기까지 고칩니다」 줄 아래는 영상 틀입니다. 고치지 않습니다.
-  확인: 주소 끝에 ?check=1 → 점검 모드 · ?t=12 → 12초 화면에서 멈춤 · 둘을 함께 ?check=1&t=12
-  도구 설명(무대.글 · 무대.그림 · 진행 · 놓기)과 움직임 조각은 모션.md의 「도구」 절과 기법 절에 있습니다.
+  확인: 주소 끝에 ?check=1 → 점검 모드(움직임 숫자 포함) · ?sample=1 → 움직임 견본 · ?t=12 → 12초 화면에서 멈춤 · 함께 ?check=1&t=12
+  도구 설명(무대.글 · 무대.그림 · 진행 · 놓기)과 움직임 조각은 모션.md의 「큰 움직임 먼저」 · 「도구」 절과 기법 절에 있습니다.
 -->
 <style>
 /* ② 장면에서 쓰는 모양(CSS). 색은 var(--바탕) · var(--글자) · var(--강조) 처럼 씁니다. */
@@ -27,19 +27,25 @@ var 설정 = {
     글자: '',
     강조: ''
   },
-  글꼴: ''         /* 비우면 운영체제 기본 글꼴(맥 Apple SD Gothic Neo · Windows 맑은 고딕). 다른 글꼴은 컴퓨터에 깔린 이름 */
+  글꼴: '',        /* 비우면 운영체제 기본 글꼴(맥 Apple SD Gothic Neo · Windows 맑은 고딕). 다른 글꼴은 컴퓨터에 깔린 이름 */
+  세기: ''          /* 움직임의 세기: '잔잔' · '보통' · '힘참'. 비우면 보통 */
 };
 
-/* ② 장면 목록. 장면마다 { 시작: 초, 끝: 초, 바탕색(고르면): '강조', 그리기: function (t, 무대) { ... } }
+/* ② 장면 목록. 장면마다 { 시작: 초, 끝: 초, 그리기: function (t, 무대) { ... } }
+   더 적을 수 있는 칸(고르면):
+     바탕색: '강조'     장면의 면 색
+     전환: '밀어내기'   이 장면이 들어오는 모양. 안 적으면 틀이 기본 전환을 그림 · '컷'은 전환 없음
+     카메라: '다가감'   화면 전체 움직임: '다가감' · '물러남' · '옆으로 흐름' · '커졌다 돌아오기'
+     세기: '힘참'       이 장면만 다른 세기
    t = 이 장면이 시작한 뒤 지난 초. 무대 = 이 장면의 그림판. */
 var 장면들 = [
   {
-    시작: 0, 끝: 3,
+    시작: 0, 끝: 3, 카메라: '커졌다 돌아오기',
     그리기: function (t, 무대) {
       /* 예시 장면입니다. 지우고 내 장면으로 바꿉니다. */
       var 제목 = 무대.글('제목', '첫 장면의 글', { y: 880, 크기: 96, 굵게: true });
-      var p = 진행(t, 0.2, 0.6);
-      놓기(제목, { y: 40 * (1 - p), 보임: p });
+      var p = 진행(t, 0.2, 0.5);
+      놓기(제목, { y: 160 * (1 - p), 보임: p });
     }
   }
 ];
@@ -77,6 +83,20 @@ body.rec #ft-panel,body.rec #ft-check{visibility:hidden}
 .ft-tag.in{bottom:auto;top:0;border-radius:0 0 4px 0}
 .ft-safe{position:absolute;border:4px dashed #1E62D0}
 .ft-safe span{position:absolute;left:8px;top:6px;color:#1E62D0;background:#FFFFFF;font:700 24px/1.2 var(--ft-font);padding:2px 6px}
+#ft-panel .m{margin:6px 0 8px;padding-bottom:8px;border-bottom:1px solid #D0D0D0}
+#ft-panel .m p{margin:3px 0}
+#ft-panel .m p b{font-size:20px}
+#ft-panel .r{color:#B00020}
+#ft-panel .y{background:#FFE08A;color:#5C3D00;border-radius:4px;padding:0 4px}
+#ft-panel .g{color:#1B5E20}
+#ft-panel small{font-size:14px;color:#555}
+#ft-panel table{border-collapse:collapse;margin:6px 0}
+#ft-panel td,#ft-panel th{border:1px solid #CCC;padding:2px 8px;text-align:left}
+#ft-panel button{font:600 16px var(--ft-font);margin:2px 4px 2px 0;padding:4px 10px;cursor:pointer}
+#ft-panel input{width:100%;font:15px var(--ft-font)}
+#ft-panel a{color:#0B57D0;margin-right:10px;display:inline-block}
+#ft-panel a.on{color:#111;font-weight:700}
+.pg-mot{position:absolute;left:0;right:0;bottom:0;height:3px}
 @media print{#ft-panel{display:none}}
 /* ---------- 페이지 꾸밈: 편집기 화면 · 위 막대 · 재생 막대 (영상_틀.html · 완성 예시가 같은 코드) ---------- */
 :root{--top:48px;--bar:68px;--pg:#F5F5F7;--pg-band:rgba(255,255,255,.86);--pg-line:#D2D2D7;--pg-seg:#E8E8ED;--pg-seg-on:#DCDCE1;--pg-done:#C7C7CC;--pg-ink:#1D1D1F;--pg-sub:#6E6E73;--pg-lab:#424245;--pg-acc:#1D1D1F;--pg-on-acc:#FFFFFF;--pg-blue:#0071E3;--pg-green:#248A3D;--pg-red:#D70015;--pg-shadow:rgba(0,0,0,.12);--pg-rec:#FFFFFF;--pg-ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--pg-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
@@ -203,7 +223,28 @@ function 색섞기(a, b, p) {
   if (!x || !y) return p < 0.5 ? a : b;
   return 'rgb(' + Math.round(사이(x.r, y.r, p)) + ',' + Math.round(사이(x.g, y.g, p)) + ',' + Math.round(사이(x.b, y.b, p)) + ')';
 }
+function 통(p) { var n = 7.5625, d = 2.75; if (p < 1 / d) return n * p * p; if (p < 2 / d) { p -= 1.5 / d; return n * p * p + 0.75; } if (p < 2.5 / d) { p -= 2.25 / d; return n * p * p + 0.9375; } p -= 2.625 / d; return n * p * p + 0.984375; }
+곡선.통통 = 통;
 window.곡선 = 곡선; window.진행 = 진행; window.사이 = 사이; window.놓기 = 놓기; window.베지어 = bez; window.색섞기 = 색섞기;
+
+/* ---------- 세기표: 세기마다 움직임의 크기(정본 — 모션.md 「큰 움직임 먼저」가 이 값을 옮긴다) ----------
+   거리 = 무대 짧은 변에 곱하는 이동 비율 · 초 = 등장 길이 · 튀어나옴 = 시작 배율 · 찍힘 = [시작 배율, 각도] · 펀치 = [시작 배율, 초]
+   다가감 = 장면 동안 커지는 비율 · 흐름 = 무대 폭에 곱하는 이동 · 큰숫자 = [글자 크기 ÷ 짧은 변, 세는 초] · 짧은컷 = 글 없는 컷 길이(초)
+   힘참은 기준 영상(TodayVideo.jsx) 실측, 잔잔 · 보통은 제안값(보정 전 임시값) */
+var 세기표 = {
+  잔잔: { 거리: 0.06, 초: 0.8, 엇갈림: 0.2, 튀어나옴: 0.85, 찍힘: [1.4, 6], 펀치: [1.02, 0.5], 다가감: 0.03, 흐름: 0.04, 전환초: 0.8, 기본전환: '겹쳐넘기기', 큰숫자: [0.25, 1.5], 짧은컷: 1 },
+  보통: { 거리: 0.12, 초: 0.5, 엇갈림: 0.12, 튀어나옴: 0.6, 찍힘: [2, 10], 펀치: [1.04, 0.4], 다가감: 0.06, 흐름: 0.08, 전환초: 0.55, 기본전환: '밀어내기', 큰숫자: [0.33, 1.2], 짧은컷: 0.6 },
+  힘참: { 거리: 0.22, 초: 0.35, 엇갈림: 0.06, 튀어나옴: 0.3, 찍힘: [2.6, 14], 펀치: [1.06, 0.33], 다가감: 0.1, 흐름: 0.14, 전환초: 0.4, 기본전환: '막대 전환', 큰숫자: [0.33, 0.93], 짧은컷: 0.37 }
+};
+/* 움직임 계기판의 합격선 — 보정 2026-11-26 · 14편에 18편(3차 · 2차 · 차분 · 중립 4편 더)으로 판정 규칙을 다시 맞춤(v2). 계측기(measure_motion)와 대조. 근거표: plans/모션품질-FRAME개편/보정_계기판.md. 빨강은 점검의 「문제」 수에 넣는다 */
+var 계기선 = {
+  판: '계기판 v2 · 선 2/3/5',
+  추정: { 잔잔: 2, 보통: 3, 힘참: 5, 노랑폭: 0.3, 판정에씀: true }, /* 추정 움직임(meanDiff) — 판정에 쓴다(v2). 보정 18편: 계측기와 상관 0.93 · 추정은 계측기보다 낮게 읽는 쪽으로만 틀림(과대는 최대 +1%) → 추정이 선 아래면 계측기도 선 아래이거나 위일 수 있고, 추정이 선 위면 계측기도 선 위다. 그래서 선은 계측기 원칙(잔잔 2 · 보통 3 · 힘참 5)과 같게 두어 미탐 0 */
+  주인공: { 잔잔: 4, 보통: 10, 힘참: 25, 노랑폭: 0.5 },          /* 1초 동안의 순 이동 · 무대 짧은 변 대비 %. 보정 2026-11-26 · 14편: 장면별 계측기 값과 상관 0.23 → 실측 근거 없음, 제안값 유지 */
+  멈춤: { 빨강: 2.3, 노랑: 1.8, 자름이면미판정: true },                               /* 가장 긴 멈춤(초). 보정 2026-11-26 · 14편: 계측기 기준 2 · 1.5초보다 평균 0.3초 길게 읽어(못 잰 그림) +0.3 올림. 14편 중 판정 일치 8 → 11. v2 · 18편: 모양 자르기(clip-path)를 못 잰 영상은 멈춤이 최대 +3초 길게 읽혀(2차 3.0 대 계측기 0.2 · 6A 소넷 3.0 대 0) 빨강 대신 「미판정」(색을 매기지 않고 미판정 건수에 셈) */
+  전환: { 빨강: 10, 초록: 30, 절반: 0.5 }                        /* 장면 경계의 바뀐 면적 %. 초록 경계가 「절반」 미만이면 영상 빨강. 보정 2026-11-26 · 14편, 경계 57곳: 상관 0.93, 10/30 유지(15/40이면 일치 46 → 51이나 판의 「30%」 글이 고정이라 못 바꿈 — 보정_계기판.md) */
+};
+window.세기표 = 세기표; window.계기선 = 계기선;
 
 /* ---------- 설정 읽기 ---------- */
 var ERR = [], NOTE = [];
@@ -219,6 +260,62 @@ var WH = DIRS[S.방향] || DIRS['세로'], W = WH[0], H = WH[1];
 var app = S.앱여백 !== false && H > W;
 var SAFE = { 왼: W / 10, 오른: W - W / 10, 위: app ? H / 8 : H / 10, 아래: app ? H - H / 6 : H - H / 10 };
 SAFE.폭 = SAFE.오른 - SAFE.왼; SAFE.높이 = SAFE.아래 - SAFE.위;
+var TIER0 = 세기표[S.세기] ? S.세기 : '보통';
+if (!S.세기) NOTE.push('세기를 정하지 않아 「보통」으로 셉니다.');
+else if (!세기표[S.세기]) NOTE.push('세기 「' + S.세기 + '」를 몰라 「보통」으로 셉니다(잔잔 · 보통 · 힘참).');
+window.세기값 = 세기표[TIER0];
+
+/* ---------- 움직임 견본(?sample=1): 이름 하나를 잔잔 → 보통 → 힘참 2초씩으로 되풀이 ---------- */
+var QS = new URLSearchParams(location.search), SAMPLE = QS.get('sample') === '1', SNAME = '', SKIND = '';
+var 견본목록 = [
+  ['등장', '떠오름 · 튀어나옴 · 밀려듦 · 떨어짐 · 돌며 나타남 · 펼쳐짐 · 차례로 · 한 글자씩'],
+  ['전환', '밀어내기 · 닦아내기 · 원형 닦아내기 · 확대하기 · 색 띠 쓸기 · 줌 통과 · 막대 전환'],
+  ['강조', '두근거림 · 흔들림 · 밑줄긋기'],
+  ['화면 전체', '다가감 · 물러남 · 옆으로 흐름'],
+  ['기준 영상 기법', '커졌다 돌아오기 · 찍혀 들어옴 · 큰 숫자 세기 · 바탕색 교대 · 글 없는 짧은 컷']
+].map(function (g) { return [g[0], g[1].split(' · ')]; });
+var 견본동작 = {
+  떠오름: function (t, k, o) { var p = 진행(t, 0.3, k.초); o.둘({ y: o.d * (1 - p), 보임: p }); },
+  튀어나옴: function (t, k, o) { var p = 진행(t, 0.3, k.초, '튕김'); o.둘({ 크기: 사이(k.튀어나옴, 1, p), 보임: Math.min(1, p * 3) }); },
+  밀려듦: function (t, k, o) { var p = 진행(t, 0.3, k.초); o.둘({ x: -4 * o.d * (1 - p), 보임: Math.min(1, p * 2) }); },
+  떨어짐: function (t, k, o) { var p = 진행(t, 0.3, k.초 * 1.8, 통); o.둘({ y: -3 * o.d * (1 - p), 보임: 진행(t, 0.3, 0.1) }); },
+  '돌며 나타남': function (t, k, o) { var p = 진행(t, 0.3, k.초 * 1.4); o.둘({ 회전: -1500 * k.거리 * (1 - p), 크기: 사이(k.튀어나옴, 1, p), 보임: p }); },
+  펼쳐짐: function (t, k, o) { var p = 진행(t, 0.3, k.초 * 1.5), a = (1 - p) * 50 + '%'; o.글.style.clipPath = 'inset(0 ' + a + ' 0 ' + a + ')'; 놓기(o.원, { 크기: 사이(k.튀어나옴, 1, p), 보임: p }); },
+  차례로: function (t, k, o) { [o.원, o.글].forEach(function (e, i) { var p = 진행(t, 0.3 + 2 * i * k.엇갈림, k.초); 놓기(e, { y: o.d * (1 - p), 보임: p }); }); },
+  '한 글자씩': function (t, k, o) { 놓기(o.글, { 보임: 0 }); o.무.글('조각', '글자', { y: o.글y, 크기: 96, 굵게: true, 줄: 1, 나누기: '글자' }).조각들.forEach(function (e, i) { var p = 진행(t, 0.3 + i * k.엇갈림, k.초); 놓기(e, { y: o.d * (1 - p), 보임: p }); }); },
+  두근거림: function (t, k, o) { o.둘({ 크기: 1 + 0.25 * (1 - k.튀어나옴) * Math.sin(Math.PI * 진행(t % 1, 0.2, k.초, '고르게')) }); },
+  흔들림: function (t, k, o) { o.둘({ 회전: 0.6 * k.찍힘[1] * Math.sin(t * 4 * Math.PI) }); },
+  밑줄긋기: function (t, k, o) { var 선 = o.무.그림('밑줄', '', { x: W / 2 - 220, y: o.글y + 140, 폭: 440, 높이: Math.round(6 + 80 * k.거리) }); 선.style.cssText += ';background:var(--강조);transform-origin:0 50%'; 선.style.transform = 'scaleX(' + 진행(t, 0.3, k.초 * 1.5, '양쪽') + ')'; },
+  '찍혀 들어옴': function (t, k, o) { var p = 진행(t, 0.3, k.초 * 1.3, '튕김'); o.둘({ 크기: 사이(k.찍힘[0], 1, p), 회전: k.찍힘[1] * (1 - p), 보임: 진행(t, 0.3, 0.05) }); },
+  '큰 숫자 세기': function (t, k, o) { o.둘({ 보임: 0 }); var f = Math.round(k.큰숫자[0] * o.m); o.무.글('수', String(Math.round(48 * 진행(t, 0.3, k.큰숫자[1]))), { y: H / 2 - f * 0.6, 크기: f, 굵게: true, 줄: 1, 맞춤글: '48' }); }
+};
+function 견본그림(t, 무, tier, nm, 빈, 표) {
+  var k = 세기표[tier], m = Math.min(W, H), gy = H / 2 + m * 0.02;
+  if (!빈) 무.글('표', 표 || tier, { y: SAFE.위, 크기: 72, 굵게: true, 줄: 1 });
+  var 원 = 무.그림('원', '<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><circle cx="50" cy="50" r="50" style="fill:var(--강조)"/></svg>', { x: W / 2 - m * 0.15, y: H / 2 - m * 0.38, 폭: m * 0.3, 높이: m * 0.3 });
+  var 글 = 빈 ? null : 무.글('글', '글자', { y: gy, 크기: 96, 굵게: true, 줄: 1 });
+  var f = 견본동작[nm];
+  if (f) f(t, k, { 원: 원, 글: 글, 무: 무, 글y: gy, m: m, d: k.거리 * m, 둘: function (v) { 놓기(원, v); if (글) 놓기(글, v); } });
+}
+function sampleScenes(nm) {
+  var out = [], t0 = 0;
+  function add(tier, len, o) { o = o || {}; out.push({ 시작: t0, 끝: t0 + len, 세기: tier, 바탕색: o.면, 전환: o.전환 || '컷', 카메라: o.카메라, 주인공: o.빈 ? '원' : { '한 글자씩': '조각', '큰 숫자 세기': '수', 밑줄긋기: '밑줄' }[o.f] || '글', 그리기: function (t, 무) { 견본그림(t, 무, tier, o.f, o.빈, o.표); } }); t0 += len; }
+  ['잔잔', '보통', '힘참'].forEach(function (tr, i) {
+    var k = 세기표[tr];
+    if (SKIND === '전환') { if (!i) add(tr, 2, { 면: '바탕', 표: '시작' }); add(tr, 2, { 면: i % 2 ? '바탕' : '글자', 전환: nm }); }
+    else if (SKIND === '화면 전체') add(tr, 2, { 카메라: nm });
+    else if (nm === '커졌다 돌아오기') { add(tr, 1, { 카메라: nm, 면: '바탕' }); add(tr, 1, { 카메라: nm, 면: '글자' }); }
+    else if (nm === '바탕색 교대') { var c = { 잔잔: 1, 보통: 0.67, 힘참: 0.4 }[tr], fs = tr === '잔잔' ? ['바탕', 색섞기(색.바탕, 색.글자, 0.15)] : tr === '보통' ? ['바탕', '글자'] : ['글자', '바탕', '강조']; for (var j = 0; j * c < 1.99; j++) add(tr, Math.min(c, 2 - j * c), { 면: fs[j % fs.length] }); }
+    else if (nm === '글 없는 짧은 컷') { add(tr, k.짧은컷, { 면: '강조', 빈: true, f: '찍혀 들어옴' }); add(tr, 2, { f: '떠오름' }); }
+    else add(tr, 2, { f: nm });
+  });
+  return out;
+}
+if (SAMPLE) {
+  SNAME = QS.get('name') || '떠오름';
+  견본목록.forEach(function (g) { if (g[1].indexOf(SNAME) >= 0) SKIND = g[0]; });
+  if (!SKIND) { SNAME = '떠오름'; SKIND = '등장'; }
+}
 
 var root = document.documentElement, 색 = {}, k, unset = [];
 var C0 = (S.색 && typeof S.색 === 'object') ? S.색 : {};
@@ -242,8 +339,10 @@ var stage = $('stage'), view = $('view'), msg = $('msg');
 stage.style.width = W + 'px'; stage.style.height = H + 'px';
 function layer(name, host) { var d = document.createElement('div'); d.className = 'ft-ly'; d.setAttribute('data-layer', name); host.appendChild(d); return d; }
 var bgL = layer('바탕', stage), content = layer('내용', stage);
-var scenes = LIST.map(function (d, i) { return { def: d || {}, i: i, el: layer('장면 ' + (i + 1), content) }; });
-var topL = layer('맨위', content), chkL = layer('점검', stage); chkL.id = 'ft-check';
+if (SAMPLE) { LIST = sampleScenes(SNAME); BGD = {}; TOPD = {}; }
+/* 장면 층 안에 카메라 층을 둔다: 전환은 장면 층(면 색과 함께)을, 카메라는 그 안의 내용만 움직인다 */
+var scenes = LIST.map(function (d, i) { var L = layer('장면 ' + (i + 1), content), c = layer('카메라', L); c.style.transformOrigin = '50% 50%'; return { def: d || {}, i: i, el: L, cam: c }; });
+var trL = layer('전환', content), topL = layer('맨위', content), chkL = layer('점검', stage); chkL.id = 'ft-check';
 /* 장면 바탕색: 장면 칸의 바탕색 '바탕' · '글자'(어두운 면) · '강조'(강조 면) · 색 코드. 그 장면 안의 --바탕 · --글자 · --강조를 바꿔 글과 그림이 같이 뒤집힌다 */
 scenes.forEach(function (sc) {
   var v = sc.def.바탕색, s = sc.el.style; if (!v || v === '바탕') return;
@@ -300,7 +399,7 @@ function fitText(e) {
 function makeBoard(el, name) {
   var cache = {};
   return {
-    층: el, 이름: name, 폭: W, 높이: H, 안전: SAFE, 가운데: { x: W / 2, y: H / 2 }, 지금: 0,
+    층: el, 이름: name, 폭: W, 높이: H, 짧은변: Math.min(W, H), 안전: SAFE, 가운데: { x: W / 2, y: H / 2 }, 지금: 0, 세기: 세기표[TIER0],
     글: function (key, text, o) {
       text = text == null ? '' : String(text);
       var e = cache['글:' + key];
@@ -318,7 +417,7 @@ function makeBoard(el, name) {
         if (o.굵게) e.style.fontWeight = '700';
         if (o.색) e.style.color = o.색;
         e._o = { 크기: o.크기 || 56, 줄: o.줄 || 2, 나누기: o.나누기 || '', 가리개: !!o.가리개 };
-        host.appendChild(e); cache['글:' + key] = e;
+        host.appendChild(e); cache['글:' + key] = e; e._key = '글:' + key;
         fill(e, o.맞춤글 != null ? String(o.맞춤글) : text); fitText(e);
         if (o.맞춤글 != null) fill(e, text);
       } else if (e._text !== text) fill(e, text);
@@ -333,14 +432,14 @@ function makeBoard(el, name) {
         if (o.폭 != null) e.style.width = o.폭 + 'px';
         if (o.높이 != null) e.style.height = o.높이 + 'px';
         e.innerHTML = html || '';
-        (o.안에 || el).appendChild(e); cache['그림:' + key] = e;
+        (o.안에 || el).appendChild(e); cache['그림:' + key] = e; e._key = '그림:' + key;
       }
       return e;
     }
   };
 }
 var bgB = makeBoard(bgL, '바탕'), topB = makeBoard(topL, '맨위');
-scenes.forEach(function (sc) { sc.board = makeBoard(sc.el, '장면 ' + (sc.i + 1)); });
+scenes.forEach(function (sc) { sc.board = makeBoard(sc.cam, '장면 ' + (sc.i + 1)); sc.tier = 세기표[sc.def.세기] ? sc.def.세기 : TIER0; sc.k = 세기표[sc.tier]; sc.board.세기 = sc.k; });
 
 /* ---------- 시간축 ---------- */
 var TOTAL = 0, TIMEP = {};
@@ -358,7 +457,82 @@ scenes.forEach(function (sc, i) {
   if (isFinite(e)) TOTAL = Math.max(TOTAL, e);
   TIMEP[n] = pr;
 });
-function tr(sc) { return sc.i > 0 ? Math.max(0, +sc.def.전환 || 0) : 0; }
+/* ---------- 전환 · 카메라: 장면 칸의 이름을 읽어 틀이 그린다 ---------- */
+var TRN = ['겹쳐넘기기', '밀어내기', '닦아내기', '원형 닦아내기', '확대하기', '색 띠 쓸기', '쪼개 열기', '흐려 바꾸기', '줌 통과', '막대 전환'];
+function 양(p) { return 곡선.양쪽(p); }
+function 덮개(h) { trL.innerHTML = h; trL.style.visibility = 'visible'; }
+function 띠(x, y, w, h) { return '<i style="position:absolute;left:' + r1(x) + 'px;top:' + r1(y) + 'px;width:' + r1(Math.max(0, w)) + 'px;height:' + r1(Math.max(0, h)) + 'px;background:var(--강조)"></i>'; }
+var TRANS = {
+  '겹쳐넘기기': function (p, 새, 옛) { var e = 양(p); 새.style.opacity = e; if (옛) 옛.style.opacity = 1 - e; },
+  '밀어내기': function (p, 새, 옛) { var e = 양(p); 새.style.transform = 'translateX(' + r1((1 - e) * W) + 'px)'; if (옛) 옛.style.transform = 'translateX(' + r1(-e * W) + 'px)'; },
+  '닦아내기': function (p, 새, 옛) { var e = 양(p) * 100; 새.style.clipPath = 'inset(' + (100 - e) + '% 0 0 0)'; if (옛) 옛.style.clipPath = 'inset(0 0 ' + e + '% 0)'; },
+  '원형 닦아내기': function (p, 새, 옛) {
+    var r = Math.max(0.5, 양(p) * Math.hypot(W, H)), x = W / 2, y = H * 0.7;
+    새.style.clipPath = 'circle(' + r1(r) + 'px at ' + x + 'px ' + y + 'px)';
+    if (옛) 옛.style.clipPath = 'path(evenodd,"M0 0H' + W + 'V' + H + 'H0Z M' + r1(x - r) + ' ' + y + 'a' + r1(r) + ' ' + r1(r) + ' 0 1 0 ' + r1(2 * r) + ' 0a' + r1(r) + ' ' + r1(r) + ' 0 1 0 ' + r1(-2 * r) + ' 0Z")';
+  },
+  '확대하기': function (p, 새, 옛) { var e = 양(p); 새.style.opacity = e; if (옛) { 옛.style.transform = 'scale(' + (1 + 0.4 * e) + ')'; 옛.style.opacity = 1 - e; } },
+  '색 띠 쓸기': function (p, 새, 옛) {
+    var a = 양(Math.min(1, p * 2)) * W, b = 양(Math.max(0, p * 2 - 1)) * W;
+    덮개(띠(b, 0, a - b, H));
+    if (p < 0.5) 새.style.visibility = 'hidden'; else if (옛) 옛.style.visibility = 'hidden';
+  },
+  '쪼개 열기': function (p, 새, 옛) {
+    var a = (1 - 양(p)) * 50, w = r1(W * a / 100);
+    새.style.clipPath = 'inset(0 ' + a + '% 0 ' + a + '%)';
+    if (옛) 옛.style.clipPath = 'path("M0 0H' + w + 'V' + H + 'H0Z M' + (W - w) + ' 0H' + W + 'V' + H + 'H' + (W - w) + 'Z")';
+  },
+  '흐려 바꾸기': function (p, 새, 옛) { var e = 양(p); 새.style.opacity = e; 새.style.filter = 'blur(' + r1((1 - e) * 14) + 'px)'; if (옛) 옛.style.filter = 'blur(' + r1(e * 14) + 'px)'; },
+  '줌 통과': function (p, 새, 옛) {
+    var e = 양(p);
+    if (옛) { 옛.style.transform = 'scale(' + (1 + 2.5 * e * e) + ')'; 옛.style.opacity = 1 - 진행(p, 0.3, 0.5, '고르게'); }
+    새.style.transform = 'scale(' + (0.6 + 0.4 * e) + ')'; 새.style.opacity = 진행(p, 0.4, 0.5, '고르게');
+  },
+  /* 막대가 아래에서 차올라 화면을 덮고, 위로 걷히며 새 장면을 보인다. 막대마다 다 덮인 칸부터 새 장면으로 바뀐다 */
+  '막대 전환': function (p, 새, 옛) {
+    var N = 8, st = 0.05, len = 1 - st * (N - 1), w = W / N, on = [], off = [], h = [];
+    for (var i = 0; i < N; i++) {
+      var q = clamp((p - i * st) / len), x = r1(i * w), x2 = r1((i + 1) * w), c = 'M' + x + ' 0H' + x2 + 'V' + H + 'H' + x + 'Z';
+      if (q < 0.5) { off.push(c); h.push(띠(x, H * (1 - 2 * q), w + 1, H * 2 * q)); } else { on.push(c); h.push(띠(x, 0, w + 1, H * (2 - 2 * q))); }
+    }
+    덮개(h.join(''));
+    새.style.clipPath = on.length ? 'path("' + on.join(' ') + '")' : 'inset(0 0 100% 0)';
+    if (옛) 옛.style.clipPath = off.length ? 'path("' + off.join(' ') + '")' : 'inset(0 0 100% 0)';
+  }
+};
+window.전환들 = TRN;
+/* 장면마다 전환을 정한다. 들어오기 함수를 직접 쓴 장면은 예전처럼 그 함수 · 전환(초)을 쓴다 */
+scenes.forEach(function (sc, i) {
+  var d = sc.def, k = sc.k, v = d.전환, n = '장면 ' + (i + 1), name = '', sec = null, m;
+  sc.T = 0; sc.fn = null; sc.tn = ''; sc.auto = false; sc.camv = null;
+  if (d.카메라) {
+    var cv = String(d.카메라), c = { 다가감: /다가감/.test(cv), 물러남: /물러남/.test(cv), 흐름: /흐름/.test(cv), 펀치: /돌아오기|펀치/.test(cv) };
+    if (c.다가감 || c.물러남 || c.흐름 || c.펀치) sc.camv = c;
+    else NOTE.push(n + ': 카메라 「' + cv + '」를 몰라 쓰지 않았습니다(다가감 · 물러남 · 옆으로 흐름 · 커졌다 돌아오기).');
+  }
+  if (i === 0) return;
+  var dur = +d.끝 - +d.시작, pd = +scenes[i - 1].def.끝 - +scenes[i - 1].def.시작;
+  if (typeof v === 'number' || (typeof v === 'string' && /^\s*[\d.]+\s*초?\s*$/.test(v))) { sec = Math.max(0, parseFloat(v) || 0); if (!sec) name = '컷'; }
+  else if (typeof v === 'string' && v.trim()) { m = /([\d.]+)\s*초?\s*$/.exec(v); if (m) sec = +m[1]; name = v.replace(/([\d.]+)\s*초?\s*$/, '').trim(); }
+  if (typeof d.들어오기 === 'function') { sc.fn = d.들어오기; sc.tn = '직접'; sc.T = sec != null ? sec : (name ? Math.min(k.전환초, 0.5 * dur, 0.5 * pd) : 0); return; }
+  if (name === '컷' || name === '없음') return;
+  if (name && TRN.indexOf(name) < 0) { NOTE.push(n + ': 전환 「' + name + '」을 몰라 기본 전환으로 그립니다.'); name = ''; }
+  if (v == null && (dur < 1.2 || pd < 1.2)) return; /* 글 없는 짧은 컷 앞뒤의 기본은 컷 */
+  sc.auto = v == null; sc.tn = name || k.기본전환; sc.fn = TRANS[sc.tn];
+  sc.T = sec != null ? sec : Math.min(k.전환초, (sc.auto ? 0.4 : 0.5) * Math.min(dur, pd));
+});
+scenes.forEach(function (sc) { sc.def.전환초 = sc.T; }); /* 장면들[k].전환초 = 틀이 정한 전환 초(조각이 시각을 셀 때 씀) */
+function tr(sc) { return sc.T || 0; }
+var CAMOFF = false;
+function camAt(sc, lt) {
+  var c = sc.camv, k = sc.k; if (!c || CAMOFF) return '';
+  var q = clamp(lt / Math.max(0.01, +sc.def.끝 - +sc.def.시작)), s = 1, x = 0;
+  if (c.다가감) s *= 1 + k.다가감 * q;
+  if (c.물러남) s *= 1 + k.다가감 * (1 - q);
+  if (c.흐름) x = W * k.흐름 * (0.5 - q);
+  if (c.펀치) s *= 1 + (k.펀치[0] - 1) * (1 - 진행(lt, 0, k.펀치[1]));
+  return 'translate(' + r1(x) + 'px,0) scale(' + Math.round(s * 10000) / 10000 + ')';
+}
 stage.setAttribute('aria-label', document.title + ', ' + fmt(TOTAL) + '초, ' + scenes.length + '장면');
 
 guard('바탕 준비', function () { if (typeof BGD.준비 === 'function') BGD.준비(bgB); });
@@ -371,20 +545,23 @@ function render(t, tb) {
   guard('바탕 그리기', function () { if (typeof BGD.그리기 === 'function') BGD.그리기(bgB.지금, bgB); });
   topB.지금 = t;
   guard('맨위 그리기', function () { if (typeof TOPD.그리기 === 'function') TOPD.그리기(t, topB); });
+  trL.style.visibility = 'hidden'; trL.textContent = '';
   scenes.forEach(function (sc) {
-    var d = sc.def, s = +d.시작, e = +d.끝, L = sc.el;
+    var d = sc.def, s = +d.시작, e = +d.끝, L = sc.el, lt = t - s;
     var vis = t >= s - tr(sc) && (t < e || (e >= TOTAL && t >= TOTAL));
     L.style.visibility = vis ? 'visible' : 'hidden';
     L.style.clipPath = ''; L.style.opacity = ''; L.style.transform = ''; L.style.filter = '';
+    sc.cam.style.transform = vis ? camAt(sc, lt) : '';
     if (!vis || typeof d.그리기 !== 'function') return;
     sc.board.지금 = t;
-    guard('장면 ' + (sc.i + 1) + ' 그리기', function () { d.그리기(t - s, sc.board); });
+    if (sc.auto && lt < 0) lt = 0; /* 틀이 고른 기본 전환 동안은 새 장면의 처음 모습 */
+    guard('장면 ' + (sc.i + 1) + ' 그리기', function () { d.그리기(lt, sc.board); });
   });
   scenes.forEach(function (sc) {
-    var d = sc.def, s = +d.시작, T = tr(sc);
-    if (T > 0 && t >= s - T && t < s && typeof d.들어오기 === 'function') {
+    var s = +sc.def.시작, T = tr(sc);
+    if (T > 0 && sc.fn && t >= s - T && t < s) {
       var prev = scenes[sc.i - 1];
-      guard('장면 ' + (sc.i + 1) + ' 들어오기', function () { d.들어오기((t - (s - T)) / T, sc.el, prev ? prev.el : null); });
+      guard('장면 ' + (sc.i + 1) + ' 들어오기', function () { sc.fn((t - (s - T)) / T, sc.el, prev ? prev.el : null); });
     }
   });
 }
@@ -400,7 +577,7 @@ function frame(t) {
   var d = scenes[i].def, f = 1;
   if (i > 0) f = Math.min(f, clamp((t - d.시작) / 0.35));
   if (i < LAST) f = Math.min(f, clamp((d.끝 - t) / 0.35));
-  render(hold(scenes[i]), 0); content.style.opacity = f;
+  CAMOFF = true; render(hold(scenes[i]), 0); CAMOFF = false; content.style.opacity = f;
 }
 /* 재생 막대가 한 화면을 그린 뒤 부른다: 점검 모드면 빨간 테두리를 다시 잰다 */
 function afterFrame(t, end) { if (CHECK) liveMarks(t, end); }
@@ -440,7 +617,7 @@ VS.forEach(function (v, i) {
   var el = document.createElement('div'); el.className = 'pg-seg'; el.textContent = String(i + 1);
   el.title = '장면 ' + (i + 1) + ' · ' + (Math.round(s * 10) / 10) + '~' + (Math.round(+v[1] * 10) / 10) + '초';
   el.style.left = (s / VT * 100) + '%'; el.style.width = 'calc(' + ((e - s) / VT * 100) + '% - 2px)';
-  track.insertBefore(el, head); segs.push({ el: el, s: s, e: e });
+  track.insertBefore(el, head); segs.push({ el: el, s: s, e: e, i: i });
 });
 function sizeSegs() { segs.forEach(function (g) { g.el.classList.toggle('tiny', g.el.offsetWidth < 24); }); }
 function ui() {
@@ -584,7 +761,8 @@ function overflowOf(el) {
   return el.scrollWidth > el.clientWidth + 2 ? '넘침' : '';
 }
 function whereOf(ly) { return ly.getAttribute('data-layer'); }
-function inspect() {
+/* SETL이 있으면(재생 중 · ?t= 점검) 다 자리 잡은 모습(장면별 점검 때의 자리)과 다른 글은 여백 · 겹침 · 크기를 재지 않는다 */
+function inspect(SETL) {
   var s = SC, st = stage.getBoundingClientRect(), out = [], unk = { 흐림: 0, 바탕: 0 }, map = new Map(), blocks = [];
   [bgL].concat(scenes.map(function (x) { return x.el; }), [topL]).forEach(function (ly) {
     if (ly.style.visibility === 'hidden') return;
@@ -617,7 +795,9 @@ function inspect() {
   blocks.forEach(function (b) {
     var R = { x: (b.x1 - st.left) / s, y: (b.y1 - st.top) / s, w: (b.x2 - b.x1) / s, h: (b.y2 - b.y1) / s };
     b.R = R; b.name = (b.el.textContent || b.text).replace(/\s+/g, ' ').trim().slice(0, 12);
-    var tags = [];
+    var tags = [], R0 = SETL && SETL.get(b.el);
+    b.mv = !!SETL && (!R0 || Math.abs(R0.x - R.x) > 2 || Math.abs(R0.y - R.y) > 2 || Math.abs(R0.w - R.w) > 2 || Math.abs(R0.h - R.h) > 2);
+    if (b.mv) { if (b.con < 4.5) tags.push('대비 ' + b.con.toFixed(1)); tags.forEach(function (tg) { out.push({ where: whereOf(b.ly), tag: tg, name: b.name, R: R }); }); return; }
     if (R.x < SAFE.왼 - 1 || R.x + R.w > SAFE.오른 + 1 || R.y < SAFE.위 - 1 || R.y + R.h > SAFE.아래 + 1) tags.push('여백 밖');
     var ov = overflowOf(b.el); if (ov) tags.push(ov);
     if (b.size < 43.5) tags.push('작은 글자 ' + Math.round(b.size) + 'px');
@@ -627,11 +807,11 @@ function inspect() {
   });
   for (var i = 0; i < blocks.length; i++) for (var j = i + 1; j < blocks.length; j++) {
     var a = blocks[i], c = blocks[j];
-    if (a.el.contains(c.el) || c.el.contains(a.el)) continue;
+    if (a.mv || c.mv || a.el.contains(c.el) || c.el.contains(a.el)) continue;
     var ix = Math.min(a.R.x + a.R.w, c.R.x + c.R.w) - Math.max(a.R.x, c.R.x), iy = Math.min(a.R.y + a.R.h, c.R.y + c.R.h) - Math.max(a.R.y, c.R.y);
     if (ix > 4 && iy > 4) out.push({ where: whereOf(a.ly), tag: '겹침', name: a.name + ' · ' + c.name, R: a.R, R2: c.R });
   }
-  return { probs: out, unk: unk };
+  return { probs: out, unk: unk, bl: blocks };
 }
 function marks(list) {
   chkL.textContent = '';
@@ -657,7 +837,7 @@ function marks(list) {
 /* 번쩍임: 넓게 칠한 상자의 밝기를 1/30초마다 세어, 밝아졌다 어두워지는 짝이 1초에 몇 번인지 본다 */
 function meanLum() {
   var st = stage.getBoundingClientRect(), A = st.width * st.height, L = lum(stageBg);
-  [bgL].concat(scenes.map(function (x) { return x.el; }), [topL]).forEach(function (ly) {
+  [bgL].concat(scenes.map(function (x) { return x.el; }), [trL, topL]).forEach(function (ly) {
     if (ly.style.visibility === 'hidden') return;
     var all = ly.querySelectorAll('*');
     for (var i = 0; i < all.length; i++) {
@@ -687,10 +867,182 @@ function flashes(v, dt) {
   return best;
 }
 var SCAN = [], FLASH = { done: false, max: 0 }, NOW = null, lastMark = 0;
+
+/* ---------- 움직임 계기판: 0.2초마다 화면을 10px 칸에 「상자 그림」으로 칠해 계측기(measure_motion)와 같은 꼴로 잰다 ---------- */
+var GC = 10, GW = Math.ceil(W / GC), GH = Math.ceil(H / GC), KN = 0, KEYS = new WeakMap(), MOT = null, SETL = new Map();
+var MISS = { 자름: 0, 무늬: 0, 그림: 0, 겹순서: 0 }, MSEEN = new WeakSet();
+var RATIO = Math.pow(Math.min((W - 48) / W, (H - 164) / H), 2); /* 무대 크기 창으로 찍는 계측기 화면에서 무대가 차지하는 넓이 */
+function L8(c) { return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b; }
+function keyOf(el) { var k = el._key || KEYS.get(el); if (!k) { k = '#' + (++KN); KEYS.set(el, k); } return k; }
+function miss(el, k) { if (!MSEEN.has(el)) { MSEEN.add(el); MISS[k]++; } }
+function clipBox(ly) {
+  var c = ly.style.clipPath, m; if (!c) return null;
+  if ((m = /^inset\(([^)]*)\)/.exec(c))) {
+    var a = m[1].trim().split(/\s+/), q = a.length === 1 ? [a[0], a[0], a[0], a[0]] : a.length === 2 ? [a[0], a[1], a[0], a[1]] : a.length === 3 ? [a[0], a[1], a[2], a[1]] : a;
+    var f = function (s, L) { var n = parseFloat(s) || 0; return /%/.test(s) ? n / 100 * L : n; }, t = f(q[0], H), r = f(q[1], W), b = f(q[2], H), l = f(q[3], W);
+    return { x: l, y: t, w: W - l - r, h: H - t - b };
+  }
+  if ((m = /^circle\(([\d.]+)px at ([\d.]+)px ([\d.]+)px\)/.exec(c))) return { x: m[2] - m[1], y: m[3] - m[1], w: 2 * m[1], h: 2 * m[1] };
+  miss(ly, '자름'); return null;
+}
+/* 주인공 후보(무대.글 · 무대.그림)의 자리: 1/30초마다 */
+function heroSnap(t, HS) {
+  var st = stage.getBoundingClientRect();
+  scenes.forEach(function (sc, si) {
+    if (sc.el.style.visibility === 'hidden') return;
+    Array.prototype.forEach.call(sc.el.querySelectorAll('.ft-text,.ft-pic'), function (el) {
+      var r = el.getBoundingClientRect(), op; if (r.width < 1 || getComputedStyle(el).visibility !== 'visible' || (op = effOp(el)) < 0.05) return;
+      HS.push({ t: t, k: keyOf(el), s: si, x: (r.left - st.left) / SC, y: (r.top - st.top) / SC, w: r.width / SC, h: r.height / SC, o: op });
+    });
+  });
+}
+function snapItems() {
+  var st = stage.getBoundingClientRect(), s = SC, paint = [];
+  [bgL].concat(scenes.map(function (x) { return x.el; }), [trL, topL]).forEach(function (ly, li) {
+    if (ly.style.visibility === 'hidden') return;
+    var si = li >= 1 && li <= scenes.length ? li - 1 : -1, cb = clipBox(ly);
+    [ly].concat(Array.prototype.slice.call(ly.querySelectorAll('*'))).forEach(function (el) {
+      var cs = getComputedStyle(el); if (cs.visibility !== 'visible' || cs.display === 'none') return;
+      var r = el.getBoundingClientRect(), x = (r.left - st.left) / s, y = (r.top - st.top) / s, w = r.width / s, h = r.height / s;
+      if (w < 1 || h < 1 || x > W || y > H || x + w < 0 || y + h < 0) return;
+      var op = effOp(el); if (op < 0.02) return;
+      if (cs.zIndex !== 'auto' && cs.position !== 'static') miss(el, '겹순서');
+      if (cb) { var x2 = Math.min(x + w, cb.x + cb.w), y2 = Math.min(y + h, cb.y + cb.h); x = Math.max(x, cb.x); y = Math.max(y, cb.y); w = x2 - x; h = y2 - y; if (w <= 0 || h <= 0) return; }
+      var tag = el.tagName.toLowerCase(), c = null, cov = 1, n;
+      function put(c, cov) { if (c && c.a > 0) paint.push({ x: x, y: y, w: w, h: h, L: L8(c), a: op * cov * c.a }); }
+      if (el instanceof SVGElement) {
+        if (tag === 'text' || tag === 'tspan') put(col(cs.fill), 0.3);
+        else if (/^(rect|circle|ellipse|path|polygon|line|polyline)$/.test(tag)) {
+          c = col(cs.fill);
+          if (c && c.a > 0) put(c, /circle|ellipse/.test(tag) ? 0.785 : tag === 'rect' ? 1 : 0.6);
+          else { var M = el.getScreenCTM(), k = M ? Math.sqrt(Math.abs(M.a * M.d - M.b * M.c)) / s : 1; put(col(cs.stroke), Math.min(1, (parseFloat(cs.strokeWidth) || 1) * k * (w + h) / (w * h))); }
+        }
+        return;
+      }
+      if (/^(img|canvas|video)$/.test(tag)) { miss(el, '그림'); return; }
+      if (cs.backgroundImage !== 'none') miss(el, '무늬');
+      else put(col(cs.backgroundColor), parseFloat(cs.borderTopLeftRadius) >= Math.min(w, h) / 2 - 1 ? 0.785 : 1);
+      for (n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { put(col(cs.color), 0.3); break; }
+    });
+  });
+  return paint;
+}
+function paintGrid(items) {
+  var g = new Float32Array(GW * GH); g.fill(L8(stageBg));
+  items.forEach(function (it) {
+    var x1 = Math.max(0, it.x / GC), y1 = Math.max(0, it.y / GC), x2 = Math.min(GW, (it.x + it.w) / GC), y2 = Math.min(GH, (it.y + it.h) / GC);
+    for (var cy = Math.floor(y1); cy < y2; cy++) {
+      var fy = Math.min(cy + 1, y2) - Math.max(cy, y1);
+      for (var cx = Math.floor(x1); cx < x2; cx++) { var i = cy * GW + cx; g[i] += (it.L - g[i]) * Math.min(1, it.a * fy * (Math.min(cx + 1, x2) - Math.max(cx, x1))); }
+    }
+  });
+  return g;
+}
+function gridDiff(a, b) { var d = 0, n = 0, i; for (i = 0; i < a.length; i++) { var v = Math.abs(a[i] - b[i]); d += v; if (v > 12) n++; } return { d: d / a.length, a: 100 * n / a.length }; }
+function jd(v, lo, wide) { return v < lo ? 'r' : v < lo * (1 + wide) ? 'y' : 'g'; }
+/* D = 0.2초 간격 이웃 화면의 차 · HS = 장면 층 요소의 자리 */
+function motionScan(D, HS) {
+  var L = 계기선, est = 0, still = 0, run = 0, maxA = 0, m = Math.min(W, H), 떨림 = [];
+  D.forEach(function (p) { est += p.d; if (p.d * RATIO < 0.15) { run += 0.2; still = Math.max(still, run); } else run = 0; maxA = Math.max(maxA, p.a); });
+  est = D.length ? est / D.length * RATIO : 0;
+  var rows = scenes.map(function (sc, i) {
+    var s0 = +sc.def.시작, e0 = +sc.def.끝, by = {}, best = null, ba = -1, lo = L.주인공[sc.tier], e1 = e0 - (scenes[i + 1] ? tr(scenes[i + 1]) : 0); /* 전환이 옮긴 거리는 빼고 잰다 */
+    HS.forEach(function (h) { if (h.s === i && h.t >= s0 - 1e-6 && h.t < e1 && h.o >= 0.05 && h.x + h.w > 0 && h.x < W && h.y + h.h > 0 && h.y < H) (by[h.k] = by[h.k] || []).push(h); });
+    Object.keys(by).forEach(function (k) {
+      var a = by[k].reduce(function (z, h) { return z + h.w * h.h; }, 0) / by[k].length / (W * H);
+      if (a < 0.9 && a > ba) { ba = a; best = k; }
+    });
+    var want = sc.def.주인공 && ['글:' + sc.def.주인공, '그림:' + sc.def.주인공].filter(function (k) { return by[k]; })[0];
+    if (want && by[want].reduce(function (z, h) { return z + h.w * h.h; }, 0) / by[want].length / (W * H) >= (SAMPLE ? 0 : 0.02)) best = want;
+    var r = { 장면: i + 1, 세기: sc.tier, 주인공: best ? best.replace(/^(글|그림):/, '') : '', 이동: 0, 하한: lo, 판정: '', 짧은컷: e0 - s0 <= 1 + 1e-6 }; /* 「잔잔」의 짧은 컷이 딱 1초라서 1초를 포함한다(부동소수 오차 1e-6) */
+    if (best) {
+      var q = by[best], mv = 0, fl = 0, lx = 0, ly = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      q.forEach(function (a, j) {
+        var ax = a.x + a.w / 2, ay = a.y + a.h / 2;
+        x0 = Math.min(x0, ax); x1 = Math.max(x1, ax); y0 = Math.min(y0, ay); y1 = Math.max(y1, ay);
+        for (var z = j + 1; z < q.length && q[z].t - a.t <= 1.0001; z++) { var b = q[z]; mv = Math.max(mv, Math.hypot(b.x + b.w / 2 - ax, b.y + b.h / 2 - ay) + (Math.abs(b.w - a.w) + Math.abs(b.h - a.h)) / 2); }
+        if (j) { var dx = ax - (q[j - 1].x + q[j - 1].w / 2), dy = ay - (q[j - 1].y + q[j - 1].h / 2); if ((Math.abs(dx) > 0.5 && dx * lx < 0) || (Math.abs(dy) > 0.5 && dy * ly < 0)) fl++; if (Math.abs(dx) > 0.5) lx = dx; if (Math.abs(dy) > 0.5) ly = dy; }
+      });
+      r.이동 = r1(100 * mv / m);
+      if (fl / Math.max(0.2, e0 - s0) > 4 && Math.max(x1 - x0, y1 - y0) < 0.02 * m) { 떨림.push(r.장면); r.떨림 = true; r.이동 = 0; }
+    }
+    r.판정 = r.짧은컷 ? '' : jd(r.이동, lo, L.주인공.노랑폭);
+    return r;
+  });
+  var bd = scenes.slice(1).map(function (sc) {
+    var s0 = +sc.def.시작, a = 0;
+    D.forEach(function (p) { if (p.t > s0 - tr(sc) - 0.25 && p.t <= s0 + 0.6) a = Math.max(a, p.a); });
+    return { 장면: sc.i + 1, 전환: sc.tn || '컷', 면적: r1(a), 판정: a < L.전환.빨강 ? 'r' : a < L.전환.초록 ? 'y' : 'g' };
+  });
+  var ok = bd.filter(function (b) { return b.판정 === 'g'; }).length;
+  return {
+    추정: { meanDiff: r1(est * 100) / 100, 가장긴멈춤: r1(still), 바뀐면적최대: r1(maxA), 계측기면적최대: r1(maxA * RATIO), 판정: jd(est, L.추정[TIER0], L.추정.노랑폭) },
+    장면별: rows, 경계별: bd, 멈춤판정: still > L.멈춤.빨강 ? (L.멈춤.자름이면미판정 && MISS.자름 ? '' : 'r') : still > L.멈춤.노랑 ? 'y' : 'g', 멈춤눌림: !!(still > L.멈춤.빨강 && L.멈춤.자름이면미판정 && MISS.자름),
+    건수: { 판정: 1 + (still > L.멈춤.빨강 && L.멈춤.자름이면미판정 && MISS.자름 ? 0 : 1) + bd.length + rows.filter(function (r) { return !r.짧은컷; }).length, 미판정: (still > L.멈춤.빨강 && L.멈춤.자름이면미판정 && MISS.자름 ? 1 : 0) + rows.filter(function (r) { return r.짧은컷; }).length, 짧은컷: rows.filter(function (r) { return r.짧은컷; }).length },
+    전환판정: bd.length && ok / bd.length < L.전환.절반 ? 'r' : 'g', 떨림: 떨림, 못잰것: MISS, 세기: TIER0, 순수: 'g'
+  };
+}
+/* 같은 시각을 두 번 그려 화면이 다르면 빨강(Math.random · 앞 화면을 기억하는 변수) */
+function purity() {
+  var ts = scenes.slice(0, 3).map(hold), bad = 0;
+  ts.forEach(function (t, i) { render(t); var a = paintGrid(snapItems()); render(ts[(i + 1) % ts.length] + 0.13); render(t); if (gridDiff(a, paintGrid(snapItems())).d > 0.01) bad++; });
+  return bad ? 'r' : 'g';
+}
+function motionHtml(add, esc) {
+  if (!MOT) return '<div class="m"><b>움직임</b> 세는 중</div>';
+  var M = MOT, L = 계기선, h = ['<div class="m"><b>움직임</b> <small>' + L.판 + ' · 세기 ' + TIER0 + '</small>'], W3 = { r: '■ ', y: '▲ ', g: '● ' };
+  function row(j, num, txt, key) { if (j === 'r' && key) add('M|' + key); h.push('<p class="' + j + '">' + W3[j] + (num !== '' ? '<b>' + num + '</b> ' : '') + esc(txt) + '</p>'); }
+  var E = M.추정, ej = E.판정 === 'r' && !L.추정.판정에씀 ? 'y' : E.판정;
+  var 길 = ej === 'r' ? ' — 움직임이 모자랍니다. 카메라(다가감 · 물러남)나 주인공 이동을 키우세요. 색 면을 번갈아 바꾸는 것은 그다음 길입니다' : ej === 'y' ? ' — 조금 약합니다. 카메라나 주인공 이동을 조금 더 키우세요' : '';
+  row(ej, E.meanDiff, '영상 · 추정 움직임 (' + TIER0 + '은 ' + L.추정[TIER0] + ' 이상' + (L.추정.판정에씀 ? ')' + 길 : ' · 참고)'), L.추정.판정에씀 ? '추정' : '');
+  if (M.멈춤눌림) h.push('<p>· <b>' + E.가장긴멈춤 + '초</b> 가장 긴 멈춤 · 모양 자르기를 못 재서 멈춤을 판정하지 못함(미판정 · 눈으로 확인)</p>');
+  else row(M.멈춤판정, E.가장긴멈춤 + '초', '가장 긴 멈춤 · ' + (M.멈춤판정 === 'r' ? '멈춤 (' : '') + L.멈춤.빨강 + '초 넘으면 멈춤' + (M.멈춤판정 === 'r' ? ')' : ''), '멈춤');
+  h.push('<p><b>' + E.바뀐면적최대 + '%</b> 한 번에 바뀐 면적의 최댓값</p>');
+  if (M.전환판정 === 'r') row('r', '', '장면이 바뀔 때 화면의 30% 넘게 바뀌는 경계가 절반이 안 됨', '전환비율');
+  M.경계별.forEach(function (b) { row(b.판정, b.면적 + '%', '장면 ' + (b.장면 - 1) + '→' + b.장면 + ' 전환(' + b.전환 + ') · 바뀐 면적 ' + (b.판정 === 'g' ? '좋음' : b.판정 === 'y' ? '조금 약함' : '약함') + ' (30% 이상이 좋음)', '경계' + b.장면); });
+  M.장면별.forEach(function (r) {
+    if (r.짧은컷) { h.push('<p>· 장면 ' + r.장면 + ' · 짧은 컷(컷 자체가 움직임이라 이동은 재지 않음)</p>'); return; }
+    row(r.판정, r.이동 + '%', '장면 ' + r.장면 + ' · ' + (r.판정 === 'g' ? '좋음' : r.판정 === 'y' ? '조금 약함' : '약함') + ' · 주인공' + (r.주인공 ? ' 「' + r.주인공 + '」' : ' 없음') + ' 이동 (' + r.세기 + '은 ' + r.하한 + '% 이상)' + (r.떨림 ? ' · 떨림만 있어 0으로 셈' : ''), '장면' + r.장면);
+  });
+  if (M.순수 === 'r') row('r', '', '같은 시각을 두 번 그렸더니 화면이 다름(Math.random이나 앞 화면을 기억하는 변수)', '순수');
+  var mz = MISS.자름 + MISS.무늬 + MISS.그림 + MISS.겹순서;
+  h.push('<p><small>판정 ' + M.건수.판정 + '건 · 미판정 ' + M.건수.미판정 + '건 (멈춤 ' + (M.멈춤눌림 ? 1 : 0) + ' · 짧은 컷 ' + M.건수.짧은컷 + ') · 못 잰 모양 ' + mz + '곳</small></p>');
+  if (mz) h.push('<p><small>못 잰 것: 모양 자르기 ' + MISS.자름 + ' · 무늬 · 그라데이션 ' + MISS.무늬 + ' · 그림 파일 ' + MISS.그림 + ' · 겹침 순서 ' + MISS.겹순서 + '</small></p>');
+  h.push('</div>');
+  return h.join('');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function samplePanel(pn) {
+  var 표 = { 이름: SNAME }, h = ['<b>움직임 견본 · ' + esc(SNAME) + '</b><p>잔잔 → 보통 → 힘참을 2초씩 되풀이합니다. 값은 틀의 세기표입니다(모션.md 「큰 움직임 먼저」와 같은 값).</p>'];
+  h.push('<table><tr><th>세기</th><th>주인공 이동</th><th>전환 크기</th></tr>');
+  ['잔잔', '보통', '힘참'].forEach(function (tr) {
+    var mv = 0, ar = 0;
+    if (MOT) { MOT.장면별.forEach(function (r) { if (r.세기 === tr && !r.짧은컷) mv = Math.max(mv, r.이동); }); MOT.경계별.forEach(function (b) { if (scenes[b.장면 - 1].tier === tr) ar = Math.max(ar, b.면적); }); }
+    표[tr] = { 주인공이동: mv, 전환크기: ar };
+    h.push('<tr><td>' + tr + '</td><td>' + (!MOT ? '세는 중' : SKIND === '전환' || SNAME === '바탕색 교대' ? '—' : mv + '%') + '</td><td>' + (MOT ? ar + '%' : '') + '</td></tr>');
+  });
+  h.push('</table><p>이걸로:');
+  ['잔잔', '보통', '힘참'].forEach(function (tr) {
+    var c = SKIND === '전환' ? "전환: '" + SNAME + "', 세기: '" + tr + "'," : SKIND === '화면 전체' || SNAME === '커졌다 돌아오기' ? "카메라: '" + SNAME + "', 세기: '" + tr + "'," : '장면표 움직임: ' + SNAME + ' · ' + tr;
+    h.push(' <button type="button" data-c="' + esc(c) + '">' + tr + '</button>');
+  });
+  h.push('</p><input id="ft-copy" readonly aria-label="복사할 줄">');
+  견본목록.forEach(function (g) { h.push('<p><b>' + g[0] + '</b><br>' + g[1].map(function (n) { return '<a href="?sample=1&name=' + encodeURIComponent(n) + '"' + (n === SNAME ? ' class="on"' : '') + '>' + n + '</a>'; }).join('') + '</p>'); });
+  if (REDUCED) h.push('<p><small>움직임 줄이기 설정이 켜져 있어 자동으로 재생하지 않습니다. 재생 단추를 누르면 움직입니다.</small></p>');
+  pn.innerHTML = h.join(''); pn.hidden = false; pn.classList.add('ok');
+  Array.prototype.forEach.call(pn.querySelectorAll('button[data-c]'), function (b) {
+    b.onclick = function (e) {
+      e.stopPropagation(); var c = b.getAttribute('data-c'), inp = $('ft-copy'); inp.value = c; inp.select();
+      try { navigator.clipboard.writeText(c).then(function () { say('복사했습니다: ' + c); }, function () { say('글 상자의 줄을 골라 복사하세요.'); }); } catch (x) { say('글 상자의 줄을 골라 복사하세요.'); }
+    };
+  });
+  window.견본표 = 표; pn.setAttribute('data-done', MOT ? '1' : '0');
+  layoutPanel();
+}
 function panel() {
   var pn = $('ft-panel'), keys = {}, total = 0, h = [], unkF = 0, unkB = 0;
+  if (SAMPLE) { samplePanel(pn); return; }
   function add(k) { if (!keys[k]) { keys[k] = 1; total++; } }
-  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   var rows = scenes.map(function (sc, i) {
     var n = '장면 ' + (i + 1), r = SCAN[i] || { probs: [], unk: { 흐림: 0, 바탕: 0 } }, items = [];
     TIMEP[n].forEach(function (m) { add(n + '|시간|' + m); items.push('시간: ' + m); });
@@ -701,12 +1053,13 @@ function panel() {
   ERR.forEach(function (m) { add('E|' + m); });
   if (FLASH.done && FLASH.max > 3) add('F');
   if (NOW && NOW.frozen) NOW.probs.forEach(function (p) { add(p.where + '|' + p.tag + '|' + p.name); });
-  h.push('<b>' + (total ? '점검: 문제 ' + total + '곳' : '점검: 문제 없음') + '</b><ul>');
+  var mh = motionHtml(add, esc);
+  h.push('<b>' + (total ? '점검: 문제 ' + total + '곳' : '점검: 문제 없음') + '</b>' + mh + '<ul>');
   if (!scenes.length) h.push('<li>장면이 없습니다.</li>');
   h.push(rows.join(''));
   ERR.forEach(function (m) { h.push('<li>' + esc(m) + '</li>'); });
   h.push('<li>번쩍임: ' + (FLASH.done ? '1초에 최대 ' + FLASH.max + '번' + (FLASH.max > 3 ? ' — 3번을 넘습니다' : ' (3번까지 괜찮음)') : '세는 중') + '</li>');
-  if (NOW) h.push('<li>지금 화면 ' + fmt(NOW.t) + '초: ' + (NOW.probs.length ? '문제 ' + NOW.probs.length + '곳 (빨간 테두리)' : '문제 없음') + '</li>');
+  if (NOW) h.push('<li>지금 화면 ' + fmt(NOW.t) + '초: ' + (NOW.probs.length ? '문제 ' + NOW.probs.length + '곳 (빨간 테두리)' : '문제 없음') + ' · 움직이는 중인 글은 자리 잡은 모습으로 잽니다</li>');
   if (unkF + unkB) h.push('<li>못 잰 곳 ' + (unkF + unkB) + '곳: 흐린 글자 ' + unkF + ' · 그림이나 무늬 위 글자 ' + unkB + ' (대비는 눈으로 확인)</li>');
   h.push('<li>파란 점선: 글자 안전 여백 (가로 ' + fmt(SAFE.왼) + '~' + fmt(SAFE.오른) + ' · 세로 ' + fmt(SAFE.위) + '~' + fmt(SAFE.아래) + ')</li>');
   NOTE.forEach(function (m) { h.push('<li>참고: ' + esc(m) + '</li>'); });
@@ -714,7 +1067,18 @@ function panel() {
   pn.innerHTML = h.join('');
   pn.hidden = false; pn.classList.toggle('ok', !total);
   pn.setAttribute('data-problems', total); pn.setAttribute('data-done', FLASH.done ? '1' : '0');
-  window.점검결과 = { 문제: total, 장면별: SCAN, 번쩍임: FLASH, 지금: NOW, 오류: ERR };
+  var mj = '';
+  if (MOT) {
+    var all = [MOT.멈춤판정, MOT.전환판정, MOT.순수].concat(MOT.경계별.map(function (b) { return b.판정; }), MOT.장면별.map(function (r) { return r.판정; }));
+    if (계기선.추정.판정에씀) all.push(MOT.추정.판정);
+    mj = all.indexOf('r') >= 0 ? '빨강' : all.indexOf('y') >= 0 ? '노랑' : '초록';
+    MOT.판정 = mj; pn.setAttribute('data-motion', mj);
+    segs.forEach(function (g) {
+      var r = MOT.장면별[g.i], b = g.el.querySelector('.pg-mot') || g.el.appendChild(document.createElement('i'));
+      b.className = 'pg-mot'; b.style.background = !r || !r.판정 ? '#9E9E9E' : { r: '#D70015', y: '#E0A800', g: '#248A3D' }[r.판정];
+    });
+  }
+  window.점검결과 = { 문제: total, 장면별: SCAN, 번쩍임: FLASH, 지금: NOW, 오류: ERR, 움직임: MOT };
   layoutPanel();
 }
 function layoutPanel() {
@@ -725,33 +1089,53 @@ function layoutPanel() {
   fit();
 }
 function liveMarks(t, force) {
+  if (SAMPLE) return;
   var now = performance.now();
   if (!force && now - lastMark < 250) return;
   lastMark = now;
-  var r = inspect(); NOW = { t: t, probs: r.probs, frozen: false }; marks(r.probs); panel();
+  var r = inspect(SETL); NOW = { t: t, probs: r.probs, frozen: false }; marks(r.probs); panel();
 }
 function startCheck(qt) {
   CHECK = true; document.body.classList.add('check');
-  say('점검 모드입니다. 빨간 테두리는 고칠 곳, 파란 점선은 글자 안전 여백입니다.');
+  if (!SAMPLE) say('점검 모드입니다. 빨간 테두리는 고칠 곳, 파란 점선은 글자 안전 여백입니다.');
   panel();
-  SCAN = scenes.map(function (sc) { render(hold(sc)); return inspect(); });
+  /* 장면별 점검: 다 자리 잡은 모습(카메라를 끈 멈춤 시각)에서 잰다 */
+  CAMOFF = true;
+  SCAN = scenes.map(function (sc, i) {
+    render(hold(sc)); var r = inspect(), dur = +sc.def.끝 - +sc.def.시작, n = '장면 ' + (i + 1);
+    r.글 = r.bl.filter(function (b) { return b.ly === sc.el && b.el.closest && b.el.closest('.ft-text'); }).length;
+    r.bl.forEach(function (b) { SETL.set(b.el, b.R); }); delete r.bl;
+    if (!SAMPLE && isFinite(dur) && dur > 0) {
+      if (dur < 0.3) TIMEP[n].push(fmt(dur) + '초 — 장면은 0.3초 이상');
+      else if (dur < 3 && r.글) TIMEP[n].push('읽을 글이 있는데 ' + fmt(dur) + '초 — 글이 있는 장면은 3초 이상(글 없는 짧은 컷만 0.3초부터)');
+    }
+    return r;
+  });
+  CAMOFF = false;
   panel();
-  var dt = 1 / 30, n = Math.floor(TOTAL / dt) + 1, kf = 0, vals = [];
+  var dt = 1 / 30, n = Math.floor(TOTAL / dt) + 1, kf = 0, vals = [], D = [], HS = [], prev = null;
   (function step() {
     var end = Math.min(n, kf + 45);
-    for (; kf < end; kf++) { render(kf * dt); vals.push(meanLum()); }
+    for (; kf < end; kf++) {
+      render(kf * dt); vals.push(meanLum()); heroSnap(kf * dt, HS);
+      if (kf % 6 === 0) { var g = paintGrid(snapItems()); if (prev) { var df = gridDiff(prev, g); df.t = kf * dt; D.push(df); } prev = g; }
+    }
     if (kf < n) { setTimeout(step, 0); return; }
     FLASH = { done: true, max: vals.length > 1 ? flashes(vals, dt) : 0 };
-    if (qt != null) { render(qt); at(qt); var r = inspect(); NOW = { t: qt, probs: r.probs, frozen: true }; marks(r.probs); panel(); }
-    else { render(0); liveMarks(0, true); play(); }
+    MOT = motionScan(D, HS); if (scenes.length) MOT.순수 = purity();
+    var t0 = REDUCED && scenes.length ? hold(scenes[0]) : 0;
+    if (qt != null) { render(qt); at(qt); var r = inspect(SETL); NOW = { t: qt, probs: r.probs, frozen: true }; marks(r.probs); panel(); }
+    else if (SAMPLE) { render(t0); at(t0); panel(); if (!REDUCED) (function loop() { play(loop); })(); }
+    else { render(t0); at(t0); liveMarks(t0, true); if (REDUCED) say('움직임 줄이기 설정이 켜져 있어 자동으로 재생하지 않습니다. 재생 단추를 누르면 움직임을 봅니다.'); else play(); }
   })();
 }
 
 /* ---------- 시작 ---------- */
-var qs = new URLSearchParams(location.search), qv = qs.get('t');
+var qv = QS.get('t');
 var qt = (qv !== null && qv !== '' && isFinite(+qv)) ? Math.max(0, +qv) : null;
 if (ERR.length) say(ERR[0]);
-if (qs.get('check') === '1') startCheck(qt);
+if (SAMPLE) startCheck(null);
+else if (QS.get('check') === '1') startCheck(qt);
 else if (qt != null) { render(qt); at(qt); }
 else if (root.classList.contains('no-anim')) { render(TOTAL); at(TOTAL); }
 else play();

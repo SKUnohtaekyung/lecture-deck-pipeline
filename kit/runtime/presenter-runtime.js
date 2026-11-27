@@ -131,16 +131,34 @@
   }
 
   /** 슬라이드 제목 — 첫 h1/h2/h3의 텍스트. <br>은 공백으로 바꾼다
-   *  (scripts/verify_notes.py의 SlideParser와 같은 규칙). */
+   *  (scripts/verify_notes.py의 SlideParser와 같은 규칙). 표시용 제목이므로 덱 CSS가 줄을 바꿔 보이는
+   *  하위 요소(display:block 등 — 예: 「<b class="kw">주 제목</b>부제」)의 앞뒤에도 공백을 넣는다.
+   *  그러지 않으면 textContent가 「주 제목부제」처럼 붙어 나온다. 인라인 강조(<b>·<span>)는 그대로 잇는다. */
   function titleOf(slideEl) {
     var heading = slideEl.querySelector('h1, h2, h3');
     if (!heading) return '';
-    var clone = heading.cloneNode(true);
-    var brs = clone.querySelectorAll('br');
-    for (var i = 0; i < brs.length; i++) {
-      brs[i].parentNode.replaceChild(clone.ownerDocument.createTextNode(' '), brs[i]);
+    var view = heading.ownerDocument && heading.ownerDocument.defaultView;
+    var parts = [];
+    function isBreaking(el) {
+      try {
+        var d = view && view.getComputedStyle ? String(view.getComputedStyle(el).display || '') : '';
+        return !!d && d.indexOf('inline') !== 0 && d !== 'contents';
+      } catch (e) { return false; }
     }
-    return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
+    (function walk(node) {
+      for (var c = node.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { parts.push(c.nodeValue); continue; }
+        if (c.nodeType !== 1) continue;
+        var tag = String(c.tagName || '').toLowerCase();
+        if (tag === 'br') { parts.push(' '); continue; }
+        if (tag === 'script' || tag === 'style') continue;
+        var brk = isBreaking(c);
+        if (brk) parts.push(' ');
+        walk(c);
+        if (brk) parts.push(' ');
+      }
+    })(heading);
+    return parts.join('').replace(/\s+/g, ' ').trim();
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -260,16 +278,24 @@
     function hookSkip(el) {
       try { return typeof global.__deckSkip === 'function' && global.__deckSkip(el) === true; } catch (e) { return false; }
     }
-    function stepTo(d) {
-      if (hookStep(d)) return state.index;
+    /* 방향키가 실제로 갈 장 — 건너뛰는 장(__deckSkip)을 지나친 첫 장. 없으면 -1.
+       이동(stepTo)과 발표자 창의 「다음 슬라이드」 미리보기 · 제목 · 버튼 비활성이 **이 함수 하나**를 쓴다. */
+    function peek(d) {
       var i = state.index + d;
       while (i >= 0 && i < slides.length && hookSkip(slides[i])) i += d;
-      return (i >= 0 && i < slides.length) ? goTo(i) : state.index;
+      return (i >= 0 && i < slides.length) ? i : -1;
+    }
+    function stepTo(d) {
+      if (hookStep(d)) return state.index;
+      var i = peek(d);
+      return i >= 0 ? goTo(i) : state.index;
     }
 
     return {
       /* ── 이동 ── */
       goTo: goTo,
+      peekNext: function () { return peek(1); },
+      peekPrev: function () { return peek(-1); },
       /* 덱이 선택적으로 내놓는 두 갈고리(없으면 종전과 같다):
            __deckStep(±1) → true면 장 안에서 한 단계만 움직였다는 뜻이라 장을 넘기지 않는다.
            __deckSkip(el) → true인 장은 방향키로 지나친다(목록 · 번호 이동으로는 열 수 있다). */
@@ -399,8 +425,13 @@
     '  "use strict";',
     '  var CFG = __CONFIG__;',
     '  var TAG = CFG.tag, V = CFG.version, deckId = CFG.deckId, sessionId = CFG.sessionId;',
-    '  var adopted = false, helloTimer = null, pingTimer = null, watchTimer = null;',
-    '  var lastPong = Date.now(), disconnected = false;',
+    '  /* 새 부모가 이 문서를 다시 쓰면(document.open) 리스너는 지워지지만 타이머는 남는다.',
+    '     옛 bootstrap의 타이머가 새 DOM을 건드리지 않도록 먼저 전부 끈다. */',
+    '  if (window.__pvTimers) { for (var ti=0; ti<window.__pvTimers.length; ti++) { clearInterval(window.__pvTimers[ti]); } }',
+    '  window.__pvTimers = [];',
+    '  function every(fn, ms){ var id = setInterval(fn, ms); window.__pvTimers.push(id); return id; }',
+    '  var adopted = false, helloTimer = null, pingTimer = null, watchTimer = null, ended = false;',
+    '  var lastStamp = null, lastPongAt = Date.now(), disconnected = false;',
     '  function send(kind, extra){',
     '    var msg = {t:TAG, v:V, kind:kind, deckId:deckId, sessionId:sessionId};',
     '    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra,k)) msg[k]=extra[k];',
@@ -409,8 +440,9 @@
     '    return false;',
     '  }',
     '  window.__pvSend = send;',
-    '  window.__pvAdopt = function(){ adopted = true; if (helloTimer) { clearInterval(helloTimer); helloTimer = null; } lastPong = Date.now(); setDisconnected(false); };',
-    '  window.__pvPong = function(){ lastPong = Date.now(); setDisconnected(false); };',
+    '  function startHello(){ if (!helloTimer && !ended) helloTimer = every(function(){ if (!adopted) send("HELLO"); }, 2000); }',
+    '  window.__pvAdopt = function(){ adopted = true; if (helloTimer) { clearInterval(helloTimer); helloTimer = null; } lastPongAt = Date.now(); setDisconnected(false); };',
+    '  window.__pvPong = function(){ lastPongAt = Date.now(); if (disconnected && !ended) setDisconnected(false); };',
     '  function setDisconnected(on, text){',
     '    disconnected = !!on;',
     '    var root = document.getElementById(CFG.ids.root);',
@@ -419,8 +451,9 @@
     '    if (notice){ notice.textContent = on ? (text || CFG.text.lost) : ""; notice.hidden = !on; }',
     '    var badge = document.getElementById(CFG.ids.link);',
     '    if (badge) badge.textContent = on ? CFG.text.badgeLost : CFG.text.badgeLive;',
+    '    /* data-pv-edge = 첫 장의 이전 · 마지막 장의 다음처럼 부모가 꺼 둔 버튼 — 다시 연결돼도 꺼진 채 둔다 */',
     '    var controls = document.querySelectorAll("[data-pv-cmd]");',
-    '    for (var i=0;i<controls.length;i++) controls[i].disabled = !!on;',
+    '    for (var i=0;i<controls.length;i++) controls[i].disabled = !!on || controls[i].hasAttribute("data-pv-edge");',
     '  }',
     '  window.__pvSetDisconnected = setDisconnected;',
     '  /* UI 조작은 전부 명령 메시지 1건으로 부모에 전달된다(팝업은 상태를 소유하지 않는다). */',
@@ -538,8 +571,16 @@
     '    var stacked = window.innerWidth <= CFG.stackAt;',
     '    body.setAttribute("data-pv-stacked", stacked ? "1" : "0");',
     '    if (stacked){ stage.style.width = ""; return; }',
+    '    /* 오른쪽 칸 몫을 먼저 떼어 둔다: 본문 폭의 CFG.sideRatio(폭에 따라 보간 · 최소 CFG.sideMin).',
+    '       단 창이 낮으면 넓은 칸이 다음 미리보기만 키우고 노트를 밀어내므로, 다음 미리보기',
+    '       높이 + 칸 머리글·노트 최소분(CFG.sideChrome)이 본문 높이를 넘지 않게 상한을 건다. */',
+    '    var bw = body.clientWidth, bh = body.clientHeight;',
+    '    var rt = Math.max(0, Math.min(1, (bw - CFG.sideRatioAt[0]) / (CFG.sideRatioAt[1] - CFG.sideRatioAt[0])));',
+    '    var side = Math.max(CFG.sideMin, Math.round(bw * (CFG.sideRatio[0] + (CFG.sideRatio[1] - CFG.sideRatio[0]) * rt)));',
+    '    var cap = Math.floor((bh - CFG.sideChrome) * 16 / 9);',
+    '    if (cap < side) side = Math.max(CFG.sideMin, cap);',
     '    var fh = frame.clientHeight;',
-    '    var avail = body.clientWidth - CFG.sideMin - CFG.gap;',
+    '    var avail = bw - side - CFG.gap;',
     '    if (fh <= 0 || avail <= 0) { stage.style.width = ""; return; }',
     '    stage.style.width = Math.max(320, Math.min(fh * 16 / 9, avail)) + "px";',
     '  }',
@@ -565,7 +606,7 @@
     '    var total = Math.floor(ms/1000), h = Math.floor(total/3600);',
     '    return h + ":" + pad2(Math.floor((total%3600)/60)) + ":" + pad2(total%60);',
     '  }',
-    '  setInterval(function(){',
+    '  every(function(){',
     '    var root = document.getElementById(CFG.ids.root);',
     '    var raw = root ? root.getAttribute("data-pv-timer") : null;',
     '    if (raw && raw !== T.raw){',
@@ -582,15 +623,33 @@
     '  }, 250);',
     '  /* 부모 → 팝업은 직접 DOM이 유일 경로다. 부모는 살아 있다는 신호로',
     '     body의 data-pv-pong 값을 갱신한다. 그 값이 멈추면 부모가 사라진 것이다. */',
-    '  watchTimer = setInterval(function(){',
+    '  /* 청중 창을 새로고침하면 opener는 닫히지 않은 채 새 문서를 가리키고, 새 부모는 이 창을 모른다.',
+    '     그래서 opener.closed만으로는 끊김을 못 본다 — 부모 신호가 CFG.lostAfter 동안 멈추면 끊김을 표시하고',
+    '     HELLO를 다시 보낸다. 새 부모가 채택하면 문서를 처음부터 다시 쓴다(§9.4). */',
+    '  watchTimer = every(function(){',
+    '    if (ended) return;',
     '    var stamp = document.body ? document.body.getAttribute("data-pv-pong") : null;',
-    '    if (stamp && stamp !== String(lastPong)) { lastPong = stamp; window.__pvPong(); return; }',
+    '    if (stamp && stamp !== lastStamp) { lastStamp = stamp; window.__pvPong(); return; }',
     '    var gone = false;',
     '    try { gone = !window.opener || window.opener.closed; } catch(e){ gone = true; }',
-    '    if (gone) setDisconnected(true, CFG.text.parentGone);',
-    '  }, 2000);',
-    '  helloTimer = setInterval(function(){ if (!adopted) send("HELLO"); }, 2000);',
-    '  pingTimer = setInterval(function(){ if (adopted) send("PING"); }, 3000);',
+    '    if (gone) { setDisconnected(true, CFG.text.parentGone); return; }',
+    '    if (adopted && Date.now() - lastPongAt > CFG.lostAfter) {',
+    '      adopted = false; setDisconnected(true, CFG.text.lostRetry); send("HELLO"); startHello();',
+    '    }',
+    '  }, 1000);',
+    '  /* 부모 → 팝업 메시지는 거절 두 가지뿐이다(평소 경로는 직접 DOM). opener가 보낸 것만 받는다. */',
+    '  window.addEventListener("message", function(e){',
+    '    var d = e.data;',
+    '    if (!d || d.t !== TAG || d.v !== V || d.deckId !== deckId) return;',
+    '    try { if (e.source !== window.opener) return; } catch(err){ return; }',
+    '    if (d.kind === "PARENT_CLOSE" || d.kind === "REJECT"){',
+    '      ended = true; adopted = false;',
+    '      if (helloTimer){ clearInterval(helloTimer); helloTimer = null; }',
+    '      setDisconnected(true, d.kind === "REJECT" ? CFG.text.rejected : CFG.text.reloaded);',
+    '    }',
+    '  }, false);',
+    '  startHello();',
+    '  pingTimer = every(function(){ if (adopted) send("PING"); }, 3000);',
     '  send("HELLO");',
     '})();'
   ].join('\n');
@@ -615,6 +674,11 @@
 
     var TEXT = {
       lost: '청중 창과 연결이 끊겼습니다.',
+      /* 청중 창 메뉴에 뜨는 문구 — 위 lost는 발표자 창(팝업) 쪽 문구다 */
+      audienceLost: '발표자 창과 연결이 끊겼습니다. 발표자 창을 다시 여세요.',
+      lostRetry: '청중 창과 연결이 끊겼습니다. 다시 연결하는 중입니다…',
+      reloaded: '청중 창이 새로고침되어 이 창은 더 이상 연결되지 않습니다. 이 창을 닫고 청중 창에서 발표자 창을 다시 여세요.',
+      rejected: '다른 발표자 창이 이미 연결되어 있습니다. 이 창을 닫으세요.',
       parentGone: '청중 창이 닫혔거나 새로고침되었습니다. 이 창을 닫으세요.',
       badgeLive: '연결됨',
       badgeLost: '연결 끊김',
@@ -715,19 +779,18 @@
               '<div class="pv-notes-head">' +
                 '<h2 class="pv-h">슬라이드 노트</h2>' +
                 '<span class="pv-chip pv-chip--soft" id="' + PID.noteBadge + '">기본 멘트</span>' +
+                /* 저장 상태 · 글자 크기를 머리줄에 둔다 — 바닥 줄(약 48px)을 없애 그만큼 노트 본문이 길어진다 */
+                '<p class="pv-save" id="' + PID.save + '" role="status"></p>' +
+                '<span class="pv-fontsize">' +
+                  '<button type="button" class="pv-iconbtn pv-iconbtn--sm" id="' + PID.noteSmaller + '" title="노트 글자 작게" aria-label="노트 글자 작게">A<span class="pv-sup">−</span></button>' +
+                  '<button type="button" class="pv-iconbtn pv-iconbtn--sm" id="' + PID.noteLarger + '" title="노트 글자 크게" aria-label="노트 글자 크게">A<span class="pv-sup">＋</span></button>' +
+                '</span>' +
                 '<button type="button" class="pv-tbtn" id="' + PID.noteEdit + '" title="노트 고치기(Esc로 끝냄)">편집</button>' +
                 '<button type="button" class="pv-tbtn" id="' + PID.noteReset + '" data-pv-cmd="NOTE_RESET" title="기본 멘트로 되돌리기">' +
                   icon('undo') + '<span>기본 멘트</span></button>' +
               '</div>' +
               '<div class="pv-note pv-note-view" id="' + PID.noteView + '" tabindex="0" role="document" aria-label="발표자 노트" title="눌러서 고치기"></div>' +
               '<textarea class="pv-note" id="' + PID.note + '" spellcheck="false" aria-label="발표자 노트 편집" hidden></textarea>' +
-              '<div class="pv-notes-foot">' +
-                '<p class="pv-save" id="' + PID.save + '" role="status"></p>' +
-                '<span class="pv-fontsize">' +
-                  '<button type="button" class="pv-iconbtn pv-iconbtn--sm" id="' + PID.noteSmaller + '" title="노트 글자 작게" aria-label="노트 글자 작게">A<span class="pv-sup">−</span></button>' +
-                  '<button type="button" class="pv-iconbtn pv-iconbtn--sm" id="' + PID.noteLarger + '" title="노트 글자 크게" aria-label="노트 글자 크게">A<span class="pv-sup">＋</span></button>' +
-                '</span>' +
-              '</div>' +
             '</section>' +
           '</aside>' +
         '</div>' +
@@ -757,6 +820,7 @@
       pdoc.documentElement.setAttribute('data-pv-window', 'presenter');
       themeStore.apply(pdoc, themeStore.get());
       pdoc.body.innerHTML = consoleMarkup();
+      copySvgDefs(pdoc);
 
       var cfg = {
         tag: PROTOCOL.tag,
@@ -767,9 +831,15 @@
         text: TEXT,
         keys: bootstrapKeyTable(),
         /* 레이아웃 상수 — CSS와 값이 갈리지 않도록 여기 한 곳에서만 정한다. */
-        sideMin: 340,   /* 오른쪽(다음 슬라이드·노트) 최소 폭 */
-        gap: 18,        /* .pv-body의 좌우 간격 */
-        stackAt: 1080   /* 이 폭 이하에서는 1단으로 접는다 */
+        sideMin: 340,     /* 오른쪽(다음 슬라이드·노트) 최소 폭 */
+        /* 오른쪽 칸 몫 — 본문 폭 대비. 넓은 창일수록 현재 장에 더 준다(3차): 본문 폭 1000 이하 0.47 → 1400 이상 0.38, 사이는 직선.
+           1440×940 창: 현재 약 855 · 다음 약 535(다음 ≥ 480 · 현재 ≥ 다음 × 1.3). 1024 창은 종전 값(0.47)이라 노트 폭이 그대로다. */
+        sideRatio: [0.47, 0.38],
+        sideRatioAt: [1000, 1400],
+        sideChrome: 330,  /* 다음 칸 머리글·제목(56) + 칸 간격(14) + 노트 칸 최소(머리줄 52 + 본문 약 200) */
+        gap: 18,          /* .pv-body의 좌우 간격 */
+        stackAt: 900,     /* 이 폭 이하에서는 1단으로 접는다(1024 창은 2단이 미리보기 · 노트 모두 더 크다) */
+        lostAfter: 7000   /* 부모 신호(data-pv-pong)가 이만큼 끊기면 「연결 끊김」 + HELLO 재개 */
       };
       try {
         var script = pdoc.createElement('script');
@@ -796,7 +866,32 @@
     }
 
     /* ── §9.6 미리보기 복제 (최소 안전 집합) ── */
-    function renderPreview(pdoc, hostId, index) {
+    /* 덱이 선택적으로 내놓는 갈고리 — 「다음 슬라이드」 복제본을 청중이 그 장에 들어섰을 때 처음 보는
+       모습(예: 단계 장의 0단계)으로 되돌린다. 런타임은 덱 내부를 모르므로 덱(또는 그 발표본 빌드)이 공급한다:
+         boot({prepareClone: fn}) 또는 window.__deckPreviewState = fn
+         fn(clone, {role:'next', index, source, document}) — 반환값은 쓰지 않는다. 없으면 복제본을 그대로 쓴다. */
+    function prepareEntry(clone, source, index) {
+      var fn = typeof config.prepareClone === 'function' ? config.prepareClone : global.__deckPreviewState;
+      if (typeof fn !== 'function') return;
+      try { fn(clone, { role: 'next', index: index, source: source, document: clone.ownerDocument }); }
+      catch (e) { /* 갈고리 예외는 격리 — 복제본은 그대로 쓴다 */ }
+    }
+
+    /* 덱이 글자색 · 글꼴을 body에만 주고 장은 상속받게 짜였으면, 복제본은 발표자 창(.presenter-console)의
+       글자색을 상속한다 — 어두운 테마에서 밝은 장 배경 위 글자가 거의 안 보였다(모션 덱 · 4차 실측).
+       청중 쪽 장 부모의 계산값을 미리보기 상자에 옮겨 상속 출발점을 덱과 같게 맞춘다(장 하나 이동마다 한 번 · 가볍다). */
+    var deckTextMemo = null;
+    function inheritDeckText(host, slide) {
+      if (!deckTextMemo) {
+        try {
+          var cs = global.getComputedStyle(slide.parentNode || doc.body);
+          deckTextMemo = { color: cs.color, fontFamily: cs.fontFamily, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing };
+        } catch (e) { deckTextMemo = {}; }
+      }
+      for (var k in deckTextMemo) if (deckTextMemo.hasOwnProperty(k) && deckTextMemo[k]) host.style[k] = deckTextMemo[k];
+    }
+
+    function renderPreview(pdoc, hostId, index, role) {
       var host = pdoc.getElementById(hostId);
       if (!host) return;
       host.textContent = '';
@@ -809,19 +904,301 @@
         return;
       }
       applyScale(host);
+      inheritDeckText(host, slide);
 
       var clone = pdoc.importNode(slide, true);
       clone.setAttribute('data-presenter-preview', '');
       clone.setAttribute('aria-hidden', 'true');
       clone.classList.add('is-active');           /* 덱 CSS의 .slide.is-active 배치를 그대로 쓴다 */
-      var ided = clone.querySelectorAll('[id]');
-      for (var i = 0; i < ided.length; i++) ided[i].removeAttribute('id');
-      if (clone.hasAttribute('id')) clone.removeAttribute('id');
+      /* id는 남긴다 — 덱 CSS가 id 선택자(#today-video 등)로 짜여 있으면 지우는 순간
+         복제본에 규칙이 하나도 걸리지 않는다. 팝업은 덱 스크립트가 돌지 않는 별도 문서이고
+         현재·다음 미리보기는 늘 다른 장이므로, 부딪칠 수 있는 것은 발표자 UI id(PID)뿐이다. */
+      stripPresenterIds(clone);
       var scripts = clone.querySelectorAll('script');
       for (var j = 0; j < scripts.length; j++) {
         if (scripts[j].parentNode) scripts[j].parentNode.removeChild(scripts[j]);
       }
+      if (role === 'next') prepareEntry(clone, slide, index);
       host.appendChild(clone);
+      /* canvas 그림 · 영상 프레임은 이 자리(장 이동 경로)에서 옮기지 않는다 — 다음 프레임 이후로 미룬다(afterFrame). */
+      copyCanvases(slide, clone, host, pdoc);
+      if (role === 'now') copyVideoFrames(slide, clone, host, pdoc, true);
+    }
+
+    /* ── canvas · video 옮기기 — 청중 화면이 이 일을 기다리지 않게 한다(3차) ──
+       발표자 창은 청중 창과 같은 스레드에서 돈다. 그래서 여기서 오래 걸리면 청중 화면이 멈춘다.
+       ① 장 이동(goTo) 경로에서 떼어 낸다: 청중이 새 장을 그리는 프레임 → 유휴 시간 → 그다음 프레임 안에서 옮긴다.
+          WebGL(preserveDrawingBuffer:false)은 그린 프레임 안에서만 읽히므로 마지막 단계는 rAF 안이어야 한다.
+          덱의 첫 프레임(셰이더 준비 등)이 끝난 뒤라, 소프트웨어 GL(SwiftShader)에서도 그 대기를 떠안지 않는다.
+       ② 미리보기 표시 크기 × devicePixelRatio로 줄여 그린다(원본보다 키우지 않는다).
+       ③ 원본마다 잰다: canvas는 한 번이라도, video는 첫 복사(준비 비용)를 빼고 두 번 연달아 MEDIA_SLOW_MS를 넘으면 그 원본은 더 옮기지 않고
+          마지막 성공 그림(정지 화면)만 쓴다.
+       ④ 매 프레임 반복하지 않는다 — 장 이동 · 상태 변화 다시 그리기 · 영상 1초 간격 때만 옮긴다. */
+    var MEDIA_SLOW_MS = 30;
+    var MEDIA_HARD_MS = 400;   /* 첫 복사도 이보다 길면 그 영상은 더 옮기지 않는다(GPU 첫 복사 실측 85~220ms는 통과 · SwiftShader 9초는 한 번 뒤 끔) */
+    var mediaMemo = typeof WeakMap === 'function' ? new WeakMap() : null;
+    var mediaStats = { canvasCopies: 0, canvasOff: 0, canvasMaxMs: 0, videoCopies: 0, videoOff: 0, videoMaxMs: 0 };
+    function nowMs() { try { return global.performance.now(); } catch (e) { return Date.now(); } }
+    function memoOf(el) {
+      var m = null;
+      try { m = mediaMemo ? mediaMemo.get(el) : null; } catch (e) { m = null; }
+      if (!m) {
+        m = { off: false, snap: null, poster: null, cv: null, ms: -1 };
+        try { if (mediaMemo) mediaMemo.set(el, m); } catch (e) { /* 기억 없이 진행 */ }
+      }
+      return m;
+    }
+    function isLive(node) {
+      try { return node.isConnected !== undefined ? node.isConnected : node.ownerDocument.contains(node); } catch (e) { return false; }
+    }
+    /* 미리보기 한 화소당 장 화소 수 — 박스 배율(--scale) × 팝업의 devicePixelRatio */
+    function previewDensity(host, pdoc) {
+      var s = parseFloat(host && host.style ? host.style.getPropertyValue('--scale') : '') || 0.5;
+      var dpr = 1;
+      try { dpr = (pdoc.defaultView && pdoc.defaultView.devicePixelRatio) || 1; } catch (e) { dpr = 1; }
+      return s * dpr;
+    }
+    function afterFrame(fn) {
+      var done = false;
+      var go = function () { if (done) return; done = true; try { fn(); } catch (e) { /* 격리 */ } };
+      var raf = function (f) {
+        try { if (global.requestAnimationFrame) { global.requestAnimationFrame(f); return; } } catch (e) { /* 아래로 */ }
+        setTimeout(f, 16);
+      };
+      var idle = function (f) {
+        try { if (global.requestIdleCallback) { global.requestIdleCallback(f, { timeout: 400 }); return; } } catch (e) { /* 아래로 */ }
+        setTimeout(f, 50);
+      };
+      raf(function () { idle(function () { raf(go); }); });
+      /* 청중 창이 숨겨져 rAF가 멈췄으면 한 번은 옮긴다 */
+      setTimeout(function () { if (!done && doc.hidden) go(); }, 1200);
+    }
+
+    /* 현재 미리보기의 <video>는 복제본이 0초(또는 포스터)에 멈춰 있다 — 청중이 재생 중이면 다른 화면이다.
+       재생이 시작된(0초가 아닌) 원본만 지금 프레임을 그려 복제본의 포스터로 건다. 복제본은 재생하지 않으므로
+       크롬은 포스터를 계속 보여 준다. 축소본(미리보기 표시 폭 × dpr, 640 이하 · JPEG)이다.
+       deferred면 장 이동 경로에서 떼어 afterFrame으로 미룬다(1초 간격 따라가기는 타이머 안이라 바로 한다).
+       교차 출처로 캔버스가 오염되거나 프레임이 아직 없으면 조용히 원래 포스터로 둔다. */
+    function setPoster(el, url) {
+      el.removeAttribute('autoplay');
+      el.setAttribute('preload', 'none');
+      el.setAttribute('poster', url);
+    }
+    function copyVideoFrames(src, dst, host, pdoc, deferred) {
+      var a, b;
+      try { a = src.querySelectorAll('video'); b = dst.querySelectorAll('video'); } catch (e) { return; }
+      if (!a.length || a.length !== b.length) return;
+      /* 다시 복제한 직후에도 깜박이지 않게 — 재생 중인 원본은 마지막으로 성공한 프레임을 바로 건다(속성 하나) */
+      for (var i = 0; i < a.length; i++) {
+        var m0 = memoOf(a[i]);
+        try { if (m0.poster && a[i].currentTime > 0) setPoster(b[i], m0.poster); } catch (e) { /* 무시 */ }
+      }
+      var k = previewDensity(host, pdoc);
+      if (deferred) afterFrame(function () { grabVideos(a, b, k); });
+      else grabVideos(a, b, k);
+    }
+    /* (4차) 인코더 미리 준비(16×16 toDataURL)는 뺐다 — GPU 없는 환경(SwiftShader)에서 그 한 번이 청중 창을
+       13~16초 붙잡았다(3차 완전성 점검 실측). 첫 복사가 조금 느린 편이 낫다. */
+    function grabVideos(a, b, k) {
+      for (var i = 0; i < a.length; i++) {
+        var v = a[i], m = memoOf(v);
+        if (m.off || !isLive(b[i])) continue;
+        try {
+          /* 막 재생을 시작한 영상(0.3초 미만)은 건너뛴다 — 디코더가 첫 프레임을 내는 순간과 겹치면 읽기가 길어진다(추정).
+             1초 간격 따라가기가 곧 다시 옮긴다. */
+          if (!(v.readyState >= 2 && v.currentTime > 0.3 && v.videoWidth > 0)) continue;
+          var shown = (b[i].offsetWidth || 640) * k;
+          var w = Math.max(64, Math.min(640, v.videoWidth, Math.round(shown)));
+          var h = Math.max(1, Math.round(w * v.videoHeight / v.videoWidth));
+          var t0 = nowMs();
+          var cv = m.cv || (m.cv = doc.createElement('canvas'));
+          if (cv.width !== w) cv.width = w;
+          if (cv.height !== h) cv.height = h;
+          cv.getContext('2d').drawImage(v, 0, 0, w, h);
+          var url = cv.toDataURL('image/jpeg', 0.82);
+          var dt = nowMs() - t0;
+          m.ms = dt; m.poster = url;
+          mediaStats.videoCopies += 1;
+          if (dt > mediaStats.videoMaxMs) mediaStats.videoMaxMs = dt;
+          /* 영상은 **첫 복사를 빼고** 두 번 연달아 느릴 때 끈다 — 첫 복사는 캔버스 · 2D 문맥 · 영상 프레임 읽기를
+             처음 만드는 비용이 섞여 튀기 쉽다(3차 재검 실측: 첫 복사 152 · 182 · 220ms → 다음 한 번만 느려도 영구 정지
+             → 포스터가 더 갱신되지 않음). 장 이동 경로 밖(1초 타이머 · afterFrame)이라 한 번의 튐은 청중 화면을
+             길게 붙잡지 않는다. 정말 느린 환경도 최대 세 번(첫 복사 + 연달아 두 번) 뒤에는 끈다. */
+          m.n = (m.n || 0) + 1;
+          if (dt > MEDIA_HARD_MS) { m.off = true; mediaStats.videoOff += 1; }   /* (4차) 한 번이라도 크게 느리면 바로 끈다 — SwiftShader 9초 복사 */
+          else if (m.n === 1) { /* 준비 비용 — 판정하지 않는다 */ }
+          else if (dt > MEDIA_SLOW_MS) {
+            m.slow = (m.slow || 0) + 1;
+            if (m.slow >= 2) { m.off = true; mediaStats.videoOff += 1; }
+          } else m.slow = 0;
+          setPoster(b[i], url);
+        } catch (e) { m.off = true; /* tainted·프레임 없음 — 원래 포스터 */ }
+      }
+    }
+
+    /* ── 현재 미리보기 따라가기 ──
+       복제는 장이 켜지는 순간 동기로 일어나는데, 덱 엔진은 그 뒤에 비동기로 장 상태를 바꾼다(단계 장을
+       0단계로 되돌리는 MutationObserver, 시간축 장의 준비 표시 등). 장 안에서 단계를 넘길 때(__deckStep)는
+       goTo가 없어 다시 그릴 계기도 없다. 그래서 청중 쪽 **활성 장 하나만** 지켜보다가 상태 속성이 바뀌면
+       현재 미리보기만 다시 복제한다. style은 애니메이션이 매 프레임 바꾸므로 진입 뒤 LIVE_STYLE_WINDOW 동안만
+       (LIVE_STYLE_GAP 간격으로) 보고, SVG 좌표 같은 그림 속성은 보지 않는다. rAF로 묶고 최소 LIVE_GAP 간격을 둔다. */
+    var LIVE_GAP = 200, LIVE_STYLE_GAP = 400, LIVE_STYLE_WINDOW = 4000;
+    var liveObs = null, liveTarget = null, liveTimer = null, liveRaf = false, liveLast = 0, liveCount = 0, liveSince = 0;
+    function isStateAttr(name) {
+      return name === 'class' || name === 'hidden' || name === 'open' || name === 'checked' ||
+             name.indexOf('data-') === 0 || name.indexOf('aria-') === 0;
+    }
+    function unwatchLive() {
+      if (liveObs) { try { liveObs.disconnect(); } catch (e) {} }
+      liveObs = null; liveTarget = null;
+      if (liveTimer) { clearTimeout(liveTimer); liveTimer = null; }
+      liveRaf = false;
+    }
+    function watchLive(slide) {
+      if (liveObs && liveTarget === slide) return;
+      unwatchLive();
+      if (!slide || typeof global.MutationObserver !== 'function') return;
+      liveTarget = slide;
+      liveSince = Date.now();
+      liveObs = new global.MutationObserver(function (list) {
+        var styled = false;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].type !== 'attributes') continue;
+          var name = String(list[i].attributeName || '');
+          if (isStateAttr(name)) { scheduleLive(LIVE_GAP); return; }
+          if (name === 'style') styled = true;
+        }
+        /* 진입 직후 몇 초만은 style 변화도 본다 — 시간축으로 움직이는 진입 연출(허브의 궤도 등)이
+           미리보기에서 빈 첫 프레임에 멈춰 있지 않게. 그 뒤로는 매 프레임 바뀌는 style을 무시한다. */
+        if (styled && Date.now() - liveSince < LIVE_STYLE_WINDOW) scheduleLive(LIVE_STYLE_GAP);
+      });
+      try { liveObs.observe(slide, { attributes: true, subtree: true }); }
+      catch (e) { liveObs = null; liveTarget = null; }
+    }
+    function scheduleLive(gap) {
+      if (liveTimer || liveRaf) return;
+      var wait = Math.max(0, liveLast + (gap || LIVE_GAP) - Date.now());
+      liveTimer = setTimeout(function () {
+        liveTimer = null;
+        liveRaf = true;
+        var done = false;
+        var run = function () { if (done) return; done = true; liveRaf = false; refreshLive(); };
+        /* 발표자가 보는 창은 팝업이다 — 팝업의 rAF에 맞춘다. 팝업 rAF가 멈춰 있으면 100ms 뒤 그냥 그린다. */
+        try { (win && win.requestAnimationFrame ? win : global).requestAnimationFrame(run); } catch (e) { /* 무시 */ }
+        setTimeout(run, 100);
+      }, wait);
+    }
+    function refreshLive() {
+      var pdoc = docOf(win);
+      if (!pdoc || !pdoc.getElementById(PID.root)) return;
+      var index = deck.getIndex();
+      if (deck.getSlide(index) !== liveTarget) return;   /* 그새 장이 바뀌었다 — render()가 이미 새로 그렸다 */
+      liveLast = Date.now();
+      liveCount += 1;
+      renderPreview(pdoc, PID.now, index, 'now');
+    }
+
+    var PID_VALUES = {};
+    (function () { for (var k in PID) if (PID.hasOwnProperty(k)) PID_VALUES[PID[k]] = true; })();
+    function stripPresenterIds(root) {
+      var ided = root.querySelectorAll('[id]');
+      for (var i = 0; i < ided.length; i++) {
+        if (PID_VALUES[ided[i].getAttribute('id')]) ided[i].removeAttribute('id');
+      }
+      if (root.hasAttribute && PID_VALUES[root.getAttribute('id')]) root.removeAttribute('id');
+    }
+
+    /* 장 밖에 있는 SVG 정의(<symbol>·<defs> 스프라이트)를 팝업에 한 번 복사한다 —
+       장 안의 <use>가 id(#mk 등)로 참조할 대상이 팝업 문서에 없으면 그림이 빠진다.
+       display:none은 그라디언트·필터 참조를 끊으므로 0×0 상자에 숨긴다. */
+    function inAnySlide(node) {
+      for (var i = 0, n = deck.getCount(); i < n; i++) {
+        var s = deck.getSlide(i);
+        if (s && s.contains(node)) return true;
+      }
+      return false;
+    }
+    function copySvgDefs(pdoc) {
+      try {
+        var svgs = doc.querySelectorAll('svg');
+        var box = null;
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          if (!svg.querySelector('symbol, defs')) continue;
+          if (svg.parentNode && svg.parentNode.closest && svg.parentNode.closest('svg')) continue;
+          if (inAnySlide(svg)) continue;
+          if (!box) {
+            box = pdoc.createElement('div');
+            box.setAttribute('data-pv-svg-defs', '');
+            box.setAttribute('aria-hidden', 'true');
+            box.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+          }
+          var copy = pdoc.importNode(svg, true);
+          stripPresenterIds(copy);
+          var sc = copy.querySelectorAll('script');
+          for (var j = 0; j < sc.length; j++) if (sc[j].parentNode) sc[j].parentNode.removeChild(sc[j]);
+          box.appendChild(copy);
+        }
+        if (box) pdoc.body.appendChild(box);
+      } catch (e) { /* 정의를 못 옮겨도 미리보기는 그대로 — 조용히 퇴화 */ }
+    }
+
+    /* importNode는 <canvas>의 그림(비트맵)을 복사하지 않는다 — 빈 상자만 남는다.
+       같은 순서로 짝지어 옮기되, 위 「canvas · video 옮기기」 원칙을 따른다:
+       복제본 canvas는 미리보기 표시 크기 × dpr로 줄이고(레이아웃 크기는 inline style로 고정 — 장 안 배치가 그대로다),
+       마지막 성공 그림(snap)이 있으면 먼저 그 정지 화면을 깔고(2D→2D · 작다), 실제 복사는 afterFrame으로 미룬다.
+       원본이 tainted거나 문맥이 없거나 느리면 그 원본은 더 옮기지 않는다(정지 화면 또는 빈 상자). */
+    function copyCanvases(src, dst, host, pdoc) {
+      var a, b;
+      try { a = src.querySelectorAll('canvas'); b = dst.querySelectorAll('canvas'); } catch (e) { return; }
+      if (!a.length || a.length !== b.length) return;
+      var k = previewDensity(host, pdoc), jobs = [];
+      for (var i = 0; i < a.length; i++) {
+        if (!(a[i].width > 0 && a[i].height > 0)) continue;
+        try {
+          var ow = b[i].offsetWidth, oh = b[i].offsetHeight;
+          if (ow > 0 && oh > 0) { b[i].style.width = ow + 'px'; b[i].style.height = oh + 'px'; }
+          else { ow = a[i].width; oh = a[i].height; }
+          b[i].width = Math.max(1, Math.min(a[i].width, Math.round(ow * k)));
+          b[i].height = Math.max(1, Math.min(a[i].height, Math.round(oh * k)));
+          var m = memoOf(a[i]);
+          if (m.snap) paintFrom(m.snap, b[i]);
+          if (!m.off) jobs.push([a[i], b[i], m]);
+        } catch (e) { /* 무시 */ }
+      }
+      if (jobs.length) afterFrame(function () { paintCanvases(jobs); });
+    }
+    function paintFrom(srcCanvas, target) {
+      try {
+        var ctx = target.getContext('2d');
+        if (ctx) ctx.drawImage(srcCanvas, 0, 0, target.width, target.height);
+      } catch (e) { /* 무시 */ }
+    }
+    function paintCanvases(jobs) {
+      for (var i = 0; i < jobs.length; i++) {
+        var s = jobs[i][0], d = jobs[i][1], m = jobs[i][2];
+        if (m.off || !isLive(d)) continue;
+        var t0 = nowMs();
+        try {
+          var ctx = d.getContext('2d');
+          if (!ctx) { m.off = true; continue; }
+          ctx.clearRect(0, 0, d.width, d.height);
+          ctx.drawImage(s, 0, 0, d.width, d.height);
+        } catch (e) { m.off = true; continue; /* tainted·문맥 없음 — 조용히 퇴화 */ }
+        var dt = nowMs() - t0;
+        m.ms = dt; m.snap = d;
+        mediaStats.canvasCopies += 1;
+        if (dt > mediaStats.canvasMaxMs) mediaStats.canvasMaxMs = dt;
+        if (dt > MEDIA_SLOW_MS) { m.off = true; mediaStats.canvasOff += 1; }
+      }
+    }
+
+    function setEdge(btn, on) {
+      if (!btn) return;
+      if (on) btn.setAttribute('data-pv-edge', ''); else btn.removeAttribute('data-pv-edge');
+      var lost = false;
+      try { lost = btn.ownerDocument.getElementById(PID.root).getAttribute('data-pv-link') === 'lost'; } catch (e) { /* 무시 */ }
+      btn.disabled = on || lost;
     }
 
     /* ── 부모 → 팝업: 직접 DOM 조작이 유일 경로다(메시지 없음) ── */
@@ -837,11 +1214,15 @@
       var snap = deck.snapshot();
       var pos = pdoc.getElementById(PID.pos);
       if (pos) pos.textContent = '슬라이드 ' + (snap.index + 1) + ' / ' + snap.count;
+      /* 「다음」은 방향키가 실제로 갈 장이다 — 건너뛰는 장(__deckSkip)을 지나친다(deck.peekNext · 이동과 같은 함수). */
+      var nextIndex = deck.peekNext();
+      var prevIndex = deck.peekPrev();
+      /* 제목(h1~h3)이 없는 장은 「슬라이드 N」으로 보인다 — 빈 줄로 접혀 칸 높이가 장마다 흔들리지 않게. */
       var title = pdoc.getElementById(PID.title);
-      if (title) title.textContent = snap.title || '';
+      if (title) title.textContent = snap.title || ('슬라이드 ' + (snap.index + 1));
       var nextTitle = pdoc.getElementById(PID.nextTitle);
       if (nextTitle) {
-        nextTitle.textContent = (snap.index + 1 < snap.count) ? (deck.getTitle(snap.index + 1) || '') : '';
+        nextTitle.textContent = nextIndex >= 0 ? (deck.getTitle(nextIndex) || ('슬라이드 ' + (nextIndex + 1))) : '';
       }
       var black = pdoc.getElementById(PID.black);
       if (black) {
@@ -850,17 +1231,23 @@
       }
       var prevBtn = pdoc.getElementById(PID.prev);
       var nextBtn = pdoc.getElementById(PID.next);
-      if (prevBtn) prevBtn.disabled = snap.index <= 0;
-      if (nextBtn) nextBtn.disabled = snap.index >= snap.count - 1;
+      /* 끝 장의 이전 · 다음은 꺼 두고 표식(data-pv-edge)을 남긴다 — 팝업 bootstrap이 연결 신호 때
+         모든 명령 버튼을 다시 켜도 이 표식이 있는 버튼은 꺼진 채 둔다. */
+      setEdge(prevBtn, prevIndex < 0);
+      setEdge(nextBtn, nextIndex < 0);
 
       /* 왼쪽 칸 폭은 팝업이 자기 크기를 기준으로 정한다 — 복제 전에 확정돼야
          배율이 최종 박스 크기와 맞는다. */
       try { if (win && win.__pvRescale) win.__pvRescale(); } catch (e) { /* 무시 */ }
-      renderPreview(pdoc, PID.now, snap.index);
-      renderPreview(pdoc, PID.nextPrev, snap.index + 1);
+      renderPreview(pdoc, PID.now, snap.index, 'now');
+      renderPreview(pdoc, PID.nextPrev, nextIndex, 'next');
+      watchLive(deck.getSlide(snap.index));
       themeStore.apply(pdoc, themeStore.get());
       renderClock(pdoc);
       if (config.onRender) config.onRender(pdoc, snap);
+      /* 노트를 새로 그리면 오른쪽 칸 내용이 바뀐다. 격자 행을 고정해 본문 높이는 흔들리지
+         않지만, 방어선으로 최종 배치에서 왼쪽 칸 폭과 미리보기 배율을 한 번 더 맞춘다. */
+      try { if (win && win.__pvRescale) win.__pvRescale(); } catch (e) { /* 무시 */ }
       pongCounter += 1;
       try { pdoc.body.setAttribute('data-pv-pong', String(pongCounter)); } catch (e) { /* 무시 */ }
       return true;
@@ -936,11 +1323,33 @@
       if (win.closed) { detach('closed'); return; }
       var pdoc = docOf(win);
       if (!pdoc) { detach('lost'); return; }
+      /* 발표자 창을 새로고침(F5)하면 about:blank가 다시 열려 콘솔도 bootstrap도 사라진다.
+         PING도 오지 않으므로 여기서 알아채 문서를 처음부터 다시 쓴다(§9.4 · render가 재작성까지 한다). */
+      if (!pdoc.getElementById(PID.root)) { render(); return; }
       pongCounter += 1;
       try { pdoc.body.setAttribute('data-pv-pong', String(pongCounter)); } catch (e) { detach('lost'); }
     }
 
+    /* 연결이 끊긴 옛 발표자 창 핸들 — 새 창을 열 때 닫기를 시도한다(D). file://에서 청중 창을 새로고침하면
+       옛 창 문서에는 닿지 못하지만 close()는 닿는다(이 창이 연 보조 창이므로 스크립트로 닫을 수 있다). */
+    var staleWins = [];
+    function rememberStale(w) {
+      if (!w) return;
+      for (var i = 0; i < staleWins.length; i++) if (staleWins[i] === w) return;
+      staleWins.push(w);
+    }
+    function closeStale() {
+      var closed = 0;
+      for (var i = 0; i < staleWins.length; i++) {
+        try { if (!staleWins[i].closed) { staleWins[i].close(); closed += 1; } } catch (e) { /* 닫지 못하면 그대로 둔다 */ }
+      }
+      staleWins = [];
+      return closed;
+    }
+
     function detach(reason) {
+      unwatchLive();
+      if (reason !== 'closed') rememberStale(win);
       win = null;
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
@@ -961,10 +1370,10 @@
 
     function open() {
       if (win && !win.closed && docOf(win)) { try { win.focus(); } catch (e) {} return true; }
+      if (win) rememberStale(win);   /* 문서에 닿지 않는 채택 창(끊김 직전) */
+      closeStale();                  /* 끊김 상태 · 새로고침으로 빈 옛 창이 남지 않게(D) */
 
-      sessionId = 'pv' + Math.floor(Math.random() * 1e9).toString(36) +
-                  Math.floor(Math.random() * 1e9).toString(36);
-      windowName = 'pv-' + deckId + '-' + sessionId;   /* 열 때마다 고유 → 다른 탭 팝업을 가로채지 않는다 */
+      newSession();   /* 열 때마다 고유 창 이름 → 다른 탭 팝업을 가로채지 않는다 */
 
       var opened = null;
       try {
@@ -974,19 +1383,44 @@
       }
       if (!opened || !docOf(opened)) return fail(TEXT.blocked);
 
-      win = opened;
-      if (!writeDocument(win)) { return fail(TEXT.blocked); }
+      if (!attach(opened)) return fail(TEXT.blocked);
+      try { win.focus(); } catch (e) {}
+      return true;
+    }
 
+    /* 창 하나를 채택한다 — 문서를 처음부터 쓰고 하트비트를 건다. 새로 연 창과
+       청중 창 새로고침 뒤 HELLO를 보낸 옛 창(§9.4)이 같은 길을 지난다. */
+    function attach(target) {
+      win = target;
+      if (!writeDocument(win)) { win = null; return false; }
       sessionStore.set(KEYS.sid(deckId), sessionId);
       deck.setPresenter('open');
       render();
       if (tickTimer) clearInterval(tickTimer);
       tickTimer = setInterval(tick, 3000);
       if (clockTimer) clearInterval(clockTimer);
-      clockTimer = setInterval(function () { renderClock(docOf(win)); }, 1000);
+      clockTimer = setInterval(function () { var pd = docOf(win); renderClock(pd); followVideo(pd); }, 1000);
       onStatus('open', null);
-      try { win.focus(); } catch (e) {}
       return true;
+    }
+
+    /* 청중 장의 영상이 재생 중이면 1초마다 현재 프레임을 복제본 포스터로 다시 건다(복제는 다시 하지 않는다). */
+    function followVideo(pdoc) {
+      if (!pdoc) return;
+      var slide = deck.getSlide(deck.getIndex());
+      if (!slide) return;
+      var vids = slide.querySelectorAll('video'), playing = false;
+      for (var i = 0; i < vids.length; i++) if (!vids[i].paused && !vids[i].ended) { playing = true; break; }
+      if (!playing) return;
+      var host = pdoc.getElementById(PID.now);
+      var clone = host && host.querySelector('[data-presenter-preview]');
+      if (clone) copyVideoFrames(slide, clone, host, pdoc, false);
+    }
+
+    function newSession() {
+      sessionId = 'pv' + Math.floor(Math.random() * 1e9).toString(36) +
+                  Math.floor(Math.random() * 1e9).toString(36);
+      windowName = 'pv-' + deckId + '-' + sessionId;
     }
 
     function close() {
@@ -1011,8 +1445,11 @@
       if (!accepts(event)) return;
       var d = event.data;
 
-      if (d.kind === 'HELLO') {
-        if (win && event.source === win) {              /* 이미 채택된 팝업의 재HELLO */
+      /* 채택한 창이 없을 때 온 PING도 HELLO처럼 다룬다 — 청중 창을 새로고침하면 옛 발표자 창은
+         채택된 줄 알고 PING만 보낸다. 팝업은 자기 opener에게만 보낼 수 있으므로 이 창이 연 창이다. */
+      var orphanPing = d.kind === 'PING' && !(win && docOf(win)) && event.source !== win;
+      if (d.kind === 'HELLO' || orphanPing) {
+        if (win && event.source === win) {              /* 이미 채택된 팝업의 재HELLO(신호가 끊겼다 이어짐) */
           try { win.__pvAdopt(); } catch (e) {}
           render();
           return;
@@ -1021,11 +1458,16 @@
           try { event.source.postMessage({ t: PROTOCOL.tag, v: PROTOCOL.version, kind: 'REJECT', deckId: deckId, reason: 'already-paired' }, '*'); } catch (e) {}
           return;
         }
-        /* 청중 창을 새로고침한 경우다. 옛 팝업의 DOM에는 영구히 접근할 수 없으므로
-           (0단계 확정) 재채택하지 않고, 좀비에 자폐를 명령한 뒤 다시 열기를 안내한다. */
+        /* 청중 창을 새로고침한 경우다(§9.4). 옛 창의 문서에 닿을 수 있으면 새 sessionId로 채택해
+           문서를 처음부터 다시 쓴다(죽은 리스너 · 낡은 DOM 제거 · window.open 재호출 없음).
+           닿을 수 없으면(file://에서 브라우저가 막는 경우) 옛 창에 끊김을 알리고 다시 열기를 안내한다. */
+        if (docOf(event.source)) {
+          newSession();
+          if (attach(event.source)) return;
+        }
         try { event.source.postMessage({ t: PROTOCOL.tag, v: PROTOCOL.version, kind: 'PARENT_CLOSE', deckId: deckId }, '*'); } catch (e) {}
-        deck.setPresenter('lost');
-        onStatus('stale', TEXT.stale);
+        rememberStale(event.source);
+        if (!win) { deck.setPresenter('lost'); onStatus('stale', TEXT.stale); }
         return;
       }
 
@@ -1050,6 +1492,11 @@
       lastFailure: function () { return lastFailure; },
       document: function () { return docOf(win); },
       sessionId: function () { return sessionId; },
+      liveRefreshCount: function () { return liveCount; },   /* 감사용 — 현재 미리보기를 상태 변화로 다시 그린 횟수 */
+      mediaStats: function () {                              /* 감사용 — canvas · video 복사 횟수 · 최장 시간 · 끈 원본 수 */
+        var o = {}; for (var k in mediaStats) if (mediaStats.hasOwnProperty(k)) o[k] = mediaStats[k];
+        o.slowMs = MEDIA_SLOW_MS; o.staleWins = staleWins.length; return o;
+      },
       text: TEXT
     };
   }
@@ -1184,12 +1631,13 @@
     /* ── 발표자 링크 ── */
     var link = createPresenterLink(deck, themeStore, {
       deckId: deckId,
+      prepareClone: options.prepareClone,
       onStatus: function (kind, detail) {
         if (kind === 'open') { status('', null); return; }
         if (kind === 'blocked') { status(detail || link.text.blocked, 'warn', '다시 시도', openPresenter); return; }
         if (kind === 'stale') { status(detail || link.text.stale, 'warn', '발표자 창 다시 열기', openPresenter); return; }
         if (kind === 'closed') { status('', null); return; }
-        if (kind === 'lost') { status(link.text.lost, 'warn', '발표자 창 다시 열기', openPresenter); return; }
+        if (kind === 'lost') { status(link.text.audienceLost, 'warn', '발표자 창 다시 열기', openPresenter); return; }
       },
       onCommand: function (msg) { handleCommand(msg); },
       onRender: function (pdoc, snap) {

@@ -11,6 +11,7 @@
   3) verify_distributable.py  배포본 자립성
   4) build_presenter_notes.py 1주차_발표노트.md → 강의덱_발표노트.html(간결한 노트)
   5) inject_presenter.py      배포본 + 간결한 노트 → 강의덱_발표.html
+  6) add_preview_hook         발표본 끝에 다음 미리보기 갈고리(단계 장을 0단계로) 한 번 삽입
 `--variant 4h-app`(여행 앱 트랙): 같은 순서로 강의덱_4h-app.html → 강의덱_4h-app_배포.html → 1주차_발표노트_여행앱.md →
 강의덱_4h-app_발표노트.html → 강의덱_4h-app_발표.html을 만든다. deckId는 workshop-4h-app, 사이드카는
 _verify/1주차/강의덱_4h-app_발표.meta.json. 메인 산출물(강의덱.html · 강의덱_배포.html · 강의덱_발표노트.html · 강의덱_발표.html)은 건드리지 않는다.
@@ -29,6 +30,35 @@ S = os.path.join(ROOT, "courses", "AI_에이전트_실습워크숍_4시간", "se
 META = os.path.join(ROOT, "courses", "AI_에이전트_실습워크숍_4시간", "sessions", "_verify", "1주차", "강의덱_발표.meta.json")
 DECK_ID = "workshop-4h-diagnostic"
 FONT_LINK = '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wan2land/d2coding/d2coding-full.css">'
+
+
+# 발표자 창 「다음 슬라이드」 미리보기를 청중이 그 장에 들어섰을 때 처음 보는 모습으로 되돌리는 갈고리.
+# 런타임(kit/runtime/presenter-runtime.js)은 덱 내부를 모르므로 덱 쪽이 window.__deckPreviewState를 공급한다.
+# FRAME 단계 엔진(shell.html의 window.FRAME_SEQ)은 장이 켜질 때 0단계로 되돌린다(감사 · 움직임 줄이기면 끝 단계 그대로).
+# 같은 규칙을 복제본에 적용한다. shell.html · 강의덱.초안은 고치지 않는다(2h · 4h-app 생성물이 바뀐다 — 사용자 결정).
+# 주입 노드(data-presenter-runtime)가 아니라 별도 표식(data-presenter-hook)이라 verify_presenter_deck의 1개 규칙과 겹치지 않는다.
+PREVIEW_HOOK = """<script data-presenter-hook>
+/* 발표자 창 다음 미리보기 갈고리 — plans/FRAME-길이별-조립/build_presenter.py가 넣는다(.deck 밖). */
+window.__deckPreviewState = function (clone, info) {
+  if (!info || info.role !== 'next' || !clone || !clone.hasAttribute('data-steps')) return;
+  var seq = window.FRAME_SEQ;
+  if (!seq || typeof seq.set !== 'function') return;
+  var root = document.documentElement;
+  var still = root.classList.contains('no-anim') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!still) seq.set(clone, 0);
+};
+</script>
+"""
+
+
+def add_preview_hook(html):
+    """발표본 HTML의 마지막 </body> 앞(.deck 밖)에 갈고리를 한 번 넣는다. 이미 있으면 그대로 둔다."""
+    if "data-presenter-hook" in html:
+        return html
+    at = html.rfind("</body>")
+    if at < 0:
+        raise ValueError("</body>를 찾지 못했다")
+    return html[:at] + PREVIEW_HOOK + html[at:]
 
 
 def run(*args):
@@ -67,6 +97,9 @@ def main():
     if run("scripts/verify_distributable.py", dist): return 1
     if run("plans/FRAME-길이별-조립/build_presenter_notes.py", *var_args): return 1
     if run("scripts/inject_presenter.py", dist, "--notes", notes, "--deck-id", deck_id, "--output", pres, "--meta", meta, "--force"): return 1
+    body = open(pres, encoding="utf-8", newline="").read()
+    open(pres, "w", encoding="utf-8", newline="").write(add_preview_hook(body))
+    print("  exit 0 · 다음 미리보기 갈고리(data-presenter-hook) 삽입")
     print("RESULT 배포본 %dKB · 발표본 %dKB%s" % (os.path.getsize(dist) // 1024, os.path.getsize(pres) // 1024, " · 변형 %s" % variant if variant else ""))
     return 0
 
