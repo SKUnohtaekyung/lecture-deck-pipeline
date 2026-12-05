@@ -983,11 +983,12 @@
 
   /* W0-6 처음 오신 분 — 세 걸음 가로(그림 + 글) · 말해 보세요는 오른쪽 위 · 막히면은 아래 한 줄씩 */
   .deck .slide[data-slide="W0-6"] .pl-head{ width:430px; }
-  .deck .slide[data-slide="W0-6"] > .say{ position:absolute; left:516px; right:64px; top:44px; }
-  .deck .slide[data-slide="W0-6"] .say p{ font-size:var(--fs-27); }
-  .deck .slide[data-slide="W0-6"] .p01-3{ position:absolute; left:64px; right:64px; top:224px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  .deck .slide[data-slide="W0-6"] > .say.row{ position:absolute; left:64px; right:auto; width:960px; top:166px; }
+  .deck .slide[data-slide="W0-6"] > .say.row p{ text-wrap:balance; }
+  .deck .slide[data-slide="W0-6"] .say p{ font-size:var(--fs-27); line-height:1.38; }
+  .deck .slide[data-slide="W0-6"] .p01-3{ position:absolute; left:64px; right:64px; top:286px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
   .deck .slide[data-slide="W0-6"] .p01-3 > li{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-  .deck .slide[data-slide="W0-6"] .p01-vis{ height:140px; display:flex; flex-direction:column; justify-content:center; }
+  .deck .slide[data-slide="W0-6"] .p01-vis{ height:128px; display:flex; flex-direction:column; justify-content:center; }
   .deck .slide[data-slide="W0-6"] .p01-st{ display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:start; }
   .deck .slide[data-slide="W0-6"] .p01-st p{ padding-top:2px; font-size:var(--fs-27); line-height:1.38; font-weight:600; color:var(--ink); }
   .deck .slide[data-slide="W0-6"] .p01-f1{ display:flex; flex-direction:column; gap:10px; padding:18px 22px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
@@ -999,7 +1000,7 @@
   .deck .slide[data-slide="W0-6"] .cx-ai .who{ width:32px; height:32px; }
   .deck .slide[data-slide="W0-6"] .cx-ai .who svg{ width:18px; height:18px; }
   .deck .slide[data-slide="W0-6"] .p01-ans{ display:flex; flex-direction:column; gap:10px; padding-top:8px; }
-  .deck .slide[data-slide="W0-6"] .p01-know{ position:absolute; left:64px; top:166px; display:flex; align-items:center; gap:12px; font-size:var(--fs-27); font-weight:700; color:var(--gray-700); }
+  .deck .slide[data-slide="W0-6"] .p01-know{ position:absolute; left:560px; top:100px; display:flex; align-items:center; gap:12px; font-size:var(--fs-27); font-weight:700; color:var(--gray-700); }
   .deck .slide[data-slide="W0-6"] .p01-know svg{ width:32px; height:32px; stroke:var(--gray-700); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .deck .slide[data-slide="W0-6"] > .pl-stuck{ position:absolute; left:64px; right:64px; top:552px; }
 </style>
@@ -1073,11 +1074,11 @@
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">지침</span>
-      <p>가게 설명 · 대표 손님</p></div>
+      <p>새 대화마다 ChatGPT가 먼저 읽는 칸</p></div>
     <div class="pl-row"><span class="lab">오늘 더할 칸</span>
-      <p>우리 동네 · 이번 소식 · 그림 분위기</p></div>
-    <div class="pl-row"><span class="lab">대화</span>
-      <p>고른 소식 · 올린 사진 · 장면표</p></div>
+      <p>파트 2와 파트 3에서 채웁니다</p></div>
+    <div class="pl-row"><span class="lab">지난 대화</span>
+      <p>고른 소식은 여기서 다시 꺼냅니다</p></div>
   </div>
   <figure class="cab" data-viz="drawer" role="img" aria-label="「내 가게」 프로젝트 서랍 그림: 가게 설명과 대표 손님은 찬 칸, 우리 동네와 이번 소식과 그림 분위기는 점선 빈칸. 아래 지난 대화의 고른 소식에서 이번 소식 빈칸으로 화살표 하나">
     <div class="drawer">
@@ -1139,7 +1140,7 @@
         <div class="chat sm" data-viz="chat" role="img" aria-label="지난 대화 안: 이번 소식을 한 줄로 다시 알려 달라고 하자 ChatGPT가 이번 소식은 겨울 새 메뉴 어묵탕입니다라고 답한다">
           <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
           <div class="log">
-            <div class="cx-me msg" style="--t:.4s">이번 소식을 한 줄로 다시 알려 줘</div>
+            <div class="cx-me msg" style="--t:.4s">이번 소식을 한&nbsp;줄로 다시 알려&nbsp;줘</div>
             <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>이번 소식은 겨울 새 메뉴 어묵탕입니다.</p></div>
           </div>
         </div>
@@ -1156,7 +1157,7 @@
     <h2 class="pl-title"><span class="kw">처음 오신 분</span>은 이렇게</h2>
   </div>
   <p class="p01-know"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>모르는 것은 「모름」이라고 말합니다</p>
-  <div class="say">
+  <div class="say row">
     <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
     <p>○○동의 ○○ 가게이고, 자주 오는 손님은 ○○, 이번 소식은 ○○이야. 지침에 넣을 글로 정리해 줘</p>
   </div>
@@ -1351,7 +1352,7 @@
 <section class="slide pl-answers" data-slide="W1-4" data-shape="comparison">
   <div class="pl-head">
     <p class="pl-sec">파트 1 · 밖에서 본 내 가게</p>
-    <h2 class="pl-title"><span class="kw">확인할 수 있는 말</span>, 없는 말</h2>
+    <h2 class="pl-title">답 안에는 <span class="kw">두 가지 말</span>이 섞여 있습니다</h2>
   </div>
   <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 답 하나에 문장 둘: 위 문장 끝에는 출처 칩이 붙어 있고, 아래 문장에는 출처가 없다">
     <div class="bar">
@@ -1393,7 +1394,7 @@
       <li><span class="no">4</span><p>문장 끝에 <span class="mk">출처</span>가 붙었는지 봅니다</p></li>
     </ol>
     <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>다른 가게가 나오면 → <b>「○○동 ○○ 분식, 동네와 업종을 붙여서 다시 찾아 줘」</b><br>가게가 안 나오면 → 출처 확인은 건너뛰고, 손님에게 들은 말로 대표 손님을 고칩니다</p></div>
+      <p>다른 가게가 나오면 → <b>「○○동 ○○ 분식, 동네와 업종을 붙여서 다시 찾아 줘」</b><br>가게가 안 나오면 → 손님에게 들은 말로 대표 손님을 고칩니다</p></div>
   </div>
   <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
     <div class="chat sm" data-viz="chat" role="img" aria-label="「내 가게」 프로젝트 안 새 대화: 웹 검색으로 가게를 찾아 달라고 하자 ChatGPT가 점심 포장이 빠르고 양이 많다는 후기를 답하고 문장 끝에 출처 칩 둘이 붙는다">
@@ -1499,7 +1500,7 @@
   .deck .p03-card .p03-see{ margin-top:auto; padding-top:16px; border-top:2px solid var(--line); display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
   .deck .p03-card .p03-see p{ font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--ink); }
   /* W2-3 — 이름 · 정의 · 예 표 */
-  .deck .slide[data-slide="W2-3"] > .pl-head .pl-sub{ display:flex; align-items:center; gap:14px; }
+  .deck .slide[data-slide="W2-3"] > .pl-head .pl-sub{ display:flex; align-items:center; gap:14px; margin-top:18px; }
   .deck .slide[data-slide="W2-3"] > .ptable{ top:262px; width:1152px; max-width:none; margin:0; }
   .deck .slide[data-slide="W2-3"] .ptable col.rh{ width:290px; }
   .deck .slide[data-slide="W2-3"] .ptable thead th{ padding-left:18px; }
@@ -1749,15 +1750,14 @@
       <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">모델 이름을 누른 화면 <span class="tbd">〔폰 테스트 후〕</span></div>
         <span class="no" style="left:12px;top:350px">2</span>
         <span class="em-ring" style="left:58px;top:342px;width:126px;height:56px"></span>
-        <span class="no" style="left:80px;top:34px">1</span>
       </div></div>
     </div>
     <div class="pcol">
       <div class="phone"><div class="scr"><span class="notch"></span>
         <div class="p03-scr" role="img" aria-label="그린 폰 화면: 빠른 답 아래에 생각하는 답이 오고, 답을 기다리는 표시가 돈다">
-          <div class="p03-blk"><b>빠른 답</b><i></i><i></i><i class="s"></i></div>
+          <div class="p03-blk"><b>빠른 답</b><i></i><i></i><i class="s"></i></div><span class="no" style="right:4px;left:auto;top:40px">1</span>
           <span class="arr dk down" aria-hidden="true"></span>
-          <div class="p03-blk on"><b>생각하는 답</b><span class="p03-dots" aria-hidden="true"><em></em><em></em><em></em></span><i></i><i class="s"></i></div>
+          <span class="no" style="right:4px;left:auto;top:236px">3</span><div class="p03-blk on"><b>생각하는 답</b><span class="p03-dots" aria-hidden="true"><em></em><em></em><em></em></span><i></i><i class="s"></i></div>
         </div>
       </div></div>
     </div>
@@ -2029,7 +2029,7 @@
       <p>여기 의자만 나무색으로 바꿔 줘</p>
     </div>
     <ol class="pl-steps" start="4">
-      <li><span class="no">4</span><p>위 말을 합니다 · 한 번에 한 곳만</p></li>
+      <li><span class="no">4</span><p>위 말을 합니다(한 번에 한 곳만)</p></li>
       <li><span class="no">5</span><p>고친 그림을 다시 폰에 저장합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
     </ol>
     <div class="pl-stuck"><span class="lab">막히면</span>
@@ -2455,6 +2455,7 @@
 .deck .slide[data-slide="W5-3"] .phones{ right:28px; top:110px; width:592px; gap:16px; }
 .deck .slide[data-slide="W5-3"] .pcol .phone{ width:186px; height:480px; }
 
+.deck .p06-dec{ display:inline-flex; align-items:center; height:36px; padding:0 12px; margin-left:6px; border-radius:var(--r-sm); background:var(--blue-panel-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); vertical-align:middle; }
 /* W5-4 — 폰 두 대(카카오톡 나와의 채팅 → 열린 페이지) */
 .deck .slide[data-slide="W5-4"]{ --bw:650px; --lc:560px; --hw:560px; --mt:176px; }
 .deck .slide[data-slide="W5-4"] .pl-main{ gap:16px; }
@@ -2498,8 +2499,10 @@
 .deck .p06-chat .cx-me{ font-size:30px; font-weight:800; letter-spacing:-.03em; background:var(--blue-panel-strong); }
 .deck .p06-week{ margin:0; padding:22px 20px 62px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
 .deck .p06-days{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
-.deck .p06-days > span{ position:relative; display:block; aspect-ratio:1/1; border-radius:10px; background:var(--surface); }
-.deck .p06-days > span.on{ background:var(--blue-soft); outline:3px solid var(--coral); outline-offset:2px; }
+.deck .p06-days > span{ position:relative; display:grid; place-items:center; aspect-ratio:1/1; border-radius:10px; background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+.deck .p06-wk{ margin-bottom:12px; font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-700); }
+.deck .p06-days > span.on svg{ width:22px; height:22px; stroke:var(--blue); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.deck .p06-days > span.on{ background:var(--blue-panel-strong); box-shadow:inset 0 0 0 3px var(--blue); }
 .deck .p06-days > span.on b{ position:absolute; left:50%; top:calc(100% + 14px); transform:translateX(-50%); white-space:nowrap; font-size:var(--fs-box-desc); font-weight:800; color:var(--ink); }
 .deck .slide[data-slide="W6-4"] .hsteps > li{ padding-right:44px; line-height:1.3; }
 .deck .slide[data-slide="W6-4"] > .col > .pl-stuck{ margin-top:auto; }
@@ -2546,7 +2549,7 @@
   <div class="pl-main">
     <ol class="pl-steps">
       <li><span class="no">1</span><p>페이지를 만든 대화에서 말합니다</p></li>
-      <li><span class="no">2</span><p>보기 세 개 가운데 하나를 고릅니다 · 결정은 내가</p></li>
+      <li><span class="no">2</span><p>보기 세 개 가운데 하나를 고릅니다 <span class="p06-dec">결정은 내가</span></p></li>
       <li><span class="no">3</span><p>고르면 그 한 곳만 고치게 합니다</p></li>
     </ol>
     <ul class="lines"><li>전화번호 · 가격은 <span class="mk">내 것과 대조</span>합니다</li></ul>
@@ -2735,12 +2738,12 @@
         </div>
       </div>
       <figure class="p06-week" data-viz="week" role="img" aria-label="한 주 달력 모형: 칸 일곱 개 가운데 한 칸만 내가 정한 날로 표시">
-        <div class="p06-days"><span></span><span></span><span></span><span class="on"><b>내가 정한 날</b></span><span></span><span></span><span></span></div>
+        <figcaption class="p06-wk">일주일</figcaption><div class="p06-days"><span></span><span></span><span></span><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><b>내가 정한 날</b></span><span></span><span></span><span></span></div>
       </figure>
     </div>
     <ol class="hsteps">
       <li><span class="no">1</span><span>앞의 알림을 기다리며 같은 대화에서 말합니다</span></li>
-      <li><span class="no">2</span><span>요일과 시각을 고릅니다 · 결정은 내가</span></li>
+      <li><span class="no">2</span><span>요일과 시각을 고릅니다 <span class="p06-dec">결정은 내가</span></span></li>
       <li><span class="no">3</span><span>예약이 만들어졌는지 확인합니다 <span class="tbd">〔폰 테스트 후〕</span></span></li>
     </ol>
     <div class="pl-stuck"><span class="lab">막히면</span>
@@ -2800,11 +2803,12 @@
 /* part-07 — 마무리 · 예비. 선택자는 장 ID로만 묶는다 */
 
 /* W7-1 — 세 걸음 + 이 순서를 쓴 자리(M5-13 흐름 · 칸 셋) */
-.deck .p07-chain{ position:absolute; left:64px; right:64px; top:210px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px; }
-.deck .p07-chain > li{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:26px 26px 30px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
-.deck .p07-chain > li + li::before{ content:""; position:absolute; left:-36px; top:50%; width:16px; height:16px; border-top:3px solid var(--gray-400); border-right:3px solid var(--gray-400); transform:translateY(-50%) rotate(45deg); }
-.deck .p07-chain b{ font-size:var(--fs-27); line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
-.deck .p07-chain small{ font-size:var(--fs-22); line-height:1.4; font-weight:700; color:var(--gray-700); }
+.deck .p07-way{ position:absolute; left:64px; right:64px; top:210px; display:grid; align-items:stretch; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.deck .p07-way > li{ display:flex; flex-direction:column; gap:14px; padding:26px 24px; border-radius:var(--r-lg); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+.deck .p07-way .w-h{ display:flex; align-items:flex-start; gap:10px; min-height:78px; }
+.deck .p07-way .w-h b{ font-size:30px; line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+.deck .p07-way .w-h .no{ width:40px; height:40px; font-size:var(--fs-22); flex:none; }
+.deck .p07-way .w-why{ flex:1; padding-top:14px; border-top:2px solid var(--line); font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--gray-700); }
 .deck .p07-grp{ position:absolute; left:64px; right:64px; top:486px; padding-top:14px; border-top:4px solid var(--blue-line); font-size:var(--fs-24); font-weight:800; color:var(--gray-700); }
 .deck .p07-use{ position:absolute; left:64px; top:552px; display:flex; gap:20px; }
 .deck .p07-pill{ display:inline-flex; align-items:center; gap:14px; height:60px; padding:0 28px; border-radius:var(--r-pill); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); font-size:var(--fs-27); font-weight:800; color:var(--ink); letter-spacing:-.03em; }
@@ -2885,7 +2889,7 @@
     <p class="pl-sec">마무리</p>
     <h2 class="pl-title">혼자 다시 할 때는 <span class="kw">이 순서</span>로</h2>
   </div>
-  <ol class="p07-chain" data-viz="whole-flow" aria-label="혼자 다시 할 때의 세 걸음: 전문가의 순서를 먼저 묻기, 인터뷰, 결정은 내가"><li><span class="no">1</span><b>전문가의 순서를 먼저 묻기</b><small>그 일의 전문가가 무엇부터 정하는지 묻습니다</small></li><li><span class="no">2</span><b>인터뷰</b><small>AI가 하나씩 묻고 내가 답합니다</small></li><li><span class="no">3</span><b>결정은 내가</b><small>보기가 나오면 고르는 것은 나입니다</small></li></ol>
+  <ol class="p07-way" data-viz="whole-flow" aria-label="혼자 다시 할 때의 세 걸음: 전문가의 순서를 먼저 묻기, 인터뷰, 결정은 내가"><li><p class="w-h"><span class="no">1</span><b>전문가의 순서를 먼저 묻기</b></p><p class="w-why">그 일의 전문가가 무엇부터 정하는지 묻습니다</p></li><li><p class="w-h"><span class="no">2</span><b>인터뷰</b></p><p class="w-why">AI가 하나씩 묻고 내가 답합니다</p></li><li><p class="w-h"><span class="no">3</span><b>결정은 내가</b></p><p class="w-why">보기가 나오면 고르는 것은 나입니다</p></li></ol>
   <p class="p07-grp">이 순서를 쓴 자리 · 쓴 걸음</p>
   <ul class="p07-use" data-viz="used-steps">
     <li class="p07-pill">영상 장면표 <b>② ③</b></li>
@@ -2903,13 +2907,13 @@
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">지침</span>
-      <p><span class="p07-nw">가게 설명</span> · <span class="p07-nw">대표 손님</span> · <span class="p07-nw">우리 동네</span> · <span class="p07-nw">이번 소식</span> · <span class="p07-nw">그림 분위기</span></p></div>
+      <p>다섯 칸을 새 대화가 먼저 읽습니다</p></div>
     <div class="pl-row"><span class="lab">대화</span>
-      <p>장면표 · 그림 · 안내 페이지</p></div>
+      <p>만든 것을 고치려면 그 대화를 엽니다</p></div>
     <div class="pl-row"><span class="lab">예약</span>
-      <p>매주 다음 소식 보기 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+      <p>정한 날 다음 소식 보기가 옵니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
     <div class="pl-row"><span class="lab">프로젝트 밖</span>
-      <p>Flow 영상 · 페이지 주소 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+      <p>영상은 Flow에, 페이지는 주소로 남습니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
   </div>
   <figure class="cab" data-viz="drawer" role="img" aria-label="「내 가게」 프로젝트 서랍 그림: 지침 가게 설명 · 대표 손님 · 우리 동네 · 이번 소식 · 그림 분위기 다섯 칸이 모두 채워져 있다. 틀 아래 대화 칩 장면표 · 그림 · 안내 페이지와 그 옆 예약 한 칸. 점선 상자 프로젝트 밖에 Flow 영상 · 페이지 주소">
     <div class="drawer">
@@ -3087,16 +3091,17 @@
 
   /* WG-1 순서 묻기 — 세 걸음 가로(그림 + 글) · 말해 보세요는 오른쪽 위 · 막히면은 아래 */
   .deck .slide[data-slide="WG-1"] .pl-head{ width:490px; }
-  .deck .slide[data-slide="WG-1"] > .say{ position:absolute; left:580px; right:64px; top:44px; }
-  .deck .slide[data-slide="WG-1"] .say p{ font-size:var(--fs-27); }
-  .deck .slide[data-slide="WG-1"] .p08-3{ position:absolute; left:64px; right:64px; top:232px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  .deck .slide[data-slide="WG-1"] > .say.row{ position:absolute; left:64px; right:auto; width:1000px; top:166px; }
+  .deck .slide[data-slide="WG-1"] > .say.row p{ text-wrap:balance; }
+  .deck .slide[data-slide="WG-1"] .say p{ font-size:var(--fs-27); line-height:1.38; }
+  .deck .slide[data-slide="WG-1"] .p08-3{ position:absolute; left:64px; right:64px; top:292px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
   .deck .slide[data-slide="WG-1"] .p08-3 > li{ display:flex; flex-direction:column; gap:12px; min-width:0; }
-  .deck .slide[data-slide="WG-1"] .p08-vis{ height:140px; margin-bottom:10px; display:flex; flex-direction:column; justify-content:center; }
+  .deck .slide[data-slide="WG-1"] .p08-vis{ height:140px; margin-bottom:12px; display:flex; flex-direction:column; justify-content:center; }
   .deck .slide[data-slide="WG-1"] .p08-st{ display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:start; }
   .deck .slide[data-slide="WG-1"] .p08-st p{ padding-top:2px; font-size:var(--fs-27); line-height:1.36; font-weight:600; color:var(--ink); }
   .deck .slide[data-slide="WG-1"] > .pl-stuck{ position:absolute; left:64px; right:64px; top:566px; }
-  .deck .slide[data-slide="WG-1"] .rm{ padding:12px 16px; gap:6px; }
-  .deck .slide[data-slide="WG-1"] .rm-row{ padding:8px 12px; }
+  .deck .slide[data-slide="WG-1"] .rm{ padding:10px 14px; gap:4px; }
+  .deck .slide[data-slide="WG-1"] .rm-row{ padding:5px 12px; }
   .deck .slide[data-slide="WG-1"] .rm-row small{ font-size:var(--fs-box-desc); }
   .deck .slide[data-slide="WG-1"] .p08-in{ display:flex; flex-direction:column; gap:10px; padding:14px 18px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
   .deck .slide[data-slide="WG-1"] .p08-pill{ display:flex; align-items:center; gap:12px; height:48px; padding:0 14px; border-radius:var(--r-pill); background:var(--surface); box-shadow:inset 0 0 0 2px var(--line); }
@@ -3145,7 +3150,7 @@
     <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>제미나이</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 1번째: 순서 묻기"><i class="n"></i><i></i><i></i><i></i><i></i><b>순서 묻기</b></span></p>
     <h2 class="pl-title">제미나이에서 <span class="kw">순서 묻기</span></h2>
   </div>
-  <div class="say">
+  <div class="say row">
     <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
     <p>이번 소식으로 안내 페이지를 만들려고 해. 콘텐츠 디자이너가 정하는 순서를 알려 주고 하나씩 물어봐 줘</p>
   </div>
@@ -3254,8 +3259,7 @@
           <span class="w-ln"></span><span class="w-ln s"></span>
           <div class="w-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>전화</div>
         </div>
-        <span class="no" style="left:108px;top:192px">3</span>
-      </div></div>
+      </div><span class="no" style="right:-20px;left:auto;top:204px">3</span></div>
     </div>
   </div>
 </section>

@@ -3,11 +3,12 @@
 /* part-07 — 마무리 · 예비. 선택자는 장 ID로만 묶는다 */
 
 /* W7-1 — 세 걸음 + 이 순서를 쓴 자리(M5-13 흐름 · 칸 셋) */
-.deck .p07-chain{ position:absolute; left:64px; right:64px; top:210px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px; }
-.deck .p07-chain > li{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:26px 26px 30px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
-.deck .p07-chain > li + li::before{ content:""; position:absolute; left:-36px; top:50%; width:16px; height:16px; border-top:3px solid var(--gray-400); border-right:3px solid var(--gray-400); transform:translateY(-50%) rotate(45deg); }
-.deck .p07-chain b{ font-size:var(--fs-27); line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
-.deck .p07-chain small{ font-size:var(--fs-22); line-height:1.4; font-weight:700; color:var(--gray-700); }
+.deck .p07-way{ position:absolute; left:64px; right:64px; top:210px; display:grid; align-items:stretch; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.deck .p07-way > li{ display:flex; flex-direction:column; gap:14px; padding:26px 24px; border-radius:var(--r-lg); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+.deck .p07-way .w-h{ display:flex; align-items:flex-start; gap:10px; min-height:78px; }
+.deck .p07-way .w-h b{ font-size:30px; line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+.deck .p07-way .w-h .no{ width:40px; height:40px; font-size:var(--fs-22); flex:none; }
+.deck .p07-way .w-why{ flex:1; padding-top:14px; border-top:2px solid var(--line); font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--gray-700); }
 .deck .p07-grp{ position:absolute; left:64px; right:64px; top:486px; padding-top:14px; border-top:4px solid var(--blue-line); font-size:var(--fs-24); font-weight:800; color:var(--gray-700); }
 .deck .p07-use{ position:absolute; left:64px; top:552px; display:flex; gap:20px; }
 .deck .p07-pill{ display:inline-flex; align-items:center; gap:14px; height:60px; padding:0 28px; border-radius:var(--r-pill); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); font-size:var(--fs-27); font-weight:800; color:var(--ink); letter-spacing:-.03em; }
@@ -88,7 +89,7 @@
     <p class="pl-sec">마무리</p>
     <h2 class="pl-title">혼자 다시 할 때는 <span class="kw">이 순서</span>로</h2>
   </div>
-  <ol class="p07-chain" data-viz="whole-flow" aria-label="혼자 다시 할 때의 세 걸음: 전문가의 순서를 먼저 묻기, 인터뷰, 결정은 내가"><li><span class="no">1</span><b>전문가의 순서를 먼저 묻기</b><small>그 일의 전문가가 무엇부터 정하는지 묻습니다</small></li><li><span class="no">2</span><b>인터뷰</b><small>AI가 하나씩 묻고 내가 답합니다</small></li><li><span class="no">3</span><b>결정은 내가</b><small>보기가 나오면 고르는 것은 나입니다</small></li></ol>
+  <ol class="p07-way" data-viz="whole-flow" aria-label="혼자 다시 할 때의 세 걸음: 전문가의 순서를 먼저 묻기, 인터뷰, 결정은 내가"><li><p class="w-h"><span class="no">1</span><b>전문가의 순서를 먼저 묻기</b></p><p class="w-why">그 일의 전문가가 무엇부터 정하는지 묻습니다</p></li><li><p class="w-h"><span class="no">2</span><b>인터뷰</b></p><p class="w-why">AI가 하나씩 묻고 내가 답합니다</p></li><li><p class="w-h"><span class="no">3</span><b>결정은 내가</b></p><p class="w-why">보기가 나오면 고르는 것은 나입니다</p></li></ol>
   <p class="p07-grp">이 순서를 쓴 자리 · 쓴 걸음</p>
   <ul class="p07-use" data-viz="used-steps">
     <li class="p07-pill">영상 장면표 <b>② ③</b></li>
@@ -106,13 +107,13 @@
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">지침</span>
-      <p><span class="p07-nw">가게 설명</span> · <span class="p07-nw">대표 손님</span> · <span class="p07-nw">우리 동네</span> · <span class="p07-nw">이번 소식</span> · <span class="p07-nw">그림 분위기</span></p></div>
+      <p>다섯 칸을 새 대화가 먼저 읽습니다</p></div>
     <div class="pl-row"><span class="lab">대화</span>
-      <p>장면표 · 그림 · 안내 페이지</p></div>
+      <p>만든 것을 고치려면 그 대화를 엽니다</p></div>
     <div class="pl-row"><span class="lab">예약</span>
-      <p>매주 다음 소식 보기 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+      <p>정한 날 다음 소식 보기가 옵니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
     <div class="pl-row"><span class="lab">프로젝트 밖</span>
-      <p>Flow 영상 · 페이지 주소 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+      <p>영상은 Flow에, 페이지는 주소로 남습니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
   </div>
   <figure class="cab" data-viz="drawer" role="img" aria-label="「내 가게」 프로젝트 서랍 그림: 지침 가게 설명 · 대표 손님 · 우리 동네 · 이번 소식 · 그림 분위기 다섯 칸이 모두 채워져 있다. 틀 아래 대화 칩 장면표 · 그림 · 안내 페이지와 그 옆 예약 한 칸. 점선 상자 프로젝트 밖에 Flow 영상 · 페이지 주소">
     <div class="drawer">

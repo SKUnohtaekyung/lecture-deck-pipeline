@@ -25,6 +25,7 @@
 .deck .slide[data-slide="W5-3"] .phones{ right:28px; top:110px; width:592px; gap:16px; }
 .deck .slide[data-slide="W5-3"] .pcol .phone{ width:186px; height:480px; }
 
+.deck .p06-dec{ display:inline-flex; align-items:center; height:36px; padding:0 12px; margin-left:6px; border-radius:var(--r-sm); background:var(--blue-panel-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); vertical-align:middle; }
 /* W5-4 — 폰 두 대(카카오톡 나와의 채팅 → 열린 페이지) */
 .deck .slide[data-slide="W5-4"]{ --bw:650px; --lc:560px; --hw:560px; --mt:176px; }
 .deck .slide[data-slide="W5-4"] .pl-main{ gap:16px; }
@@ -68,8 +69,10 @@
 .deck .p06-chat .cx-me{ font-size:30px; font-weight:800; letter-spacing:-.03em; background:var(--blue-panel-strong); }
 .deck .p06-week{ margin:0; padding:22px 20px 62px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
 .deck .p06-days{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
-.deck .p06-days > span{ position:relative; display:block; aspect-ratio:1/1; border-radius:10px; background:var(--surface); }
-.deck .p06-days > span.on{ background:var(--blue-soft); outline:3px solid var(--coral); outline-offset:2px; }
+.deck .p06-days > span{ position:relative; display:grid; place-items:center; aspect-ratio:1/1; border-radius:10px; background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+.deck .p06-wk{ margin-bottom:12px; font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-700); }
+.deck .p06-days > span.on svg{ width:22px; height:22px; stroke:var(--blue); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.deck .p06-days > span.on{ background:var(--blue-panel-strong); box-shadow:inset 0 0 0 3px var(--blue); }
 .deck .p06-days > span.on b{ position:absolute; left:50%; top:calc(100% + 14px); transform:translateX(-50%); white-space:nowrap; font-size:var(--fs-box-desc); font-weight:800; color:var(--ink); }
 .deck .slide[data-slide="W6-4"] .hsteps > li{ padding-right:44px; line-height:1.3; }
 .deck .slide[data-slide="W6-4"] > .col > .pl-stuck{ margin-top:auto; }
@@ -116,7 +119,7 @@
   <div class="pl-main">
     <ol class="pl-steps">
       <li><span class="no">1</span><p>페이지를 만든 대화에서 말합니다</p></li>
-      <li><span class="no">2</span><p>보기 세 개 가운데 하나를 고릅니다 · 결정은 내가</p></li>
+      <li><span class="no">2</span><p>보기 세 개 가운데 하나를 고릅니다 <span class="p06-dec">결정은 내가</span></p></li>
       <li><span class="no">3</span><p>고르면 그 한 곳만 고치게 합니다</p></li>
     </ol>
     <ul class="lines"><li>전화번호 · 가격은 <span class="mk">내 것과 대조</span>합니다</li></ul>
@@ -305,12 +308,12 @@
         </div>
       </div>
       <figure class="p06-week" data-viz="week" role="img" aria-label="한 주 달력 모형: 칸 일곱 개 가운데 한 칸만 내가 정한 날로 표시">
-        <div class="p06-days"><span></span><span></span><span></span><span class="on"><b>내가 정한 날</b></span><span></span><span></span><span></span></div>
+        <figcaption class="p06-wk">일주일</figcaption><div class="p06-days"><span></span><span></span><span></span><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><b>내가 정한 날</b></span><span></span><span></span><span></span></div>
       </figure>
     </div>
     <ol class="hsteps">
       <li><span class="no">1</span><span>앞의 알림을 기다리며 같은 대화에서 말합니다</span></li>
-      <li><span class="no">2</span><span>요일과 시각을 고릅니다 · 결정은 내가</span></li>
+      <li><span class="no">2</span><span>요일과 시각을 고릅니다 <span class="p06-dec">결정은 내가</span></span></li>
       <li><span class="no">3</span><span>예약이 만들어졌는지 확인합니다 <span class="tbd">〔폰 테스트 후〕</span></span></li>
     </ol>
     <div class="pl-stuck"><span class="lab">막히면</span>

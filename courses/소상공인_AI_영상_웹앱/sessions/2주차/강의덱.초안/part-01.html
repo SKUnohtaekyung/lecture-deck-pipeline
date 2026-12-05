@@ -74,11 +74,12 @@
 
   /* W0-6 처음 오신 분 — 세 걸음 가로(그림 + 글) · 말해 보세요는 오른쪽 위 · 막히면은 아래 한 줄씩 */
   .deck .slide[data-slide="W0-6"] .pl-head{ width:430px; }
-  .deck .slide[data-slide="W0-6"] > .say{ position:absolute; left:516px; right:64px; top:44px; }
-  .deck .slide[data-slide="W0-6"] .say p{ font-size:var(--fs-27); }
-  .deck .slide[data-slide="W0-6"] .p01-3{ position:absolute; left:64px; right:64px; top:224px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  .deck .slide[data-slide="W0-6"] > .say.row{ position:absolute; left:64px; right:auto; width:960px; top:166px; }
+  .deck .slide[data-slide="W0-6"] > .say.row p{ text-wrap:balance; }
+  .deck .slide[data-slide="W0-6"] .say p{ font-size:var(--fs-27); line-height:1.38; }
+  .deck .slide[data-slide="W0-6"] .p01-3{ position:absolute; left:64px; right:64px; top:286px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
   .deck .slide[data-slide="W0-6"] .p01-3 > li{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-  .deck .slide[data-slide="W0-6"] .p01-vis{ height:140px; display:flex; flex-direction:column; justify-content:center; }
+  .deck .slide[data-slide="W0-6"] .p01-vis{ height:128px; display:flex; flex-direction:column; justify-content:center; }
   .deck .slide[data-slide="W0-6"] .p01-st{ display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:start; }
   .deck .slide[data-slide="W0-6"] .p01-st p{ padding-top:2px; font-size:var(--fs-27); line-height:1.38; font-weight:600; color:var(--ink); }
   .deck .slide[data-slide="W0-6"] .p01-f1{ display:flex; flex-direction:column; gap:10px; padding:18px 22px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
@@ -90,7 +91,7 @@
   .deck .slide[data-slide="W0-6"] .cx-ai .who{ width:32px; height:32px; }
   .deck .slide[data-slide="W0-6"] .cx-ai .who svg{ width:18px; height:18px; }
   .deck .slide[data-slide="W0-6"] .p01-ans{ display:flex; flex-direction:column; gap:10px; padding-top:8px; }
-  .deck .slide[data-slide="W0-6"] .p01-know{ position:absolute; left:64px; top:166px; display:flex; align-items:center; gap:12px; font-size:var(--fs-27); font-weight:700; color:var(--gray-700); }
+  .deck .slide[data-slide="W0-6"] .p01-know{ position:absolute; left:560px; top:100px; display:flex; align-items:center; gap:12px; font-size:var(--fs-27); font-weight:700; color:var(--gray-700); }
   .deck .slide[data-slide="W0-6"] .p01-know svg{ width:32px; height:32px; stroke:var(--gray-700); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .deck .slide[data-slide="W0-6"] > .pl-stuck{ position:absolute; left:64px; right:64px; top:552px; }
 </style>
@@ -164,11 +165,11 @@
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">지침</span>
-      <p>가게 설명 · 대표 손님</p></div>
+      <p>새 대화마다 ChatGPT가 먼저 읽는 칸</p></div>
     <div class="pl-row"><span class="lab">오늘 더할 칸</span>
-      <p>우리 동네 · 이번 소식 · 그림 분위기</p></div>
-    <div class="pl-row"><span class="lab">대화</span>
-      <p>고른 소식 · 올린 사진 · 장면표</p></div>
+      <p>파트 2와 파트 3에서 채웁니다</p></div>
+    <div class="pl-row"><span class="lab">지난 대화</span>
+      <p>고른 소식은 여기서 다시 꺼냅니다</p></div>
   </div>
   <figure class="cab" data-viz="drawer" role="img" aria-label="「내 가게」 프로젝트 서랍 그림: 가게 설명과 대표 손님은 찬 칸, 우리 동네와 이번 소식과 그림 분위기는 점선 빈칸. 아래 지난 대화의 고른 소식에서 이번 소식 빈칸으로 화살표 하나">
     <div class="drawer">
@@ -230,7 +231,7 @@
         <div class="chat sm" data-viz="chat" role="img" aria-label="지난 대화 안: 이번 소식을 한 줄로 다시 알려 달라고 하자 ChatGPT가 이번 소식은 겨울 새 메뉴 어묵탕입니다라고 답한다">
           <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
           <div class="log">
-            <div class="cx-me msg" style="--t:.4s">이번 소식을 한 줄로 다시 알려 줘</div>
+            <div class="cx-me msg" style="--t:.4s">이번 소식을 한&nbsp;줄로 다시 알려&nbsp;줘</div>
             <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>이번 소식은 겨울 새 메뉴 어묵탕입니다.</p></div>
           </div>
         </div>
@@ -247,7 +248,7 @@
     <h2 class="pl-title"><span class="kw">처음 오신 분</span>은 이렇게</h2>
   </div>
   <p class="p01-know"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>모르는 것은 「모름」이라고 말합니다</p>
-  <div class="say">
+  <div class="say row">
     <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
     <p>○○동의 ○○ 가게이고, 자주 오는 손님은 ○○, 이번 소식은 ○○이야. 지침에 넣을 글로 정리해 줘</p>
   </div>
