@@ -4,6 +4,7 @@
 
 ## 0. 지금 어디인가
 
+- **수요일 작업은 `plans/소상공인-강의안/수요일-착수계획.md`부터 읽는다**(12-06 · 월요일 9차 커밋 `df5d907` 뒤 · 출발 상태 · 위험 12 · 완료 정의 · 실행 순서 · 명령). 수요일은 강사 12-06 지시로 게이트에서 멈추지 않는다(§7의 게이트 조항은 월요일까지).
 - 강의계획서 최종본과 12-05 비판 검토 반영까지 끝났다(`커리큘럼/강의계획서.md`).
 - 폰 테스트는 하지 않았다. 시간 · Flow 모델 · 수요일 도구는 가정이다.
 - 수업: 월 12-07(1회) · 수 12-09(2회). 덱 조립은 월요일분이 12-06, 수요일분이 12-08 목표다.
@@ -40,7 +41,7 @@
    ```
    - 환경변수 `CREATE_SLIDES_COURSE`가 없으면 품질 검사가 exit 1이다.
    - **캡처**: 서버 `python -m http.server 8811 --bind 127.0.0.1`(백그라운드) → `timeout 300 python tmp/sbiz/full_shots.py <장 번호…>` → `tmp/sbiz/full/sNN.png`(라벨의 장 ID는 옛것일 수 있음 · 번호를 믿는다). 끝나면 서버를 끈다.
-   - **렌더 감사**: `(python scripts/receive_audit.py 1 > tmp/sbiz/receive.log 2>&1 &)` → 브라우저 창에서 `http://127.0.0.1:8811/courses/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8_AI_%EC%98%81%EC%83%81_%EC%9B%B9%EC%95%B1/sessions/1%EC%A3%BC%EC%B0%A8/%EA%B0%95%EC%9D%98%EB%8D%B1.html?v=97`(번호는 매번 올림) · 1280×720 · `scripts/audit_all.js`를 fetch해 eval 후 `http://127.0.0.1:8798/`로 POST → `grep -c 소상공인 tmp/sbiz/receive.log`가 2 → `timeout 300 python scripts/run_deck_checks.py 1 > tmp/sbiz/rdc.log 2>&1` → `grep -E "\[FAIL\]|경고 —|^RESULT|^  렌더 66장 —" tmp/sbiz/rdc.log`.
+   - **렌더 감사**: `(CREATE_SLIDES_COURSE=소상공인_AI_영상_웹앱 PYTHONIOENCODING=utf-8 python scripts/receive_audit.py 1주차 > tmp/sbiz/receive.log 2>&1 &)` — **과목 변수를 같은 줄에 붙인다.** Bash 호출마다 환경변수가 사라져서, 빠지면 동결된 구경로 `sessions/_verify/1주차/`를 덮어쓴다(12-06 사고 · 수신기는 한 번 받으면 꺼진다) → 브라우저 창에서 `http://127.0.0.1:8811/courses/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8_AI_%EC%98%81%EC%83%81_%EC%9B%B9%EC%95%B1/sessions/1%EC%A3%BC%EC%B0%A8/%EA%B0%95%EC%9D%98%EB%8D%B1.html?v=97`(번호는 매번 올림) · 1280×720 · `scripts/audit_all.js`를 fetch해 eval 후 `http://127.0.0.1:8798/`로 POST → `grep -c 소상공인 tmp/sbiz/receive.log`가 2 → `CREATE_SLIDES_COURSE=소상공인_AI_영상_웹앱 PYTHONIOENCODING=utf-8 timeout 300 python scripts/run_deck_checks.py 1주차 > tmp/sbiz/rdc.log 2>&1` → `grep -E "\[FAIL\]|경고 —|^RESULT|^  렌더 66장 —" tmp/sbiz/rdc.log`.
    - 실패 원인은 `courses/소상공인_AI_영상_웹앱/sessions/_verify/1주차/deck-audit.json`: `render.offenders`(바닥선초과 · 이탈) · `render.density.boxFillSlides`(빈 상자 · 늘림) · `typography.tracking`(32px 이상은 자간 −.03em) · `typography.fontFloor.worst`(25자 넘는 글은 22px 이상).
    - **기준선(래칫)을 올리지 않는다.** 늘면 화면을 고친다.
 5. **강사 확인을 기다리는 것**
@@ -262,10 +263,10 @@ PULSE 발표 구도(구간 라벨 · 주황 큰 번호 · 곡선 장식 · 주�
 ## 7. 지켜야 할 것
 
 - 강사 방침 17항(`기획/강사_방침.md`)이 이 문서보다 앞선다.
-- 게이트 A · B에서 멈춘다. 승인 전에 다음 단계로 가지 않는다.
+- 게이트 A · B에서 멈춘다. 승인 전에 다음 단계로 가지 않는다(월요일까지. 수요일은 강사 12-06 지시로 멈추지 않고 단계마다 레드팀 1회로 대신한다 — `수요일-착수계획.md` R9).
 - 독립 검토는 단계마다 한 번.
 - 확인하지 않은 것을 사실처럼 쓰지 않는다.
-- 커밋은 강사가 말할 때만.
+- 커밋은 강사가 말할 때만(수요일 새 창은 강사가 보낸 요청문에 따라 단계 검증 통과마다 커밋 · 푸시 안 함).
 
 ## 8. 위험과 대비
 
