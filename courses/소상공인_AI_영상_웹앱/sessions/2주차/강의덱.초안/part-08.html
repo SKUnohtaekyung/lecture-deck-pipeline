@@ -1,0 +1,178 @@
+<!-- part-08 · WG-1~WG-3 제미나이 분기(덱 맨 끝 · 폰 테스트에서 ChatGPT가 공개 주소까지 못 가면 W4-6 · W4-8 · W5-3 자리에 갈아 끼운다) · 짝: 가로 세 걸음 · M1-9 · W5-3 -->
+<style data-part="08">
+  .deck .p08-b{ display:block; height:10px; border-radius:5px; background:var(--line); }
+  .deck .p08-b.s{ width:62%; }
+
+  /* WG-1 순서 묻기 — 세 걸음 가로(그림 + 글) · 말해 보세요는 오른쪽 위 · 막히면은 아래 */
+  .deck .slide[data-slide="WG-1"] .pl-head{ width:490px; }
+  .deck .slide[data-slide="WG-1"] > .say{ position:absolute; left:580px; right:64px; top:44px; }
+  .deck .slide[data-slide="WG-1"] .say p{ font-size:var(--fs-27); }
+  .deck .slide[data-slide="WG-1"] .p08-3{ position:absolute; left:64px; right:64px; top:232px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  .deck .slide[data-slide="WG-1"] .p08-3 > li{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .deck .slide[data-slide="WG-1"] .p08-vis{ height:140px; display:flex; flex-direction:column; justify-content:center; }
+  .deck .slide[data-slide="WG-1"] .p08-st{ display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; align-items:start; }
+  .deck .slide[data-slide="WG-1"] .p08-st p{ padding-top:2px; font-size:var(--fs-27); line-height:1.36; font-weight:600; color:var(--ink); }
+  .deck .slide[data-slide="WG-1"] > .pl-stuck{ position:absolute; left:64px; right:64px; top:566px; }
+  .deck .slide[data-slide="WG-1"] .rm{ padding:14px 18px; gap:8px; }
+  .deck .slide[data-slide="WG-1"] .rm-row{ padding:8px 12px; }
+  .deck .slide[data-slide="WG-1"] .rm-row small{ font-size:var(--fs-box-desc); }
+  .deck .slide[data-slide="WG-1"] .p08-in{ display:flex; flex-direction:column; gap:10px; padding:14px 18px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+  .deck .slide[data-slide="WG-1"] .p08-pill{ display:flex; align-items:center; gap:12px; height:48px; padding:0 14px; border-radius:var(--r-pill); background:var(--surface); box-shadow:inset 0 0 0 2px var(--line); }
+  .deck .slide[data-slide="WG-1"] .p08-pill .p08-b{ flex:1 1 auto; }
+  .deck .slide[data-slide="WG-1"] .p08-plus{ flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--white); box-shadow:inset 0 0 0 2px var(--blue-line-strong); }
+  .deck .slide[data-slide="WG-1"] .p08-plus svg{ width:18px; height:18px; stroke:var(--blue); fill:none; stroke-width:3; stroke-linecap:round; }
+  .deck .slide[data-slide="WG-1"] .p08-menu{ align-self:flex-start; display:flex; align-items:center; gap:10px; margin-left:4px; padding:6px 16px; border-radius:var(--r-md); background:var(--white); box-shadow:inset 0 0 0 3px var(--blue); font-size:var(--fs-24); font-weight:800; color:var(--ink); }
+  .deck .slide[data-slide="WG-1"] .chat .log{ padding:12px 14px 14px; gap:10px; }
+  .deck .slide[data-slide="WG-1"] .cx-me{ max-width:100%; padding:10px 14px; }
+  .deck .slide[data-slide="WG-1"] .cx-me .p08-b{ width:200px; }
+  .deck .slide[data-slide="WG-1"] .cx-ai{ grid-template-columns:32px minmax(0,1fr); column-gap:10px; }
+  .deck .slide[data-slide="WG-1"] .cx-ai .who{ width:32px; height:32px; }
+  .deck .slide[data-slide="WG-1"] .cx-ai .who svg{ width:18px; height:18px; }
+  .deck .slide[data-slide="WG-1"] .p08-ans{ display:flex; flex-direction:column; gap:10px; padding-top:10px; }
+
+  /* WG-2 만들고 미리 보기 — 폰(올린 그림 · 말) → 페이지 모형 */
+  .deck .slide[data-slide="WG-2"]{ --bw:540px; --lc:640px; --hw:640px; --mt:160px; }
+  .deck .slide[data-slide="WG-2"] .pl-main{ gap:14px; }
+  .deck .slide[data-slide="WG-2"] .pl-steps{ gap:12px; }
+  .deck .slide[data-slide="WG-2"] .pl-steps > li > p{ line-height:1.38; }
+  .deck .slide[data-slide="WG-2"] .say{ padding:10px 22px 14px; }
+  .deck .slide[data-slide="WG-2"] .say p{ margin-top:4px; }
+  .deck .slide[data-slide="WG-2"] .pl-main > .pl-stuck{ margin-top:auto; }
+  .deck .slide[data-slide="WG-2"] > .phone{ right:322px; top:150px; width:216px; height:470px; }
+  .deck .slide[data-slide="WG-2"] > .p08-arr{ position:absolute; left:964px; top:372px; width:36px; }
+  .deck .slide[data-slide="WG-2"] > .w-page.card{ position:absolute; right:40px; top:170px; width:240px; --hero-h:96px; gap:10px; padding:16px; }
+  .deck .slide[data-slide="WG-2"] .w-page .w-ln.s{ width:62%; }
+  .deck .slide[data-slide="WG-2"] .w-hero.w-img{ --ar:auto; box-shadow:none; }
+  .deck .slide[data-slide="WG-2"] .p08-up{ width:112px; }
+  .deck .slide[data-slide="WG-2"] .cx-me:has(.p08-up){ padding:6px; align-self:flex-end; }
+
+  /* WG-3 링크 받기 — 폰 세 대 가로(공유 메뉴 · 나와의 채팅 · 브라우저) */
+  .deck .slide[data-slide="WG-3"]{ --bw:600px; --lc:610px; --hw:610px; --mt:176px; }
+  .deck .slide[data-slide="WG-3"] .pl-steps{ gap:16px; }
+  .deck .slide[data-slide="WG-3"] .pl-main{ gap:18px; }
+  .deck .slide[data-slide="WG-3"] .phones{ right:40px; top:150px; width:520px; gap:14px; }
+  .deck .slide[data-slide="WG-3"] .pl-main > .pl-stuck{ margin-top:auto; }
+  .deck .slide[data-slide="WG-3"] .w-page.in-phone{ --hero-h:84px; }
+  .deck .slide[data-slide="WG-3"] .w-page .w-ln.s{ width:62%; }
+</style>
+
+<!-- ============ WG-1 · 제미나이에서 순서 묻기(분기 · 실습 · 세 걸음 가로) ============ -->
+<section class="slide pl-flow do" data-slide="WG-1" data-shape="screen-operation">
+  <div class="pl-head">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>제미나이</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 1번째: 순서 묻기"><i class="n"></i><i></i><i></i><i></i><i></i><b>순서 묻기</b></span></p>
+    <h2 class="pl-title">제미나이에서 <span class="kw">순서 묻기</span></h2>
+  </div>
+  <div class="say">
+    <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+    <p>이번 소식으로 안내 페이지를 만들려고 해. 콘텐츠 디자이너가 정하는 순서를 알려 주고 하나씩 물어봐 줘</p>
+  </div>
+  <ol class="p08-3" data-viz="three-steps" aria-label="세 걸음: 메모장에 옮겨 두기, 입력창 아래 더하기에서 Canvas 고르기, 글을 붙이고 말하기">
+    <li>
+      <div class="p08-vis"><div class="rm rm-note" role="img" aria-label="메모장에 모은 지침 글과 이번 소식"><p class="rm-h">메모장</p><div class="rm-row on"><small>지침 글</small><span>가게 설명 · 대표 손님 · 우리 동네</span></div><div class="rm-row on"><small>이번 소식</small><span>겨울 새 메뉴 어묵탕</span></div></div></div>
+      <div class="p08-st"><span class="no">1</span><p>「내&nbsp;가게」 프로젝트의 지침 글과 이번 소식을 복사해 메모장에 옮겨 둡니다</p></div>
+    </li>
+    <li>
+      <div class="p08-vis"><div class="p08-in" role="img" aria-label="제미나이 입력창 아래 더하기를 눌러 Canvas 고르기"><div class="p08-pill"><span class="p08-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="p08-b"></span></div><span class="p08-menu">Canvas</span></div></div>
+      <div class="p08-st"><span class="no">2</span><p>제미나이 앱 입력창 아래 <span class="em-tag">+</span> 를 눌러 <span class="em-tag">Canvas</span>를 고릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+    </li>
+    <li>
+      <div class="p08-vis"><div class="chat" data-viz="chat" role="img" aria-label="글을 붙인 입력창과 AI의 첫 질문 한 줄">
+        <div class="log">
+          <div class="cx-me msg" style="--t:.4s"><span class="p08-b"></span></div>
+          <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span><div class="p08-ans"><span class="p08-b"></span></div></div>
+        </div></div></div>
+      <div class="p08-st"><span class="no">3</span><p>메모장 글을 붙이고 위 말을 합니다</p></div>
+    </li>
+  </ol>
+  <div class="pl-stuck"><span class="lab">막히면</span>
+    <p>Canvas가 안 보이면 → <b>일반 대화에서 같은 말을 합니다</b> <span class="tbd">〔폰 테스트 후〕</span><br>순서 없이 바로 만들려 하면 → <b>「만들기 전에 순서를 먼저 알려 주고 하나씩 물어봐 줘」</b></p></div>
+</section>
+
+<!-- ============ WG-2 · 제미나이에서 만들고 미리 보기(분기 · 실습 · 폰 + 페이지 모형) ============ -->
+<section class="slide pl-phone1 do" data-slide="WG-2" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>제미나이</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 3번째: 만들기"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><b>만들기</b></span></p>
+    <h2 class="pl-title">제미나이에서 만들고 <span class="kw">미리 보기</span></h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>인터뷰 답이 끝난 대화에서 <span class="em-tag">+</span> 를 눌러 폰에 저장한 그림을 올립니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>정한 대로 페이지를 만들어 줘. 이 그림을 맨 위에</p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">2</span><p>위 말을 하고 만들어지길 기다립니다</p></li>
+      <li><span class="no">3</span><p><span class="em-tag">미리보기</span>를 눌러 페이지를 봅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>그림이 안 들어가면 → <b>그림 없이 「정한 대로 페이지를 만들어 줘」</b><br>오래 걸리면 → <b>기다립니다</b></p></div>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
+    <div class="chat sm" data-viz="chat" role="img" aria-label="제미나이 대화: 저장한 그림을 올리고 정한 대로 페이지를 만들어 달라고 말한다">
+      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>제미나이</div>
+      <div class="log">
+        <div class="cx-me msg" style="--t:.4s"><div class="w-img p08-up" style="--ar:1/1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="g-sun" cx="80" cy="20" r="10"/><path class="g-ln" d="M0 86h100"/><rect class="g-fill" x="16" y="40" width="64" height="46"/><path class="g-acc" d="M12 40l6-16h56l6 16z"/><rect class="g-acc" x="42" y="58" width="16" height="28"/></svg></div></div>
+        <div class="cx-me msg" style="--t:1.2s">정한 대로 페이지를 만들어 줘. 이 그림을 맨 위에</div>
+      </div>
+    </div>
+    <span class="no" style="left:4px;top:150px">1</span>
+  </div></div>
+  <span class="arr dk p08-arr" aria-hidden="true"></span>
+  <div class="w-page card" data-viz="page" role="img" aria-label="미리보기 페이지 모형: 맨 위 그림, 제목 줄, 날짜와 가격 글 줄, 전화 버튼">
+    <div class="w-hero w-img"><svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="g-sun" cx="164" cy="22" r="10"/><path class="g-ln" d="M0 84h200"/><rect class="g-fill" x="56" y="34" width="88" height="50"/><path class="g-acc" d="M50 34l8-18h84l8 18z"/><rect class="g-acc" x="90" y="54" width="20" height="30"/></svg></div>
+    <span class="w-ln"></span><span class="w-ln s"></span><span class="w-ln"></span><span class="w-ln s"></span>
+    <div class="w-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>전화</div>
+  </div>
+</section>
+
+<!-- ============ WG-3 · 제미나이에서 링크 받기(분기 · 실습 · 폰 세 대 가로) ============ -->
+<section class="slide pl-phones do" data-slide="WG-3" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>제미나이</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 5번째: 주소"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><b>주소</b></span></p>
+    <h2 class="pl-title">제미나이에서 <span class="kw">링크 받기</span></h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>위쪽 <span class="em-tag">공유 및 내보내기</span> → <span class="em-tag">공유</span> → <span class="em-tag">링크 복사</span>를 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p>카카오톡 「나와의 채팅」에 붙여 보냅니다</p></li>
+      <li><span class="no">3</span><p>보낸 링크를 눌러 브라우저에서 열고 전화 버튼을 눌러 봅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p>링크를 아는 사람은 누구나 열 수 있습니다</p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>흰 화면이 나오면 → <b>손을 들어 강사에게 알립니다</b><br>고칠 곳이 보이면 → <b>제미나이 대화에서 말로 고칩니다</b></p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><svg class="drawn" viewBox="0 0 148 404" role="img" aria-label="미리보기 위쪽 공유 및 내보내기 메뉴: 공유 아래 링크 복사 줄">
+        <rect class="d-bar" x="0" y="0" width="148" height="44"/><circle class="d-pop" cx="112" cy="26" r="3.5"/><circle class="d-pop" cx="124" cy="26" r="3.5"/><circle class="d-pop" cx="136" cy="26" r="3.5"/>
+        <rect class="d-card" x="10" y="52" width="128" height="106" rx="8"/>
+        <text class="d-t" x="22" y="84">공유</text>
+        <rect class="d-sel" x="16" y="98" width="116" height="42" rx="6"/><text class="d-t" x="24" y="127">링크 복사</text>
+        <rect class="d-img" x="10" y="180" width="128" height="96" rx="6"/><path class="d-ln" d="M10 300h128"/><path class="d-ln" d="M10 320h80"/></svg>
+        <span class="no" style="left:102px;top:130px">1</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><svg class="drawn" viewBox="0 0 148 404" role="img" aria-label="카카오톡 나와의 채팅에 올라온 링크">
+        <rect class="d-bar" x="0" y="0" width="148" height="44"/><text class="d-t" x="12" y="40">나와의 채팅</text>
+        <rect class="d-me" x="30" y="64" width="108" height="84" rx="10"/><path class="d-ln" d="M44 86h80"/><path class="d-ln" d="M44 106h80"/><path class="d-ln" d="M44 126h50"/></svg>
+        <span class="no" style="left:96px;top:136px">2</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="w-page in-phone" data-viz="page" role="img" aria-label="브라우저에서 열린 페이지와 전화 버튼">
+          <div class="w-url"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><i></i></div>
+          <div class="w-hero w-img" style="--ar:auto;box-shadow:none"><svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="g-sun" cx="98" cy="18" r="8"/><path class="g-ln" d="M0 72h120"/><rect class="g-fill" x="30" y="30" width="60" height="42"/><path class="g-acc" d="M26 30l6-14h56l6 14z"/><rect class="g-acc" x="54" y="46" width="12" height="26"/></svg></div>
+          <span class="w-ln"></span><span class="w-ln s"></span>
+          <div class="w-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>전화</div>
+        </div>
+        <span class="no" style="left:108px;top:192px">3</span>
+      </div></div>
+    </div>
+  </div>
+</section>

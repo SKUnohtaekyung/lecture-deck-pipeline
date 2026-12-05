@@ -820,6 +820,63 @@
     @media (prefers-reduced-motion: reduce){
       .deck .slide .chat .msg{ animation:none !important; opacity:1 !important; }
     }
+
+    /* ── 2주차(수요일) 공용 부품 — 파트 여러 곳이 같이 쓴다(메인 단일 라이터 · 2026-12-06) ──────────────
+       w-page: 폰 속 안내 페이지 모형 · w-ans: 출처 칩이 달린 답 · w-ntf: 알림 · w-walk: 페이지 다섯 걸음 표시 · w-img: 코드로 그린 그림 칸
+       모두 글자 20px 이상 · 색은 pulse 토큰만 · 주황 면 없음 */
+    /* 안내 페이지 모형 — .phone .scr 안에 두거나(.in-phone) 흰 카드로 단독(.card). 위에서 아래로: 주소 줄 · 그림 · 머리 표식 · 제목 · 날짜 · 버튼 하나 · 믿을 정보 */
+    .deck .w-page{ display:flex; flex-direction:column; gap:10px; background:var(--white); overflow:hidden; }
+    .deck .w-page.in-phone{ position:absolute; inset:0; padding:30px 14px 14px; }
+    .deck .w-page.card{ border-radius:var(--r-lg); box-shadow:var(--pl-shadow); padding:18px; }
+    .deck .w-page .w-url{ flex:none; height:30px; border-radius:var(--r-pill); background:var(--surface); display:flex; align-items:center; gap:8px; padding:0 12px; }
+    .deck .w-page .w-url i{ display:block; flex:1 1 auto; height:8px; border-radius:4px; background:var(--line); }
+    .deck .w-page .w-url svg{ flex:none; width:16px; height:16px; stroke:var(--gray-400); fill:none; stroke-width:2.4; }
+    .deck .w-page .w-hero{ position:relative; flex:none; height:var(--hero-h,108px); border-radius:var(--r-md); background:var(--blue-soft); overflow:hidden; }
+    .deck .w-page .w-hero.none{ background:none; border:2px dashed var(--line); }
+    .deck .w-page .w-hero > svg{ position:absolute; inset:0; width:100%; height:100%; }
+    .deck .w-page .w-tag{ align-self:flex-start; padding:2px 10px; border-radius:var(--r-sm); background:var(--blue-soft); font-size:var(--fs-box-desc); font-weight:800; color:var(--blue); line-height:1.35; }
+    .deck .w-page .w-h{ font-size:var(--fs-27); font-weight:800; line-height:1.25; color:var(--ink); letter-spacing:-.02em; }
+    .deck .w-page .w-d{ font-size:var(--fs-22); font-weight:700; line-height:1.3; color:var(--gray-700); }
+    .deck .w-page .w-btn{ flex:none; display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; border-radius:var(--r-md); background:var(--blue); color:var(--white); font-size:var(--fs-22); font-weight:800; line-height:1.2; padding:6px 10px; text-align:center; }
+    .deck .w-page .w-btn svg{ flex:none; width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .deck .w-page .w-info{ display:flex; flex-direction:column; gap:4px; border-top:2px solid var(--line); padding-top:8px; }
+    .deck .w-page .w-info div{ display:flex; gap:10px; align-items:baseline; font-size:var(--fs-box-desc); line-height:1.35; }
+    .deck .w-page .w-info dt{ flex:none; font-weight:800; color:var(--gray-400); }
+    .deck .w-page .w-info dd{ margin:0; font-weight:700; color:var(--ink); }
+    .deck .w-page .w-ln{ display:block; height:10px; border-radius:5px; background:var(--line); } .deck .w-page .w-ln.s{ width:62%; }
+    .deck .w-page .w-fix{ outline:3px solid var(--coral); outline-offset:3px; border-radius:var(--r-sm); }   /* 고칠 곳 표시(가는 선 · 면 아님) */
+    /* 출처 칩이 달린 답 — .chat 안 .cx-ai p 에서 쓴다. .w-src = 출처가 붙은 말(눌러서 확인) · .w-gs = 출처 없는 말(짐작) */
+    .deck .w-src{ display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; margin-left:6px; border-radius:var(--r-pill); background:var(--white); box-shadow:inset 0 0 0 2px var(--blue-line-strong); font-size:var(--fs-box-desc); font-weight:800; color:var(--blue); vertical-align:middle; white-space:nowrap; line-height:1; }
+    .deck .w-src svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+    .deck .w-gs{ text-decoration:underline dashed var(--gray-400) 2px; text-underline-offset:6px; }
+    .deck .w-key{ display:flex; flex-wrap:wrap; gap:10px 22px; font-size:var(--fs-box-desc); font-weight:700; color:var(--gray-700); }
+    .deck .w-key span{ display:inline-flex; align-items:center; gap:8px; }
+    /* 알림 — 잠금 화면 위 카드. 시각 숫자는 쓰지 않는다(DS4) */
+    .deck .w-ntf{ display:grid; grid-template-columns:40px minmax(0,1fr); column-gap:12px; align-items:start; padding:14px; border-radius:var(--r-md); background:var(--white); box-shadow:var(--pl-shadow); }
+    .deck .w-ntf .w-ic{ width:40px; height:40px; border-radius:12px; background:var(--ink); display:flex; align-items:center; justify-content:center; }
+    .deck .w-ntf .w-ic svg{ width:24px; height:24px; stroke:var(--white); fill:none; stroke-width:2; }
+    .deck .w-ntf b{ display:block; font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-700); line-height:1.3; }
+    .deck .w-ntf p{ margin-top:4px; font-size:var(--fs-22); font-weight:700; color:var(--ink); line-height:1.35; }
+    .deck .phone .scr.w-lock{ background:var(--blue-panel-strong); }
+    .deck .phone .scr.w-lock .w-ntf{ position:absolute; left:12px; right:12px; top:var(--ntf-top,96px); }
+    /* 페이지 다섯 걸음 표시 — 실습 배지 줄 끝에 붙는다(파트 4 · 5 · 분기 장). 지난 걸음 = 채운 점 · 지금 = 고리 + 이름 */
+    .deck .pl-badge .w-walk{ gap:8px; background:none; box-shadow:none; padding:0 4px; color:var(--gray-700); }
+    .deck .w-walk i{ display:block; width:14px; height:14px; border-radius:50%; background:var(--line); }
+    .deck .w-walk i.d{ background:var(--blue-line-strong); }
+    .deck .w-walk i.n{ width:18px; height:18px; background:var(--blue); box-shadow:0 0 0 4px var(--blue-soft); }
+    .deck .w-walk b{ margin-left:6px; font-weight:800; color:var(--ink); }
+    /* 코드로 그린 그림 칸 — 분위기를 보이는 작은 그림. v1 = 같은 분위기(옅은 파랑 면 · 굵은 선) · v2 = 연필 선(흰 면 · 점선) · v3 = 회색 면 · 가는 선 */
+    .deck .w-img{ position:relative; aspect-ratio:var(--ar,1/1); border-radius:var(--r-md); overflow:hidden; background:var(--blue-soft); box-shadow:var(--pl-shadow); }
+    .deck .w-img > svg{ position:absolute; inset:0; width:100%; height:100%; }
+    .deck .w-img .g-ln{ fill:none; stroke:var(--gray-700); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .deck .w-img .g-fill{ fill:var(--white); stroke:var(--gray-700); stroke-width:4; stroke-linejoin:round; }
+    .deck .w-img .g-acc{ fill:var(--blue-panel-strong); stroke:var(--gray-700); stroke-width:4; }
+    .deck .w-img .g-sun{ fill:var(--white); }
+    .deck .w-img.v2{ background:var(--white); } .deck .w-img.v2 .g-ln, .deck .w-img.v2 .g-fill, .deck .w-img.v2 .g-acc{ stroke-dasharray:6 7; stroke-width:3; }
+    .deck .w-img.v2 .g-fill, .deck .w-img.v2 .g-acc{ fill:none; }
+    .deck .w-img.v3{ background:var(--surface); } .deck .w-img.v3 .g-ln, .deck .w-img.v3 .g-fill, .deck .w-img.v3 .g-acc{ stroke-width:2; stroke:var(--gray-400); }
+    .deck .w-img.v3 .g-acc{ fill:var(--line); }
+    .deck .w-img .w-cap{ position:absolute; left:10px; bottom:10px; padding:2px 10px; border-radius:var(--r-sm); background:var(--white); font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-700); }
   </style>
   <!--
     ┌── 새 덱 만드는 법 ─────────────────────────────────────────────┐
