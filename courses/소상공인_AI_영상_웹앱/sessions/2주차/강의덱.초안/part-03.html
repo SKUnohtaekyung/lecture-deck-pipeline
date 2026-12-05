@@ -41,9 +41,14 @@
   .deck .p03-two svg{ width:100%; height:auto; }
   /* W2-6 — 같은 질문 한 줄 · 두 답 · 차이 */
   .deck .slide[data-slide="W2-6"] > .p03-q{ position:absolute; left:64px; right:64px; top:168px; display:flex; align-items:center; gap:16px; font-size:var(--fs-27); line-height:1.35; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
-  .deck .slide[data-slide="W2-6"] > .answers{ top:244px; gap:28px; }
+  .deck .slide[data-slide="W2-6"] > .answers{ top:244px; bottom:auto; gap:28px; align-items:stretch; }
+  .deck .slide[data-slide="W2-6"] .ans{ height:auto; }
+  .deck .slide[data-slide="W2-6"] .ans > p{ flex:1 1 auto; }
   .deck .slide[data-slide="W2-6"] .ans > p{ min-height:0; font-size:26px; line-height:1.42; padding:24px 26px; display:flex; flex-direction:column; gap:20px; }
   .deck .slide[data-slide="W2-6"] .ans > small{ font-size:26px; }
+  /* 강조 칸은 클래스 대신 속성으로 — 두 칸이 같은 한 벌로 측정되게(나란한 칸 높이 맞춤 · 비교 원칙 8) */
+  .deck .slide[data-slide="W2-6"] .ans[data-on] > small{ color:var(--ink); font-weight:800; }
+  .deck .slide[data-slide="W2-6"] .ans[data-on] > p{ box-shadow:inset 0 0 0 3px var(--blue); }
   .deck .p03-df{ display:flex; align-items:center; gap:12px; margin-top:6px; font-size:26px; line-height:1.35; font-weight:800; color:var(--ink); }
   .deck .p03-todo{ font-weight:700; color:var(--ink); }
   /* W2-7 — 폰 두 대(모델 고르기 → 두 답) */
@@ -56,7 +61,7 @@
   .deck .slide[data-slide="W2-7"] .pl-main > .pl-stuck{ margin-top:0; }
   .deck .slide[data-slide="W2-7"] .phones{ right:46px; top:116px; width:432px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
   .deck .slide[data-slide="W2-7"] .pcol .phone{ width:208px; height:480px; }
-  .deck .slide[data-slide="W2-7"] .pcol .phone .ph{ left:10px; right:10px; font-size:var(--fs-22); flex-direction:column; justify-content:flex-start; padding:20px 8px; line-height:1.35; }
+  .deck .slide[data-slide="W2-7"] .pcol .phone .ph{ left:10px; right:10px; font-size:var(--fs-22); flex-direction:column; justify-content:flex-start; padding:68px 8px 8px; line-height:1.35; }
   .deck .p03-scr{ position:absolute; left:10px; right:10px; top:34px; bottom:10px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
   .deck .p03-blk{ display:flex; flex-direction:column; gap:10px; padding:14px 14px 16px; border-radius:var(--r-md); background:var(--surface); }
   .deck .p03-blk.on{ background:var(--blue-soft); box-shadow:inset 0 0 0 2px var(--blue-line-strong); }
@@ -173,20 +178,19 @@
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half wide">
     <p class="pl-sec">파트 2 · 우리 동네</p>
-    <h2 class="pl-title"><span class="p03-b"><span class="kw">생각 모드</span>는</span>따져 보고 답합니다</h2>
+    <h2 class="pl-title"><span class="p03-b">따져 볼 질문은</span><span class="kw">생각 모드</span>로 묻습니다</h2>
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">불편</span>
-      <p>물어본 것에 답이 얕게 나옵니다</p></div>
+      <p>ChatGPT는 기본으로 빨리 답해서, 따져 볼 질문에도 답이 얕게 나올 수 있습니다</p></div>
     <div class="pl-row"><span class="lab">정의</span>
       <p><b>생각 모드</b>: 답하기 전에 <span class="mk">더 오래 따져 보고</span> 답하는 방식입니다</p></div>
-    <div class="pl-row"><span class="lab">특징</span>
-      <p>기본은 빨리 답하는 방식입니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span>
+      <p>계산대에서 바로 하는 답과 장부를 펴 놓고 따지는 답</p></div>
     <div class="pl-row"><span class="lab">사용법</span>
-      <p>따져 볼 일에는 생각 모드를 고릅니다<span class="p03-per">고르는 곳 · 입력창의 모델 이름을 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></span></p></div>
+      <p>입력창의 <span class="em-tag">모델 이름</span>을 눌러 생각 모드를 고릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
   </div>
   <div class="cpt" data-viz="two-pictures" role="img" aria-label="비유 그림 둘: 왼쪽은 계산대에서 바로 하는 답, 오른쪽은 장부를 펴 놓고 따지는 답">
-    <div class="bar"><span class="lab">비유</span></div>
     <div class="bd">
       <div class="p03-two">
         <figure>
@@ -225,7 +229,7 @@
     <div class="ans"><small>빠른 답</small>
       <p><span>연말에는 할인이나 이벤트를 준비해 보세요</span><span>소셜 미디어로 소식을 알리면 좋습니다</span></p>
       <div class="p03-df"><span class="lab">차이</span>어느 동네에나 맞는 말</div></div>
-    <div class="ans on"><small>생각하는 답</small>
+    <div class="ans" data-on=""><small>생각하는 답</small>
       <p><span>점심 12시~1시에 줄이 길어서 11시 전에 포장 주문을 받는 소식부터 알립니다</span><span>같은 골목 김밥집과 겹치지 않게 겨울 새 메뉴 어묵탕을 앞에 둡니다</span><span class="p03-todo">할 일 · ① 포장 주문 안내 한 줄 ② 어묵탕 소식 한 줄</span></p>
       <div class="p03-df"><span class="lab">차이</span>우리 가게 유형에 맞춘 이유와 할 일</div></div>
   </div>
@@ -255,7 +259,7 @@
       <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">모델 이름을 누른 화면 <span class="tbd">〔폰 테스트 후〕</span></div>
         <span class="no" style="left:12px;top:350px">2</span>
         <span class="em-ring" style="left:58px;top:342px;width:126px;height:56px"></span>
-        <span class="no" style="left:12px;top:410px">1</span>
+        <span class="no" style="left:80px;top:34px">1</span>
       </div></div>
     </div>
     <div class="pcol">
