@@ -398,18 +398,15 @@
     .deck .drawer .slot.full svg{ stroke:var(--blue); }
     .deck .drawer .knob{ align-self:center; width:96px; height:10px; border-radius:var(--r-pill); background:var(--gray-700); }
 
-    /* 말풍선 그림(서랍 밖 · 안) — 밖 = 회색 점선 + 「?」 · 안 = Navy 면 + 흰 줄 */
+    /* 말풍선 그림(서랍 밖 · 안) — 꼬리 조각 없이 왼쪽 아래 모서리만 뾰족하게(12-06 강사 「남색 말꼬리 어색」).
+       밖 = 회색 점선 + 「?」 · 안 = 옅은 파랑 면 + 파랑 테두리 · 줄(남색 면 금지) */
     .deck .bub{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:96px; height:68px;
-      border-radius:22px; flex:none; }
-    .deck .bub::after{ content:""; position:absolute; left:22px; bottom:-12px; width:22px; height:22px; transform:rotate(45deg); border-radius:0 0 6px 0; }
+      border-radius:24px 24px 24px 6px; flex:none; }
     .deck .bub.out{ background:var(--white); border:3px dashed var(--gray-400); color:var(--gray-400); font-size:var(--fs-40); font-weight:800; line-height:1; }
-    .deck .bub.out::after{ background:var(--white); border-right:3px dashed var(--gray-400); border-bottom:3px dashed var(--gray-400); bottom:-14px; }
-    .deck .bub.in{ background:var(--blue); }
-    .deck .bub.in::after{ background:var(--blue); }
-    .deck .bub.in i{ display:block; width:52px; height:6px; border-radius:3px; background:var(--white); box-shadow:0 14px 0 var(--white),0 -14px 0 var(--white); }
-    .deck .bub.sm{ width:64px; height:46px; border-radius:16px; font-size:var(--fs-27); }
-    .deck .bub.sm::after{ left:14px; width:16px; height:16px; bottom:-9px; }
-    .deck .bub.sm.out::after{ bottom:-11px; }
+    .deck .bub.in{ background:var(--blue-panel-strong); border:3px solid var(--blue); }
+    .deck .bub.in i{ display:block; width:40px; height:5px; border-radius:3px; background:var(--blue); box-shadow:0 11px 0 var(--blue),0 -11px 0 var(--blue); }
+    .deck .bub.sm{ width:64px; height:46px; border-radius:18px 18px 18px 5px; font-size:var(--fs-27); }
+    .deck .bub.sm.in i{ width:30px; height:4px; box-shadow:0 9px 0 var(--blue),0 -9px 0 var(--blue); }
     .deck .bub.sm i{ width:34px; height:5px; box-shadow:0 10px 0 var(--white),0 -10px 0 var(--white); }
     .deck .tagline{ font-size:var(--fs-caption); font-weight:800; color:var(--gray-700); white-space:nowrap; }
 
@@ -524,10 +521,14 @@
     /* 표지 cover — 왼쪽 Navy 제목 세 줄 + 부제, 오른쪽 three.js */
     .deck .cover .cv3d{ position:absolute; left:0; top:0; width:1280px; height:720px; z-index:0; }
     .deck .cover .cv3d canvas{ display:block; }
-    .deck .cover .pl-cover-title{ position:absolute; left:64px; top:168px; z-index:1; font-size:var(--fs-cover);
-      line-height:var(--lh-display); font-weight:800; letter-spacing:-.035em; color:var(--blue); }
-    .deck .cover .pl-cover-sub{ position:absolute; left:64px; top:508px; z-index:1; max-width:520px; font-size:var(--fs-lead);
-      line-height:var(--lh-lead); font-weight:500; color:var(--gray-400); }
+    /* 8차(12-06 강사 「제목을 모션그래픽처럼 · 범용성 넓게」): 알약 표식 + 큰 제목 두 줄 + 부제 한 줄 */
+    .deck .cover .pl-cover-tag{ position:absolute; left:64px; top:196px; z-index:1; display:inline-flex; align-items:center; height:48px; padding:0 22px;
+      border-radius:var(--r-pill); box-shadow:inset 0 0 0 2px var(--blue); font-size:var(--fs-24); font-weight:800; color:var(--blue); }
+    .deck .cover .pl-cover-title{ position:absolute; left:58px; top:268px; z-index:1; font-size:120px;
+      line-height:1.08; font-weight:900; letter-spacing:-.05em; color:var(--ink); }
+    .deck .cover .pl-cover-title .kw{ color:var(--blue); }
+    .deck .cover .pl-cover-sub{ position:absolute; left:64px; top:556px; z-index:1; max-width:560px; font-size:var(--fs-lead);
+      line-height:var(--lh-lead); font-weight:500; color:var(--gray-700); }
 
     /* 간지 part-divider — 큰 파트 번호(Navy) + 낱말(잉크) + 「쓰는 앱」 한 줄 · Page 바탕 · 진행 길(.dv-way)이 화면을 가로질러 오른쪽 위까지 채움(FRAME 간지와 같은 구도) */
     .deck .part-divider{ background:var(--surface); }
@@ -784,9 +785,26 @@
     .deck .fix .fx-sym{ font-size:var(--fs-body); line-height:1.35; font-weight:700; color:var(--ink); }
     .deck .fix .fx-say{ font-size:var(--fs-body); line-height:1.35; font-weight:800; color:var(--ink); }
     .deck .pl-fix > .fix{ position:absolute; left:64px; right:64px; top:180px; }
-    .deck .pl-break .big-num{ position:absolute; left:56px; top:180px; font-size:200px; line-height:1; font-weight:800; letter-spacing:-.05em; color:var(--blue); font-variant-numeric:tabular-nums; }
+    /* pl-break — 쉬는 시간(12-06 강사 「쉬는 시간 UI가 아쉽다」 · 모션그래픽 쉬는 시간 장과 같은 구성):
+       오늘 진행 막대(덩어리 다섯 · 지금 자리 표시) · 쉬는 동안 할 일 · 누르면 줄어드는 큰 타이머 */
+    .deck .pl-break .brk-day{ position:absolute; left:64px; right:64px; top:318px; display:flex; gap:8px; }
+    .deck .pl-break .brk-day > .sg{ position:relative; flex:10 1 0; min-width:0; display:flex; flex-direction:column; gap:14px; }
+    .deck .pl-break .brk-day > .sg:nth-child(1){ flex-grow:60; } .deck .pl-break .brk-day > .sg:nth-child(3){ flex-grow:50; } .deck .pl-break .brk-day > .sg:nth-child(5){ flex-grow:50; }
+    .deck .pl-break .brk-day > .sg::before{ content:""; display:block; height:18px; border-radius:9px; background:var(--line); }
+    .deck .pl-break .brk-day > .sg.done::before{ background:var(--blue-panel-strong); }
+    .deck .pl-break .brk-day > .sg.rest:not(.done):not(.now)::before{ background:none; box-shadow:inset 0 0 0 2px var(--blue-line); }
+    .deck .pl-break .brk-day > .sg.now::before{ background:var(--blue); }
+    .deck .pl-break .brk-day > .sg > b{ font-size:var(--fs-24); line-height:1.3; font-weight:700; color:var(--gray-400); white-space:nowrap; }
+    .deck .pl-break .brk-day > .sg.done > b{ color:var(--gray-700); }
+    .deck .pl-break .brk-day > .sg.now > b{ position:absolute; left:50%; top:-50px; transform:translateX(-50%); display:inline-flex; align-items:center; height:36px; padding:0 14px; border-radius:var(--r-pill); background:var(--blue); color:var(--white); font-size:var(--fs-caption); font-weight:800; }
+    .deck .pl-break .brk-go{ position:absolute; left:64px; top:440px; width:560px; display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+    .deck .pl-break .brk-hint{ display:inline-flex; align-items:center; height:40px; padding:0 18px; border-radius:var(--r-pill); box-shadow:inset 0 0 0 2px var(--ink); font-size:var(--fs-24); font-weight:700; color:var(--ink); }
+    .deck .pl-break .brk-t{ position:absolute; right:56px; bottom:64px; margin:0; padding:0; border:0; background:none; font:inherit; font-size:200px; line-height:.82; font-weight:800; letter-spacing:-.05em; color:var(--blue); cursor:pointer; font-variant-numeric:tabular-nums; }
     /* 200px: 스케일 밖 값 — 숫자 하나가 요점(R-TYPE-03 숫자 320px ≤5자) */
-    .deck .pl-break > .col{ top:430px; }
+    .deck .pl-timer{ cursor:pointer; }
+    .deck .pl-timer::after{ content:"▶"; font-size:var(--fs-caption); line-height:1; color:var(--blue); }
+    .deck .pl-timer.run::after{ content:"❚❚"; }
+    .deck .pl-timer.run b{ color:var(--blue); font-variant-numeric:tabular-nums; }
     .deck .pl-end > .ask{ position:absolute; left:64px; right:64px; top:236px; font-size:var(--fs-display-lg); line-height:1.25; letter-spacing:-.035em; }
     .deck .pl-end > .col{ top:380px; }
 
@@ -824,9 +842,10 @@
          그림은 three.js 장면 하나 — 코드는 문서 끝 module 스크립트, 원문은 맨 끝 vendor 블록.
          ⚠️ 모든 .slide는 data-slide를 반드시 갖고 덱 안에서 유일해야 한다(R-SLIDE-ID-01). -->
     <section class="slide cover" data-slide="M0-1" data-shape="declaration">
-      <div class="cv3d" id="pl-cover-gl" role="img" aria-label="차양이 있는 작은 가게 문에서 같은 모양의 세로 영상 판들이 곡선을 따라 앞으로 흘러나오며 커지는 그림"></div>
-      <h1 class="pl-cover-title">내 가게 프로젝트<br>대표 손님<br>소식 영상</h1>
-      <p class="pl-cover-sub">ChatGPT에 내 가게를 알려 주고, 손님에게 보낼 8초 영상을 만듭니다</p>
+      <div class="cv3d" id="pl-cover-gl" role="img" aria-label="차양이 있는 작은 가게 문에서 가게 장면이 담긴 세로 영상 판들이 같은 크기로 줄지어 위로 흘러나오는 그림"></div>
+      <p class="pl-cover-tag">AI 영상 실습</p>
+      <h1 class="pl-cover-title">우리 가게,<br><span class="kw">영상으로</span></h1>
+      <p class="pl-cover-sub">ChatGPT와 대화하며 우리 가게 이야기를 짧은 영상으로 만듭니다</p>
     </section>
 
     <!-- 시작 M0-2~M0-5는 이 자리(표지 다음 · 파트 조각 앞)에 단계 ④에서 넣는다. -->
@@ -1088,6 +1107,40 @@
     });
   })();
   </script>
+  <script>
+  /* 타이머 — 누를 때만 줄어든다(자동 시작 없음 · 다시 누르면 멈춤). 쉬는 시간 큰 숫자(.brk-t)와 실습 장 오른쪽 위 타이머(.pl-timer) 둘 다.
+     12-06 강사 「품질이 모션그래픽 · FRAME보다 떨어진다」 — 두 덱의 ▶시작 타이머와 같은 동작. 장 넘김 클릭으로 번지지 않게 막는다. */
+  (function(){
+    function fmt(s){ s=Math.max(0,s); var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+    Array.prototype.forEach.call(document.querySelectorAll('.brk-t[data-sec]'), function(b){
+      var total=+b.getAttribute('data-sec'), left=total, iv=null, hint=b.parentNode.querySelector('.brk-hint');
+      function say(t){ if(hint) hint.textContent=t; }
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(iv){ clearInterval(iv); iv=null; say('▶ 다시 누르면 이어서'); return; }
+        if(left<=0){ left=total; b.textContent=fmt(left); }
+        say('❚❚ 누르면 멈춤');
+        iv=setInterval(function(){ left--; b.textContent=fmt(left); if(left<=0){ clearInterval(iv); iv=null; say('▶ 누르면 처음부터'); } },1000);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.pl-timer'), function(t){
+      var b=t.querySelector('b'); if(!b) return;
+      var m=/(\d+)\s*분/.exec(b.textContent); if(!m) return;
+      var total=+m[1]*60, left=total, iv=null, orig=b.textContent;
+      t.setAttribute('tabindex','0'); t.setAttribute('role','button');
+      t.setAttribute('aria-label', orig+' 타이머 — 누르면 시작, 다시 누르면 멈춤'); t.title='누르면 시작 · 다시 누르면 멈춤';
+      function toggle(e){
+        if(e) e.stopPropagation();
+        if(iv){ clearInterval(iv); iv=null; t.classList.remove('run'); return; }
+        if(left<=0){ left=total; }
+        t.classList.add('run'); b.textContent=fmt(left);
+        iv=setInterval(function(){ left--; b.textContent=fmt(left); if(left<=0){ clearInterval(iv); iv=null; t.classList.remove('run'); b.textContent=orig; } },1000);
+      }
+      t.addEventListener('click', toggle);
+      t.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); toggle(e); } });
+    });
+  })();
+  </script>
   <script type="module">
   /* 표지 3D — 「가게에서 소식이 흘러나온다」(PLAN §3-0 DS12 · 시안 ①). 장면 정본: sessions/1주차/시안/표지_장면.js
      장면 모양 · 속도는 정본 그대로다. 이 덱에서 바꾼 것:
@@ -1106,7 +1159,7 @@ const threeUrl=blobUrl(srcOf('three-src'));
 const THREE=await import(threeUrl);
 const {RoomEnvironment}=await import(blobUrl(srcOf('room-src').replace(/from\s*'three'/,"from '"+threeUrl+"'")));
 
-const KG=1.8, NP=6, HI=3, PSC=.34, PATH=[[1015,468],[1080,360],[1200,300],[1360,262],[1640,236]];
+const KG=1.8, NP=6, HI=3, PSC=.6, PATH=[[1000,430],[1050,330],[1120,256],[1220,206],[1360,176]];
 const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C={navy:tok('--blue'),blue:tok('--electric'),sky:tok('--periwinkle'),mist:tok('--blue-line'),white:tok('--white'),page:tok('--paper'),orange:tok('--coral'),line:tok('--line')};
 const W=1280, H=720;
@@ -1178,7 +1231,7 @@ const camB=cam.clone();                                            /* 길 계산
 const atB=(x,y,d)=>{const r=new THREE.Vector3(x/W*2-1,1-y/H*2,.5).unproject(camB).sub(camB.position).normalize();return camB.position.clone().addScaledVector(r,d);};
 const dS=cam.position.distanceTo(doorW), K=KG, grow=u=>(Math.exp(K*u)-1)/(Math.exp(K)-1);
 const path2=new THREE.CatmullRomCurve3([toScreen(doorW),...PATH.map(([x,y])=>new THREE.Vector3(x,y,0))],false,'catmullrom',.5);
-function along(u){const q=path2.getPointAt(grow(u));return atB(q.x,q.y,dS*Math.exp(-K*u));}
+function along(u){const q=path2.getPointAt(u);return atB(q.x,q.y,dS*.9);}   /* 8차: 깊이 고정 · 크기 고정(앞으로 커지며 오지 않음) */
 const PS=PSC, PW=.9, PH=1.6;
 const panelGeo=slab(PW,PH,.035,.12,.012);
 const edgeGeo=new THREE.BufferGeometry().setFromPoints(rr(PW+.03,PH+.03,.125).getPoints(64).map(p=>new THREE.Vector3(p.x,p.y,.03)));
@@ -1194,8 +1247,13 @@ for(let i=0;i<N;i++){
   if(!hero) g.add(new THREE.LineLoop(edgeGeo,edgeM));
   const c=new THREE.Group(); c.position.z=.06; g.add(c);
   const add=(geo,mat,x,y)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,0);c.add(m);};
-  if(hero) add(tri(.24),flat(C.orange),.02,0);                     /* 강조 판: Navy 면 · 작은 재생 표시 하나 */
-  else add(pill(.42,.07),flat(C.mist),-.1,-.56);                   /* 나머지: 아래 짧은 줄 하나 */
+  /* 8차: 판마다 「가게 영상」 표시 — 위 차양 줄무늬 · 가운데 재생 · 아래 진행 막대 */
+  for(let s=0;s<5;s++) add(new THREE.PlaneGeometry(.12,.16),flat(s%2?(hero?C.navy:C.white):(hero?C.sky:C.blue)),-.24+s*.12,.5);
+  add(new THREE.PlaneGeometry(.62,.01),flat(hero?C.sky:C.mist),0,.415);
+  if(hero) add(tri(.26),flat(C.orange),.02,0);
+  else add(tri(.2),flat(C.mist),.02,0);
+  add(pill(.62,.06),flat(hero?C.blue:C.mist),0,-.6);
+  add(pill(.26+.06*(i%3),.06),flat(hero?C.white:C.blue),-.18+.03*(i%3),-.6);
   g.userData={u:i/N}; scene.add(g); panels.push(g);
 }
 
@@ -1214,7 +1272,7 @@ function place(t){
   panels.forEach(g=>{
     const u=(g.userData.u+t*SP)%1;
     g.position.copy(along(u)); g.lookAt(cam.position); g.rotateY(-.3);
-    g.scale.setScalar(ease(u/.05)*PS);
+    g.scale.setScalar(ease(u/.1)*PS);
   });
 }
 function render(){ renderer.render(scene,cam); }

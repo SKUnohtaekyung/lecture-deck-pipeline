@@ -97,7 +97,7 @@ description: >-
 
 | 단계 | 하는 일 | 읽을 문서 | 통과 조건 |
 |---|---|---|---|
-| 1 입력 분석 | 3진입 판별·아이콘 라우팅·PART 매핑·조건부 KB 회수 | [phases/01-입력분석.md](references/phases/01-입력분석.md) · `references/콘텐츠초안-입력형식.md` | 슬라이드 목록과 소유권 경계가 확정됨 |
+| 1 입력 분석 | 3진입 판별·아이콘 라우팅·PART 매핑·조건부 KB 회수 | [phases/01-입력분석.md](references/phases/01-입력분석.md) · `references/콘텐츠초안-입력형식.md` · `references/강의안-집필-원칙.md`(집필 · 강사 지적 반영 보고 전) | 슬라이드 목록과 소유권 경계가 확정됨 |
 | 2 슬라이드 맵 | **정보 모양 분류(핵심 판단 게이트)** — 12 정준 모양 | [phases/02-슬라이드맵.md](references/phases/02-슬라이드맵.md) · `kit/guide/정보모양-taxonomy.md` | 모든 슬라이드에 정보 모양이 붙음 |
 | 3 레이아웃 선택 | 역인덱스 후보 → **레이아웃과 element를 따로** 선택 → 결정표 | [phases/03-레이아웃선택.md](references/phases/03-레이아웃선택.md) · `kit/layouts/by-shape.md` | 결정표 완성 · 직전과 같은 패밀리 아님 · **G1 제출 완료**(③-B — 제출은 무조건, 대기는 자율 권한에 따라) |
 | 4 조립 | 스타터 기반 마크업·엔진 hook·텍스트/박스 규칙 | [phases/04-조립.md](references/phases/04-조립.md) · `references/조립-리듬-불변요소.md` | 파트 수 = divider 수 · 안전영역 준수 |

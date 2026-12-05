@@ -1,68 +1,32 @@
-<!-- part-05 · 파트 5 영상 만들기 · M5-1~M5-11 · MB-2 -->
+<!-- part-05 · 파트 5 영상 만들기 · M5-1 · M5-2 · M5-5 · M5-7 · M5-8 · M5-11 · M5-13 (9차: 장면표 개념 · 실습은 part-04로 옮겨 M4-10 · M4-11) -->
 <style data-part="05">
-  /* M5-2 — 영상을 만드는 순서 · 좁은 칸 안 〔저장 위치 폰 테스트 후〕는 줄바꿈 허용 */
-  .deck .slide[data-slide="M5-2"] .tbd{ white-space:normal; display:block; margin-top:2px; }
+  /* M5-2 — 영상을 만드는 순서(8차 · 저장 · 보내기 대신 확인까지) */
   .deck .slide[data-slide="M5-2"] .hflow > li > .no{ color:var(--white); font-size:var(--fs-27); font-weight:800; }
+  .deck .slide[data-slide="M5-2"] .hflow > li.p05-done{ opacity:.45; }
 
-  /* M5-3 — 말해 보세요가 길어 왼쪽 열을 넓히고 폰을 줄인다 */
-  .deck .slide[data-slide="M5-3"]{ --bw:360px; --lc:800px; --hw:800px; --mt:176px; }
-  .deck .slide[data-slide="M5-3"] > .phone{ right:60px; top:112px; width:240px; height:500px; }
-  .deck .slide[data-slide="M5-3"] .pl-main{ gap:22px; }
-  .deck .slide[data-slide="M5-3"] .p05-tag{ position:absolute; z-index:2; padding:4px 10px; border-radius:8px; background:var(--white); box-shadow:inset 0 0 0 2px var(--line); font-size:var(--fs-caption); line-height:1.3; font-weight:700; color:var(--ink); }
-  .deck .slide[data-slide="M5-3"] .pl-steps{ gap:8px; }
-  .deck .slide[data-slide="M5-3"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
-  .deck .slide[data-slide="M5-3"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); }
-  .deck .slide[data-slide="M5-3"] .pl-steps > li > p{ font-size:var(--fs-body); padding-top:6px; }
-  .deck .slide[data-slide="M5-3"] .say{ padding:10px 22px 14px; }
-  .deck .slide[data-slide="M5-3"] .say p{ font-size:28px; line-height:1.34; margin-top:4px; }
-  .deck .slide[data-slide="M5-3"] .pl-stuck{ padding-top:10px; }
-
-  /* M5-5 — 번호 행 · 장면표 칩 → 요청문 카드 작은 그림 */
-  .deck .slide[data-slide="M5-5"] > .col{ top:166px; gap:22px; }
+  /* M5-5 — 요청문 받기 + 메모장 옮기기 한 실습(8차) */
+  .deck .slide[data-slide="M5-5"]{ --mt:172px; }
+  .deck .slide[data-slide="M5-5"] .pl-main{ gap:18px; }
+  .deck .slide[data-slide="M5-5"] .pl-steps{ gap:16px; }
   .deck .slide[data-slide="M5-5"] .pl-stuck{ margin-top:auto; }
-  .deck .slide[data-slide="M5-5"] .p05-chipgrid > li{ min-height:50px; }
-  .deck .slide[data-slide="M5-5"] .p05-req{ padding:20px 22px; }
-  .deck .slide[data-slide="M5-5"] .say{ padding:18px 26px 22px; }
-  .deck .p05-nw{ white-space:nowrap; }
-  .deck .p05-row{ display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:20px; align-items:center; }
-  .deck .p05-row > .no{ width:52px; height:52px; font-size:var(--fs-27); }
-  .deck .p05-row > .no.top{ align-self:start; }
-  .deck .p05-row > p{ font-size:var(--fs-27); line-height:1.4; font-weight:600; color:var(--ink); }
-  .deck .p05-r1{ display:flex; justify-content:space-between; align-items:baseline; gap:24px; }
-  .deck .p05-r1 .method{ flex:none; }
-  .deck .p05-r3{ display:flex; flex-direction:column; gap:10px; }
-  .deck .p05-r3 > .top-line{ display:flex; justify-content:space-between; align-items:baseline; gap:24px; font-size:var(--fs-27); line-height:1.4; font-weight:600; color:var(--ink); }
-  .deck .p05-pic{ display:grid; grid-template-columns:500px 56px minmax(0,1fr); align-items:center; column-gap:14px; }
-  .deck .p05-chipgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-  .deck .p05-chipgrid > li{ display:flex; align-items:center; justify-content:center; min-height:42px; padding:0 8px; border-radius:var(--r-md);
-    background:var(--white); box-shadow:inset 0 0 0 2px var(--line); font-size:var(--fs-caption); font-weight:700; color:var(--ink); white-space:nowrap; }
-  .deck .p05-req{ display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; column-gap:16px; padding:12px 22px;
-    background:var(--white); border-radius:var(--r-lg); box-shadow:var(--pl-shadow); }
-  .deck .p05-req svg{ width:48px; height:48px; stroke:var(--blue); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .deck .p05-req p{ font-size:var(--fs-box-desc); line-height:1.4; font-weight:600; color:var(--ink); }
-  .deck .p05-req p b{ font-weight:800; }
-
-  /* M5-6 · M5-9 — 좁은 왼쪽 열 */
-  .deck .slide[data-slide="M5-6"] .pl-steps{ gap:18px; }
-  .deck .slide[data-slide="M5-6"] .pl-main{ gap:18px; }
-  .deck .slide[data-slide="M5-9"]{ --bw:560px; --lc:620px; --hw:620px; --mt:168px; }
-  .deck .slide[data-slide="M5-9"] .phones{ width:460px; right:40px; gap:14px; top:128px; }
-  .deck .slide[data-slide="M5-9"] .pcol .phone{ width:140px; height:380px; }
-  .deck .slide[data-slide="M5-9"] .pl-main{ gap:14px; }
-  .deck .slide[data-slide="M5-9"] .pl-steps{ gap:12px; }
-  .deck .slide[data-slide="M5-9"] .pl-steps > li > p{ font-size:var(--fs-body); }
-  .deck .slide[data-slide="M5-9"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
-  .deck .slide[data-slide="M5-9"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); }
 
   /* M5-8 — 왼쪽 큰 글 + 시간 줄 */
   .deck .slide[data-slide="M5-8"] > .p05-left{ position:absolute; left:64px; width:520px; top:236px; display:flex; flex-direction:column; gap:28px; }
   .deck .slide[data-slide="M5-8"] .big-line{ font-size:var(--fs-52); }
   .deck .slide[data-slide="M5-8"] .big-line .kw{ white-space:nowrap; }
-  .deck .slide[data-slide="M5-10"] > .cells{ top:188px; }
-  .deck .slide[data-slide="M5-10"] .cells.row > li{ font-size:var(--fs-40); line-height:1.3; gap:18px; padding-top:18px; }   /* 그림 윗선 약 209px — 218px(개념 장 카드 줄)과 1px 차이로 흔들리던 자리를 떼어 놓음(윗선 3px이 화면 배율에 따라 2.4~3px) */
-  .deck .slide[data-slide="M5-10"] .cells.row svg{ width:72px; height:72px; }
-  /* 세 칸마다 무엇을 보는지 한 줄(초안 멘트에서 · 12-06 내용 보강) */
-  .deck .slide[data-slide="M5-10"] .cells.row > li > small{ font-size:var(--fs-body); line-height:1.45; font-weight:500; color:var(--gray-700); }
+  .deck .slide[data-slide="M5-8"] > .cells{ top:236px; }
+
+  /* M5-13 — 오늘 전체 흐름 일곱 칸 + 아래 두 묶음 */
+  .deck .p05-chain{ position:absolute; left:64px; right:64px; top:224px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:30px; }
+  .deck .p05-chain > li{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:28px 16px 34px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+  .deck .p05-chain > li.keep{ background:var(--blue-panel-strong); box-shadow:none; }
+  .deck .p05-chain > li + li::before{ content:""; position:absolute; left:-24px; top:50%; width:16px; height:16px; border-top:3px solid var(--gray-400); border-right:3px solid var(--gray-400); transform:translateY(-50%) rotate(45deg); }
+  .deck .p05-chain b{ font-size:var(--fs-27); line-height:1.25; font-weight:800; color:var(--ink); white-space:nowrap; }
+  .deck .p05-chain small{ font-size:var(--fs-22); font-weight:700; color:var(--gray-700); }
+  .deck .p05-grp{ position:absolute; left:64px; right:64px; top:440px; display:grid; grid-template-columns:2fr 5fr; column-gap:30px; }
+  .deck .p05-grp > span{ display:block; padding-top:14px; border-top:4px solid var(--blue-line); font-size:var(--fs-24); font-weight:800; color:var(--gray-700); }
+  .deck .p05-grp > .g1{ border-top-color:var(--blue); color:var(--blue); }
+  .deck .p05-tail{ position:absolute; left:64px; right:64px; top:560px; font-size:var(--fs-27); line-height:1.45; font-weight:600; color:var(--ink); }
 
   /* M5-11 — 막혔을 때 */
   .deck .slide[data-slide="M5-11"] .fix > li{ min-height:70px; padding:6px 0; }
@@ -70,9 +34,6 @@
   .deck .slide[data-slide="M5-11"] .fix .fx-say{ font-size:var(--fs-body); }
   .deck .slide[data-slide="M5-11"] .fix .fx-say .tbd{ margin-left:6px; }
 
-  /* MB-2 — 쉬는 시간 */
-  .deck .slide[data-slide="MB-2"] .pl-break-col{ position:absolute; left:64px; right:64px; top:440px; display:flex; flex-direction:column; gap:18px; }
-  .deck .slide[data-slide="MB-2"] .big-num small{ font-size:100px; letter-spacing:-.02em; margin-left:12px; }
 </style>
 
 <!-- ============ M5-1 · 간지 「영상 만들기」 ============ -->
@@ -80,22 +41,23 @@
   <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
   <div class="pd-dots" aria-hidden="true"></div>
   <p class="pd-eyebrow">PART</p>
-  <div class="dv-head"><p class="pl-dv-no">5</p><div class="dv-txt"><p class="dv-of">파트 5 / 6</p><h2 class="pd-title">영상 만들기</h2><p class="pd-sub">쓰는 앱 · ChatGPT · 메모장 · Flow · 카카오톡</p></div></div>
-  <div class="dv-way" aria-label="파트 6개 가운데 5번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-done" cx="702" cy="444" r="13"/><circle class="w-halo" cx="886" cy="354" r="34"/><circle class="w-now" cx="886" cy="354" r="21"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:886px; top:268px">지금 · 파트 5</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 대표 손님</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 소식 카드</li><li data-st="done" style="left:702px; top:488px"><b>4</b> 화면 구성</li><li data-st="now" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
+  <div class="dv-head"><p class="pl-dv-no">5</p><div class="dv-txt"><p class="dv-of">파트 5 / 6</p><h2 class="pd-title">영상 만들기</h2></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 5번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-done" cx="702" cy="444" r="13"/><circle class="w-halo" cx="886" cy="354" r="34"/><circle class="w-now" cx="886" cy="354" r="21"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:886px; top:268px">지금 · 파트 5</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 대표 손님</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 이번 소식</li><li data-st="done" style="left:702px; top:488px"><b>4</b> 화면 구성</li><li data-st="now" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
 </section>
 
 <!-- ============ M5-2 · 영상을 만드는 순서(pl-flow 6) · 앱별 묶음 ============
-     ①②③ ChatGPT · ④ 메모장 · ⑤ Flow · ⑥ 카카오톡. 강조: 색 글자(제목) · 형광펜 -->
+     ①②③ ChatGPT · ④ 메모장 · ⑤ Flow · ⑥ 재생 확인. 강조: 색 글자(제목) · 형광펜 -->
 <section class="slide pl-flow" data-slide="M5-2" data-shape="flow">
   <div class="pl-head">
     <p class="pl-sec">파트 5 · 영상 만들기</p>
     <h2 class="pl-title">영상을 만드는 <span class="kw">순서</span></h2>
+    <p class="pl-sub">① ②는 쉬기 전에 했습니다 · 지금은 ③부터</p>
   </div>
   <ol class="hflow" data-viz="flow6">
-    <li><span class="no">1</span>
+    <li class="p05-done"><span class="no">1</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 11l2 2 3-4"/></svg>
       <b>보기로 고르기</b><span class="app">ChatGPT</span></li>
-    <li><span class="no">2</span>
+    <li class="p05-done"><span class="no">2</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
       <b>장면표 승인</b><span class="app"></span></li>
     <li class="ge"><span class="no">3</span>
@@ -107,166 +69,31 @@
     <li class="ge"><span class="no">5</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
       <b><span class="mk">영상 만들기</span></b><span class="app">Flow</span></li>
-    <li><span class="no">6</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7z"/></svg>
-      <b>저장하고 보내기</b><span class="tbd">〔저장 위치 폰 테스트 후〕</span><span class="app">카카오톡</span></li>
+    <li class="ge"><span class="no">6</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <b>재생해 확인하기</b><span class="app"></span></li>
   </ol>
 </section>
 
-<!-- ============ M5-12 · 개념 장(pl-chat 틀 · 정의 → 비유 → 사용법) — 12-06 강사 「개념이 없다」 지적으로 추가 ============ -->
-<section class="slide pl-chat" data-slide="M5-12" data-shape="concept">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half wide">
-    <p class="pl-sec">파트 5 · 영상 만들기</p>
-    <h2 class="pl-title"><span class="kw">장면표</span>를 정하고 <span class="kw">요청문</span>으로 씁니다</h2>
-  </div>
-  <div class="pl-rows">
-    <div class="pl-row"><span class="lab">정의</span>
-      <p><b>장면표</b> 여섯 가지를 한 칸씩 정한 표<br><b>요청문</b> 장면표를 <span class="mk">한 문단</span>으로 쓴 글</p></div>
-    <div class="pl-row"><span class="lab">비유</span>
-      <div class="with-pic">
-        <svg class="pic" width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="왼쪽 주문 메모에서 화살표를 따라 오른쪽 주문서로 옮겨 적는 그림">
-          <rect class="fw" x="4" y="28" width="80" height="104" rx="6"/>
-          <rect class="tagbg" x="14" y="38" width="60" height="28" rx="5"/>
-          <text x="44" y="58" text-anchor="middle">메모</text>
-          <path class="ln" d="M18 86h52M18 108h36"/>
-          <path class="ln" d="M94 80h24M110 70l10 10-10 10"/>
-          <rect class="fw" x="128" y="10" width="78" height="134" rx="6"/>
-          <rect class="tagbg" x="136" y="20" width="62" height="28" rx="5"/>
-          <text x="167" y="40" text-anchor="middle">주문서</text>
-          <path class="ln" d="M142 68h50M142 88h50M142 108h50M142 128h30"/>
-        </svg>
-        <p><b>주문 메모와 주문서</b><br>메모로 정하고, 주방에 넘길 때 주문서로 씁니다</p>
-      </div></div>
-  </div>
-  <div class="cpt" data-viz="usage-card" role="img" aria-label="미용실 예: 장면표 여섯 칸 값과 그것을 한 문단으로 쓴 요청문">
-    <div class="bar"><span class="lab">사용법</span><span>ChatGPT → 메모장 → Flow</span></div>
-    <div class="bd">
-      <div class="fld"><small>장면표 · 보기를 골라 만듭니다(미용실 예)</small><p>크기 미디엄 · 눈높이 · 거울에 비친 의자 · 고정 · 밝고 고른 빛 · 배경음만</p></div>
-      <div class="fld"><small>요청문 · ChatGPT가 씁니다</small><p>거울 앞 빈 의자를 눈높이에서 중간 크기로 찍습니다. 카메라는 고정하고 밝고 고른 빛으로, 배경음만 넣습니다</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ M5-3 · 보기를 받아 내가 고릅니다(pl-phone1) ============
-     말해 보세요가 김. 강조: 색 글자(제목) · 굵은 밑줄 -->
-<section class="slide pl-phone1 do" data-slide="M5-3" data-shape="screen-operation">
+<!-- ============ M5-5 · 요청문 받아 메모장에 옮기기(8차 · 옛 M5-5 + M5-6 한 실습) ============ -->
+<section class="slide pl-phones do" data-slide="M5-5" data-shape="screen-operation">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title">보기를 받아 <span class="kw">내가 고릅니다</span></h2>
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>메모장</span></p>
+    <h2 class="pl-title">요청문을 받아 <span class="kw">메모장</span>에 옮깁니다</h2>
   </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 8분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>8분</b></div>
   <div class="pl-main">
-    <p class="method"><small>묻는 방법</small><b>보기를 받아 고르기</b></p>
-    <ol class="pl-steps">
-      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><p>파트 3에서 소식 카드를 만든 대화에서 이어 갑니다</p></li>
-    </ol>
     <div class="say">
       <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
-      <p>소식 카드로 8초 영상을 만들려고 해. 크기, 높이와 각도, 시선, 움직임, 빛, 소리를 하나씩 보기로 물어봐 줘</p>
+      <p>이 장면표로 Flow에 넣을 요청문 써 줘</p>
     </div>
-    <ul class="lines"><li>소리의 기본값은 <span class="em-line">배경음만, 말소리 없음</span>입니다</li></ul>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>보기 없이 혼자 정하면 → <b>「보기 세 개 중에 내가 고를게」</b><br>소리를 안 묻거나 말소리를 넣으면 → <b>「소리는 배경음만, 말소리 없이로 해 줘」</b></p></div>
-  </div>
-  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
-    <div class="chat sm" data-viz="chat" role="img" aria-label="소식 카드 대화: ChatGPT가 크기 보기 세 개를 주고 사장님이 가까이를 고른다">
-      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
-      <div class="log">
-        <div class="cx-me msg" style="--t:0.4s">하나씩 보기로 물어봐 줘</div>
-        <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>크기를 골라 주세요.<br>① 멀리서<br>② 중간<br>③ 가까이</p></div>
-        <div class="cx-me msg" style="--t:2.0s">③ 가까이</div>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 견본(게이트 C 승인) M5-4 -->
-<section class="slide pl-scene do" data-slide="M5-4" data-shape="structure">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title"><span class="kw">장면표</span>를 승인합니다</h2>
-  </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 4분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>4분</b></div>
-  <div class="pl-main">
     <ol class="pl-steps">
-      <li><span class="no">1</span><p>같은 대화에서 이어 갑니다</p></li>
-      <li><span class="no">2</span><p>맞으면 승인하고, 고칠&nbsp;곳은 한&nbsp;칸씩 말로 고칩니다</p></li>
-      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><p>글자와 숫자는 <span class="em-line">보내는 메시지</span>에 씁니다</p></li>
+      <li><span class="no">1</span><p>요청문을 길게 눌러 <span class="em-tag">복사</span></p></li>
+      <li><span class="no">2</span><p>메모장에서 <span class="em-tag">새 메모</span> 만들기</p></li>
+      <li><span class="no">3</span><p>새 메모에 <span class="em-tag">붙여 넣기</span> <span class="tbd">〔폰 테스트 후〕</span></p></li>
     </ol>
     <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>표가 영어로 나오거나 칸이 빠지면 → <b>「한국어로, 여섯 칸 모두 넣어서 다시 정리해 줘」</b><br>마음에 안 드는 칸이 있으면 → <b>「빛 칸만 바꿔 줘」</b></p></div>
-  </div>
-  <div class="scene" data-viz="scene-table">
-    <p class="sc-head">예시 · 미용실 (보여 줄 것: 거울 앞 빈 의자)</p>
-    <ol>
-      <li><b>크기</b><span>미디엄 · 거울 앞 의자</span></li>
-      <li><b>높이와 각도</b><span>눈높이</span></li>
-      <li><b>시선</b><span>거울에 비친 의자</span></li>
-      <li><b>움직임</b><span>고정</span></li>
-      <li><b>빛</b><span>밝고 고른 빛</span></li>
-      <li><b>소리</b><span>배경음만 · 말소리 없음</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ M5-5 · 요청문은 AI가 씁니다(pl-say) ============
-     번호 ①②③ 행 · 장면표 여섯 칩 → 요청문 카드 작은 그림. 강조: 색 글자(제목) · 굵은 밑줄 -->
-<section class="slide pl-say do" data-slide="M5-5" data-shape="flow">
-  <div class="pl-head">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title">요청문은 <span class="kw">AI가</span> 씁니다</h2>
-  </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 3분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>3분</b></div>
-  <div class="col">
-    <div class="p05-r1">
-      <div class="p05-row"><span class="no">1</span><p>같은 대화에서 이어 갑니다</p></div>
-      <p class="method"><small>묻는 방법</small><b>요청문을 AI에게 써 달라고 하기</b></p>
-    </div>
-    <div class="p05-row"><span class="no">2</span>
-      <div class="say">
-        <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
-        <p>이 장면표로 Flow에 넣을 요청문 써 줘</p>
-      </div></div>
-    <div class="p05-row"><span class="no top">3</span>
-      <div class="p05-r3">
-        <div class="top-line"><span>장면표의 여섯 가지가 들어갔는지 읽어 봅니다</span><span>요청문 언어: 한국어 또는 영어 <span class="tbd">〔폰 테스트 후〕</span></span></div>
-        <div class="p05-pic" data-viz="scene-to-request" role="img" aria-label="장면표 여섯 칸 칩에서 화살표로 요청문 카드로 이어지는 그림">
-          <ul class="p05-chipgrid">
-            <li>크기</li><li>높이와 각도</li><li>시선</li><li>움직임</li><li>빛</li><li>소리</li>
-          </ul>
-          <span class="arr dk" aria-hidden="true"></span>
-          <div class="p05-req">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
-            <p><b>요청문</b>은 Flow 입력칸에 붙여 넣는 글입니다</p>
-          </div>
-        </div>
-      </div></div>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>요청문에 글자나 말소리가 들어 있으면 → <b>「글자 없이, 말소리 없이 배경음만으로 요청문 다시 써 줘」</b></p></div>
-  </div>
-</section>
-
-<!-- ============ M5-6 · 메모장을 거쳐 옮깁니다(pl-phones 3) ============
-     강조: 괄호 표지(복사 · 새 메모 · 붙여 넣기) 한 형태 -->
-<section class="slide pl-phones do" data-slide="M5-6" data-shape="screen-operation">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>메모장</span></p>
-    <h2 class="pl-title"><span class="kw">메모장</span>을 거쳐 옮깁니다</h2>
-  </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 4분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>4분</b></div>
-  <div class="pl-main">
-    <ol class="pl-steps">
-      <li><span class="no">1</span><p>ChatGPT의 요청문을 길게 눌러 <span class="em-tag">복사</span></p></li>
-      <li><span class="no">2</span><p>메모장을 열어 <span class="em-tag">새 메모</span> 만들기</p></li>
-      <li><span class="no">3</span><p>새 메모에 <span class="em-tag">붙여 넣기</span></p></li>
-      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><p>복사 · 붙여 넣기 메뉴 이름 <span class="tbd">〔폰 테스트 후〕</span></p></li>
-    </ol>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>붙여 넣은 글에 ChatGPT의 앞뒤 설명까지 섞여 있으면 → <b>「요청문만 따로 보여 줘」</b></p></div>
+      <p>글자나 말소리가 들어 있으면 → <b>「글자 없이, 말소리 없이 배경음만으로 요청문 다시 써 줘」</b></p></div>
   </div>
   <div class="phones" data-viz="phone">
     <div class="pcol">
@@ -291,10 +118,9 @@
 <section class="slide pl-phone1 night do" data-slide="M5-7" data-shape="screen-operation">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Flow</span></p>
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Flow</span></p>
     <h2 class="pl-title">Flow에서 만듭니다</h2>
   </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 7분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>7분</b></div>
   <div class="pl-main">
     <ol class="pl-steps">
       <li><span class="no">1</span><p>메모장에서 요청문 복사</p></li>
@@ -322,70 +148,16 @@
 <section class="slide pl-wait" data-slide="M5-8" data-shape="classification">
   <div class="pl-head">
     <p class="pl-sec">파트 5 · 영상 만들기</p>
-    <h2 class="pl-title">기다리는 동안</h2>
+    <h2 class="pl-title">만들어지면 <span class="kw">재생해 확인</span>합니다</h2>
   </div>
   <div class="p05-left">
     <p class="big-line">크레딧이 하루치라 <span class="kw">한 번에 한 편씩</span> 만듭니다</p>
     <ul class="lines"><li>생성에 걸리는 시간 <span class="tbd">〔폰 테스트 후〕</span></li></ul>
   </div>
   <ul class="cells">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>장면표 다시 읽기</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>옆 사람 화면 보기</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>이어폰 꺼내 두기</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>끝까지 재생해 봅니다</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>장면표와 같은지 봅니다</li>
   </ul>
-</section>
-
-<!-- ============ M5-9 · 저장하고 카카오톡으로 보냅니다(pl-phones 3 · Page 바탕) ============
-     Flow · 카카오톡이 섞여 Night 아님. 강조: 괄호 표지(More · Download) · 굵은 밑줄 -->
-<section class="slide pl-phones do" data-slide="M5-9" data-shape="screen-operation">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half">
-    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Flow</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>카카오톡</span></p>
-    <h2 class="pl-title">저장하고 <span class="kw">카카오톡</span>으로 보냅니다</h2>
-  </div>
-  <div class="pl-timer" role="timer" aria-label="타이머 6분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>6분</b></div>
-  <div class="pl-main">
-    <ol class="pl-steps">
-      <li><span class="no">1</span><p>영상을 열고 <span class="em-tag">More</span> → <span class="p05-nw"><span class="em-tag">Download</span>로</span> 저장 <span class="tbd">〔저장 위치 폰 테스트 후〕</span></p></li>
-      <li><span class="no">2</span><p>갤러리에서 영상 확인 <span class="tbd">〔폰 테스트 후〕</span></p></li>
-      <li><span class="no">3</span><p>카카오톡으로 보내기 · 나에게 · 가족에게</p></li>
-      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><p>손님에게는 <span class="em-line">받겠다고 하신 분께만</span> 보냅니다</p></li>
-    </ol>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>영상에 말소리가 들어 있으면 → <b>「글자 없이, 말소리 없이 배경음만으로 요청문 다시 써 줘」</b></p></div>
-  </div>
-  <div class="phones" data-viz="phone">
-    <div class="pcol">
-      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">Flow 영상<br>영상 고르기 → More → Download</div>
-        <span class="no" style="left:45px;top:300px">1</span>
-      </div></div>
-    </div>
-    <div class="pcol">
-      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">갤러리<br>저장된 영상</div>
-        <span class="no" style="left:45px;top:300px">2</span>
-      </div></div>
-    </div>
-    <div class="pcol">
-      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">카카오톡<br>영상 첨부 → 메시지에 날짜와 전화번호 → 보내기</div>
-        <span class="no" style="left:45px;top:300px">3</span>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ M5-10 · 보내기 전에 지킬 것(pl-check3) ============
-     아이콘 세 칸. 강조: 색 글자(제목) · 굵은 밑줄 -->
-<section class="slide pl-check3" data-slide="M5-10" data-shape="checklist">
-  <div class="pl-head">
-    <p class="pl-sec">파트 5 · 영상 만들기</p>
-    <h2 class="pl-title">보내기 전에 <span class="kw">지킬 것</span></h2>
-  </div>
-  <ul class="cells row">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>실제와 같게</span><small>팔지 않는 메뉴, 사실과 다른 장면이 보이면 다시 만듭니다</small></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/><path d="M3 3l18 18"/></svg><span>남의 얼굴과 로고는 빼고</span><small>다른 사람 얼굴, 다른 가게 로고, 캐릭터는 장면에서 뺍니다</small></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>AI 목소리가 <span class="em-line">써 본 것처럼</span> 말하지 않게</span><small>음식은 먹어 본 것처럼, 미용실은 받아 본 것처럼 말하는지 귀로 들어 봅니다</small></li>
-  </ul>
-  <p class="pl-foot">보내는 메시지에 「AI로 만든 영상입니다」 한 줄을 적어 두면 안전합니다</p>
 </section>
 
 <!-- ============ M5-11 · 막혔을 때(pl-fix) ============
@@ -399,24 +171,19 @@
     <li class="fx-head"><span>증상</span><span></span><span>다시 보낼 말 · 할 일</span></li>
     <li><span class="fx-sym">영상이 엉뚱하면</span><span class="arr dk" aria-hidden="true"></span><span class="fx-say">「장면표와 다른 곳 한 군데만 고쳐서 요청문 다시 써 줘」</span></li>
     <li><span class="fx-sym">만들기가 실패하면</span><span class="arr dk" aria-hidden="true"></span><span class="fx-say">「요청문을 짧게 줄여서 다시 써 줘」</span></li>
-    <li><span class="fx-sym">저장이 안 되면</span><span class="arr dk" aria-hidden="true"></span><span class="fx-say"><span class="em-tag">More</span> → <span class="em-tag">Download</span> 다시 <span class="tbd">〔폰 테스트 후〕</span></span></li>
     <li><span class="fx-sym">말소리나 글자가 나오면</span><span class="arr dk" aria-hidden="true"></span><span class="fx-say">「글자 없이, 말소리 없이 배경음만으로 요청문 다시 써 줘」</span></li>
     <li><span class="fx-sym">앱이 느리면</span><span class="arr dk" aria-hidden="true"></span><span class="fx-say">와이파이를 끄고 모바일 데이터로 바꿉니다</span></li>
   </ul>
 </section>
 
-<!-- ============ MB-2 · 쉬는 시간(pl-break) · 분만 ============ -->
-<section class="slide pl-break" data-slide="MB-2" data-shape="declaration">
+<!-- ============ M5-13 · 이 흐름으로(8차 · 강사 「이렇게 놔두고 이 흐름으로 가시면 돼요 · 한 장 정리」) ============ -->
+<section class="slide pl-flow" data-slide="M5-13" data-shape="flow">
   <div class="pl-head">
     <p class="pl-sec">파트 5 · 영상 만들기</p>
-    <h2 class="pl-title">쉬는 시간</h2>
+    <h2 class="pl-title">영상은 <span class="kw">이 흐름</span>으로 만듭니다</h2>
   </div>
-  <p class="big-num">10<small>분</small></p>
-  <div class="pl-break-col">
-    <p class="big-line">쉽니다</p>
-    <ul class="lines">
-      <li>영상이 아직 안 된 분은 이어서 해도 됩니다</li>
-      <li><span class="lab">다음</span> 파트 6 두 번째 영상</li>
-    </ul>
-  </div>
+  <ol class="p05-chain" data-viz="whole-flow" aria-label="오늘 전체 흐름: 가게 설명, 대표 손님(지침에 둠) → 이번 소식, 장면표, 요청문, 메모장, Flow 영상(소식마다 새로)"><li class="keep"><span class="no">1</span><b>가게 설명</b><small>지침</small></li><li><span class="no">2</span><b>대표 손님</b><small>지침</small></li><li><span class="no">3</span><b>이번 소식</b><small>보기 · 사진</small></li><li><span class="no">4</span><b>장면표</b><small>인터뷰</small></li><li><span class="no">5</span><b>요청문</b><small>ChatGPT</small></li><li><span class="no">6</span><b>메모장</b><small>옮기기</small></li><li><span class="no">7</span><b>Flow 영상</b><small>확인</small></li></ol>
+  <div class="p05-grp"><span class="g1">지침에 넣어 둡니다</span><span class="g2">소식이 생길 때마다 여기서부터</span></div>
+  <p class="p05-tail">가게 설명과 대표 손님은 프로젝트에 그대로 둡니다. 다음 소식은 ③ 이번 소식부터 다시 합니다</p>
 </section>
+
