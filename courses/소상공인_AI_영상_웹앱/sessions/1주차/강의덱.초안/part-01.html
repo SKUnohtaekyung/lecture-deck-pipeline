@@ -1,0 +1,422 @@
+<!-- part-01 · M0-2~M0-5 · M1-1~M1-10 (표지 M0-1은 셸) · 견본 장(M1-1 · M1-3 · M1-7 · M1-8)은 승인본 그대로 -->
+<style data-part="01">
+  /* 보조 줄(단계 안 작은 설명) — 24px 회색 */
+  .deck .p01-sb{ display:block; margin-top:6px; font-size:var(--fs-24); line-height:1.4; font-weight:500; color:var(--gray-700); }
+  /* M0-2 가로 흐름 — 아이콘을 키우고 아래로 내려 빈 아래를 줄인다 */
+  .deck .slide[data-slide="M0-2"] .p01-res{ position:absolute; left:64px; right:64px; top:196px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; }
+  .deck .slide[data-slide="M0-2"] .p01-res > li{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .deck .slide[data-slide="M0-2"] .p01-mock{ height:260px; display:flex; flex-direction:column; justify-content:center; }
+  .deck .slide[data-slide="M0-2"] .p01-cap{ display:flex; align-items:center; gap:12px; margin-top:12px; }
+  .deck .slide[data-slide="M0-2"] .p01-cap b{ font-size:var(--fs-box-title, 28px); font-weight:800; color:var(--ink); }
+  .deck .slide[data-slide="M0-2"] .p01-res > li > span{ font-size:var(--fs-24); line-height:1.45; color:var(--gray-700); }
+  /* M0-3 시간 막대 — 분 비율(인라인 style 대신) */
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(1){ --m:60; }
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(2){ --m:10; }
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(3){ --m:40; }
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(4){ --m:40; }
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(5){ --m:10; }
+  .deck .slide[data-slide="M0-3"] .tbar > li:nth-child(6){ --m:20; }
+  .deck .slide[data-slide="M0-3"] .tbar > li > b{ line-height:1.4; }
+  /* M0-3 막대는 옅은 면(남색 면 금지 · 남색은 숫자만) · 쉬는 시간은 선만 · 분은 모두 같은 크기 남색 숫자 */
+  .deck .slide[data-slide="M0-3"] .tbar{ top:250px; }
+  .deck .slide[data-slide="M0-3"] .tbar > li > i{ background:var(--blue-panel-strong); }
+  .deck .slide[data-slide="M0-3"] .tbar > li.rest > i{ background:none; box-shadow:inset 0 0 0 2px var(--blue-line); }
+  .deck .slide[data-slide="M0-3"] .tbar > li > small{ order:-1; font-size:var(--fs-box-desc); font-weight:800; color:var(--blue); }
+  .deck .slide[data-slide="M0-3"] .tbar > li.rest > small{ color:var(--gray-400); }
+  /* M0-5 폰 두 대 */
+  .deck .slide[data-slide="M0-5"]{ --lc:560px; }
+  .deck .slide[data-slide="M0-5"] .phones{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* M1-2 폰 속 대화 — 제목을 오른쪽 열로 */
+  .deck .slide[data-slide="M1-2"] .pl-head{ left:656px; right:64px; }
+  .deck .slide[data-slide="M1-2"] > .col{ top:310px; justify-content:flex-start; }
+  .deck .p01-q{ display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+  .deck .p01-q .ask{ font-size:var(--fs-40); }
+  /* M1-6 말하기 실습 */
+  .deck .slide[data-slide="M1-6"] > .col{ top:176px; gap:30px; }
+  .deck .slide[data-slide="M1-6"] > .col > .pl-stuck{ margin-top:auto; }
+  /* M1-9 폰 한 대 — 말해 보세요 카드가 단계 사이에 들어간다 */
+  .deck .slide[data-slide="M1-9"]{ --lc:700px; --mt:176px; }
+  .deck .slide[data-slide="M1-9"] .pl-main{ gap:14px; }
+  .deck .slide[data-slide="M1-9"] .pl-steps{ gap:12px; }
+  .deck .slide[data-slide="M1-9"] .say{ padding:10px 22px 14px; }
+  .deck .slide[data-slide="M1-9"] .say p{ margin-top:4px; }
+  .deck .slide[data-slide="M1-9"] .pl-steps > li > p{ line-height:1.38; }
+  .deck .slide[data-slide="M1-9"] .pl-main > .pl-stuck{ margin-top:0; }
+  .deck .p01-nw{ white-space:nowrap; }
+</style>
+
+<!-- ============ M0-2 · 오늘 만드는 것(pl-flow 3) ============ -->
+<section class="slide s02-slide pl-flow" data-slide="M0-2" data-shape="flow">
+  <div class="pl-head">
+    <p class="pl-sec">시작</p>
+    <h2 class="pl-title">오늘 <span class="kw">만드는 것</span></h2>
+  </div>
+  <ol class="p01-res" data-viz="result-preview" aria-label="오늘 끝나면 남는 것 세 가지">
+    <li><div class="p01-mock"><div class="rm rm-note"><p class="rm-h">「내 가게」 지침</p><div class="rm-row on"><small>가게 설명</small><span>학교 앞 떡볶이집</span></div><div class="rm-row on"><small>대표 손님</small><span>점심 포장 단골</span></div><div class="rm-row on"><small>소식 카드</small><span>겨울 새 메뉴 출시</span></div></div></div><p class="p01-cap"><span class="no">1</span><b>「내 가게」 프로젝트</b></p><span>ChatGPT가 우리 가게를 압니다</span></li>
+    <li><div class="p01-mock"><div class="rm rm-persona"><div class="rm-top"><span class="rm-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><div><p class="rm-h">대표 손님</p><p class="rm-t">점심 전에 포장해 가는 단골</p></div></div><ul class="rm-tags"><li>양 많음</li><li>빠른 포장</li><li>학교 앞 떡볶이집</li></ul></div></div><p class="p01-cap"><span class="no">2</span><b>대표 손님</b></p><span>소식을 받을 손님 한 사람을 정합니다</span></li>
+    <li><div class="p01-mock"><div class="rm-video"><svg class="rm-scene" viewBox="0 0 320 180" aria-hidden="true"><path class="s-tbl" d="M0 150h320"/><ellipse class="s-plate" cx="160" cy="132" rx="118" ry="30"/><path class="s-bowl" d="M70 104 Q160 196 250 104 Z"/><ellipse class="s-rim" cx="160" cy="104" rx="90" ry="20"/><g class="s-food"><rect x="104" y="92" width="44" height="14" rx="7" transform="rotate(-12 126 99)"/><rect x="146" y="96" width="44" height="14" rx="7" transform="rotate(10 168 103)"/><rect x="124" y="104" width="44" height="14" rx="7" transform="rotate(-4 146 111)"/><rect x="176" y="90" width="38" height="13" rx="6.5" transform="rotate(-18 195 96)"/></g><path class="s-steam" d="M128 72c-8-10 8-16 0-28M160 66c-8-10 8-16 0-28M192 72c-8-10 8-16 0-28"/></svg><span class="rm-play" aria-hidden="true"></span><span class="rm-sec">8초</span></div></div><p class="p01-cap"><span class="no">3</span><b>8초 소식 영상</b></p><span>대표 손님에게 보낼 영상 한 편</span></li>
+  </ol>
+</section>
+
+<!-- ============ M0-3 · 오늘의 시간표(pl-timebar · 분만) ============ -->
+<section class="slide s03-slide pl-timebar" data-slide="M0-3" data-shape="numeric">
+  <div class="pl-head">
+    <p class="pl-sec">시작</p>
+    <h2 class="pl-title">오늘의 <span class="kw">시간표</span></h2>
+  </div>
+  <ol class="tbar" data-viz="timebar">
+    <li><i></i><b>파트 1 우리 가게 알려 주기<br>파트 2 대표 손님 정하기</b><small>60분</small></li>
+    <li class="rest"><i></i><b>쉬기</b><small>10분</small></li>
+    <li><i></i><b>파트 3 알릴 소식 정하기<br>Flow 설치<br>파트 4 화면 구성</b><small>40분</small></li>
+    <li><i></i><b>파트 5 영상 만들기</b><small>40분</small></li>
+    <li class="rest"><i></i><b>쉬기</b><small>10분</small></li>
+    <li><i></i><b>파트 6<br>두 번째<br>영상 · 정리</b><small>20분</small></li>
+  </ol>
+</section>
+
+<!-- ============ M0-4 · 질문 한 줄(pl-ask) ============ -->
+<section class="slide pl-ask" data-slide="M0-4" data-shape="declaration">
+  <div class="pl-head">
+    <p class="pl-sec">시작</p>
+    <h2 class="pl-title">AI 쓰면서 <span class="kw">답답했던 것</span></h2>
+  </div>
+  <p class="ask">AI를 쓰면서 <span class="mk">답답했던 것</span>이 있으셨나요?</p>
+</section>
+
+<!-- ============ M0-5 · 폰 두 대(pl-phones 2 · 표식 없음) ============ -->
+<section class="slide pl-phones" data-slide="M0-5" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-sec">시작</p>
+    <h2 class="pl-title"><span class="kw">ChatGPT</span>를 열어 둡니다</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>ChatGPT 앱을 엽니다
+        <span class="p01-sb">아래에 <span class="em-tag">Home</span> · <span class="em-tag">Explore</span>가 보이는 화면</span>
+        <span class="p01-sb">왼쪽 위에 메뉴(사이드바)가 있는 화면 → 앱을 업데이트합니다 <span class="tbd">〔폰 테스트 후〕</span></span></p></li>
+      <li><span class="no">2</span><p>폰 설정에서 안드로이드 버전을 봅니다
+        <span class="p01-sb"><span class="em-num">12</span> 이상이면 Flow 설치 조건에 맞습니다</span></p></li>
+    </ol>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">ChatGPT 첫 화면<br>아래 메뉴 이름 Home · Explore</div>
+        <span class="no" style="left:55px;top:346px">1</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">설정 → 휴대전화 정보 → 안드로이드 버전</div>
+        <span class="no" style="left:55px;top:290px">2</span>
+      </div></div>
+      <span class="tagline"><span class="tbd">〔폰 테스트 후〕</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 견본(게이트 C 승인) M1-1 -->
+<section class="slide part-divider" data-slide="M1-1" data-shape="declaration">
+  <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
+  <div class="pd-dots" aria-hidden="true"></div>
+  <p class="pd-eyebrow">PART</p>
+  <div class="dv-head"><p class="pl-dv-no">1</p><div class="dv-txt"><p class="dv-of">파트 1 / 6</p><h2 class="pd-title">내 가게 프로젝트</h2><p class="pd-sub">쓰는 앱 · ChatGPT(받아쓰기 · 프로젝트)</p></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 1번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-halo" cx="150" cy="582" r="34"/><circle class="w-now" cx="150" cy="582" r="21"/><circle class="w-next" cx="334" cy="530" r="12"/><circle class="w-next" cx="518" cy="526" r="12"/><circle class="w-next" cx="702" cy="444" r="12"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:150px; top:496px">지금 · 파트 1</p><ol><li data-st="now" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="next" style="left:334px; top:574px"><b>2</b> 대표 손님</li><li data-st="next" style="left:518px; top:570px"><b>3</b> 소식 카드</li><li data-st="next" style="left:702px; top:488px"><b>4</b> 화면 구성</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
+</section>
+
+<!-- ============ M1-2 · 폰 속 대화(pl-chatphone · 단계 불편) ============ -->
+<section class="slide pl-chatphone" data-slide="M1-2" data-shape="declaration">
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
+    <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 사장님이 연말에 손님 모으는 글을 부탁하자 ChatGPT가 어느 가게에나 맞는 답을 하는 모습">
+      <div class="bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        ChatGPT
+      </div>
+      <div class="log">
+        <div class="cx-me msg" style="--t:.4s">연말에 손님 모으는 글 써 줘</div>
+        <div class="cx-ai msg" style="--t:1.2s">
+          <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+          <p>연말을 맞아 특별한 혜택을 준비했습니다! 많은 방문 부탁드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="pl-head">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title">물어보면 <span class="kw p01-nw">어디서 본 듯한 답</span>이 나옵니다</h2>
+  </div>
+  <div class="col">
+    <div class="p01-q"><span class="lab">불편</span>
+      <p class="ask">이런 답, <span class="mk">받아 보신 적</span> 있으신가요</p></div>
+  </div>
+</section>
+
+<!-- 견본(게이트 C 승인) M1-3 -->
+<section class="slide pl-chat" data-slide="M1-3" data-shape="concept">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title">AI는 <span class="kw">우리 가게</span>를 모릅니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">정의</span>
+      <p>말하지 않은 것은 <span class="mk">보통 가게 기준</span>으로 채웁니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span>
+      <div class="with-pic">
+        <svg class="pic" width="220" height="206" viewBox="0 0 220 206" role="img" aria-label="첫 출근 명찰을 단 직원 그림. 머리 옆 말풍선에 물음표">
+          <path class="fw" d="M16 204 V182 C16 140 144 140 144 182 V204 Z"/>
+          <circle class="fw" cx="80" cy="96" r="34"/>
+          <rect class="tagbg" x="38" y="160" width="84" height="30" rx="6"/>
+          <text x="80" y="181" text-anchor="middle">첫 출근</text>
+          <circle class="dash" cx="124" cy="62" r="4"/>
+          <circle class="dash" cx="140" cy="48" r="6"/>
+          <circle class="dash" cx="180" cy="38" r="32"/>
+          <text class="q" x="180" y="51" text-anchor="middle">?</text>
+        </svg>
+        <p><b>오늘 처음 온 똑똑한 직원</b><br>일은 잘합니다 ·<br>우리 가게는 처음입니다</p>
+      </div></div>
+  </div>
+  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 사장님이 연말에 손님 모으는 글을 부탁하고 ChatGPT가 어느 가게에나 맞는 답을 하는 모습">
+    <div class="bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      ChatGPT
+    </div>
+    <div class="log">
+      <div class="cx-me msg" style="--t:.4s">연말에 손님 모으는 글 써 줘</div>
+      <div class="cx-ai msg" style="--t:1.2s">
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+        <p>연말을 맞아 특별한 혜택을 준비했습니다! 많은 방문 부탁드립니다.</p>
+        <span class="cx-note">어느 가게에나 맞는 말</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1-4 · 질문받기 대화(pl-ladder · 단계 사용법) ============ -->
+<section class="slide pl-ladder" data-slide="M1-4" data-shape="flow">
+  <div class="pl-head">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title">먼저 <span class="kw">질문</span>을 받습니다</h2>
+  </div>
+  <p class="method"><span class="lab">사용법</span><small>묻는 방법</small><b>먼저 질문받기</b></p>
+  <div class="say">
+    <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+    <p>우리 가게 소개를 쓰려고 해.<br>하나씩 물어봐 줘</p>
+  </div>
+  <span class="arr dk" aria-hidden="true"></span>
+  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 가게 소개를 쓰려고 하니 하나씩 물어봐 달라고 하자 ChatGPT가 어떤 가게인지, 가장 많이 나가는 메뉴가 무엇인지 차례로 묻는 모습">
+    <div class="bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      ChatGPT
+    </div>
+    <div class="log">
+      <div class="cx-me msg" style="--t:.4s">우리 가게 소개를 쓰려고 해. 하나씩 물어봐 줘</div>
+      <div class="cx-ai msg" style="--t:1.2s">
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+        <p>어떤 가게인가요?</p>
+      </div>
+      <div class="cx-me msg" style="--t:2s">동네 분식집이에요</div>
+      <div class="cx-ai msg" style="--t:2.8s">
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+        <p>가장 많이 나가는 메뉴는 무엇인가요?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1-5 · 말로 입력(pl-phone1 · 표식 없음) ============ -->
+<section class="slide pl-phone1" data-slide="M1-5" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title">말로 <span class="kw">입력</span>합니다</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>입력창의 <span class="em-tag">마이크 버튼</span>을 누르고 말합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p>말한 것이 글자로 입력창에 들어갑니다</p></li>
+      <li><span class="no">3</span><p>틀린 글자는 보내기 전에 고칩니다</p></li>
+      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><p>옆 사람 소리가 섞이면 <span class="em-line">작게 말하거나 자판으로</span> 쳐도 됩니다</p></li>
+    </ol>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span><div class="ph">ChatGPT 입력창 → 받아쓰기 버튼</div>
+    <span class="em-ring" style="left:172px;top:438px;width:60px;height:60px"></span>
+    <span class="no" style="left:164px;top:384px">1</span>
+    <span class="no" style="left:16px;top:300px">2</span>
+    <span class="no" style="left:16px;top:384px">3</span>
+  </div></div>
+</section>
+
+<!-- ============ M1-6 · 말하기 실습(pl-say) ============ -->
+<section class="slide pl-say do" data-slide="M1-6" data-shape="flow">
+  <div class="pl-head">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">질문에 답하며 <span class="kw">가게 설명</span> 만들기</h2>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 6분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>6분</b></div>
+  <div class="col">
+    <div class="say big">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>우리 가게 소개를 쓰려고 해. 하나씩 물어봐 줘</p>
+    </div>
+    <ol class="hsteps">
+      <li><span class="no">1</span><span><span class="em-tag">마이크</span>를 눌러 말합니다</span></li>
+      <li><span class="no">2</span><span>ChatGPT가 묻는 것에 하나씩 답합니다</span></li>
+      <li><span class="no">3</span><span>대여섯 번 주고받습니다</span></li>
+      <li><span class="no">4</span><span>가게 설명 한 문단을 받습니다</span></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>질문을 한꺼번에 하면 → <b>「한 번에 하나만 물어봐 줘」</b><br>한 문단이 안 나오면 → <b>「지금까지 말한 걸로 가게 설명 한 문단 써 줘」</b></p></div>
+  </div>
+</section>
+
+<!-- 견본(게이트 C 승인) M1-7 -->
+<section class="slide pl-drawer" data-slide="M1-7" data-shape="containment">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title"><span class="kw">프로젝트</span>에 가게 이야기를 넣어 둡니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">불편</span>
+      <p><b>새 대화</b><br>앞에서 말한 가게 이야기를 모를 수 있습니다</p></div>
+    <div class="pl-row"><span class="lab">정의</span>
+      <p><b><span class="mk-solid">프로젝트</span></b><br>대화와 지침을 한곳에 모아 두는 ChatGPT 공간입니다</p></div>
+  </div>
+  <figure class="cab" data-viz="drawer" role="img" aria-label="열린 서랍 그림: 서랍 밖 말풍선에는 물음표, 서랍 안에는 가게 설명 · 대표 손님 · 소식 카드 세 칸과 말풍선">
+    <span class="lab">비유</span>
+    <div class="outside"><span class="bub out">?</span><span class="tagline">서랍 밖</span></div>
+    <div class="drawer">
+      <p class="dh"><span class="lab">사용법</span>프로젝트에 넣을 것</p>
+      <ul class="slots">
+        <li class="slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>가게 설명</li>
+        <li class="slot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>대표 손님</li>
+        <li class="slot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>소식 카드</li>
+      </ul>
+      <div class="inside"><span class="bub sm in"><i></i></span><span class="tagline">서랍 안</span></div>
+      <span class="knob" aria-hidden="true"></span>
+    </div>
+  </figure>
+</section>
+
+<!-- 견본(게이트 C 승인) M1-8 -->
+<section class="slide pl-phones do" data-slide="M1-8" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">프로젝트 만들기</h2>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 3분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>3분</b></div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>새 화면: 아래 <span class="em-tag">More</span>(또는&nbsp;<span class="em-tag">Explore</span>)<br>옛 화면: 왼쪽 위 메뉴를 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p><span class="em-tag">Projects</span>를 누릅니다</p></li>
+      <li><span class="no">3</span><p><span class="em-tag">+</span> 를 눌러 이름을 「내&nbsp;가게」로 적고 만듭니다</p></li>
+    </ol>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">아래 메뉴 → More 또는 Explore</div>
+        <span class="no" style="left:55px;top:356px">1</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">Projects 목록</div>
+        <span class="no" style="left:12px;top:60px">2</span>
+        <span class="no" style="left:96px;top:60px">3</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">새 프로젝트 → 이름 칸</div>
+        <span class="no" style="left:12px;top:96px">3</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1-11 · 개념 장(pl-chat 틀 · 정의 → 비유 → 사용법) — 12-06 강사 「개념이 없다」 지적으로 추가 ============ -->
+<section class="slide pl-chat" data-slide="M1-11" data-shape="concept">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title"><span class="kw">지침</span>은 대화마다 참고하는 글입니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">정의</span>
+      <p><b>지침(Instructions)</b><br>프로젝트 안에서 여는 대화마다 ChatGPT가 <span class="mk">먼저 참고하는 글</span>입니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span>
+      <div class="with-pic">
+        <svg class="pic" width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="벽에 핀으로 붙여 둔 안내문 그림">
+          <rect class="fw" x="30" y="16" width="110" height="146" rx="6"/>
+          <circle class="pin" cx="85" cy="16" r="8"/>
+          <rect class="tagbg" x="46" y="34" width="78" height="28" rx="5"/>
+          <text x="85" y="54" text-anchor="middle">안내문</text>
+          <path class="ln" d="M48 84h74M48 106h74M48 128h50"/>
+        </svg>
+        <p><b>가게 벽에 붙여 둔 안내문</b><br>새 직원은 일을 시작하기 전에 먼저 읽습니다</p>
+      </div></div>
+  </div>
+  <div class="cpt" data-viz="usage-card" role="img" aria-label="지침 칸 예시: 파트 1 가게 설명, 파트 2 대표 손님이 채워져 있고 파트 3 소식 카드 칸은 비어 있다">
+    <div class="bar"><span class="lab">사용법</span><span>••• → 프로젝트 설정 → 지침 <span class="tbd">〔폰 테스트 후〕</span></span></div>
+    <div class="bd">
+      <p class="cap">지침 칸에 차례로 붙여 넣습니다 · 분식집 예</p>
+      <div class="fld"><small>파트 1 · 가게 설명</small><p>학교 앞 떡볶이집입니다. 양이 많습니다</p></div>
+      <div class="fld"><small>파트 2 · 대표 손님</small><p>점심 전에 포장해 가는 단골</p></div>
+      <div class="fld empty"><small>파트 3 · 소식 카드</small><p>소식 카드는 파트 3에서 넣습니다</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1-9 · 폰 한 대 실습(pl-phone1) ============ -->
+<section class="slide pl-phone1 do" data-slide="M1-9" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">가게 설명을 프로젝트 <span class="kw">지침</span>에 넣기</h2>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 4분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>4분</b></div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>아까 가게 설명을 나눈 대화를 엽니다</p></li>
+    </ol>
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>지침에 넣게 한 문단으로 정리해 줘</p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">2</span><p>나온 문단을 길게 눌러 복사합니다</p></li>
+      <li><span class="no">3</span><p>「내 가게」 이름 옆 <span class="em-tag">•••</span> 에서 <span class="em-tag">프로젝트 설정</span>(Project settings)을 누릅니다</p></li>
+      <li><span class="no">4</span><p><span class="em-tag">지침</span>(Instructions) 칸에 붙여 넣습니다 <span class="tbd">〔메뉴 이름 폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>너무 길게 나오면 → <b>「다섯 줄로 줄여 줘」</b></p></div>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span><div class="ph">프로젝트 설정 → 지침 칸</div>
+    <span class="no" style="left:180px;top:34px">3</span>
+    <span class="em-ring" style="left:10px;top:310px;width:216px;height:72px"></span>
+    <span class="no" style="left:16px;top:392px">4</span>
+  </div></div>
+</section>
+
+<!-- ============ M1-10 · 두 답 견주기(pl-answers) ============ -->
+<section class="slide pl-answers" data-slide="M1-10" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 1 · 내 가게 프로젝트</p>
+    <h2 class="pl-title"><span class="kw">프로젝트 안</span>에서 다시 물어봅니다</h2>
+  </div>
+  <ol class="hsteps">
+    <li><span class="no">1</span><span>「내 가게」 프로젝트를 엽니다</span></li>
+    <li><span class="no">2</span><span>프로젝트 안에서 새 대화를 시작합니다</span></li>
+    <li><span class="no">3</span><span>말을 보내고 아까 대화와 번갈아 열어 봅니다</span></li>
+  </ol>
+  <div class="answers" data-viz="answers">
+    <div class="ans"><small>예시 · 프로젝트 밖의 답</small>
+      <p>연말을 맞아 특별한 혜택을 준비했습니다! 많은 방문 부탁드립니다.</p></div>
+    <div class="ans on"><small>예시 · 프로젝트 안의 답</small>
+      <p><span class="tbd">〔폰 테스트 후〕</span></p></div>
+  </div>
+  <div class="say">
+    <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+    <p>연말에 손님 모으는 글 써 줘</p>
+  </div>
+  <p class="ask"><span class="em-line">무엇이 달라졌나요?</span></p>
+</section>

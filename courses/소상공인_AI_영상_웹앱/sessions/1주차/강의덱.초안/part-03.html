@@ -1,0 +1,314 @@
+<style data-part="03">
+/* ── part-03 전용 보정 — 선택자는 모두 장ID로 묶거나 p03- 접두 ── */
+
+/* M3-3 · 소식 카드 작은 모양(.sm) 그대로 + ④⑤ 행에서 나가는 화살표 · 오른쪽 띠 안 도착 자리 */
+.deck .slide[data-slide="M3-3"]{ --bw:440px; }
+.deck .slide[data-slide="M3-3"] > .pl-band{ top:150px; }
+.deck .slide[data-slide="M3-3"] > .newscard{ position:absolute; left:64px; width:680px; top:164px; }
+.deck .slide[data-slide="M3-3"] > .newscard > li{ grid-template-columns:36px 196px minmax(0,1fr); height:72px; min-height:72px; }
+.deck .slide[data-slide="M3-3"] > .newscard > li:last-child{ height:88px; }
+.deck .slide[data-slide="M3-3"] > .p03-go{ position:absolute; left:764px; width:56px; }
+.deck .slide[data-slide="M3-3"] > .p03-go.r4{ top:420px; }
+.deck .slide[data-slide="M3-3"] > .p03-go.r5{ top:504px; }
+.deck .slide[data-slide="M3-3"] > .p03-dest{ position:absolute; left:872px; width:344px; display:flex; align-items:center; min-height:72px;
+  font-size:var(--fs-box-title); line-height:1.3; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+.deck .slide[data-slide="M3-3"] > .p03-dest.r4{ top:384px; }
+.deck .slide[data-slide="M3-3"] > .p03-dest.r5{ top:468px; }
+.deck .slide[data-slide="M3-3"] > .lines{ position:absolute; left:64px; width:780px; bottom:54px; }
+
+/* M3-4 · 폰 두 대 — 띠는 위쪽만 · 말해 보세요와 막히면은 장 폭 한 줄씩 */
+.deck .slide[data-slide="M3-4"]{ --bw:540px; --hw:640px; --lc:1152px; --mt:166px; }
+.deck .slide[data-slide="M3-4"] > .pl-band{ bottom:auto; height:492px; }
+.deck .slide[data-slide="M3-4"] .pl-main{ gap:16px; }
+.deck .slide[data-slide="M3-4"] .say{ margin-top:auto; }
+.deck .slide[data-slide="M3-4"] .pl-stuck{ margin-top:0; }
+.deck .slide[data-slide="M3-4"] .pl-steps{ width:640px; gap:10px; }
+.deck .slide[data-slide="M3-4"] .phones{ width:436px; top:146px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.deck .slide[data-slide="M3-4"] .pcol .phone{ width:206px; height:336px; }
+.deck .slide[data-slide="M3-4"] .pcol .phone .ph{ top:28px; }
+
+/* M3-5 · 같은 카드 두 장 */
+.deck .slide[data-slide="M3-5"] > .cards2{ top:214px; }
+.deck .slide[data-slide="M3-5"] .newscard.sm > li{ grid-template-columns:36px 188px minmax(0,1fr); }
+.deck .slide[data-slide="M3-5"] .newscard.sm > li > b:last-child{ grid-column:2 / -1; }
+
+/* MF-1 · 폰 세 대(Night) — 단계 열은 왼쪽 · 막히면은 장 폭 한 줄씩 */
+.deck .slide[data-slide="MF-1"]{ --lc:580px; --mt:164px; }
+.deck .slide[data-slide="MF-1"] .pl-main{ gap:18px; }
+.deck .slide[data-slide="MF-1"] .pl-steps{ width:540px; gap:14px; }
+.deck .slide[data-slide="MF-1"] .lines{ width:580px; }
+.deck .slide[data-slide="MF-1"] .phones{ top:146px; right:56px; width:540px; }
+.deck .slide[data-slide="MF-1"] .pcol .phone{ height:410px; }
+
+/* MF-3 · 부제가 있어 단계 열을 조금 내린다 */
+.deck .slide[data-slide="MF-3"]{ --mt:204px; }
+
+.deck .p03-nw{ white-space:nowrap; }
+
+/* MF-2 · 갈림길 — 두 갈래 제목 높이를 맞추고 줄 사이를 띄운다 */
+.deck .slide[data-slide="MF-2"] .branch{ top:210px; }
+.deck .slide[data-slide="MF-2"] .branch b{ min-height:2.6em; }
+.deck .slide[data-slide="MF-2"] .branch ul{ display:flex; flex-direction:column; gap:18px; }
+/* MF-2 갈래 머리 그림 — 선 그림(잉크) · 재생 표시와 메시지만 남색 면(12-05 시각 우선) */
+.deck .p03-bi{ height:104px; width:auto; align-self:flex-start; }
+.deck .p03-bi .o{ fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.deck .p03-bi .f{ fill:var(--blue); }
+.deck .p03-bi .w{ fill:none; stroke:var(--white); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.deck .slide[data-slide="MF-2"] .branch li .arr{ width:36px; }
+</style>
+
+<!-- ============ M3-1 · 간지 「소식 카드」 ============ -->
+<section class="slide part-divider" data-slide="M3-1" data-shape="declaration">
+  <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
+  <div class="pd-dots" aria-hidden="true"></div>
+  <p class="pd-eyebrow">PART</p>
+  <div class="dv-head"><p class="pl-dv-no">3</p><div class="dv-txt"><p class="dv-of">파트 3 / 6</p><h2 class="pd-title">소식 카드</h2><p class="pd-sub">쓰는 앱 · ChatGPT(프로젝트 안 대화)</p></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 3번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-halo" cx="518" cy="526" r="34"/><circle class="w-now" cx="518" cy="526" r="21"/><circle class="w-next" cx="702" cy="444" r="12"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:518px; top:440px">지금 · 파트 3</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 대표 손님</li><li data-st="now" style="left:518px; top:570px"><b>3</b> 소식 카드</li><li data-st="next" style="left:702px; top:488px"><b>4</b> 화면 구성</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
+</section>
+
+<!-- 견본(게이트 C 승인) M3-2 -->
+<section class="slide pl-newscard" data-slide="M3-2" data-shape="structure">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head">
+    <p class="pl-sec">파트 3 · 소식 카드</p>
+    <h2 class="pl-title">소식 카드 <span class="kw">다섯 칸</span></h2>
+  </div>
+  <ol class="newscard" data-viz="newscard">
+    <li><span class="no">1</span><b>누가 받나</b><span>방금 정한 대표 손님</span></li>
+    <li><span class="no">2</span><b>알릴 것 하나</b><span>예 · 겨울 새 메뉴, 연말 예약</span></li>
+    <li><span class="no">3</span><b>받은 사람이 할 행동 하나</b><span>들르기 · 전화하기 · 예약하기 · 주문하기 중 하나</span></li>
+    <li><span class="no">4</span><b>맞아야 하는 사실</b><span>날짜 · 시간 · 가격 · 전화번호</span></li>
+    <li><span class="no">5</span><b>보여 줄 것</b><span>사진이 있으면 사진, 없으면 분위기 장면<br><span class="em-line">사람 얼굴은 빼고</span> 물건과 가게 모습으로</span></li>
+  </ol>
+  <span class="to arr dk" aria-hidden="true"></span>
+  <ul class="outs" aria-label="카드에서 나가는 것">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>영상</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>그림</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>안내 페이지</li>
+  </ul>
+  <p class="pl-foot">영상 · 그림 · 안내 페이지를 모두 이 카드로 만듭니다</p>
+</section>
+
+<!-- ============ M3-3 · ④⑤ 행이 갈 곳(pl-route · 소식 카드 그림 다시) ============
+     같은 소식 카드(작은 모양) · ①②③ 행은 흐리게 · ④⑤ 행에서 오른쪽 띠 안으로 화살표. 강조: 색 글자(제목) · 굵은 밑줄 · 형광펜 -->
+<section class="slide pl-route" data-slide="M3-3" data-shape="mapping">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head">
+    <p class="pl-sec">파트 3 · 소식 카드</p>
+    <h2 class="pl-title">날짜 · 가격 · 전화번호는 <span class="kw">메시지</span>에 씁니다</h2>
+  </div>
+  <ol class="newscard sm" data-viz="newscard">
+    <li class="dim"><span class="no">1</span><b>누가 받나</b><span>방금 정한 대표 손님</span></li>
+    <li class="dim"><span class="no">2</span><b>알릴 것 하나</b><span>예 · 겨울 새 메뉴, 연말 예약</span></li>
+    <li class="dim"><span class="no">3</span><b>받은 사람이 할 행동 하나</b><span>들르기 · 전화하기 · 예약하기 · 주문하기 중 하나</span></li>
+    <li><span class="no">4</span><b>맞아야 하는 사실</b><span>날짜 · 시간 · 가격 · 전화번호</span></li>
+    <li><span class="no">5</span><b>보여 줄 것</b><span>사진이 있으면 사진, 없으면 분위기 장면<br><span class="em-line">사람 얼굴은 빼고</span> 물건과 가게 모습으로</span></li>
+  </ol>
+  <span class="p03-go r4 arr dk" aria-hidden="true"></span>
+  <p class="p03-dest r4">카카오톡 메시지와 안내 페이지에 씁니다</p>
+  <span class="p03-go r5 arr dk" aria-hidden="true"></span>
+  <p class="p03-dest r5">영상과 그림이 맡습니다</p>
+  <ul class="lines">
+    <li>AI 영상의 글자와 숫자는 <span class="mk">깨지기 쉽습니다</span> <span class="tbd">〔폰 테스트 후〕</span></li>
+    <li>안내 페이지는 다음 시간에 만듭니다</li>
+  </ul>
+</section>
+
+<!-- ============ M3-4 · 폰 두 대 실습(pl-phones) ============
+     강조: 색 글자(제목) · 괄호 표지(「연말 인사」는 입력 낱말이라 상자 없이 문장 안) · 동그라미 없음. 막히면 = 초안 🗣 두 줄 -->
+<section class="slide pl-phones do" data-slide="M3-4" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title"><span class="kw">소식 카드</span> 채우기</h2>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 8분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>8분</b></div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>「내 가게」 프로젝트 안에서 새 대화를 만듭니다</p></li>
+      <li><span class="no">2</span><p>다섯 칸을 하나씩 답합니다 (소식이 없으면 「<span class="mk">연말 인사</span>」)</p></li>
+      <li><span class="no">3</span><p>다섯 칸을 짧게 정리해 복사합니다</p></li>
+      <li><span class="no">4</span><p><span class="em-tag">지침</span> 칸의 대표 손님 아래에 붙여 넣습니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="say row">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>알릴 소식 하나를 다섯 칸으로 정리하자. 하나씩 물어봐 줘</p>
+    </div>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>소식이 두 개 이상 섞이면 → <b>「하나만 고르게 보기를 줘」</b><br>질문을 한꺼번에 하면 → <b>「한 번에 하나만 물어봐 줘」</b></p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><svg class="drawn" viewBox="0 0 148 404" role="img" aria-label="「내 가게」 프로젝트 안 대화에서 다섯 칸으로 정리된 소식 카드를 복사하는 화면"><rect class="d-bar" x="0" y="0" width="148" height="44"/><path class="d-ln" d="M14 22h24"/><rect class="d-me" x="56" y="60" width="80" height="34" rx="12"/><circle class="d-no" cx="22" cy="124" r="9"/><path class="d-ln" d="M38 124h86"/><circle class="d-no" cx="22" cy="152" r="9"/><path class="d-ln" d="M38 152h86"/><circle class="d-no" cx="22" cy="180" r="9"/><path class="d-ln" d="M38 180h86"/><circle class="d-no" cx="22" cy="208" r="9"/><path class="d-ln" d="M38 208h86"/><circle class="d-no" cx="22" cy="236" r="9"/><path class="d-ln" d="M38 236h86"/><rect class="d-pop" x="40" y="262" width="68" height="40" rx="10"/><text class="d-tw" x="74" y="289" text-anchor="middle">복사</text></svg>
+        
+        <span class="no" style="left:8px;top:96px">2</span>
+        <span class="no" style="left:96px;top:236px">3</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">M1-9와 같은 캡처<br>프로젝트 설정 → 지침 칸</div>
+        <span class="no" style="left:8px;top:214px">4</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M3-5 · 소식 카드 둘(pl-newscard-pair · 소식 카드 그림 다시) ============
+     같은 작은 카드 두 장. 강조: 색 글자(제목) · 굵은 밑줄(두 카드가 갈리는 ④ 칸) -->
+<section class="slide pl-newscard-pair" data-slide="M3-5" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 3 · 소식 카드</p>
+    <h2 class="pl-title">소식이 없으면 <span class="kw">연말 인사</span>로</h2>
+    <p class="pl-sub">채워진 소식 카드 예시</p>
+  </div>
+  <div class="cards2" data-viz="newscard-pair">
+    <figure>
+      <figcaption>연말 인사</figcaption>
+      <ol class="newscard sm">
+        <li><span class="no">1</span><b>누가 받나</b><span>대표 손님</span></li>
+        <li><span class="no">2</span><b>알릴 것 하나</b><span>한 해 감사 인사</span></li>
+        <li><span class="no">3</span><b>받은 사람이 할 행동 하나</b><span>새해에도 들러 주기</span></li>
+        <li><span class="no">4</span><b>맞아야 하는 사실</b><span><span class="em-line">없음 (인사만)</span></span></li>
+        <li><span class="no">5</span><b>보여 줄 것</b><span>따뜻한 가게 안 분위기</span></li>
+      </ol>
+    </figure>
+    <figure>
+      <figcaption>연말 영업 안내</figcaption>
+      <ol class="newscard sm">
+        <li><span class="no">1</span><b>누가 받나</b><span>대표 손님</span></li>
+        <li><span class="no">2</span><b>알릴 것 하나</b><span>연말 영업 시간이 바뀜</span></li>
+        <li><span class="no">3</span><b>받은 사람이 할 행동 하나</b><span>가기 전에 시간 확인하기</span></li>
+        <li><span class="no">4</span><b>맞아야 하는 사실</b><span><span class="em-line">날짜 · 영업 시간 · 전화번호</span></span></li>
+        <li><span class="no">5</span><b>보여 줄 것</b><span>저녁에 불이 켜진 가게 앞</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MF-4 · 개념 장(pl-chat 틀 · 정의 → 비유 → 사용법) — 12-06 강사 「개념이 없다」 지적으로 추가 ============ -->
+<section class="slide pl-chat" data-slide="MF-4" data-shape="concept">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">Flow 함께 설치</p>
+    <h2 class="pl-title"><span class="kw">Flow</span>는 글로 영상을 만드는 앱입니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">정의</span>
+      <p><b>Flow(Google Flow)</b><br>구글의 AI 영상 앱입니다. 장면을 글로 적으면 <span class="mk">짧은 영상</span>을 만듭니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span>
+      <div class="with-pic">
+        <svg class="pic" width="190" height="160" viewBox="0 0 190 160" role="img" aria-label="촬영용 슬레이트 그림. 가운데에 글로 주문이라고 적혀 있다">
+          <path class="fw" d="M16 56 L24 18 L176 18 L172 56 Z"/>
+          <path class="ln" d="M58 20 L50 54 M98 20 L90 54 M138 20 L130 54"/>
+          <rect class="fw" x="14" y="56" width="162" height="94" rx="6"/>
+          <rect class="tagbg" x="36" y="86" width="118" height="32" rx="5"/>
+          <text x="95" y="108" text-anchor="middle">글로 주문</text>
+        </svg>
+        <p><b>글로 주문받는 촬영 스튜디오</b><br>주문서에 적힌 대로 장면을 찍어 줍니다</p>
+      </div></div>
+  </div>
+  <div class="cpt" data-viz="usage-card" role="img" aria-label="Flow 사용법: 구글 계정으로 시작, 무료 크레딧 하루 50에 영상 한 편 10 안팎, 오늘 만들 영상은 8초이고 워터마크가 붙는다">
+    <div class="bar"><span class="lab">사용법</span><span>Play 스토어 「Google Flow」</span></div>
+    <div class="bd">
+      <div class="fld"><small>시작</small><p>구글 계정으로 들어갑니다</p></div>
+      <div class="fld"><small>무료 크레딧 <span class="tbd">〔폰 테스트 후〕</span></small><p>하루 50 · 영상 한 편에 10 안팎<br>그날 받은 크레딧은 그날 씁니다</p></div>
+      <div class="fld"><small>오늘 만들 영상</small><p>8초 · 화면에 워터마크가 붙습니다</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MF-1 · Flow 설치 실습(pl-phones · Night · 폰 세 대) ============
+     강조: 괄호 표지(설치) · 수치 확대(12). 막히면 = 초안 🗣 두 줄 -->
+<section class="slide pl-phones night do" data-slide="MF-1" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Flow</span></p>
+    <h2 class="pl-title"><span class="kw">Flow</span>를 설치합니다</h2>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 6분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>6분</b></div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>Play 스토어 검색칸에 「Google Flow」</p></li>
+      <li><span class="no">2</span><p><span class="em-tag">설치</span> 누르기</p></li>
+      <li><span class="no">3</span><p>앱을 열고 구글 계정으로 시작 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <ul class="lines">
+      <li>안드로이드 <span class="em-num">12</span> 이상 · <span class="p03-nw">메모리 2GB 이상이 필요합니다</span> · 한국 설치 <span class="tbd">〔폰 테스트 후〕</span></li>
+    </ul>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>설치 버튼이 안 보이면 → 설정에서 안드로이드 버전이 12 이상인지 보기<br>받기가 멈춰 있으면 → 와이파이를 끄고 모바일 데이터로 바꿔 다시 받기</p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">Play 스토어 검색 화면</div>
+        <span class="no" style="left:55px;top:44px">1</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">Google Flow 앱 소개 화면</div>
+        <span class="no" style="left:55px;top:290px">2</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">Flow 첫 실행 화면</div>
+        <span class="no" style="left:55px;top:290px">3</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MF-2 · 갈림길(pl-branch · Page 바탕) ============
+     위 한 갈래 → 아래 두 갈래. 강조: 색 글자(제목) · 굵은 밑줄 · 형광펜 -->
+<section class="slide pl-branch" data-slide="MF-2" data-shape="flow">
+  <div class="pl-head">
+    <p class="pl-sec">Flow 함께 설치</p>
+    <h2 class="pl-title">Flow가 설치되지 않으면 <span class="kw">짝의 폰</span>으로 만듭니다</h2>
+  </div>
+  <div class="branch" data-viz="branch">
+    <div>
+      <svg class="p03-bi" viewBox="0 0 110 82" aria-hidden="true"><rect class="o" x="10" y="4" width="46" height="74" rx="9"/><path class="o" d="M27 11h12"/><path class="f" d="M27 31v20l17-10z"/><circle class="f" cx="74" cy="64" r="14"/><path class="w" d="M67 64l5 5 9-10"/></svg>
+      <b>Flow가 설치되는 폰</b>
+      <ul>
+        <li><span class="arr dk" aria-hidden="true"></span><span>장면표와 영상을 모두 내 폰에서 만듭니다</span></li>
+      </ul>
+    </div>
+    <div>
+      <svg class="p03-bi" viewBox="0 0 250 82" aria-hidden="true"><rect class="o" x="10" y="4" width="46" height="74" rx="9"/><path class="o" d="M27 11h12"/><path class="o" d="M22 30h22a4 4 0 014 4v10a4 4 0 01-4 4H32l-6 5v-5h-4a4 4 0 01-4-4V34a4 4 0 014-4z"/><path class="o" d="M76 41h86" stroke-dasharray="6 7"/><path class="o" d="M154 33l9 8-9 8"/><rect class="f" x="102" y="18" width="34" height="24" rx="6"/><path class="w" d="M108 25l11 8 11-8"/><rect class="o" x="184" y="4" width="46" height="74" rx="9"/><path class="o" d="M201 11h12"/><path class="f" d="M201 31v20l17-10z"/></svg>
+      <b>Flow가 설치되지 않는 폰(<span class="em-line">안드로이드 12 미만</span> 등)</b>
+      <ul>
+        <li><span class="arr dk" aria-hidden="true"></span><span>장면표는 내 폰의 ChatGPT에서 만듭니다</span></li>
+        <li><span class="arr dk" aria-hidden="true"></span><span>요청문을 <span class="mk">카카오톡</span>으로 짝에게 보냅니다</span></li>
+        <li><span class="arr dk" aria-hidden="true"></span><span>영상은 짝의 폰이나 강사 폰의 Flow에서 만듭니다</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pl-foot">와이파이가 느리면 모바일 데이터로 바꿔도 됩니다</p>
+</section>
+
+<!-- ============ MF-3 · Flow 첫 화면(pl-phone1 · Night) ============
+     강조: 색 글자(제목) · 괄호 표지(새 영상 · 모델 · 길이) -->
+<section class="slide pl-phone1 night do" data-slide="MF-3" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">따라 하기</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Flow</span></p>
+    <h2 class="pl-title">Flow <span class="kw">첫 화면</span></h2>
+    <p class="pl-sub">Flow를 열면 처음 보이는 화면입니다</p>
+  </div>
+  <div class="pl-timer" role="timer" aria-label="타이머 2분"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg><b>2분</b></div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p><span class="em-tag">새 영상</span></p></li>
+      <li><span class="no">2</span><p><span class="em-tag">모델</span></p></li>
+      <li><span class="no">3</span><p><span class="em-tag">길이</span></p></li>
+    </ol>
+    <ul class="lines">
+      <li>그 밖의 설정: 방향 · 출력 개수</li>
+      <li>버튼 이름과 위치 <span class="tbd">〔폰 테스트 후〕</span></li>
+    </ul>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span><div class="ph">Flow 첫 화면</div>
+    <span class="no" style="left:22px;top:110px">1</span>
+    <span class="no" style="left:22px;top:330px">2</span>
+    <span class="no" style="left:156px;top:330px">3</span>
+  </div></div>
+</section>
