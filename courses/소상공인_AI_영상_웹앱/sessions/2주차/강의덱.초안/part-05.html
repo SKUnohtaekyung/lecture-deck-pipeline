@@ -54,6 +54,7 @@
   .deck .p05-three b{ display:block; font-size:var(--fs-27); line-height:1.3; font-weight:800; color:var(--ink); padding-top:2px; }
   .deck .p05-three p{ margin-top:2px; font-size:var(--fs-22); line-height:1.4; font-weight:600; color:var(--gray-700); }
   .deck .p05-three p.p05-ex{ color:var(--ink); font-weight:700; }
+  .deck .p05-nw{ white-space:nowrap; }   /* 한 구절이 두 줄로 갈라지지 않게 */
   .deck .slide[data-slide="W4-4"] .w-page .w-hero{ --hero-h:70px; }
   .deck .w-page .p05-tl{ display:block; height:20px; width:76%; border-radius:6px; background:var(--gray-400); }
   .deck .w-page .w-info dd{ flex:1 1 auto; }
@@ -72,6 +73,22 @@
   .deck .p05-way .w-why{ flex:1; padding-top:14px; border-top:2px solid var(--line); font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--gray-700); }
   .deck .p05-way > li.now .w-why{ color:var(--ink); border-top-color:var(--blue-line); }
   .deck .p05-way .w-why small{ display:block; margin-bottom:6px; font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-400); }
+
+  /* W4-9 · 역할을 맡기는 말 · 순서를 묻는 말(W2-6 견주는 구도 · 두 카드 같은 틀 · 아래 근거 띠) */
+  .deck .slide[data-slide="W4-9"] > .answers{ top:176px; bottom:auto; gap:28px; align-items:stretch; }
+  .deck .slide[data-slide="W4-9"] .ans > small{ font-size:var(--fs-body); font-weight:800; color:var(--ink); }
+  .deck .p05-vs{ flex:1 1 auto; display:flex; flex-direction:column; gap:22px; padding:24px 26px 26px; border-radius:var(--r-lg); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+  .deck .slide[data-slide="W4-9"] .ans[data-on] > .p05-vs{ box-shadow:inset 0 0 0 3px var(--blue); }
+  .deck .p05-vs .p05-say{ position:relative; align-self:flex-start; margin-bottom:10px; padding:14px 22px; border-radius:20px 20px 20px 6px; background:var(--blue-soft); font-size:var(--fs-body); line-height:1.45; font-weight:700; color:var(--ink); }
+  .deck .p05-vs .p05-say::after{ content:""; position:absolute; left:0; bottom:-14px; border-style:solid; border-width:14px 18px 0 0; border-color:var(--blue-soft) transparent transparent transparent; }   /* 말풍선 꼬리 */
+  .deck .p05-vs ul{ display:flex; flex-direction:column; gap:10px; }
+  .deck .p05-vs li{ display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:8px; align-items:start; font-size:var(--fs-body); line-height:1.4; font-weight:600; color:var(--ink); }
+  .deck .p05-vs li::before{ content:"→"; font-weight:800; color:var(--gray-400); }
+  .deck .p05-cite{ position:absolute; left:64px; right:64px; bottom:62px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:24px; row-gap:6px; padding:18px 28px 20px; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--pl-shadow); }
+  .deck .p05-cite .src-h{ font-size:var(--fs-24); font-weight:700; color:var(--gray-700); }
+  .deck .p05-cite figcaption{ font-size:var(--fs-caption); font-weight:600; color:var(--gray-400); text-align:right; }
+  .deck .p05-cite .src-en{ grid-column:1 / -1; font-size:22px; line-height:1.4; font-weight:600; color:var(--gray-700); }
+  .deck .p05-cite .src-ko{ grid-column:1 / -1; font-size:24px; line-height:1.4; font-weight:800; color:var(--ink); }
 
   /* W4-6 · 폰 한 대(그린 대화) */
   .deck .slide[data-slide="W4-6"]{ --lc:740px; --hw:740px; --bw:440px; --mt:148px; }
@@ -193,6 +210,32 @@
   </ol>
 </section>
 
+<!-- ============ W4-9 · 개념 장 — 역할을 맡기는 말과 순서를 묻는 말 견주기(두 카드 · 아래 근거 띠) ============ -->
+<section class="slide pl-answers" data-slide="W4-9" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 안내 페이지 만들기</p>
+    <h2 class="pl-title"><span class="kw">순서</span>를 물으면 하는 일이 달라집니다</h2>
+  </div>
+  <div class="answers" data-viz="role-vs-order" aria-label="두 가지 말 견주기. 역할을 맡길 때는 말투가 전문가처럼 바뀌고 넣을 내용은 AI가 짐작으로 채운다. 순서를 물을 때는 무엇부터 정할지 알려 주고 내 가게 사정을 하나씩 묻는다">
+    <div class="ans"><small>역할을 맡길 때</small>
+      <div class="p05-vs">
+        <p class="p05-say">「넌 10년 차 콘텐츠 디자이너야. 안내 페이지 만들어 줘」</p>
+        <ul><li>말투가 전문가처럼 바뀝니다</li><li>넣을 내용은 AI가 짐작으로 채웁니다</li></ul>
+      </div></div>
+    <div class="ans" data-on=""><small>순서를 물을 때</small>
+      <div class="p05-vs">
+        <p class="p05-say">「콘텐츠 디자이너가 정하는 순서를 알려 주고 하나씩 물어봐 줘」</p>
+        <ul><li>무엇부터 정할지 알려 줍니다</li><li><span><span class="mk">내 가게 사정</span>을 하나씩 묻습니다</span></li></ul>
+      </div></div>
+  </div>
+  <figure class="p05-cite" data-viz="source-card" role="group" aria-label="Claude를 만드는 엔지니어 Felix Rieseberg가 인터뷰에서 한 말: 전문가가 쓰는 기법, 도구, 지식을 원한다">
+    <p class="src-h">AI를 만드는 회사의 엔지니어는 이렇게 말합니다</p>
+    <figcaption>Felix Rieseberg · Anthropic</figcaption>
+    <p class="src-ko">전문가가 쓰는 기법 · 도구 · 지식을 원합니다</p>
+    <p class="src-en">“We want the techniques, the tools, the knowledge that a professional would use.”</p>
+  </figure>
+</section>
+
 <!-- ============ W4-3 · 방법 장 — 전문가의 순서를 먼저 묻기(이름 → 정의 → 근거 카드 → 쓰는 곳 · 원칙) ============ -->
 <section class="slide pl-chat" data-slide="W4-3" data-shape="concept">
   <div class="pl-band" aria-hidden="true"></div>
@@ -235,7 +278,7 @@
   </div>
   <div class="pl-main">
     <ol class="p05-three" data-viz="three-spots">
-      <li><span class="no">1</span><div><b>누가 왜 보나</b><p>이 페이지를 열어 볼 대표 손님과 그 손님이 소식을 보는 곳입니다</p><p class="p05-ex">예 · 분식집 「점심에 포장해 가는 직장인 · 가게 앞 안내판 · 카카오톡」</p></div></li>
+      <li><span class="no">1</span><div><b>누가 왜 보나</b><p>이 페이지를 열어 볼 대표 손님, 열어 보는 이유, 소식을 보는 곳입니다</p><p class="p05-ex">예 · 분식집 「점심에 포장해 가는 직장인 · <span class="p05-nw">포장 주문이 되는지 보려고</span> · 가게 앞 안내판 · 카카오톡」</p></div></li>
       <li><span class="no">2</span><div><b>할 행동 하나</b><p>손님이 페이지를 보고 하는 일 하나입니다<br>전화 · 길 찾기 · 예약 중 하나</p><p class="p05-ex">예 · 분식집 「전화로 포장 주문」</p></div></li>
       <li><span class="no">3</span><div><b>믿을 정보</b><p>손님이 그대로 믿고 움직일 날짜 · 시간 · 가격 · 전화번호입니다</p><p class="p05-ex">예 · 분식집 「12월 15일부터 · 오전 11시~오후 2시 · 어묵탕 6,000원 · 02-000-0000」</p></div></li>
     </ol>
