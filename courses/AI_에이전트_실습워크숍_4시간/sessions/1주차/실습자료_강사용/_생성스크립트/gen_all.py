@@ -150,7 +150,7 @@ def main():
             zip_dir(p, p + '.zip')
             n = sum(len(f) for _, _, f in os.walk(p))
             print('zip %s.zip  파일 %d개  %.0f KB' % (name, n, os.path.getsize(p + '.zip') / 1024))
-    gen_p8.verify_zip(os.path.join(BASE, '실습7_강의교안스킬.zip'))     # zip 항목이 md 네 파일뿐인지(스킬 폴더는 참가자가 만든다)
+    gen_p8.verify_zip(os.path.join(BASE, '실습7_강의교안스킬.zip'))     # zip 항목이 md 두 파일뿐인지(스킬 폴더는 참가자가 만든다)
     print('zip 실습7_강의교안스킬.zip  md 네 파일만 확인')
 
 
