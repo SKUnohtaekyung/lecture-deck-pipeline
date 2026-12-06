@@ -842,10 +842,10 @@
          그림은 three.js 장면 하나 — 코드는 문서 끝 module 스크립트, 원문은 맨 끝 vendor 블록.
          ⚠️ 모든 .slide는 data-slide를 반드시 갖고 덱 안에서 유일해야 한다(R-SLIDE-ID-01). -->
     <section class="slide cover" data-slide="M0-1" data-shape="declaration">
-      <div class="cv3d" id="pl-cover-gl" role="img" aria-label="차양이 있는 작은 가게 문에서 가게 장면이 담긴 세로 영상 판들이 같은 크기로 줄지어 위로 흘러나오는 그림"></div>
-      <p class="pl-cover-tag">AI 영상 실습</p>
-      <h1 class="pl-cover-title">우리 가게,<br><span class="kw">영상으로</span></h1>
-      <p class="pl-cover-sub">ChatGPT와 대화하며 우리 가게 이야기를 짧은 영상으로 만듭니다</p>
+      <div class="cv3d" id="pl-cover-gl" role="img" aria-label="차양이 있는 작은 가게 문에서 가게 장면 칸이 같은 크기로 이어진 띠가 나와 오른쪽으로 천천히 흐르고, 띠 끝 한 칸에 이 가게의 차양과 새 소식을 알리는 작은 점이 있는 그림"></div>
+      <p class="pl-cover-tag">AI 실습</p>
+      <h1 class="pl-cover-title">우리 가게,<br><span class="kw">AI로</span></h1>
+      <p class="pl-cover-sub">ChatGPT와 대화하며 우리 가게 소식을 영상과 안내 페이지로 만듭니다</p>
     </section>
 
     <!-- 시작 M0-2~M0-5는 이 자리(표지 다음 · 파트 조각 앞)에 단계 ④에서 넣는다. -->
@@ -1142,13 +1142,15 @@
   })();
   </script>
   <script type="module">
-  /* 표지 3D — 「가게에서 소식이 흘러나온다」(PLAN §3-0 DS12 · 시안 ①). 장면 정본: sessions/1주차/시안/표지_장면.js
-     장면 모양 · 속도는 정본 그대로다. 이 덱에서 바꾼 것:
+  /* 표지 3D — 「장면이 이어진 띠」(12-06 강사 선택 시안 C · 다듬은 판). 시안 작업본: tmp/fix-round/cover/C/
+     가게 문에서 같은 크기의 장면 칸이 이어진 띠가 나와 오른쪽으로 아주 천천히 흐른다. 칸마다 이 가게의 한 부분
+     (차양 · 문 · 진열창 · 간판 · 가게 앞)이 담기고, 띠 끝 한 칸만 남색이고 그 안에 이 가게의 차양, 모서리에 주황 점 하나(제자리 · 칸이 그 밑으로 들어간다). 월 · 수 덱이 같은 표지를 쓴다(강사 12-06) — 영상에도 안내 페이지에도 맞게 필름 구멍과 재생 표시를 뺐다.
      ① 색을 pulse 테마 토큰에서 읽는다(덱 안 raw 색 0 · 테마를 바꾸면 따라온다)
      ② kit 엔진이 표지에 .is-active를 붙인 동안만 렌더 루프가 돈다(다른 장에서는 멈춤 · 성능)
      ③ 동작 줄이기(prefers-reduced-motion)면 한 장면으로 멈춘다
      ④ 인쇄 직전 한 장면을 그린다(preserveDrawingBuffer)
      ⑤ WebGL이 없으면 조용히 끄고 Page 바탕만 남긴다(host[data-gl="off"])
+     캔버스는 1280×720 고정이고 덱의 슬라이드 확대 · 축소(transform)를 그대로 따른다.
      three.js r160 원문은 문서 맨 끝 text/plain 블록 — file://에서도 돌게 Blob URL로 import한다. */
   const sec=document.querySelector('.deck .slide.cover'), host=document.getElementById('pl-cover-gl');
   if(sec&&host){ try{ await boot(sec,host); }catch(err){ host.setAttribute('data-gl','off'); console.warn('[표지 3D] 꺼짐:',err); } }
@@ -1159,121 +1161,208 @@ const threeUrl=blobUrl(srcOf('three-src'));
 const THREE=await import(threeUrl);
 const {RoomEnvironment}=await import(blobUrl(srcOf('room-src').replace(/from\s*'three'/,"from '"+threeUrl+"'")));
 
-const KG=1.8, NP=6, HI=3, PSC=.6, PATH=[[1000,430],[1050,330],[1120,256],[1220,206],[1360,176]];
 const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const C={navy:tok('--blue'),blue:tok('--electric'),sky:tok('--periwinkle'),mist:tok('--blue-line'),white:tok('--white'),page:tok('--paper'),orange:tok('--coral'),line:tok('--line')};
+const C={navy:tok('--blue'),blue:tok('--electric'),sky:tok('--periwinkle'),mist:tok('--blue-line'),white:tok('--white'),page:tok('--paper'),orange:tok('--coral'),line:tok('--line'),ink:tok('--ink')};
 const W=1280, H=720;
+/* ── 자리(화면 px) — 구도는 이 세 줄과 아래 띠 치수로 정해진다 ── */
+const SHOP_AT=[720,575], SHOP_S=.86, SHOP_ROT=.56;   /* 가게 받침 가운데가 닿는 바닥 점 · 크기 · 돌림 */
+const HERO_X=1158;                                       /* 띠 끝(남색 칸) 가운데의 화면 x */
+const PERIOD=8;                                               /* 한 칸이 한 칸만큼 가는 데 8초 — 8초 영상 */
+
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.setSize(W,H,false); renderer.domElement.style.width=W+'px'; renderer.domElement.style.height=H+'px';
 renderer.setClearColor(C.page,1);
 renderer.toneMapping=THREE.NoToneMapping;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled=true;
 host.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(C.page,15,44);
 const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(24,W/H,0.1,120);
 const CAM0=new THREE.Vector3(0,5.6,22), target=new THREE.Vector3(0,1.4,0);
 cam.position.copy(CAM0); cam.lookAt(target); cam.updateMatrixWorld(true);
-/* 화면 좌표(px)로 장면 자리 잡기: ray(x,y)를 카메라에서 d만큼 · 또는 바닥(y=0)과 만나는 점 */
 const ray=(x,y)=>new THREE.Vector3(x/W*2-1,1-y/H*2,.5).unproject(cam).sub(cam.position).normalize();
-const at=(x,y,d)=>cam.position.clone().add(ray(x,y).multiplyScalar(d));
 const onFloor=(x,y)=>{const r=ray(x,y);return cam.position.clone().add(r.multiplyScalar(-cam.position.y/r.y));};
+const onZ=(x,y,z)=>{const r=ray(x,y);return cam.position.clone().add(r.multiplyScalar((z-cam.position.z)/r.z));};
+const toScreen=v=>{const p=v.clone().project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H];};
 
-/* 둥근 모서리 사각형 · 둥근 판(ExtrudeGeometry + 베벨) */
 function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
 function slab(w,h,d,r,b){const g=new THREE.ExtrudeGeometry(rr(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:10});g.center();return g;}
-const phys=(color,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.08},o||{}));
-const flat=color=>new THREE.MeshBasicMaterial({color});
 const mesh=(g,m,cast)=>{const x=new THREE.Mesh(g,m);x.castShadow=!!cast;return x;};
 
-/* ── 가게: 무광 건축 모형 — 받침 · 흰 몸체 · Navy 처마와 간판 띠 · 줄무늬 차양 · 칸 나눈 진열창 · 열린 문(빛) ── */
+/* ── 가게: 무광 건축 모형 (지금 표지 모델에서 출발) ──
+   바꾼 것: 몸체를 옅은 파랑(Mist)으로 — 밝은 바탕과 윤곽이 갈린다 · 간판에 안쪽 테두리 + 표식(동그라미)과 이름 자리 막대
+   · 문짝을 왼쪽 경첩으로 옮겨 오른쪽(띠가 나가는 쪽)을 비운다 · 받침 앞에 Navy 걸레받이 선 */
 const matte=(color,o)=>new THREE.MeshStandardMaterial(Object.assign({color,roughness:.66,metalness:0,envMapIntensity:.95},o||{}));
-const wallM=matte(C.white), navyM=matte(C.navy,{roughness:.55}), lineM=matte(C.line), blueM=matte(C.blue,{roughness:.6});
-const glassM=new THREE.MeshPhysicalMaterial({color:C.mist,roughness:.1,metalness:0,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.3});
-const shop=new THREE.Group(); shop.position.copy(onFloor(842,572)); shop.rotation.y=.42; shop.scale.setScalar(.7); scene.add(shop);
-const SW=3.0, SH=2.5, SD=2.2, BASE=.14, FZ=SD/2;
+const wallM=matte(C.mist,{roughness:.72}), whiteM=matte(C.white), navyM=matte(C.navy,{roughness:.55}), lineM=matte(C.white,{roughness:.8}), blueM=matte(C.blue,{roughness:.6});
+const glassM=new THREE.MeshPhysicalMaterial({color:C.sky,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.2});
+const shop=new THREE.Group(); shop.position.copy(onFloor(SHOP_AT[0],SHOP_AT[1])); shop.rotation.y=SHOP_ROT; shop.scale.setScalar(SHOP_S); scene.add(shop);
+const SW=3.0, SH=2.75, SD=2.2, BASE=.14, FZ=SD/2;
 const put=(g,m,x,y,z,parent,cast)=>{const o=mesh(g,m,cast!==false);o.position.set(x,y,z);(parent||shop).add(o);return o;};
 put(slab(SW+.4,BASE,SD+.4,.1,.02),lineM,0,BASE/2,0);                    /* 받침 */
 put(slab(.9,.07,.36,.03,.01),lineM,.82,BASE+.035,FZ+.36);                /* 문 앞 계단 */
 put(slab(SW,SH,SD,.07,.02),wallM,0,BASE+SH/2,0);                         /* 몸체 */
+put(slab(SW+.02,.1,SD+.02,.02,.01),navyM,0,BASE+.05,0);                  /* 걸레받이 — 바닥 선을 또렷하게 */
 put(slab(SW+.3,.13,SD+.3,.05,.015),navyM,0,BASE+SH+.065,0);              /* 처마 */
-put(slab(SW-.36,.34,.05,.05,.01),navyM,0,BASE+SH-.3,FZ+.03);             /* 간판 띠(글자 없음) */
-put(slab(.74,.07,.02,.035,.005),matte(C.mist),0,BASE+SH-.3,FZ+.065,shop,false); /* 간판 위 짧은 막대 하나 */
-/* 앞면: 왼쪽 진열창(가는 Navy 틀 · 가운데 세로 살 · 위 가로 살) + 오른쪽 문 */
-const FH=1.46, Y0=BASE+.1, WX=-.52, WW=1.56, DX=.86, DW=.68;
+/* 간판: Navy 판 + 안쪽 Mist 테두리 + 흰 동그라미 표식 + 이름 자리 막대 둘(읽는 글자 없음) */
+const SGW=SW-.36, SGH=.36, SGY=BASE+SH-.3;
+put(slab(SGW,SGH,.05,.05,.01),navyM,0,SGY,FZ+.03);
+{const e=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rr(SGW-.12,SGH-.1,.03).getPoints(48).map(p=>new THREE.Vector3(p.x,p.y,0))),new THREE.LineBasicMaterial({color:C.sky}));e.position.set(0,SGY,FZ+.062);shop.add(e);}
+put(new THREE.CylinderGeometry(.085,.085,.02,32).rotateX(Math.PI/2),matte(C.white),-.62,SGY,FZ+.065,shop,false);
+put(slab(.9,.07,.02,.035,.005),matte(C.white),.06,SGY+.04,FZ+.065,shop,false);
+put(slab(.56,.05,.02,.025,.005),matte(C.sky),-.11,SGY-.06,FZ+.065,shop,false);
+/* 앞면: 왼쪽 진열창 + 오른쪽 문(빛) */
+const FH=1.7, Y0=BASE+.1, WX=-.52, WW=1.56, DX=.86, DW=.68;
 put(slab(WW,FH,.05,.05,.01),navyM,WX,Y0+FH/2,FZ+.025);
 put(slab(WW-.12,FH-.12,.03,.03,.008),glassM,WX,Y0+FH/2,FZ+.05,shop,false);
 put(slab(.045,FH-.12,.04,.01,.006),navyM,WX,Y0+FH/2,FZ+.07,shop,false);
 put(slab(WW-.12,.045,.04,.01,.006),navyM,WX,Y0+FH-.36,FZ+.07,shop,false);
+put(slab(WW+.1,.06,.12,.02,.01),navyM,WX,Y0-.01,FZ+.08,shop,true);       /* 진열창 턱 */
 put(slab(DW+.1,FH+.12,.05,.04,.01),navyM,DX,Y0+(FH+.12)/2,FZ+.025);
-put(slab(DW-.04,FH+.02,.02,.03,.005),new THREE.MeshStandardMaterial({color:C.white,emissive:C.white,emissiveIntensity:.95,roughness:1}),DX,Y0+(FH+.02)/2,FZ+.05,shop,false);
-const hinge=new THREE.Group(); hinge.position.set(DX+DW/2-.02,Y0,FZ+.06); hinge.rotation.y=1.15; shop.add(hinge);   /* 바깥으로 열린 문짝 */
-put(slab(DW-.06,FH,.04,.03,.008),navyM,-(DW-.06)/2,FH/2,0,hinge);
-put(new THREE.SphereGeometry(.035,16,12),matte(C.white),-(DW-.06)+.09,FH*.48,.04,hinge,false);
-/* 차양: 앞으로 기운 얇은 판을 Blue · White 일곱 칸으로 · 끝은 같은 줄무늬의 짧은 드림 */
+put(slab(DW-.04,FH+.02,.02,.03,.005),matte(C.ink,{roughness:.9,envMapIntensity:.4}),DX,Y0+(FH+.02)/2,FZ+.05,shop,false);   /* 열린 문간 — 어둡게 두어 나오는 흰 칸이 또렷하다 */
+/* 문짝은 안으로 열려 보이지 않는다 — 어두운 문간에서 띠가 나온다 */
+/* 차양: 앞으로 기운 Blue · White 일곱 칸 + 같은 줄무늬의 드림 */
 const aw=new THREE.Group(); aw.position.set(0,Y0+FH+.34,FZ+.02); aw.rotation.x=.52; shop.add(aw);
 const NS=7, AWW=SW-.08, sw=AWW/NS;
-for(let k=0;k<NS;k++){const m=k%2?wallM:blueM, x=-AWW/2+sw*(k+.5);
+for(let k=0;k<NS;k++){const m=k%2?whiteM:blueM, x=-AWW/2+sw*(k+.5);
   put(slab(sw+.002,.035,.78,.006,.006),m,x,0,.39,aw);
   const lip=put(slab(sw+.002,.16,.03,.006,.006),m,x,-.08,.79,aw); lip.rotation.x=-.52;}
-const doorW=new THREE.Vector3(); shop.updateMatrixWorld(true);
-shop.localToWorld(doorW.set(DX,Y0+FH*.42,FZ+.3));
-/* 바닥 그림자 */
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({color:C.navy,opacity:.12}));
+shop.updateMatrixWorld(true);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({color:C.navy,opacity:.13}));
 floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
 
-/* ── 소식 판: 같은 모양의 불투명 흰 판 N장이 문에서 나와 곡선을 따라 앞으로. 서로 겹치지 않는 간격 · 흔들림 없음 ── */
-const toScreen=v=>{const p=v.clone().project(cam);return new THREE.Vector3((p.x+1)/2*W,(1-p.y)/2*H,0);};
-const camB=cam.clone();                                            /* 길 계산용 기준 카메라(흔들림과 무관) */
-const atB=(x,y,d)=>{const r=new THREE.Vector3(x/W*2-1,1-y/H*2,.5).unproject(camB).sub(camB.position).normalize();return camB.position.clone().addScaledVector(r,d);};
-const dS=cam.position.distanceTo(doorW), K=KG, grow=u=>(Math.exp(K*u)-1)/(Math.exp(K)-1);
-const path2=new THREE.CatmullRomCurve3([toScreen(doorW),...PATH.map(([x,y])=>new THREE.Vector3(x,y,0))],false,'catmullrom',.5);
-function along(u){const q=path2.getPointAt(u);return atB(q.x,q.y,dS*.9);}   /* 8차: 깊이 고정 · 크기 고정(앞으로 커지며 오지 않음) */
-const PS=PSC, PW=.9, PH=1.6;
-const panelGeo=slab(PW,PH,.035,.12,.012);
-const edgeGeo=new THREE.BufferGeometry().setFromPoints(rr(PW+.03,PH+.03,.125).getPoints(64).map(p=>new THREE.Vector3(p.x,p.y,.03)));
-const paperM=new THREE.MeshStandardMaterial({color:C.white,roughness:.5,envMapIntensity:.9});
-const heroM=matte(C.navy,{roughness:.45});
-const edgeM=new THREE.LineBasicMaterial({color:C.mist});
-const pill=(w,h)=>new THREE.ShapeGeometry(rr(w,h,h/2),6);
-function tri(s){const t=new THREE.Shape();t.moveTo(-s*.45,-s*.55);t.lineTo(s*.6,0);t.lineTo(-s*.45,s*.55);t.lineTo(-s*.45,-s*.55);return new THREE.ShapeGeometry(t);}
-const N=NP, HERO=HI, panels=[];
-for(let i=0;i<N;i++){
-  const hero=i===HERO, g=new THREE.Group();
-  g.add(mesh(panelGeo,hero?heroM:paperM,false));
-  if(!hero) g.add(new THREE.LineLoop(edgeGeo,edgeM));
-  const c=new THREE.Group(); c.position.z=.06; g.add(c);
-  const add=(geo,mat,x,y)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,0);c.add(m);};
-  /* 8차: 판마다 「가게 영상」 표시 — 위 차양 줄무늬 · 가운데 재생 · 아래 진행 막대 */
-  for(let s=0;s<5;s++) add(new THREE.PlaneGeometry(.12,.16),flat(s%2?(hero?C.navy:C.white):(hero?C.sky:C.blue)),-.24+s*.12,.5);
-  add(new THREE.PlaneGeometry(.62,.01),flat(hero?C.sky:C.mist),0,.415);
-  if(hero) add(tri(.26),flat(C.orange),.02,0);
-  else add(tri(.2),flat(C.mist),.02,0);
-  add(pill(.62,.06),flat(hero?C.blue:C.mist),0,-.6);
-  add(pill(.26+.06*(i%3),.06),flat(hero?C.white:C.blue),-.18+.03*(i%3),-.6);
-  g.userData={u:i/N}; scene.add(g); panels.push(g);
+/* ── 장면 띠 ──
+   띠는 어두운 문간 안에서 문 바깥쪽으로 나와 부드럽게 꺾인 뒤 오른쪽으로 곧게 간다.
+   곧은 구간은 카메라와 평행한 세로 면(z 고정) 위라 모든 칸이 화면에서 같은 크기다(앞으로 커지며 오지 않음). */
+const doorC=shop.localToWorld(new THREE.Vector3(DX,Y0+(FH+.02)/2,FZ+.05));
+const nrm=new THREE.Vector3(Math.sin(SHOP_ROT),0,Math.cos(SHOP_ROT));      /* 문이 바라보는 쪽 */
+const YS=doorC.y-.08*SHOP_S;
+const doorH=(FH+.02)*SHOP_S;
+const BH=doorH*.718, BT=.07;                  /* 띠 높이(문 안에 든다 · 칸 위아래 여백을 좁혀 가늘게) · 두께 */
+const CH=BH*.8468, CW=CH*.8, GAP=CW*.2, P=CW+GAP;   /* 칸 · 간격 · 한 칸 걸음 */
+const A=new THREE.Vector3(doorC.x,YS,doorC.z);
+const Q=A.clone().add(new THREE.Vector3(.75,0,.6));   /* 곧은 구간이 시작하는 점 */
+const ZS=Q.z, qSY=toScreen(Q)[1];
+const heroX=onZ(HERO_X,qSY,ZS).x, FAR=heroX+P*3;
+const path=new THREE.CurvePath();
+path.add(new THREE.LineCurve3(A.clone().addScaledVector(nrm,-.95),A));
+path.add(new THREE.CubicBezierCurve3(A,A.clone().addScaledVector(nrm,.35),Q.clone().add(new THREE.Vector3(-.35,0,0)),Q));
+path.add(new THREE.LineCurve3(Q,new THREE.Vector3(FAR,YS,ZS)));
+const LEN=path.getLength(), sOf=x=>LEN-(FAR-x);
+const sHero=sOf(heroX), sBandEnd=sOf(heroX+CW/2+GAP);
+const UP=new THREE.Vector3(0,1,0);
+const frameAt=s=>{const u=Math.min(Math.max(s/LEN,0),1), p=path.getPointAt(u), T=path.getTangentAt(u).setY(0).normalize();
+  return {p,T,N:new THREE.Vector3().crossVectors(T,UP).normalize(),phi:Math.atan2(-T.z,T.x)};};
+const sQ=sOf(Q.x);                                                      /* 곧은 구간이 시작하는 길 위치 */
+const xIn=Q.x+GAP*.3, xOut=heroX-CW/2-.035;                        /* 칸이 보이는 구간: 곧은 구간 안쪽 ~ 끝 칸 왼쪽 테두리 */
+const clipL=new THREE.Plane(new THREE.Vector3(1,0,0),-xIn);             /* 꺾이는 구간에서는 빈 띠 — 칸이 곧은 구간에서 나타난다 */
+const clipR=new THREE.Plane(new THREE.Vector3(-1,0,0),xOut);            /* 끝 칸 왼쪽 테두리에서 칸이 끝 칸 밑으로 사라진다(밑에서 비치지 않음) */
+/* 띠 바탕: 길을 따라 휘는 얇은 Sky 띠(앞 · 위 · 아래 · 뒤 네 면 + 끝 마구리) — 가게보다 한 단계 가라앉은 색 */
+function ribbon(s0,s1,n){
+  const g=new THREE.Group(), m=matte(C.sky,{roughness:.6,side:THREE.DoubleSide});
+  const F=[]; for(let i=0;i<=n;i++) F.push(frameAt(s0+(s1-s0)*i/n));
+  const corner=(f,a,b)=>f.p.clone().addScaledVector(f.N,a*BT/2).addScaledVector(UP,b*BH/2);
+  for(const [a0,b0,a1,b1] of [[1,1,1,-1],[1,-1,-1,-1],[-1,-1,-1,1],[-1,1,1,1]]){
+    const pos=[], idx=[];
+    F.forEach(f=>{pos.push(...corner(f,a0,b0).toArray(),...corner(f,a1,b1).toArray());});
+    for(let i=0;i<n;i++){const a=2*i;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const o=mesh(geo,m,true); o.receiveShadow=true; g.add(o);
+  }
+  const f=F[n], cap=new THREE.BufferGeometry().setFromPoints([corner(f,1,1),corner(f,1,-1),corner(f,-1,-1),corner(f,-1,1)]);
+  cap.setIndex([0,1,2,0,2,3]); cap.computeVertexNormals(); g.add(mesh(cap,m,true));
+  return g;
 }
+scene.add(ribbon(0,sBandEnd,160));
+/* 칸 */
+const cut=[clipL,clipR];
+const fm=c=>new THREE.MeshBasicMaterial({color:c,clippingPlanes:cut});
+const M={white:fm(C.white),navy:fm(C.navy),blue:fm(C.blue),sky:fm(C.sky),mist:fm(C.mist),hole:fm(C.page)};
+const cellM=new THREE.MeshStandardMaterial({color:C.white,roughness:.55,envMapIntensity:.9,clippingPlanes:cut});
+const cellGeo=slab(CW,CH,.02,CW*.05,.006);
+const plane=(w,h)=>new THREE.PlaneGeometry(w,h);
+const pillG=(w,h)=>new THREE.ShapeGeometry(rr(w,h,Math.min(w,h)/2),8);
+const disc=r=>new THREE.CircleGeometry(r,28);
+const half=r=>new THREE.CircleGeometry(r,20,Math.PI,Math.PI);
+/* 칸 그림 — 칸 좌표(가로 -.5~.5 · 세로 -.5~.5 비율)에 두세 색 도형. 모두 이 가게의 한 부분 */
+const U=(g,m,x,y,grp)=>{grp.userData.n=(grp.userData.n||0)+1;const o=new THREE.Mesh(g,m);o.position.set(x*CW,y*CH,.02+grp.userData.n*.003);grp.add(o);return o;};
+const SCENES=[
+  g=>{ /* 차양 — 처마 Navy 선 아래 Blue · White 줄무늬, 끝은 둥근 드림 · 아래 진열창 빛 */
+    U(plane(.86*CW,.08*CH),M.navy,0,.34,g);
+    for(let k=0;k<5;k++){const x=-.344+k*.172, m=k%2?M.white:M.blue;
+      U(plane(.172*CW,.3*CH),m,x,.15,g); const h=U(half(.086*CW),m,x,0,g);}
+    U(plane(.62*CW,.26*CH),M.mist,0,-.27,g);
+  },
+  g=>{ /* 문 — Navy 틀 · 안쪽 빛 · 손잡이 */
+    U(plane(.5*CW,.74*CH),M.navy,0,-.06,g);
+    U(plane(.36*CW,.64*CH),M.mist,0,-.09,g);
+    U(disc(.035*CW),M.navy,.1,-.1,g);
+    U(plane(.86*CW,.05*CH),M.blue,0,-.43,g);
+  },
+  g=>{ /* 진열창 — Navy 틀 · Sky 유리 · 가운데 살 */
+    U(plane(.74*CW,.6*CH),M.navy,0,.02,g);
+    U(plane(.62*CW,.5*CH),M.sky,0,.02,g);
+    U(plane(.04*CW,.5*CH),M.navy,0,.02,g);
+    U(plane(.62*CW,.035*CH),M.navy,0,.15,g);
+    U(plane(.82*CW,.05*CH),M.navy,0,-.3,g);
+  },
+  g=>{ /* 간판 — Navy 판 · 흰 동그라미 · 이름 자리 막대 */
+    U(plane(.8*CW,.3*CH),M.navy,0,.1,g);
+    U(disc(.075*CW),M.white,-.22,.1,g);
+    U(pillG(.32*CW,.05*CH),M.white,.1,.14,g);
+    U(pillG(.2*CW,.04*CH),M.sky,.04,.05,g);
+    U(plane(.86*CW,.05*CH),M.blue,0,-.12,g);
+  },
+  g=>{ /* 가게 앞 — 지붕 · 줄무늬 · 문 하나(작은 전경) */
+    U(plane(.66*CW,.07*CH),M.navy,0,.26,g);
+    U(plane(.6*CW,.5*CH),M.mist,0,-.04,g);
+    for(let k=0;k<5;k++) U(plane(.12*CW,.12*CH),k%2?M.white:M.blue,-.24+k*.12,.16,g);
+    U(plane(.14*CW,.28*CH),M.navy,.14,-.15,g);
+    U(plane(.2*CW,.16*CH),M.sky,-.13,-.1,g);
+  },
+];
+const HOLE=new THREE.ShapeGeometry(rr(CW*.16,(BH-CH)*.3,(BH-CH)*.08),4);
+const LIFT=BT/2+.018;                              /* 띠 앞면에서 칸까지 */
+const NF=Math.ceil(sHero/P)+1, LOOP=NF*P;          /* 고리 한 바퀴의 칸 수 */
+const cells=[];
+for(let i=0;i<NF;i++){
+  const g=new THREE.Group();
+  g.add(mesh(cellGeo,cellM,false));
+  SCENES[i%SCENES.length](g);
+  g.userData.k=i; scene.add(g); cells.push(g);
+}
+const setAt=(o,s,lift)=>{const f=frameAt(s); o.position.copy(f.p).addScaledVector(f.N,lift); o.rotation.y=f.phi;};
+/* 흐르는 칸은 늘 곧은 줄(z=ZS · 돌림 없음) 위에 둔다 — 꺾이는 구간 몫은 clipL 뒤에 숨어 기울어진 칸이 보이지 않는다 */
+const setCell=(o,s)=>{ o.position.set(Q.x+(s-sQ),YS,ZS+LIFT); o.rotation.y=0; };
+/* 띠 끝 한 칸: 남색 + 주황 재생 삼각형 · 흰 테두리 · 조금 솟아 띠 위에 그림자 */
+const hero=new THREE.Group(); setAt(hero,sHero,BT/2+.05); scene.add(hero);
+hero.add(mesh(slab(CW+.07,CH+.07,.03,CW*.07,.008),matte(C.white,{roughness:.5}),true));
+const heroCard=mesh(slab(CW,CH,.04,CW*.05,.008),matte(C.navy,{roughness:.45}),true); heroCard.position.z=.03; hero.add(heroCard);
+{ /* 끝 칸 그림 — 남색 판 위에 이 가게(처마 · 줄무늬 차양 · 창 · 문)와 모서리의 주황 점 하나. 잘림 면 밖이라 재질을 따로 둔다 */
+ const hm=c=>new THREE.MeshBasicMaterial({color:c}); let n=0;
+ const H=(g,m,x,y)=>{const o=new THREE.Mesh(g,m);o.position.set(x*CW,y*CH,.06+(++n)*.003);hero.add(o);return o;};
+ const hW=hm(C.white), hS=hm(C.sky), hMi=hm(C.mist);
+ H(pillG(.8*CW,.055*CH),hW,0,.33);
+ for(let k=0;k<5;k++){const x=-.3+k*.15, m=k%2?hS:hW; H(plane(.15*CW,.24*CH),m,x,.17); H(half(.075*CW),m,x,.05);}
+ H(plane(.3*CW,.2*CH),hS,-.17,-.2);
+ H(plane(.2*CW,.32*CH),hMi,.17,-.26);
+ H(plane(.76*CW,.035*CH),hW,0,-.42);
+ const ring=new THREE.Mesh(disc(.14*CW),hm(C.white)); ring.position.set(CW*.5,CH*.5,.1); hero.add(ring);
+ const dot=new THREE.Mesh(disc(.1*CW),hm(C.orange)); dot.position.set(CW*.5,CH*.5,.104); hero.add(dot);}
 
-/* ── 빛: 환경광(RoomEnvironment) + 왼쪽 위 주광(그림자) + 약한 채움 ── */
+/* ── 빛: 환경광 + 왼쪽 위 주광(그림자) ── */
 scene.add(new THREE.AmbientLight(C.white,.35));
 const key=new THREE.DirectionalLight(C.white,1.6); key.position.set(-6,10,8); key.castShadow=true;
-key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40}); key.shadow.radius=6; key.shadow.bias=-.0004;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:44}); key.shadow.radius=6; key.shadow.bias=-.0004;
 scene.add(key);
 
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let mx=0,my=0;
-if(!reduce) sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5;});
-const SP=.0075;                                                    /* 한 바퀴 약 133초 — 아주 천천히 */
-const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0=(sQ+(xIn-Q.x)+CW/2+.01)/P*PERIOD;   /* 첫 장면(= 동작 줄이기 정지 화면): 맨 앞 칸이 막 다 나온 때 — 반쯤 잘린 칸이 없다 */
 function place(t){
-  cam.position.set(CAM0.x+Math.sin(t*.07)*.22+mx*.3, CAM0.y+Math.sin(t*.09)*.1-my*.2, CAM0.z); cam.lookAt(target);
-  panels.forEach(g=>{
-    const u=(g.userData.u+t*SP)%1;
-    g.position.copy(along(u)); g.lookAt(cam.position); g.rotateY(-.3);
-    g.scale.setScalar(ease(u/.1)*PS);
-  });
+  const off=((t+T0)/PERIOD)*P;
+  cells.forEach(g=>{ setCell(g,(((g.userData.k*P+off)%LOOP)+LOOP)%LOOP); });
 }
 function render(){ renderer.render(scene,cam); }
 /* 렌더 루프 — 표지가 현재 장(.is-active)일 때만 돈다. 다시 열면 멈춘 자리에서 이어 간다 */
@@ -1290,7 +1379,7 @@ if(reduce){
   new MutationObserver(wake).observe(sec,{attributes:true,attributeFilter:['class']});
   wake();
 }
-window.__cv={ok:true,panels,cam,THREE,place,running:()=>raf!==0};
+window.__cv={ok:true,cells,cam,THREE,place,running:()=>raf!==0};
   }
   </script>
   <!-- vendor: three r160 · 읽지 말 것 -->
