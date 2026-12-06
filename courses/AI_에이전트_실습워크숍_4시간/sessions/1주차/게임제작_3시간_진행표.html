@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트와 게임 제작 · 3시간 진행표</title>
+<style>
+  /* 강사 혼자 보는 진행표 — 27인치 전체 화면 한 장에 3시간 전체가 보이게.
+     모든 크기를 화면 비율 단위(--u)로 잡아 해상도·배율이 달라도 같은 배치가 된다. */
+  :root{
+    --u: min(1vw, 1.7778vh);
+    --bg:#f3f1ec; --card:#ffffff; --ink:#1c2228; --muted:#5d6872; --line:#e1dcd3;
+    --accent:#0d6a6f; --accent-soft:#e6f2f1;
+    --note-bg:#fcefd2; --note-ink:#5e420c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    word-break:keep-all;-webkit-font-smoothing:antialiased}
+  body{display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u)*0.65);
+    padding:calc(var(--u)*0.9) calc(var(--u)*1.3);height:100vh}
+
+  /* 머리 */
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*2)}
+  .ttl b{display:block;font-size:calc(var(--u)*1.85);font-weight:800;letter-spacing:-0.02em}
+  .ttl span{display:block;margin-top:calc(var(--u)*0.25);font-size:calc(var(--u)*0.95);color:var(--muted)}
+  .jump{display:flex;align-items:center;gap:calc(var(--u)*0.6);background:var(--card);border:1px solid var(--line);
+    border-radius:calc(var(--u)*0.8);padding:calc(var(--u)*0.55) calc(var(--u)*1.1);font-size:calc(var(--u)*1.05);color:var(--muted)}
+  .jump kbd{font:inherit;font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);
+    border-bottom-width:calc(var(--u)*0.18);border-radius:calc(var(--u)*0.35);padding:0 calc(var(--u)*0.5);font-size:calc(var(--u)*1.15)}
+  .jump i{font-style:normal;color:var(--muted)}
+  .now{justify-self:end;text-align:right}
+  .clock{font-size:calc(var(--u)*2.5);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1}
+  .nowtxt{margin-top:calc(var(--u)*0.3);font-size:calc(var(--u)*1.0);color:var(--muted)}
+  .nowtxt b{color:var(--accent)}
+
+  /* 교시 띠 */
+  main{display:grid;grid-template-rows:repeat(3,1fr);gap:calc(var(--u)*0.65);min-height:0}
+  .band{display:grid;grid-template-columns:calc(var(--u)*13) 1fr;gap:calc(var(--u)*0.6);min-height:0}
+  .label{background:var(--ink);color:#fff;border-radius:calc(var(--u)*0.9);padding:calc(var(--u)*0.9) calc(var(--u)*1);
+    display:flex;flex-direction:column;min-height:0}
+  .label .no{font-size:calc(var(--u)*2.1);font-weight:800;line-height:1}
+  .label .tm{margin-top:calc(var(--u)*0.35);font-size:calc(var(--u)*1.05);font-weight:700;color:#9fd6d3;font-variant-numeric:tabular-nums}
+  .label .path{margin-top:calc(var(--u)*0.7);display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.3) calc(var(--u)*0.25)}
+  .label .path span{font-size:calc(var(--u)*1.05);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;
+    background:#2f3943;border-radius:calc(var(--u)*0.35);padding:calc(var(--u)*0.12) calc(var(--u)*0.4)}
+  .label .path i{font-style:normal;font-size:calc(var(--u)*0.85);color:#9fd6d3}
+  .label .goal{margin-top:calc(var(--u)*0.7);font-size:calc(var(--u)*0.95);line-height:1.4;color:#e8ecef}
+  .label .done{margin-top:auto;padding-top:calc(var(--u)*0.6);border-top:1px solid #3a444d;font-size:calc(var(--u)*0.85);line-height:1.4;color:#c9d1d7}
+  .label .done b{display:block;color:#9fd6d3;font-size:calc(var(--u)*0.78);font-weight:700;margin-bottom:calc(var(--u)*0.15)}
+
+  .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*0.6);min-height:0}
+  .slot{position:relative;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--u)*0.9);
+    padding:calc(var(--u)*0.6) calc(var(--u)*0.85);display:flex;flex-direction:column;gap:calc(var(--u)*0.4);
+    min-height:0;overflow:hidden;transition:opacity .3s}
+  .slot .top{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*0.5)}
+  .slot .t{font-size:calc(var(--u)*1.2);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .slot .m{font-size:calc(var(--u)*0.85);color:var(--muted);font-weight:600}
+  .slot h3{font-size:calc(var(--u)*1.2);font-weight:800;line-height:1.3;letter-spacing:-0.01em}
+
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*12.4),1fr));gap:calc(var(--u)*0.32) calc(var(--u)*0.6)}
+  .chip{display:flex;align-items:center;gap:calc(var(--u)*0.55);min-width:0}
+  .chip .n{flex:none;min-width:calc(var(--u)*3.3);text-align:center;background:var(--ink);color:#fff;
+    border-radius:calc(var(--u)*0.45);padding:calc(var(--u)*0.06) calc(var(--u)*0.45);
+    font-size:calc(var(--u)*1.5);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1.2}
+  .chip .l{font-size:calc(var(--u)*0.98);line-height:1.25;color:var(--ink)}
+
+  .note{margin-top:auto;background:var(--note-bg);color:var(--note-ink);border-radius:calc(var(--u)*0.5);
+    padding:calc(var(--u)*0.4) calc(var(--u)*0.6);font-size:calc(var(--u)*0.92);line-height:1.4}
+  .note b{font-weight:800;margin-right:calc(var(--u)*0.3)}
+  .note .row{display:flex;gap:calc(var(--u)*0.4)}
+  .note .row + .row{margin-top:calc(var(--u)*0.15)}
+  .note .k{flex:none;font-weight:800}
+
+  /* 지금 칸 · 지난 칸 */
+  .slot.past{opacity:.42}
+  .slot.cur{border:calc(var(--u)*0.2) solid var(--accent);background:var(--accent-soft);
+    padding:calc(var(--u)*0.45) calc(var(--u)*0.7)}
+  .slot.cur::after{content:"지금";position:absolute;top:calc(var(--u)*0.6);right:calc(var(--u)*0.7);
+    background:var(--accent);color:#fff;font-size:calc(var(--u)*0.8);font-weight:800;
+    padding:calc(var(--u)*0.1) calc(var(--u)*0.5);border-radius:calc(var(--u)*0.4)}
+  .slot.cur .m{visibility:hidden}
+  .slot .bar{position:absolute;left:0;bottom:0;height:calc(var(--u)*0.3);background:var(--accent);width:0}
+
+  /* 바닥 */
+  footer{display:flex;gap:calc(var(--u)*0.8)}
+  footer div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--u)*0.7);
+    padding:calc(var(--u)*0.45) calc(var(--u)*0.8);font-size:calc(var(--u)*0.92);line-height:1.4;color:var(--muted)}
+  footer b{color:var(--ink);font-weight:800;margin-right:calc(var(--u)*0.4)}
+  footer .n{display:inline-block;background:var(--ink);color:#fff;border-radius:calc(var(--u)*0.3);
+    padding:0 calc(var(--u)*0.3);font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <b>AI 에이전트와 게임 제작 · 3시간 진행표</b>
+    <span>번호는 강의덱_발표.html 기준(1–137) · 나눠 줄 자료 실습6_달리기게임.zip</span>
+  </div>
+  <div class="jump"><i>번호로 이동</i><kbd>G</kbd><i>→</i><kbd>번호</kbd><i>→</i><kbd>Enter</kbd></div>
+  <div class="now">
+    <div class="clock" id="clock">--:--</div>
+    <div class="nowtxt" id="nowtxt">&nbsp;</div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div><b>한 교시 = 한 방향</b>앞쪽 개념 장 → 뒤쪽 실습 장(112–122)으로만 · 붙은 번호는 방향키로</div>
+  <div><b>시간이 남으면</b><span class="n">23–24</span> 아첨 두 장 · 3교시 21:00 칸에</div>
+  <div><b>인터뷰가 길어지면</b>내용 인터뷰는 20:05까지 넘겨도 된다 · 21:00 칸을 줄인다</div>
+</footer>
+
+<script>
+// 진행표 데이터 — 시작 시각 · 분 · 할 일 · 장 번호(덱 화면 오른쪽 아래 n / 131) · 말로 할 것
+const BANDS = [
+  { no:'1교시', tm:'19:00 – 20:00', path:'1 · 5–17 · 70 · 112–115',
+    done:'장르 · AGENTS.md',
+    slots:[
+      { s:'19:00', m:20, h:'오프닝 · 앱 설치',
+        c:[['1','표지'],['5–8','설치 4장']],
+        rows:[['미리','실습자료_강사용/완성예시/실습6_달리기게임.html을 다른 탭에 열어 둔다'],['설치 중','기다리는 동안 그 완성 예시를 보여 준다']] },
+      { s:'19:20', m:20, h:'에이전트 · 폴더 · 요청문',
+        c:[['9–12','LLM과 에이전트'],['13–15','폴더 · md 파일'],['16–17','요청문 네 칸']],
+        note:'13 · 14의 폴더 · zip 이름은 「실습6_달리기게임」으로 바꿔 말한다' },
+      { s:'19:40', m:20, h:'장르 고르기 · 내용 인터뷰',
+        c:[['70','규칙 파일'],['112–113','게임 · 장르 8가지'],['114–115','내용 인터뷰 ①–②']],
+        rows:[['장르','처음이면 3D 달리기(틀 있음)나 2D 피하기를 권한다'],
+              ['승패','장르모음.md에 장르마다 끝 · 승리 조건이 있다']] },
+    ]},
+  { no:'2교시', tm:'20:00 – 21:00', path:'116–117 · 118–119 · 120–121',
+    done:'design.md · 규칙표.md · 게임.html',
+    slots:[
+      { s:'20:00', m:10, h:'레퍼런스 찾기',
+        c:[['116–117','핀터레스트 · 가져올 것']],
+        rows:[['가져올 것','색감 · 분위기 · 대략의 모양'],
+              ['안 가져올 것','캐릭터 · 이름 · 글자']] },
+      { s:'20:10', m:20, h:'디자이너 인터뷰',
+        c:[['118','요청 ③ · 붙일 것'],['119','순서 · 질문 10개 ④']],
+        note:'찾은 링크와 「가져올 것」 한 줄을 요청문 끝에 붙인다' },
+      { s:'20:30', m:10, h:'규칙표 승인 · 첫 판',
+        c:[['120','⑤ 승인 · ⑥ 첫 판']],
+        note:'3D 달리기는 틀 설정 칸만 · 다른 장르는 장르모음 뼈대로 처음부터' },
+      { s:'20:40', m:20, h:'목표로 고치기',
+        c:[['121','⑦ 목표로 고치기']],
+        rows:[['요청','「처음 하는 사람이 20초는 버티게」처럼 느낌 · 목표로'],
+              ['화면','121에 둔 채로 돌아다니며 돕는다']] },
+    ]},
+  { no:'3교시', tm:'21:00 – 22:00', path:'21–22 · 121–122 · 83–87',
+    done:'게임.html · 규칙 문서 3개 · 요청문 메모',
+    slots:[
+      { s:'21:00', m:10, h:'왜 확인하나',
+        c:[['21–22','환각 · 확인할 곳']] },
+      { s:'21:10', m:10, h:'정상 · 예외 비교',
+        c:[['121','⑧ 직접 해 보기']],
+        rows:[['정상','달리기: 버티는 동안 · 얻으면 점수가 오른다'],
+              ['예외','←만 눌러도 길 안 · 「다시 하기」로 새로 시작']] },
+      { s:'21:20', m:20, h:'고치기 반복',
+        c:[['121','⑦ 목표로 고치기'],['122','바꿔 보기']],
+        note:'비교에서 어긋난 것부터 하나씩 · 마지막에 게임.html 한 파일을 보낸다' },
+      { s:'21:40', m:20, h:'확인 습관 · 마무리',
+        c:[['83–84','자동화 편향'],['85–86','습관 · 점검표'],['87','가져가는 것']],
+        rows:[['메모','오늘 쓴 요청문을 메모장에 모은다'],
+              ['87','「내 앱 · prd.md」는 「게임.html · 규칙 문서」로']] },
+    ]},
+];
+
+const toMin = s => { const [h,m] = s.split(':').map(Number); return h*60+m; };
+const esc = s => s.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+const main = document.getElementById('main');
+const all = [];
+
+BANDS.forEach(b => {
+  const band = document.createElement('section');
+  band.className = 'band';
+  band.innerHTML = `<div class="label"><div class="no">${b.no}</div><div class="tm">${b.tm}</div><div class="path">${b.path.split(' · ').map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div><div class="done"><b>끝나면 있어야 할 것</b>${esc(b.done)}</div></div>`;
+  const grid = document.createElement('div');
+  grid.className = 'slots';
+  b.slots.forEach(sl => {
+    const el = document.createElement('article');
+    el.className = 'slot';
+    el.style.gridColumn = `span ${sl.m/10}`;
+    const chips = sl.c.map(([n,l]) => `<div class="chip"><span class="n">${n}</span><span class="l">${esc(l)}</span></div>`).join('');
+    let note = '';
+    if (sl.note) note = `<div class="note"><b>말로</b>${esc(sl.note)}</div>`;
+    if (sl.rows) note = `<div class="note">${sl.rows.map(([k,v]) => `<div class="row"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('')}</div>`;
+    el.innerHTML = `<div class="top"><span class="t">${sl.s}</span><span class="m">${sl.m}분</span></div>
+      <h3>${esc(sl.h)}</h3><div class="chips">${chips}</div>${note}<div class="bar"></div>`;
+    grid.appendChild(el);
+    all.push({ el, start: toMin(sl.s), end: toMin(sl.s)+sl.m, band: b.no, h: sl.h });
+  });
+  band.appendChild(grid);
+  main.appendChild(band);
+});
+
+// 지금 칸 표시 — 주소 끝에 ?t=20:25 를 붙이면 그 시각으로 미리 볼 수 있다
+const fixed = new URLSearchParams(location.search).get('t');
+function tick(){
+  const d = new Date();
+  let now = d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+  if (fixed) now = toMin(fixed);
+  const hh = String(Math.floor(now/60)).padStart(2,'0'), mm = String(Math.floor(now%60)).padStart(2,'0');
+  document.getElementById('clock').textContent = `${hh}:${mm}`;
+  let cur = null;
+  all.forEach(x => {
+    const isCur = now >= x.start && now < x.end;
+    x.el.classList.toggle('cur', isCur);
+    x.el.classList.toggle('past', now >= x.end);
+    x.el.querySelector('.bar').style.width = isCur ? `${(now-x.start)/(x.end-x.start)*100}%` : '0';
+    if (isCur) cur = x;
+  });
+  const t = document.getElementById('nowtxt');
+  if (cur) t.innerHTML = `<b>${cur.band}</b> · ${esc(cur.h)} · <b>${Math.ceil(cur.end-now)}분</b> 남음`;
+  else if (now < toMin('19:00')) t.innerHTML = `시작까지 <b>${Math.ceil(toMin('19:00')-now)}분</b>`;
+  else t.textContent = '수업 시간이 끝났습니다';
+}
+tick();
+setInterval(tick, 15000);
+</script>
+</body>
+</html>
