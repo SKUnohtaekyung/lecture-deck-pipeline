@@ -241,6 +241,9 @@
     .slide.pr .em-ring{ stroke:var(--pr-deep); }
     .ring-host{ position:relative; display:inline-block; }
     .ring-host > .ring-svg{ position:absolute; pointer-events:none; overflow:visible; }
+    /* 캡처 위 빨간 동그라미 — 이미지는 그리지 않고 <i class="ring">를 % 좌표로 얹는다(--red는 kit 토큰) */
+    .shot{ position:relative; display:block; width:700px; }
+    .shot .ring{ position:absolute; border:4px solid var(--red); border-radius:50%; box-shadow:0 0 0 3px rgba(255,255,255,.85); pointer-events:none; }
     .terminal-dark .em-ring{ stroke:var(--mint); }                      /* 어두운 터미널 위에서는 아쿠아 */
 
     /* ── 5. 등장 연출 — 요소별 떠오름 · 형광펜 칠하기 · 팝 · 선 그리기는 없앴다(2026-10-01 사용자 지시 「넘길 때 애니메이션이 많다」).
@@ -525,6 +528,34 @@
     .hub-foot{ display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:14px; min-height:52px; }
     .hub-foot p{ margin:0; font-size:var(--fs-body); font-weight:500; color:var(--gray-700); }
     .hub-foot p b{ color:var(--ink); font-weight:800; }
+
+    /* 메인 과제 허브 — 카드 세 장 한 줄. 고른 카드는 .is-picked(테두리 · 「오늘의 과제」 표) */
+    .hub-grid.g3{ grid-template-columns:repeat(3,1fr); grid-template-rows:1fr auto; gap:18px 22px; margin-top:20px; }
+    .hub-grid.g3 .hub-card{ grid-template-columns:1fr; grid-template-rows:auto 1fr; gap:14px; padding:16px 18px 18px; align-items:start; }
+    .hub-grid.g3 .hub-card .hub-art{ display:block; width:100%; height:236px; border-radius:14px; box-shadow:var(--sh-card); }
+    .hub-grid.g3 .hub-body{ gap:8px; padding:0 4px; }
+    .hub-grid.g3 .hub-name{ font-size:26px; }
+    .hub-grid.g3 .hub-no{ display:inline; margin-right:10px; font-size:26px; letter-spacing:0; }
+    .hub-grid.g3 .hub-meta{ font-size:20px; line-height:1.45; }
+    .hub-grid.g3 .hub-done{ position:absolute; top:26px; right:28px; padding:3px 14px; border-radius:var(--r-pill); background:var(--white); font-size:17px; }
+    .hub-grid.g3 .hub-card.is-picked .hub-done{ display:block; }
+    .hub-grid.g3 .hub-card.is-picked::before{ box-shadow:inset 0 0 0 4px var(--mint-deep); }
+    .hub-grid.g3 .hub-card.is-picked .hub-no{ color:var(--mint-deep); }
+    .hub-grid.g3 .hub-note{ grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:space-between; gap:24px; padding:0 8px; }
+    /* 앱 화면 그림(.scr) — 메인 과제 설명 장에서 쓰는 작은 화면. 실제 캡처 대신 코드로 그린다 */
+    .scr{ display:flex; flex-direction:column; gap:8px; box-sizing:border-box; padding:16px 16px 18px; border-radius:18px; background:var(--white); box-shadow:var(--sh-pop); font-size:15px; line-height:1.4; color:var(--ink); text-align:left; }
+    .scr .scr-t{ font-size:19px; font-weight:800; line-height:1.3; letter-spacing:-.02em; }
+    .scr .scr-s{ font-size:14px; font-weight:500; color:var(--gray-700); }
+    .scr .scr-btn{ align-self:flex-start; padding:6px 16px; border-radius:999px; background:var(--pr-deep); color:var(--white); font-size:14px; font-weight:800; }
+    .scr .scr-opt{ padding:7px 12px; border-radius:10px; background:var(--t-mist); font-size:14px; font-weight:600; }
+    .scr .scr-opt.on{ background:var(--pr-soft); box-shadow:inset 0 0 0 2px var(--pr-deep); font-weight:800; }
+    .scr .scr-bar{ height:8px; border-radius:999px; background:var(--t-mist); overflow:hidden; }
+    .scr .scr-bar i{ display:block; height:100%; border-radius:999px; background:var(--pr-deep); }
+    .scr .scr-chip{ display:inline-block; padding:3px 10px; border-radius:999px; background:var(--t-mist); font-size:13px; font-weight:700; }
+    .scr .scr-chip.on{ background:var(--pr-deep); color:var(--white); }
+    .scr .scr-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid var(--t-mist); font-size:14px; }
+    .scr-cap{ margin-top:10px; font-size:20px; font-weight:800; color:var(--ink); text-align:center; }
+    .scr-cap small{ display:block; margin-top:2px; font-size:17px; font-weight:500; color:var(--gray-700); }
 
     /* ══════════ F-slot · 수업 안의 실습 시간 ══════════ 클래스: slide f-slot · data-return-to="R-A" */
     .slot-lead{ margin:10px 0 0; font-size:var(--fs-lead); line-height:1.55; color:var(--gray-400); }
@@ -844,10 +875,10 @@
     .pc.la{ padding:20px 24px 22px; gap:8px; }
     .pc.la .la-h{ align-self:stretch; display:flex; align-items:center; gap:14px; }
     .pc.la .la-h b{ font-size:28px; }
-    .pc.la .la-lab{ margin:6px 0 0; font-size:22px; font-weight:700; line-height:1.3; color:var(--gray-700); }
+    .pc.la .la-lab{ margin:6px 0 0; font-size:19px; font-weight:600; line-height:1.3; color:var(--gray-700); }
     .pc.la .la-out{ position:relative; z-index:0; align-self:stretch; display:flex; align-items:center; gap:12px; min-height:68px; padding:10px 16px; }
     .pc.la .la-out::before{ content:""; position:absolute; inset:0; z-index:-1; border-radius:18px; background:var(--t-card); box-shadow:var(--sh-card); }
-    .pc.la .la-out b{ font-size:26px; line-height:1.25; }
+    .pc.la .la-out b{ font-size:22px; font-weight:700; line-height:1.3; }
     .pc.la .ic{ margin:0; }
     .pc.la .la-out .ic{ width:48px; height:48px; }
     .pc.la .la-out .ic svg{ width:26px; height:26px; }
@@ -883,7 +914,7 @@
     .rc-name{ font-size:25px; font-weight:800; line-height:1.3; color:var(--ink); }
     .rc-desc{ font-size:22px; font-weight:600; line-height:1.4; color:var(--gray-700); }
 
-    /* ══════════ P5-C2 — 30초 영상의 다섯 구간(가로 시간 막대). 1초 = 격자 1칸(30칸) · 면은 ::before · 면 색은 페트롤 + 아쿠아 두 가지 ══════════ */
+    /* ══════════ P5-C2 · 기본 틀(30초)의 다섯 구간(가로 시간 막대). 1초 = 격자 1칸(30칸) · 면은 ::before · 면 색은 페트롤 + 아쿠아 두 가지 ══════════ */
     .tl5-def{ margin:0; display:flex; align-items:baseline; gap:14px; font-size:24px; font-weight:600; line-height:1.5; color:var(--ink); }
     .tl5-def b{ position:relative; z-index:0; flex:none; padding:0 16px; font-weight:800; color:var(--on-mint); }
     .tl5-def b::before{ content:""; position:absolute; inset:1px 0; z-index:-1; border-radius:999px; background:var(--mint); }
@@ -990,7 +1021,7 @@
       <tbody>
         <tr><td style="padding:11px 12px;font-size:22px"><b>Codex</b><br>(ChatGPT 앱)</td><td style="padding:11px 12px;font-size:22px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mint-deep)"><path d="M5 12.5 l4.5 4.5 L19 7"/></g></svg>ChatGPT 모든 플랜에 포함, Free는 사용 제한</td><td style="padding:11px 12px;font-size:22px">Windows · macOS</td><td style="padding:11px 12px;font-size:22px"><span class="em-tag">AGENTS.md</span></td></tr>
         <tr><td style="padding:11px 12px;font-size:22px"><b>Claude Code</b><br>데스크톱</td><td style="padding:11px 12px;font-size:22px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--red)"><path d="M6 6 l12 12 M18 6 L6 18"/></g></svg>Free 플랜에는 없음, Pro 이상</td><td style="padding:11px 12px;font-size:22px">Windows · macOS</td><td style="padding:11px 12px;font-size:22px"><span class="em-tag">CLAUDE.md</span></td></tr>
-        <tr><td style="padding:11px 12px;font-size:22px"><b>Antigravity</b><br>(2.0 앱)</td><td style="padding:11px 12px;font-size:22px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mint-deep)"><path d="M5 12.5 l4.5 4.5 L19 7"/></g></svg>개인 무료 플랜, 주간 사용 한도</td><td style="padding:11px 12px;font-size:22px">Windows&nbsp;10&nbsp;이상 · macOS&nbsp;12&nbsp;이상</td><td style="padding:11px 12px;font-size:22px"><span class="em-tag">AGENTS.md</span><br>(문서 기준)</td></tr>
+        <tr><td style="padding:11px 12px;font-size:22px"><b>Antigravity</b><br>(2.0 앱)</td><td style="padding:11px 12px;font-size:22px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--mint-deep)"><path d="M5 12.5 l4.5 4.5 L19 7"/></g></svg>개인 무료 플랜, 주간 사용 한도</td><td style="padding:11px 12px;font-size:22px">Windows&nbsp;10&nbsp;이상 · macOS&nbsp;12&nbsp;이상</td><td style="padding:11px 12px;font-size:22px"><span class="em-tag">AGENTS.md</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -1011,10 +1042,10 @@
   <h2 class="s-title">자료를 받아 압축을 풀고 <br>에이전트 앱에서 폴더를 엽니다</h2>
   <p class="lede"><b class="kw">5분</b> · 4단계</p>
   <ol style="list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px">
-    <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">1</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">채팅에 올라온 링크로<br><span class="em-tag">메인과제_AI습관점검.zip</span>을 내려받습니다.</p></li>
+    <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">1</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">채팅에 올라온 링크로<br><span class="em-tag"><span data-mt-habit="메인과제_AI습관점검.zip" data-mt-type="메인과제_유형테스트.zip">메인과제_AI습관점검.zip</span></span>을 내려받습니다.</p></li>
     <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">2</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">zip의 압축을 풉니다.<br><span style="font-size:22px;font-weight:500;color:var(--gray-700)">Windows는 마우스 오른쪽 버튼 → 압축 풀기, Mac은 두 번 누르기</span></p></li>
     <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">3</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">에이전트 앱을 엽니다.</p></li>
-    <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">4</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">앱의 폴더 열기 메뉴로<br>압축을 푼 <span class="em-tag">메인과제_AI습관점검</span> 폴더를 엽니다.<br><span style="font-size:22px;font-weight:500;color:var(--gray-700)">(메뉴 이름은 도구마다 다름)</span></p></li>
+    <li style="display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:start"><b class="kw" style="font-size:46px;line-height:1.0">4</b><p style="margin:0;font-size:25px;line-height:1.5;font-weight:600;color:var(--ink)">앱의 폴더 열기 메뉴로<br>압축을 푼 <span class="em-tag"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></span> 폴더를 엽니다.<br><span style="font-size:22px;font-weight:500;color:var(--gray-700)">(메뉴 이름은 도구마다 다름)</span></p></li>
   </ol>
   <div class="on-bleed" style="padding:56px 34px 72px;gap:30px">
     <div style="display:flex;align-items:flex-start;gap:8px">
@@ -1029,7 +1060,7 @@
     <div class="win app" style="width:100%">
       <div class="win-bar"><i></i><i></i><i></i><b>에이전트 앱 · 화면 모형</b></div>
       <div class="win-body" style="grid-template-columns:230px 1fr">
-        <div class="win-side"><p>작업 폴더</p><p class="path">메인과제_AI습관점검</p><p class="path" style="padding-left:16px">prd.md</p><p>대화</p><p class="path">새 대화</p></div>
+        <div class="win-side"><p>작업 폴더</p><p class="path"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></p><p class="path" style="padding-left:16px">prd.md</p><p>대화</p><p class="path">새 대화</p></div>
         <div class="win-main" style="min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px 16px"><p class="win-url" style="flex:0 0 auto;margin-left:0">메시지 입력</p></div>
       </div>
     </div>
@@ -1051,29 +1082,13 @@
   <p class="keep" style="margin-top:16px;font-weight:700;color:var(--ink)">같은 질문에도 <b class="kw">답이 다를 수 있습니다.</b></p>
   <div class="on-bleed" data-w="step" data-state="1" data-max="3">
     <div class="wg-row" style="align-self:stretch;margin:0"><button class="wg-btn" type="button" data-next>다음 말 뽑기</button><button class="wg-link" type="button" data-reset>처음으로</button></div>
-    <div class="wcard" style="align-self:stretch">
-      <span class="lab">지금까지의 글</span>
-      <p style="margin:2px 0 0;font-size:34px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--ink)">오늘 점심은 <b class="kw is-on" data-show="1">비빔밥</b><b class="kw" data-show="2">김치찌개</b><b class="kw" data-show="3">국수</b></p>
-      <span class="lab" style="margin-top:16px">다음 조각 후보 · 예시 값</span>
-      <svg viewBox="0 0 488 236" role="img" aria-label="다음 말 후보와 예시 확률. 비빔밥 40, 국수 30, 김치찌개 20, 샐러드 10. 뽑을 때마다 고른 조각이 달라집니다." style="display:block;width:100%;height:auto">
-        <line class="v-axis" x1="0" y1="196" x2="488" y2="196"/>
-        <rect class="a-grow" x="19" y="52" width="84" height="144" rx="8" style="fill:var(--blue-line-strong)"/>
-        <rect class="a-grow w-in is-on" data-hl="1" x="19" y="52" width="84" height="144" rx="8" style="fill:var(--blue)"/>
-        <text x="61" y="42" font-size="28" font-weight="800" text-anchor="middle" style="fill:var(--ink)">40%</text>
-        <text x="61" y="226" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">비빔밥</text>
-        <rect class="a-grow" x="141" y="88" width="84" height="108" rx="8" style="fill:var(--blue-line-strong)"/>
-        <rect class="a-grow w-in" data-hl="3" x="141" y="88" width="84" height="108" rx="8" style="fill:var(--blue)"/>
-        <text x="183" y="78" font-size="28" font-weight="800" text-anchor="middle" style="fill:var(--ink)">30%</text>
-        <text x="183" y="226" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">국수</text>
-        <rect class="a-grow" x="263" y="124" width="84" height="72" rx="8" style="fill:var(--blue-line-strong)"/>
-        <rect class="a-grow w-in" data-hl="2" x="263" y="124" width="84" height="72" rx="8" style="fill:var(--blue)"/>
-        <text x="305" y="114" font-size="28" font-weight="800" text-anchor="middle" style="fill:var(--ink)">20%</text>
-        <text x="305" y="226" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">김치찌개</text>
-        <rect class="a-grow" x="385" y="160" width="84" height="36" rx="8" style="fill:var(--blue-line-strong)"/>
-        <text x="427" y="150" font-size="28" font-weight="800" text-anchor="middle" style="fill:var(--ink)">10%</text>
-        <text x="427" y="226" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">샐러드</text>
-      </svg>
-      <p style="margin:4px 0 0;font-size:22px;line-height:1.45;color:var(--gray-700)">(막대 그림의 확률은 설명을 위한 예시 값입니다)</p>
+    <div class="wcard" style="align-self:stretch;padding:18px 24px 16px">
+      <span class="lab">지금까지의 글 · Google의 예시 문장</span>
+      <p style="margin:2px 0 0;font-size:25px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink)">When I hear rain on my roof, I <b class="kw is-on" data-show="1">cook soup</b><b class="kw" data-show="2">cower</b><b class="kw" data-show="3">warm up a kettle</b> in my kitchen.</p>
+      <p style="margin:4px 0 0;font-size:19px;font-weight:600;line-height:1.4;color:var(--gray-700)">지붕에 빗소리가 들리면, 나는 부엌에서 <b class="kw is-on" data-show="1">수프를 끓인다</b><b class="kw" data-show="2">웅크린다</b><b class="kw" data-show="3">주전자를 데운다</b>.</p>
+      <span class="lab" style="margin-top:12px">빈칸에 올 후보와 확률</span>
+      <svg viewBox="0 0 488 236" role="img" aria-label="빈칸에 올 후보와 확률. cook soup 9.4퍼센트, warm up a kettle 5.2퍼센트, cower 3.6퍼센트, nap 2.5퍼센트, relax 2.2퍼센트." style="display:block;width:100%;height:auto;margin-top:6px"><text x="0" y="23" font-size="20" font-weight="800" style="fill:var(--ink)">수프를 끓인다</text><text x="0" y="41" font-size="15" font-weight="600" style="fill:var(--gray-700)">cook soup</text><rect x="200" y="11" width="206.8" height="26" rx="8" style="fill:var(--blue-line-strong)"/><rect class="w-in is-on" data-hl="1" x="200" y="11" width="206.8" height="26" rx="8" style="fill:var(--blue)"/><text x="418.8" y="32" font-size="22" font-weight="800" style="fill:var(--ink)">9.4%</text><text x="0" y="69" font-size="20" font-weight="800" style="fill:var(--ink)">주전자를 데운다</text><text x="0" y="87" font-size="15" font-weight="600" style="fill:var(--gray-700)">warm up a kettle</text><rect x="200" y="57" width="114.4" height="26" rx="8" style="fill:var(--blue-line-strong)"/><rect class="w-in" data-hl="3" x="200" y="57" width="114.4" height="26" rx="8" style="fill:var(--blue)"/><text x="326.4" y="78" font-size="22" font-weight="800" style="fill:var(--ink)">5.2%</text><text x="0" y="115" font-size="20" font-weight="800" style="fill:var(--ink)">웅크린다</text><text x="0" y="133" font-size="15" font-weight="600" style="fill:var(--gray-700)">cower</text><rect x="200" y="103" width="79.2" height="26" rx="8" style="fill:var(--blue-line-strong)"/><rect class="w-in" data-hl="2" x="200" y="103" width="79.2" height="26" rx="8" style="fill:var(--blue)"/><text x="291.2" y="124" font-size="22" font-weight="800" style="fill:var(--ink)">3.6%</text><text x="0" y="161" font-size="20" font-weight="800" style="fill:var(--ink)">낮잠을 잔다</text><text x="0" y="179" font-size="15" font-weight="600" style="fill:var(--gray-700)">nap</text><rect x="200" y="149" width="55.0" height="26" rx="8" style="fill:var(--blue-line-strong)"/><text x="267.0" y="170" font-size="22" font-weight="800" style="fill:var(--ink)">2.5%</text><text x="0" y="207" font-size="20" font-weight="800" style="fill:var(--ink)">쉰다</text><text x="0" y="225" font-size="15" font-weight="600" style="fill:var(--gray-700)">relax</text><rect x="200" y="195" width="48.4" height="26" rx="8" style="fill:var(--blue-line-strong)"/><text x="260.4" y="216" font-size="22" font-weight="800" style="fill:var(--ink)">2.2%</text></svg>
+      <p style="margin:6px 0 0;font-size:16px;font-weight:600;line-height:1.4;color:var(--gray-700)">출처 Google for Developers, 「Introduction to Large Language Models」 · 표의 값 그대로. 다섯 후보의 합은 22.9%입니다.</p>
     </div>
   </div>
 </section>
@@ -1086,7 +1101,7 @@
   </header>
   <div class="bleed w40 t-sky"></div>
   <p class="kick">개념 · AI의 경향</p>
-  <h2 class="s-title term"><b class="kw">환각</b>사실이 아닌 내용을 사실처럼 만드는 현상</h2>
+  <h2 class="s-title term"><b class="kw">환각 <span style="font-size:.58em;font-weight:600;letter-spacing:0;color:var(--gray-400)">Hallucination</span></b>사실이 아닌 내용을 사실처럼 만드는 현상</h2>
   <div class="rule def" style="margin-top:24px"><span class="lab">정의</span><p>환각은 사실이 아닌 내용을 <b class="kw">사실처럼</b> 만들어 내는 현상입니다.</p></div>
   <div class="rule ana" style="margin-top:18px"><span class="lab">비유</span><p>빈칸 채우기 문제에서 문맥에는 맞지만 정답은 아닌 말을 써 넣는 것과 같습니다.</p></div>
   <div class="rule do" style="margin-top:18px"><span class="lab">사례</span><p>2023년 미국 뉴욕 연방법원은 <b class="kw">존재하지 않는 판례</b>를 인용한 서면을 낸 변호사 2명과 로펌에 5,000달러 제재를 내렸습니다.</p></div>
@@ -1314,8 +1329,8 @@
   <div class="bleed w50 t-mint"></div>
   <p class="kick">개념 · 에이전트</p>
   <h2 class="s-title term"><b class="kw">에이전트</b>읽기 · 계획 · 실행 · 확인을 되풀이하는 프로그램</h2>
-  <div class="rule def" style="margin-top:28px"><span class="lab">정의</span><p>에이전트는 요청을 받으면 파일을 읽고, 계획을 세우고, 실행하고, 결과를 확인하는 과정을 <b class="kw">되풀이하도록</b> 만든 AI 프로그램입니다.</p></div>
-  <div class="rule ana" style="margin-top:22px"><span class="lab">비유</span><p>세탁기 코스와 같습니다. 한 번 누르면 불림 · 세탁 · 헹굼 · 탈수를 차례로 하고 단계마다 상태를 확인합니다.</p></div>
+  <div class="rule def" style="margin-top:28px"><span class="lab">정의</span><p>에이전트는 <b class="kw">결과를 보며 다음 행동을 정해</b> 읽기&nbsp;· 계획&nbsp;· 실행&nbsp;· 확인을 되풀이하는 AI 프로그램입니다.</p></div>
+  <div class="rule ana" style="margin-top:22px"><span class="lab">비유</span><p>내비게이션과 같습니다. 목적지를 넣으면 길을 고르고, 막히면 다시 계산합니다. 에이전트도 결과를 보고 다음 행동을 정합니다.</p></div>
   <div class="on-bleed" style="gap:16px">
     <div style="position:relative;width:460px;height:330px;flex:none">
       <svg width="460" height="330" viewBox="0 0 460 330" style="position:absolute;left:0;top:0" role="img" aria-label="에이전트의 순환. 읽기, 계획, 실행, 확인 순서로 돌고 다시 읽기로 돌아갑니다.">
@@ -1345,25 +1360,21 @@
 </section>
 
 <!-- M1-A -->
-<section class="slide pr" data-slide="M1-A">
+<section class="slide pr" data-slide="M1-A" data-main="habit">
   <header class="s-head">
     <svg class="s-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 V8 H18 M30 8 H40 V18 M40 30 V40 H30 M18 40 H8 V30" fill="none" style="stroke:var(--blue)" stroke-width="5"/><rect x="19" y="19" width="10" height="10" style="fill:var(--mint)"/></svg><span class="s-brand">FRAME</span>
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
-  <p class="kick">메인 과제 · 오늘 만드는 앱</p>
-  <h2 class="s-title"><b class="kw">AI 활용 습관 점검</b> 앱을 만듭니다</h2>
-  <p class="lede" style="max-width:none">문항 10개에 답하면, 내 습관이 네 유형 가운데 어디에 가까운지 보여 주는 한 페이지 앱입니다.</p>
-  <div class="band" style="--bb:auto;--bt:238px;--bh:428px;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:26px;padding-top:26px">
-    <figure style="margin:0;text-align:center"><img src="자료/img/main1.png" alt="첫 화면" width="300" style="display:block;width:300px;height:auto;border-radius:16px;box-shadow:var(--sh-pop);"><figcaption style="margin-top:10px;font-size:22px;font-weight:800;color:var(--ink)">① 첫 화면</figcaption></figure>
-    <span style="align-self:center"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="flex:none;fill:none;stroke:var(--pr-deep);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="M8 24h28M27 14l10 10-10 10"/></svg></span>
-    <figure style="margin:0;text-align:center"><img src="자료/img/main2.png" alt="문항 화면" width="300" style="display:block;width:300px;height:auto;border-radius:16px;box-shadow:var(--sh-pop);"><figcaption style="margin-top:10px;font-size:22px;font-weight:800;color:var(--ink)">② 문항 10개</figcaption></figure>
-    <span style="align-self:center"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="flex:none;fill:none;stroke:var(--pr-deep);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="M8 24h28M27 14l10 10-10 10"/></svg></span>
-    <figure style="margin:0;text-align:center"><img src="자료/img/main3.png" alt="결과 화면" width="300" height="300" style="display:block;width:300px;height:300px;object-fit:cover;object-position:top;border-radius:16px;box-shadow:var(--sh-pop);"><figcaption style="margin-top:10px;font-size:22px;font-weight:800;color:var(--ink)">③ 결과 · 이번 주 해 볼 한 가지</figcaption></figure>
+  <p class="kick">메인 과제 · 오늘 만드는 웹페이지</p>
+  <h2 class="s-title"><b class="kw">AI 활용 습관 점검</b> 웹페이지를 만듭니다</h2>
+  <p class="lede" style="max-width:none">문항 10개에 답하면 내 습관 유형과 점수, 이번 주에 해 볼 한 가지를 보여 줍니다. 넓은 화면에 맞춰 만듭니다.</p>
+  <div class="band" style="--bb:auto;--bt:238px;--bh:428px;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:14px;padding-top:44px">
+    <figure style="margin:0;text-align:center"><svg viewBox="0 0 352 232" width="352" height="232" role="img" aria-label="첫 화면 모형" focusable="false" style="display:block;border-radius:14px;box-shadow:var(--sh-pop);background:#FFFFFF"><rect x="0" y="0" width="352" height="26" rx="0" fill="#EEF2F5"/><circle cx="16" cy="13" r="4" fill="#FF8A5C"/><circle cx="30" cy="13" r="4" fill="#FFC94D"/><circle cx="44" cy="13" r="4" fill="#3FB8A8"/><rect x="62" y="7" width="210" height="12" rx="6" fill="#FFFFFF"/><rect x="32" y="66" width="150" height="15" rx="4" fill="#08323D"/><rect x="32" y="90" width="108" height="15" rx="4" fill="#08323D"/><rect x="32" y="122" width="164" height="8" rx="4" fill="#B7C4CC"/><rect x="32" y="138" width="132" height="8" rx="4" fill="#B7C4CC"/><rect x="32" y="166" width="104" height="32" rx="16" fill="#FF8A5C"/><rect x="218" y="62" width="48" height="48" rx="8" fill="#E3EAEE"/><rect x="272" y="62" width="48" height="48" rx="8" fill="#3FB8A8"/><rect x="218" y="116" width="48" height="48" rx="8" fill="#E3EAEE"/><rect x="272" y="116" width="48" height="48" rx="8" fill="#E3EAEE"/></svg><figcaption style="margin-top:12px;font-size:22px;font-weight:800;color:var(--ink)">① 첫 화면</figcaption></figure><span style="align-self:center;margin-bottom:40px"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" style="flex:none;fill:none;stroke:var(--pr-deep);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="M8 24h28M27 14l10 10-10 10"/></svg></span><figure style="margin:0;text-align:center"><svg viewBox="0 0 352 232" width="352" height="232" role="img" aria-label="문항 화면 모형" focusable="false" style="display:block;border-radius:14px;box-shadow:var(--sh-pop);background:#FFFFFF"><rect x="0" y="0" width="352" height="26" rx="0" fill="#EEF2F5"/><circle cx="16" cy="13" r="4" fill="#FF8A5C"/><circle cx="30" cy="13" r="4" fill="#FFC94D"/><circle cx="44" cy="13" r="4" fill="#3FB8A8"/><rect x="62" y="7" width="210" height="12" rx="6" fill="#FFFFFF"/><rect x="32" y="46" width="288" height="8" rx="4" fill="#E3EAEE"/><rect x="32" y="46" width="112" height="8" rx="4" fill="#3FB8A8"/><rect x="32" y="72" width="226" height="15" rx="4" fill="#08323D"/><rect x="32" y="106" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="48" y="122" width="70" height="10" rx="5" fill="#B7C4CC"/><rect x="182" y="106" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="198" y="122" width="82" height="10" rx="5" fill="#B7C4CC"/><rect x="32" y="158" width="138" height="42" rx="10" fill="#0F6B73"/><rect x="48" y="174" width="70" height="10" rx="5" fill="#FFFFFF"/><rect x="182" y="158" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="198" y="174" width="82" height="10" rx="5" fill="#B7C4CC"/></svg><figcaption style="margin-top:12px;font-size:22px;font-weight:800;color:var(--ink)">② 문항 10개</figcaption></figure><span style="align-self:center;margin-bottom:40px"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" style="flex:none;fill:none;stroke:var(--pr-deep);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="M8 24h28M27 14l10 10-10 10"/></svg></span><figure style="margin:0;text-align:center"><svg viewBox="0 0 352 232" width="352" height="232" role="img" aria-label="결과 화면 모형" focusable="false" style="display:block;border-radius:14px;box-shadow:var(--sh-pop);background:#FFFFFF"><rect x="0" y="0" width="352" height="26" rx="0" fill="#EEF2F5"/><circle cx="16" cy="13" r="4" fill="#FF8A5C"/><circle cx="30" cy="13" r="4" fill="#FFC94D"/><circle cx="44" cy="13" r="4" fill="#3FB8A8"/><rect x="62" y="7" width="210" height="12" rx="6" fill="#FFFFFF"/><rect x="26" y="46" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="67" y="46" width="36" height="36" rx="8" fill="#3FB8A8"/><rect x="26" y="87" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="67" y="87" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="26" y="136" width="112" height="13" rx="4" fill="#08323D"/><rect x="26" y="158" width="122" height="7" rx="4" fill="#B7C4CC"/><rect x="26" y="172" width="100" height="7" rx="4" fill="#B7C4CC"/><rect x="26" y="194" width="76" height="22" rx="11" fill="#FF8A5C"/><rect x="170" y="46" width="70" height="9" rx="4" fill="#B7C4CC"/><rect x="170" y="64" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="64" width="118" height="10" rx="5" fill="#3FB8A8"/><rect x="170" y="84" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="84" width="70" height="10" rx="5" fill="#FF8A5C"/><rect x="170" y="104" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="104" width="96" height="10" rx="5" fill="#5FA8E6"/><rect x="170" y="130" width="156" height="86" rx="12" fill="#DDF3EF"/><rect x="184" y="144" width="92" height="10" rx="5" fill="#0F6B73"/><rect x="184" y="162" width="128" height="7" rx="4" fill="#8FBFB8"/><rect x="184" y="175" width="104" height="7" rx="4" fill="#8FBFB8"/><rect x="184" y="192" width="60" height="16" rx="8" fill="#0F6B73"/></svg><figcaption style="margin-top:12px;font-size:22px;font-weight:800;color:var(--ink)">③ 결과 리포트</figcaption></figure>
   </div>
 </section>
 
 <!-- M1-1 -->
-<section class="slide pr l-dc-quadrant" data-slide="M1-1">
+<section class="slide pr l-dc-quadrant" data-slide="M1-1" data-main="habit">
   <header class="s-head">
     <svg class="s-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 V8 H18 M30 8 H40 V18 M40 30 V40 H30 M18 40 H8 V30" fill="none" style="stroke:var(--blue)" stroke-width="5"/><rect x="19" y="19" width="10" height="10" style="fill:var(--mint)"/></svg><span class="s-brand">FRAME</span>
     <span class="s-line"></span><div class="s-team">메인 과제</div>
@@ -1460,22 +1471,21 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 1단계"><span class="cur" aria-current="step">① 기획</span><span>② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
-    <div class="pr-top has-timer"><h2 class="s-title"><b class="kw">prd.md</b>에 내가 정하는 네 가지를 적습니다</h2><button class="timer sm" type="button" data-min="6" aria-label="타이머 6분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">06:00</span><span class="tl">▶ 시작</span></button></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 1단계"><span class="cur" aria-current="step">① 기획</span><span>② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
+    <div class="pr-top has-timer"><h2 class="s-title"><b class="kw">prd.md</b>를 분석해 달라고 합니다</h2><button class="timer sm" type="button" data-min="4" aria-label="타이머 4분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">04:00</span><span class="tl">▶ 시작</span></button></div>
     <div class="pr-main"><div class="pr-cols" style="--lc:520px">
       <div class="pr-left" style="justify-content:flex-start;gap:22px">
-        <ol class="flow" data-w="todo" style="gap:6px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">에이전트 앱에서 <span class="em-tag">메인과제_AI습관점검</span> 폴더를 엽니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">오른쪽 틀의 〈 〉를 내 말로 바꿔 보냅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">파일을 고쳐도 되는지 묻는 창이 뜨면 내용을 읽고 허용합니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">에이전트가 <span class="em-tag">prd.md</span>에 옮겨 적은 내용을 읽습니다.</span></button></li></ol>
-        <div class="rule"><span class="lab">채운 예시</span><p style="font-size:22px;line-height:1.7">대상: 보고서를 자주 쓰는 사무직<br>장면: 보고서를 쓸 때<br>얻어 가는 것: 이번 주에 해 볼 행동 한 가지<br>말투: 담백하게</p></div>
+        <ol class="flow" style="gap:6px"><li><button type="button" tabindex="-1"><span class="n">1</span><span class="t">에이전트 앱에서 <span class="em-tag"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></span> 폴더를 엽니다.</span></button></li><li><button type="button" tabindex="-1"><span class="n">2</span><span class="t">오른쪽 요청을 그대로 보냅니다.</span></button></li><li><button type="button" tabindex="-1"><span class="n">3</span><span class="t">답에 모르는 말이 있으면 <b>「더 쉽게 설명해 줘」</b></span></button></li><li><button type="button" tabindex="-1"><span class="n">4</span><span class="t"><b>내가 정할 것</b>이 무엇인지 확인합니다.</span></button></li></ol>
+        <div class="rule"><span class="lab">빈칸을 미리 채우지 않습니다</span><p style="font-size:22px;line-height:1.6">대상 · 장면 · 말투 같은 것은 다음 장의 인터뷰에서 에이전트가 묻습니다.</p></div>
       </div>
       <div class="pr-right" style="justify-content:flex-start;gap:18px">
-        <div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md의 「내가 정하는 것」을 이렇게 채워 줘.<br>대상: <span class="ph">〈누가 쓰나〉</span><br>장면: <span class="ph">〈어떤 일을 할 때의 습관인가〉</span><br>얻어 가는 것: <span class="ph">〈결과를 보고 무엇을 하게 되나〉</span><br>말투: <span class="ph">〈어떤 분위기〉</span><span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
+        <div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>요청</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md가 어떤 파일인지, 무엇이 적혀 있고 내가 정할 것이 무엇인지 쉽게 설명해 줘.</p></div></div>
         <div class="wcard" style="padding:16px 24px 18px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="em-tag" style="font-size:22px">prd.md</span><span style="font-size:18px;font-weight:700;color:var(--gray-700)">무엇을 만들지 적은 한 장</span></div>
-          <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;margin-top:12px;font-size:20px;line-height:1.4;color:var(--gray-700)">
-            <b style="color:var(--pr-deep)">1. 내가 정하는 것</b><span>대상 · 장면 · 얻어 가는 것 · 말투</span>
-            <b style="color:var(--ink)">2. 정해진 것</b><span>두 질문 · 네 유형 · 점수 계산</span>
-            <b style="color:var(--ink)">3 · 4. 문항과 결과 글</b><span>다음 장에서 AI와 채웁니다</span>
-            <b style="color:var(--ink)">5. 화면 조건</b><span>한 파일 · 한 화면에 한 문항</span>
+          <span class="lab" style="font-size:18px">에이전트의 답에서 볼 것</span>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 18px;align-items:baseline;margin-top:12px;font-size:22px;line-height:1.4;color:var(--gray-700)">
+            <b style="color:var(--ink)">무엇을 만드나</b><span>이 문서로 만들 웹페이지 한 줄</span>
+            <b style="color:var(--ink)">정해진 것</b><span>수업 공통으로 이미 적혀 있는 것</span>
+            <b style="color:var(--pr-deep)">내가 정할 것</b><span>비어 있는 칸 · 다음 장에서 채웁니다</span>
           </div>
         </div>
       </div>
@@ -1490,17 +1500,17 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 1단계"><span class="cur" aria-current="step">① 기획</span><span>② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 1단계"><span class="cur" aria-current="step">① 기획</span><span>② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
     <div class="pr-top has-timer"><h2 class="s-title">AI에게 <b class="kw">인터뷰받아</b> prd.md를 다듬습니다</h2><button class="timer sm" type="button" data-min="12" aria-label="타이머 12분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">12:00</span><span class="tl">▶ 시작</span></button></div>
-    <div class="pr-main" style="margin-top:20px"><div class="pr-cols" style="--lc:600px;column-gap:36px">
+    <div class="pr-main" style="margin-top:10px"><div class="pr-cols" style="--lc:600px;column-gap:36px">
       <div class="pr-left" style="justify-content:flex-start;gap:12px">
-        <div class="term  terminal-dark" style="flex:none"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md를 읽고 나를 인터뷰해 줘.<br>한 번에 하나씩 묻고, 내 답이 모호하면 꼬리 질문을 해 줘.<br>다 물었으면 네가 이해한 것과 prd.md를 어떻게 바꿀지 먼저 정리해서 보여 줘.<br>내가 좋다고 하면 반영하고, 문항 10개와 결과 글은 초안을 두 가지씩 보여 줘.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
-        <ol class="flow" data-w="todo" style="gap:4px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">질문에 답합니다. 어려우면 <b>「선택지를 보여 줘」</b></span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">AI가 정리한 내용에서 틀린 곳을 바로잡습니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">초안에서 고르고, 문장을 고쳐 달라고 합니다.</span></button></li></ol>
+        <div class="term  terminal-dark" style="flex:none"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md를 읽고 나를 인터뷰해 줘.<br>한 번에 질문 세 개씩, 최대 10번까지 물어 줘. 내 답이 모호하면 꼬리 질문을 해 줘.<br>다 물었으면 네가 이해한 것과 prd.md를 어떻게 바꿀지 먼저 정리해서 보여 줘.<br>내가 좋다고 하면 반영하고, 문항과 결과 글은 초안을 두 가지씩 보여 줘.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
+        <ol class="flow" style="gap:4px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">질문에 답합니다. 어려우면 <b>「선택지를 보여 줘」</b></span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">AI가 정리한 내용에서 틀린 곳을 바로잡습니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">초안에서 고르고, 문장을 고쳐 달라고 합니다.</span></button></li></ol>
       </div>
       <div class="pr-right" style="justify-content:flex-start;gap:14px">
         <div class="wcard" style="padding:14px 24px 14px"><span class="lab" style="font-size:18px">이 요청에 들어 있는 것</span>
           <div style="display:grid;gap:8px;margin-top:10px">
-            <div style="display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">1</span><div><b style="display:block;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink)">인터뷰를 맡깁니다</b><span style="font-size:20px;font-weight:500;line-height:1.4;color:var(--gray-700)">무엇을 물을지는 AI가 정합니다</span></div></div>
+            <div style="display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">1</span><div><b style="display:block;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink)">인터뷰를 맡깁니다</b><span style="font-size:20px;font-weight:500;line-height:1.4;color:var(--gray-700)">한 번에 세 개씩 · 최대 10번</span></div></div>
             <div style="display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">2</span><div><b style="display:block;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink)">꼬리 질문을 허용합니다</b><span style="font-size:20px;font-weight:500;line-height:1.4;color:var(--gray-700)">답이 모호하면 한 번 더 파고듭니다</span></div></div>
             <div style="display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">3</span><div><b style="display:block;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink)">반영 전에 되짚게 합니다</b><span style="font-size:20px;font-weight:500;line-height:1.4;color:var(--gray-700)">「이렇게 이해했고 이렇게 바꾸겠다」</span></div></div>
             <div style="display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">4</span><div><b style="display:block;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink)">고르는 것은 내가 합니다</b><span style="font-size:20px;font-weight:500;line-height:1.4;color:var(--gray-700)">초안 두 가지 가운데 선택</span></div></div>
@@ -1513,7 +1523,7 @@
 </section>
 
 <!-- M1-4 -->
-<section class="slide pr f-check" data-slide="M1-4">
+<section class="slide pr f-check" data-slide="M1-4" data-main="habit">
   <header class="s-head">
     <svg class="s-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 V8 H18 M30 8 H40 V18 M40 30 V40 H30 M18 40 H8 V30" fill="none" style="stroke:var(--blue)" stroke-width="5"/><rect x="19" y="19" width="10" height="10" style="fill:var(--mint)"/></svg><span class="s-brand">FRAME</span>
     <span class="s-line"></span><div class="s-team">메인 과제</div>
@@ -1721,7 +1731,7 @@
       </div>
     </div>
     <div>
-      <ol class="flow" data-w="todo" style="gap:6px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">주소창에 <span class="em-tag">colorhunt.co</span>를 엽니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t"><b>Popular</b>나 색 분류에서 마음에 드는 팔레트를 고릅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">색 위에 마우스를 올리면 <b>#으로 시작하는 색 코드</b>가 보입니다. 누르면 복사됩니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">네 색 가운데 <b>배경 · 메인 · 포인트</b> 세 가지를 정합니다.</span></button></li></ol>
+      <ol class="flow" style="gap:6px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">주소창에 <span class="em-tag">colorhunt.co</span>를 엽니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t"><b>Popular</b>나 색 분류에서 마음에 드는 팔레트를 고릅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">색 위에 마우스를 올리면 <b>#으로 시작하는 색 코드</b>가 보입니다. 누르면 복사됩니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">네 색 가운데 <b>배경 · 메인 · 포인트</b> 세 가지를 정합니다.</span></button></li></ol>
       <div class="rule do" style="margin-top:14px"><span class="lab">고르는 기준</span><p style="font-size:22px">가장 밝은 색을 배경으로, 가장 눈에 띄는 색을 포인트로 둡니다.</p></div>
     </div>
   </div>
@@ -1734,26 +1744,12 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 2단계"><span>① 기획</span><span class="cur" aria-current="step">② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
-    <div class="pr-top has-timer"><h2 class="s-title">고른 색으로 <b class="kw">design.md</b>를 만듭니다</h2><button class="timer sm" type="button" data-min="5" aria-label="타이머 5분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">05:00</span><span class="tl">▶ 시작</span></button></div>
-    <div class="pr-main"><div class="pr-cols" style="--lc:600px">
-      <div class="pr-left" style="justify-content:flex-start;gap:20px">
-        <div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> 이 앱의 design.md를 만들어 줘.<br>배경(60): <span class="ph">〈#색 코드〉</span> · 메인(30): <span class="ph">〈#색 코드〉</span> · 포인트(10): <span class="ph">〈#색 코드〉</span><br>주고 싶은 인상: <span class="ph">〈예: 차분하고 믿음직하게〉</span><br>글자가 잘 읽히는 조합인지 확인하고, 더 정해야 할 것은 나에게 물어봐 줘.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
-        <ol class="flow" data-w="todo" style="gap:6px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">색 코드 세 개와 인상을 넣어 보냅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">에이전트의 질문(글꼴 · 모서리 · 버튼 모양)에 답합니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">폴더에 <span class="em-tag">design.md</span>가 생겼는지 봅니다.</span></button></li></ol>
-      </div>
-      <div class="pr-right" style="justify-content:flex-start">
-        <div class="wcard" style="padding:20px 26px 22px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="em-tag" style="font-size:22px">design.md</span><span style="font-size:18px;font-weight:700;color:var(--gray-700)">앱의 모양을 적은 한 장</span></div>
-          <p style="margin:14px 0 8px;font-size:18px;font-weight:800;color:var(--pr-deep)">1. 색</p>
-          <div style="display:grid;grid-template-columns:54px 1fr auto;gap:10px 16px;align-items:center;font-size:22px;font-weight:700;color:var(--ink)">
-            <i style="display:block;height:38px;border-radius:10px;background:#F7F4EA;box-shadow:var(--sh-ic)"></i><span>배경 60</span><span style="color:var(--gray-700)">#F7F4EA</span>
-            <i style="display:block;height:38px;border-radius:10px;background:#1F4E5F"></i><span>메인 30</span><span style="color:var(--gray-700)">#1F4E5F</span>
-            <i style="display:block;height:38px;border-radius:10px;background:#F2A65A"></i><span>포인트 10</span><span style="color:var(--gray-700)">#F2A65A</span>
-          </div>
-          <p style="margin:16px 0 4px;font-size:18px;font-weight:800;color:var(--pr-deep)">2. 인상 · 3. 글자 · 4. 모양</p>
-          <p style="margin:0;font-size:22px;font-weight:500;line-height:1.5;color:var(--gray-700)">차분하게 · 여백 넉넉히 · 모서리 둥글게</p>
-        </div>
-      </div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 2단계"><span>① 기획</span><span class="cur" aria-current="step">② 디자인</span><span>③ 제작</span><span>④ 공개</span></span></div>
+    <div class="pr-top has-timer"><h2 class="s-title">색은 <b class="kw">에이전트에게 먼저</b> 묻습니다</h2><button class="timer sm" type="button" data-min="7" aria-label="타이머 7분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">07:00</span><span class="tl">▶ 시작</span></button></div>
+    <div class="pr-main" style="margin-top:20px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:100%">
+      <div class="wcard" style="display:flex;flex-direction:column;gap:12px;padding:18px 22px 20px"><div style="display:flex;align-items:center;gap:12px"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">1</span><b style="font-size:24px;font-weight:800;line-height:1.3;color:var(--ink)">어울리는 색 방향 묻기</b></div><div class="term terminal-dark" style="flex:none"><div class="terminal-bar"><span></span><span></span><span></span><b>요청</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md를 읽고 이 앱에 어울리는 색 방향을 세 가지 추천해 줘. 방향마다 주는 인상을 한 줄로 적어 줘.</p></div></div><p style="margin:auto 0 0;font-size:20px;font-weight:600;line-height:1.45;color:var(--gray-700)"><b style="color:var(--pr-deep)">돌아오는 것</b> 색 방향 세 가지와 인상. 하나를 고릅니다.</p></div>
+      <div class="wcard" style="display:flex;flex-direction:column;gap:12px;padding:18px 22px 20px"><div style="display:flex;align-items:center;gap:12px"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">2</span><b style="font-size:24px;font-weight:800;line-height:1.3;color:var(--ink)">Color Hunt에서 찾는 법 묻기</b></div><div class="term terminal-dark" style="flex:none"><div class="terminal-bar"><span></span><span></span><span></span><b>요청</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> 그 방향으로 Color Hunt에서 무엇을 검색하고, 어떤 기준으로 고르면 되는지 알려 줘.</p></div></div><p style="margin:auto 0 0;font-size:20px;font-weight:600;line-height:1.45;color:var(--gray-700)"><b style="color:var(--pr-deep)">돌아오는 것</b> 검색할 말과 고르는 기준. 팔레트를 골라 색 코드를 복사합니다.</p></div>
+      <div class="wcard" style="display:flex;flex-direction:column;gap:12px;padding:18px 22px 20px"><div style="display:flex;align-items:center;gap:12px"><span class="ic fill" style="width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)">3</span><b style="font-size:24px;font-weight:800;line-height:1.3;color:var(--ink)">design.md 만들기</b></div><div class="term terminal-dark" style="flex:none"><div class="terminal-bar"><span></span><span></span><span></span><b>요청</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> 이 팔레트로 design.md를 만들어 줘. <span class="ph">〈복사한 색 코드 네 개〉</span><br>글꼴 · 모서리 · 버튼 모양은 나에게 물어 줘.</p></div></div><p style="margin:auto 0 0;font-size:20px;font-weight:600;line-height:1.45;color:var(--gray-700)"><b style="color:var(--pr-deep)">돌아오는 것</b> 폴더에 <span class="em-tag">design.md</span>. 열어서 색 세 줄을 확인합니다.</p></div>
     </div></div>
   </div>
 </section>
@@ -1792,19 +1788,19 @@
   <div class="pr-bar" style="max-width:640px"><span class="pr-no">메인 과제</span><button class="timer sm" type="button" data-min="10" aria-label="타이머 10분 — 누르면 시작, 다시 누르면 멈춤" style="position:absolute;left:156px;top:53px"><span class="tv">10:00</span><span class="tl">▶ 시작</span></button><span class="pr-steps" aria-label="4단계 중 3단계"><span>① 기획</span><span>② 디자인</span><span class="cur" aria-current="step">③ 제작</span><span>④ 공개</span></span></div>
   <h2 class="s-title">두 문서를 읽혀 <b class="kw">앱</b>을 만듭니다</h2>
   <div style="max-width:650px;margin-top:10px"><div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> prd.md와 design.md를 읽고 앱을 만들어 줘.<br>만들기 전에 계획을 먼저 보여 줘.<br>내가 승인하기 전에는 아무것도 만들지 마.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div></div>
-  <ol class="flow" data-w="todo" style="margin-top:10px;gap:0;max-width:650px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">작업 전에 폴더를 <b>복사</b>해 둡니다(되돌릴 사본).</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">요청을 보냅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">에이전트가 보여 주는 <b>계획</b>을 끝까지 읽고 네 가지를 봅니다.<span class="tip" style="font-size:22px">문항 10개 · 유형 4개 · 색 3가지 · index.html 하나</span></span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">계획이 두 문서와 맞으면 <b>「진행해 줘」</b>라고 답합니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">5</span><span class="t">폴더의 <span class="em-tag">index.html</span>을 더블클릭해 엽니다.</span></button></li></ol>
+  <ol class="flow" style="margin-top:10px;gap:0;max-width:650px"><li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">작업 전에 폴더를 <b>복사</b>해 둡니다(되돌릴 사본).</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">요청을 보냅니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">에이전트가 보여 주는 <b>계획</b>을 끝까지 읽고 네 가지를 봅니다.<span class="tip" style="font-size:22px" data-mt-habit="문항 10개 · 유형 4개 · 색 3가지 · index.html 하나" data-mt-type="문항 8개 · 유형 4개 · 색 3가지 · index.html 하나">문항 10개 · 유형 4개 · 색 3가지 · index.html 하나</span></span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">계획이 두 문서와 맞으면 <b>「진행해 줘」</b>라고 답합니다.</span></button></li><li><button type="button" aria-pressed="false"><span class="n">5</span><span class="t">폴더의 <span class="em-tag">index.html</span>을 더블클릭해 엽니다.</span></button></li></ol>
   <div class="on-bleed" style="gap:12px">
     <div style="position:relative;width:400px;height:138px;flex:none">
       <div class="paper" style="--r:-5deg;position:absolute;left:6px;top:10px"><b>prd.md</b><i></i><i></i><i></i></div>
       <div class="paper" style="--r:4deg;position:absolute;left:222px;top:0"><b>design.md</b><i></i><i></i><i></i></div>
     </div>
     <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true" style="flex:none"><path d="M18 3v22M8 16l10 10 10-10" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pr-deep)"/></svg>
-    <img src="자료/img/main2.png" alt="만들어진 앱의 문항 화면" width="340" style="display:block;width:340px;height:auto;border-radius:16px;box-shadow:var(--sh-pop);">
+    <svg viewBox="0 0 352 232" width="340" height="224" role="img" aria-label="문항 화면 모형" focusable="false" style="display:block;border-radius:14px;box-shadow:var(--sh-pop);background:#FFFFFF"><rect x="0" y="0" width="352" height="26" rx="0" fill="#EEF2F5"/><circle cx="16" cy="13" r="4" fill="#FF8A5C"/><circle cx="30" cy="13" r="4" fill="#FFC94D"/><circle cx="44" cy="13" r="4" fill="#3FB8A8"/><rect x="62" y="7" width="210" height="12" rx="6" fill="#FFFFFF"/><rect x="32" y="46" width="288" height="8" rx="4" fill="#E3EAEE"/><rect x="32" y="46" width="112" height="8" rx="4" fill="#3FB8A8"/><rect x="32" y="72" width="226" height="15" rx="4" fill="#08323D"/><rect x="32" y="106" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="48" y="122" width="70" height="10" rx="5" fill="#B7C4CC"/><rect x="182" y="106" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="198" y="122" width="82" height="10" rx="5" fill="#B7C4CC"/><rect x="32" y="158" width="138" height="42" rx="10" fill="#0F6B73"/><rect x="48" y="174" width="70" height="10" rx="5" fill="#FFFFFF"/><rect x="182" y="158" width="138" height="42" rx="10" fill="#EEF2F5"/><rect x="198" y="174" width="82" height="10" rx="5" fill="#B7C4CC"/></svg>
   </div>
 </section>
 
 <!-- M2-3 -->
-<section class="slide pr f-check" data-slide="M2-3">
+<section class="slide pr f-check" data-slide="M2-3" data-main="habit">
   <header class="s-head">
     <svg class="s-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 V8 H18 M30 8 H40 V18 M40 30 V40 H30 M18 40 H8 V30" fill="none" style="stroke:var(--blue)" stroke-width="5"/><rect x="19" y="19" width="10" height="10" style="fill:var(--mint)"/></svg><span class="s-brand">FRAME</span>
     <span class="s-line"></span><div class="s-team">메인 과제</div>
@@ -1814,7 +1810,7 @@
   <h2 class="s-title"><b class="kw">브라우저</b>로 열어 눌러 봅니다</h2>
   <ul class="ck-list" data-w="todo" style="margin-top:40px;gap:22px;max-width:650px"><li><button type="button" aria-pressed="false" style="font-size:24px"><span class="bx" aria-hidden="true">☐</span><span class="t">화면의 문항이 <span class="em-tag">prd.md</span>의 문장과 같습니다.</span></button></li><li><button type="button" aria-pressed="false" style="font-size:24px"><span class="bx" aria-hidden="true">☐</span><span class="t">전부 <b class="kw">「거의&nbsp;항상」</b>을 누르면 「내 생각 먼저 · 확인하고 씀」이 나옵니다.</span></button></li><li><button type="button" aria-pressed="false" style="font-size:24px"><span class="bx" aria-hidden="true">☐</span><span class="t">배경 · 메인 · 포인트 색이 <span class="em-tag">design.md</span>와 같습니다.</span></button></li><li><button type="button" aria-pressed="false" style="font-size:24px"><span class="bx" aria-hidden="true">☐</span><span class="t">창을 좁혀도 글자와 버튼이 가로로 넘치지 않습니다.</span></button></li></ul>
   <p class="keep" style="max-width:650px;margin-top:34px;padding-left:16px;border-left:4px solid var(--pr-fill);font-size:22px;font-weight:600;line-height:1.5"><b class="kw">결과가 안 나오면 볼 곳</b> · prd.md의 문항 방향 · 점수 계산<br>고치는 방법은 다음 장 「고칠 곳은 하나씩」 · 「막히면 세 줄」에 있습니다.</p>
-  <div class="on-bleed"><img src="자료/img/main3.png" alt="결과 화면 예시" width="360" height="484" style="display:block;width:360px;height:484px;object-fit:cover;object-position:top;border-radius:16px;box-shadow:var(--sh-pop);"></div>
+  <div class="on-bleed"><svg viewBox="0 0 352 232" width="440" height="290" role="img" aria-label="결과 화면 모형" focusable="false" style="display:block;border-radius:14px;box-shadow:var(--sh-pop);background:#FFFFFF"><rect x="0" y="0" width="352" height="26" rx="0" fill="#EEF2F5"/><circle cx="16" cy="13" r="4" fill="#FF8A5C"/><circle cx="30" cy="13" r="4" fill="#FFC94D"/><circle cx="44" cy="13" r="4" fill="#3FB8A8"/><rect x="62" y="7" width="210" height="12" rx="6" fill="#FFFFFF"/><rect x="26" y="46" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="67" y="46" width="36" height="36" rx="8" fill="#3FB8A8"/><rect x="26" y="87" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="67" y="87" width="36" height="36" rx="8" fill="#E3EAEE"/><rect x="26" y="136" width="112" height="13" rx="4" fill="#08323D"/><rect x="26" y="158" width="122" height="7" rx="4" fill="#B7C4CC"/><rect x="26" y="172" width="100" height="7" rx="4" fill="#B7C4CC"/><rect x="26" y="194" width="76" height="22" rx="11" fill="#FF8A5C"/><rect x="170" y="46" width="70" height="9" rx="4" fill="#B7C4CC"/><rect x="170" y="64" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="64" width="118" height="10" rx="5" fill="#3FB8A8"/><rect x="170" y="84" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="84" width="70" height="10" rx="5" fill="#FF8A5C"/><rect x="170" y="104" width="156" height="10" rx="5" fill="#E3EAEE"/><rect x="170" y="104" width="96" height="10" rx="5" fill="#5FA8E6"/><rect x="170" y="130" width="156" height="86" rx="12" fill="#DDF3EF"/><rect x="184" y="144" width="92" height="10" rx="5" fill="#0F6B73"/><rect x="184" y="162" width="128" height="7" rx="4" fill="#8FBFB8"/><rect x="184" y="175" width="104" height="7" rx="4" fill="#8FBFB8"/><rect x="184" y="192" width="60" height="16" rx="8" fill="#0F6B73"/></svg></div>
 </section>
 
 <!-- M2-4 -->
@@ -1824,10 +1820,10 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 3단계"><span>① 기획</span><span>② 디자인</span><span class="cur" aria-current="step">③ 제작</span><span>④ 공개</span></span></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 3단계"><span>① 기획</span><span>② 디자인</span><span class="cur" aria-current="step">③ 제작</span><span>④ 공개</span></span></div>
     <div class="pr-top has-timer"><h2 class="s-title">고칠 곳은 <b class="kw">하나씩</b> 요청합니다</h2><button class="timer sm" type="button" data-min="7" aria-label="타이머 7분 — 누르면 시작, 다시 누르면 멈춤" style="margin-top:16px"><span class="tv">07:00</span><span class="tl">▶ 시작</span></button></div>
     <div class="pr-main" style="margin-top:22px">
-      <ol class="flow" data-w="todo" style="flex-direction:row;gap:36px"><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">고칠 곳을 <b>한 군데</b>만 고릅니다.</span></button></li><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">「유지 · 변경 · 확인」 틀을 채워 보냅니다.</span></button></li><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">바뀐 화면에서 확인 문장대로 눌러 봅니다.</span></button></li></ol>
+      <ol class="flow" style="flex-direction:row;gap:36px"><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">고칠 곳을 <b>한 군데</b>만 고릅니다.</span></button></li><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">「유지 · 변경 · 확인」 틀을 채워 보냅니다.</span></button></li><li style="flex:1 1 0;min-width:0"><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">바뀐 화면에서 확인 문장대로 눌러 봅니다.</span></button></li></ol>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px;align-items:start">
         <div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>요청 틀</b><button class="copy" type="button" data-copy>복사</button></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> <b style="color:var(--mint)">유지:</b> <span class="ph">〈지금 잘 되는 것〉</span>은 그대로 둬.<br><b style="color:var(--mint)">변경:</b> <span class="ph">〈바꿀 곳 한 군데〉</span>만 <span class="ph">〈바꿀 내용〉</span>으로 바꿔 줘.<br><b style="color:var(--mint)">확인:</b> 바꾼 뒤 <span class="ph">〈무엇을 눌러 무엇이 보이면 되는지〉</span>를 알려 줘.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
         <div class="term lg terminal-dark"><div class="terminal-bar"><span></span><span></span><span></span><b>채운 예시</b></div><div class="terminal-copy"><p><span class="terminal-prompt">&gt;</span> <b style="color:var(--mint)">유지:</b> 문항과 결과 글 문장, 점수 계산은 그대로 둬.<br><b style="color:var(--mint)">변경:</b> 결과 화면의 유형 이름만 지금보다 크게 바꿔 줘.<br><b style="color:var(--mint)">확인:</b> 바꾼 뒤 어느 화면에서 보면 되는지 알려 줘.<span class="terminal-cursor" aria-hidden="true"></span></p></div></div>
@@ -1863,7 +1859,7 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
     <div class="pr-top"><h2 class="s-title">폴더를 올려 <b class="kw">공개 주소</b>를 만듭니다</h2></div>
     <div class="pr-main" style="margin-top:30px;flex:none">
       <div style="display:grid;grid-template-columns:430px 1fr 520px;align-items:start">
@@ -1872,7 +1868,7 @@
           <div class="wcard" style="width:100%;height:196px;box-sizing:border-box;display:grid;place-items:center">
             <svg viewBox="0 0 24 24" style="width:124px;height:124px;stroke:var(--pr-deep);fill:var(--pr-soft);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M3 6.5h6l2 2.5h10V19H3z"/></svg>
           </div>
-          <p class="keep" style="font-size:24px;font-weight:700;color:var(--ink)">내 컴퓨터의 <span class="em-tag">메인과제_AI습관점검</span> 폴더</p>
+          <p class="keep" style="font-size:24px;font-weight:700;color:var(--ink)">내 컴퓨터의 <span class="em-tag"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></span> 폴더</p>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:62px">
           <span class="ic lg fill"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5"/><path d="M12 21v-9M8.5 15.5 12 12l3.5 3.5"/></svg></span>
@@ -1883,7 +1879,7 @@
           <div class="win browser" style="width:100%">
             <div class="win-bar"><i></i><i></i><i></i><span class="win-url">주소</span></div>
             <div class="win-body" style="min-height:150px;display:grid;align-content:center;justify-items:center;gap:12px">
-              <b style="font-size:30px;font-weight:800;color:var(--ink)">점검 앱 첫 화면</b>
+              <b style="font-size:30px;font-weight:800;color:var(--ink)">앱 첫 화면</b>
               <i style="display:block;width:78%;height:14px;border-radius:5px;background:var(--pr-line)"></i>
               <i style="display:block;width:54%;height:14px;border-radius:5px;background:var(--pr-line)"></i>
             </div>
@@ -1909,7 +1905,7 @@
   <div class="bleed w40 t-sky"></div>
   <div class="pr-bar" style="max-width:640px"><span class="pr-no">메인 과제</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
   <h2 class="s-title">올리기 전에 <b class="kw">확인할 곳</b></h2>
-  <ol class="flow" data-w="todo" style="margin-top:28px">
+  <ol class="flow" style="margin-top:28px">
     <li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t"><b>키</b> · <span class="em-tag">index.html</span>에 비밀번호나 접속 키로 보이는 글자가 없는지</span></button></li>
     <li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t"><b>실명</b> · 화면 문구와 <span class="em-tag">prd.md</span>에 내 실명 · 연락처 · 회사 이름이 없는지</span></button></li>
     <li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t"><b>파일 이름</b> · <span class="em-tag">index.html</span>이 폴더 맨 위에 있는지</span></button></li>
@@ -1918,7 +1914,7 @@
   <div class="on-bleed">
     <div class="win file" style="width:100%">
       <div class="win-bar"><i></i><i></i><i></i><b>폴더</b></div>
-      <div class="win-body"><pre class="code" style="line-height:2.4"><span class="dir">메인과제_AI습관점검/</span>
+      <div class="win-body"><pre class="code" style="line-height:2.4"><span class="dir"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span>/</span>
 ├&nbsp; <span class="ring-host" style="line-height:1.35">index.html</span><span class="pill pr" style="margin-left:22px;padding:1px 11px;font-size:17px">1 · 3</span>
 ├&nbsp; <span class="ring-host" style="line-height:1.35">prd.md</span><span class="pill pr" style="margin-left:22px;padding:1px 11px;font-size:17px">2</span>
 └&nbsp; design.md</pre></div>
@@ -1935,7 +1931,7 @@
   <div class="bleed w50"></div>
   <div class="pr-bar" style="max-width:520px"><span class="pr-no">메인 과제</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
   <h2 class="s-title"><b class="kw">Netlify</b> 로그인을 <br>확인합니다</h2>
-  <ol class="flow" data-w="todo" style="margin-top:30px">
+  <ol class="flow" style="margin-top:30px">
     <li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">브라우저에서 <b>Netlify</b>에 로그인합니다.</span></button></li>
     <li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">로그인된 첫 화면에서 폴더를 끌어다 놓는 영역을 찾습니다.</span></button></li>
     <li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">보이지 않으면 채팅에 막힘 한 줄을 남깁니다.</span></button></li>
@@ -1961,11 +1957,11 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
-    <div class="pr-top has-timer"><h2 class="s-title">점검 앱 폴더를 끌어다 놓아 <br><b class="kw">주소</b>를 만듭니다</h2><button class="timer sm" style="margin-top:16px" type="button" data-min="6" aria-label="타이머 6분 — 누르면 시작, 다시 누르면 멈춤"><span class="tv">06:00</span><span class="tl">▶ 시작</span></button></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
+    <div class="pr-top has-timer"><h2 class="s-title">앱 폴더를 끌어다 놓아 <br><b class="kw">주소</b>를 만듭니다</h2><button class="timer sm" style="margin-top:16px" type="button" data-min="6" aria-label="타이머 6분 — 누르면 시작, 다시 누르면 멈춤"><span class="tv">06:00</span><span class="tl">▶ 시작</span></button></div>
     <div class="pr-main" style="flex:none;margin-top:0">
-      <ol class="flow" data-w="todo" style="position:absolute;left:0;right:0;top:268px;display:grid;grid-template-columns:1fr 1fr;gap:4px 44px">
-        <li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t"><span class="em-tag">파일 탐색기</span>(macOS는 Finder)에서 <span class="em-tag">메인과제_AI습관점검</span> 폴더를 찾습니다.</span></button></li>
+      <ol class="flow" style="position:absolute;left:0;right:0;top:268px;display:grid;grid-template-columns:1fr 1fr;gap:4px 44px">
+        <li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t"><span class="em-tag">파일 탐색기</span>(macOS는 Finder)에서 <span class="em-tag"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></span> 폴더를 찾습니다.</span></button></li>
         <li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">폴더를 <b>Netlify</b>의 끌어다 놓는 영역으로 끌어다 놓습니다.</span></button></li>
         <li><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">주소가 만들어질 때까지 기다립니다.</span></button></li>
         <li><button type="button" aria-pressed="false"><span class="n">4</span><span class="t">사이트 이름을 알아보기 쉽게 바꿉니다(선택).</span></button></li>
@@ -1977,7 +1973,7 @@
       <div class="win-bar"><i></i><i></i><i></i><b>파일 탐색기</b></div>
       <div class="win-body" style="text-align:center;padding-top:6px">
         <svg viewBox="0 0 24 24" style="display:block;margin:0 auto 6px;width:62px;height:62px;stroke:var(--pr-deep);fill:var(--pr-soft);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M3 6.5h6l2 2.5h10V19H3z"/></svg>
-        <span class="pill pr" style="padding:1px 11px;margin-right:8px;font-size:17px">1</span><b style="font-size:20px;font-weight:800;color:var(--ink)">메인과제_AI습관점검</b>
+        <span class="pill pr" style="padding:1px 11px;margin-right:8px;font-size:17px">1</span><b style="font-size:20px;font-weight:800;color:var(--ink)"><span data-mt-habit="메인과제_AI습관점검" data-mt-type="메인과제_유형테스트">메인과제_AI습관점검</span></b>
       </div>
     </div>
     <div style="flex:none;width:120px;display:flex;flex-direction:column;align-items:center;gap:6px">
@@ -2004,10 +2000,10 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
     <div class="pr-top has-timer"><h2 class="s-title"><b class="kw">공개</b>로 바꿉니다</h2><button class="timer sm" style="margin-top:16px" type="button" data-min="2" aria-label="타이머 2분 — 누르면 시작, 다시 누르면 멈춤"><span class="tv">02:00</span><span class="tl">▶ 시작</span></button></div>
     <div class="pr-main" style="flex:none;margin-top:22px">
-      <ol class="flow" data-w="todo">
+      <ol class="flow">
         <li><button type="button" aria-pressed="false"><span class="n">1</span><span class="t">올린 프로젝트 화면에서 <b>Make public</b> 버튼을 누릅니다.</span></button></li>
         <li><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">버튼이 보이지 않으면 <span class="em-tag">Project configuration</span> &gt; <span class="em-tag">General</span> &gt; <span class="em-tag">Visitor access</span> &gt; <span class="em-tag">Project visibility</span>에서 <b>공개</b>를 고르고 저장합니다.</span></button></li>
       </ol>
@@ -2018,7 +2014,7 @@
       <div class="win-bar"><i></i><i></i><i></i><span class="win-url">올린 프로젝트 화면</span></div>
       <div class="win-body" style="min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px">
         <div style="display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-width:0">
-          <b style="font-size:28px;font-weight:800;color:var(--ink)">점검 앱 프로젝트</b>
+          <b style="font-size:28px;font-weight:800;color:var(--ink)">내 앱 프로젝트</b>
           <i style="display:block;width:46%;height:14px;border-radius:6px;background:var(--pr-line)"></i>
         </div>
         <span style="display:flex;align-items:center;gap:12px;flex:none"><span class="pill pr" style="padding:1px 11px">1</span><span class="pill" style="font-size:24px;padding:10px 28px">Make public</span></span>
@@ -2035,10 +2031,10 @@
     <span class="s-line"></span><div class="s-team">메인 과제</div>
   </header>
   <div class="pr-wrap">
-    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
+    <div class="pr-bar"><span class="pr-no">메인 과제</span><span class="pr-name" data-mt-habit="AI 활용 습관 점검" data-mt-type="유형 테스트">AI 활용 습관 점검</span><span class="pr-steps" aria-label="4단계 중 4단계"><span>① 기획</span><span>② 디자인</span><span>③ 제작</span><span class="cur" aria-current="step">④ 공개</span></span></div>
     <div class="pr-top has-timer"><h2 class="s-title">다른 창에서 <b class="kw">주소</b>를 열어 봅니다</h2><button class="timer sm" style="margin-top:16px" type="button" data-min="1" aria-label="타이머 1분 — 누르면 시작, 다시 누르면 멈춤"><span class="tv">01:00</span><span class="tl">▶ 시작</span></button></div>
     <div class="pr-main" style="flex:none;margin-top:22px">
-      <ol class="flow" data-w="todo" style="flex-direction:row;gap:36px">
+      <ol class="flow" style="flex-direction:row;gap:36px">
         <li style="flex:1 1 0"><button type="button" aria-pressed="false"><span class="n">1</span><span class="t"><b>주소</b>를 복사합니다.</span></button></li>
         <li style="flex:1 1 0"><button type="button" aria-pressed="false"><span class="n">2</span><span class="t">로그인하지 않은 <b>시크릿 창</b>을 엽니다.</span></button></li>
         <li style="flex:1 1 0"><button type="button" aria-pressed="false"><span class="n">3</span><span class="t">주소창에 붙여 넣습니다.</span></button></li>
@@ -2049,13 +2045,13 @@
     <div class="win browser" style="flex:0 0 600px">
       <div class="win-bar"><i></i><i></i><i></i><span class="win-url">시크릿 창 · 붙여 넣은 주소</span></div>
       <div class="win-body" style="min-height:220px;display:grid;align-content:center;justify-items:center;gap:14px">
-        <b style="font-size:32px;font-weight:800;color:var(--ink)">점검 앱 첫 화면</b>
+        <b style="font-size:32px;font-weight:800;color:var(--ink)">앱 첫 화면</b>
         <i style="display:block;width:76%;height:14px;border-radius:6px;background:var(--pr-line)"></i>
         <i style="display:block;width:52%;height:14px;border-radius:6px;background:var(--pr-line)"></i>
       </div>
     </div>
     <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px">
-      <div style="display:flex;gap:18px;align-items:center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><circle cx="24" cy="24" r="22" style="fill:var(--mint-deep)"/><path d="M14 25l7 7 14-15" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--white)"/></svg><p class="keep" style="color:var(--ink);font-weight:700;font-size:24px">점검 앱 첫 화면이 열리면 <b class="kw">공개가 끝났습니다.</b></p></div>
+      <div style="display:flex;gap:18px;align-items:center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><circle cx="24" cy="24" r="22" style="fill:var(--mint-deep)"/><path d="M14 25l7 7 14-15" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--white)"/></svg><p class="keep" style="color:var(--ink);font-weight:700;font-size:24px">앱 첫 화면이 열리면 <b class="kw">공개가 끝났습니다.</b></p></div>
       <div style="display:flex;gap:18px;align-items:center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><circle cx="24" cy="24" r="22" style="fill:var(--red)"/><path d="M17 17l14 14M31 17L17 31" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--white)"/></svg><p class="keep" style="color:var(--ink);font-weight:700;font-size:24px">「접근 권한이 없다」는 화면이 나오면 <b class="kw">「공개로 바꿉니다」</b> 장으로 돌아갑니다.</p></div>
       <div style="display:flex;gap:18px;align-items:center"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><circle cx="24" cy="24" r="22" style="fill:var(--red)"/><path d="M17 17l14 14M31 17L17 31" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--white)"/></svg><p class="keep" style="color:var(--ink);font-weight:700;font-size:24px">열리지 않으면 채팅에 막힘 한 줄을 남깁니다.</p></div>
       <p class="keep" style="margin:0;font-size:22px;font-weight:600;color:var(--gray-700)">수업 뒤 주소를 내리려면 Netlify 프로젝트 설정 맨 아래의 <b>Delete project</b>를 누릅니다.</p>
@@ -2215,8 +2211,14 @@
       try { localStorage.setItem(storageKey, String(idx)); } catch (e) {}
       try { history.replaceState(null, '', '#slide=' + (idx + 1)); } catch (e) {}
     }
-    function next(){ show(idx + 1); }
-    function prev(){ show(idx - 1); }
+    /* 메인 과제 — data-main="<과제>"인 장은 고른 과제(localStorage frame.main · 기본 habit)의 것만 방향키로 지난다.
+       목록 · 번호 이동 · data-go로는 어느 장이든 열 수 있다. 인쇄(PDF)에는 세 과제의 장이 모두 나온다. */
+    function mainSel(){ try { return localStorage.getItem('frame.main') || 'habit'; } catch (e) { return 'habit'; } }
+    function skipped(s){ var m = s.getAttribute('data-main'); return !!m && m !== mainSel(); }
+    function step(d){ var i = idx + d; while (i >= 0 && i < slides.length && skipped(slides[i])) i += d; if (i >= 0 && i < slides.length) show(i); }
+    window.__deckSkip = skipped;   /* presenter runtime hook */
+    function next(){ step(1); }
+    function prev(){ step(-1); }
     function slideName(s, i){
       var heading = s.querySelector('h1,h2,h3');
       var text = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -2282,8 +2284,8 @@
         case 'f': case 'F': toggleFullscreen(); break;
       }
     });
-    prevBtn.addEventListener('click', function(){ prev(); poke(); });
-    nextBtn.addEventListener('click', function(){ next(); poke(); });
+    prevBtn.addEventListener('click', function(){ if (!(window.FRAME_SEQ && window.FRAME_SEQ.back())) prev(); poke(); });
+    nextBtn.addEventListener('click', function(){ if (!(window.FRAME_SEQ && window.FRAME_SEQ.fwd())) next(); poke(); });
     fsBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleFullscreen(); poke(); });
     menuBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleMenu(); });
     counter.addEventListener('click', function(e){ e.stopPropagation(); toggleMenu(); });
@@ -2547,8 +2549,20 @@
       else fallbackCopy(text, done);
     }
 
+    /* ── 메인 과제 고르기 — data-main-pick="<과제>" 카드가 고른 과제를 저장한다.
+       data-mt-<과제>="글자"가 붙은 요소는 고른 과제의 글자로 바뀐다(폴더 이름 · 과제 이름). 기본은 habit ── */
+    function mainSel(){ try { return localStorage.getItem('frame.main') || 'habit'; } catch (e) { return 'habit'; } }
+    function applyMain(){
+      var m = mainSel(); root.setAttribute('data-main-sel', m);
+      all('[data-main-pick]').forEach(function(e){ var on = e.getAttribute('data-main-pick') === m; e.classList.toggle('is-picked', on); e.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      all('[data-mt-habit]').forEach(function(e){ var v = e.getAttribute('data-mt-' + m); if (v === null) v = e.getAttribute('data-mt-habit'); if (e.textContent !== v) e.textContent = v; });
+    }
+    function setMain(m){ try { localStorage.setItem('frame.main', m); } catch (e) {} applyMain(); }
+    applyMain();
+
     /* ── 클릭 · 키보드(Enter/Space) ── */
     function act(el){
+      if (el.hasAttribute('data-main-pick')) setMain(el.getAttribute('data-main-pick'));
       if (el.hasAttribute('data-return')){ var rt = returnTarget(); if (rt) goId(rt, el); return; }
       if (el.hasAttribute('data-go')){ noteOrigin(slideOf(el)); noteDone(el); goId(el.getAttribute('data-go'), el); return; }
       if (el.hasAttribute('data-copy')) return doCopy(el);
@@ -2556,7 +2570,7 @@
       if (todoAct(el)) return;
       widgetAct(el);
     }
-    var SEL = '[data-go], [data-return], [data-pick], [data-set], [data-toggle], [data-next], [data-prev], [data-reset], [data-copy], [data-min], [data-w="todo"] button';
+    var SEL = '[data-main-pick], [data-go], [data-return], [data-pick], [data-set], [data-toggle], [data-next], [data-prev], [data-reset], [data-copy], [data-min], [data-w="todo"] button';
     var NATIVE = 'button, summary, a[href], input, select, textarea';
     document.addEventListener('click', function(e){
       var el = e.target.closest ? e.target.closest(SEL) : null;
@@ -2708,6 +2722,392 @@
     /* 표지 어디서든 마우스를 움직이면 그림이 그쪽으로 조금 기운다 */
     slide.addEventListener('pointermove', function(e){ if (drag || still) return; var r = slide.getBoundingClientRect(); thy = ((e.clientX - r.left) / r.width - 0.5) * 22; thx = -((e.clientY - r.top) / r.height - 0.5) * 16; });
     slide.addEventListener('pointerleave', function(){ thx = 0; thy = 0; });
+  })();
+  </script>
+  <!-- ═══ 2026-10-07 — 단계 넘김(data-steps) · 메인 과제 허브 · 에이전트 창 대화 · 다음 말 예측 · 노트 한 장 · 실습 허브(우주) ═══ -->
+  <style>
+    /* ── 단계 넘김(data-steps) 공통 ── */
+    .slide[data-steps] [data-s]:not(.sq-on){ display:none; }
+    .slide[data-steps] .sq-hint{ position:absolute; right:150px; bottom:22px; font-size:15px; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.42); }
+    .slide[data-steps].sq-end .sq-hint{ visibility:hidden; }
+    @keyframes sq-up{ from{ opacity:0; transform:translateY(14px); } }
+    @keyframes sq-in{ from{ opacity:0; } }
+    @media print{ .sq-hint{ display:none; } }
+
+    /* ── ① 메인 과제 허브(색 · 고른 카드는 진한 바탕) ── */
+    .mh3{ flex:1 1 auto; min-height:0; margin-top:26px; display:grid; grid-template-columns:repeat(2,1fr); gap:28px; max-width:900px; margin-left:auto; margin-right:auto; }
+    .mh3-card{ position:relative; display:flex; flex-direction:column; padding:0; border:0; border-radius:22px; overflow:hidden; background:var(--white); box-shadow:var(--sh-card); font:inherit; color:var(--ink); text-align:left; cursor:pointer; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
+    .mh3-card:hover{ transform:translateY(-6px); box-shadow:var(--sh-pop); }
+    .mh3-card:focus-visible{ outline:3px solid var(--blue); outline-offset:4px; }
+    .mh3-art{ display:block; width:100%; height:248px; flex:none; }
+    .mh3-body{ flex:1 1 auto; display:flex; flex-direction:column; padding:20px 24px 22px; }
+    .mh3-name{ font-size:27px; font-weight:800; line-height:1.3; letter-spacing:-.03em; }
+    .mh3-desc{ margin-top:8px; font-size:20px; font-weight:500; line-height:1.5; color:var(--gray-700); }
+    .mh3-chips{ margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; }
+    .mh3-chips span{ padding:5px 13px; border-radius:999px; font-size:17px; font-weight:700; background:var(--chip); color:var(--chip-ink); }
+    .mh3-card.c-habit{ --chip:#DDF3EF; --chip-ink:#0B5A55; } .mh3-card.c-type{ --chip:#FFE6DA; --chip-ink:#A23A17; }
+    .mh3-today{ position:absolute; left:18px; top:18px; display:none; padding:6px 14px; border-radius:999px; background:#FFFFFF; color:#08323D; font-size:17px; font-weight:800; box-shadow:0 4px 12px rgba(0,0,0,.18); }
+    .mh3-card.is-picked{ background:#08323D; color:#FFFFFF; box-shadow:0 18px 40px rgba(8,50,61,.32); }
+    .mh3-card.is-picked .mh3-desc{ color:#CFE7EC; }
+    .mh3-card.is-picked .mh3-chips span{ background:rgba(255,255,255,.14); color:#FFFFFF; }
+    .mh3-card.is-picked .mh3-today{ display:block; }
+
+    /* ── ② 에이전트 창 대화 ── */
+    .slide.agx{ background:#0B0D10; padding:0; }
+    .slide.agx .s-head{ display:none; }
+    .cxw{ position:absolute; inset:0; display:grid; grid-template-columns:286px 1fr; color:#E6E8EB; }
+    .ag-rail{ background:#111418; border-right:1px solid #20262D; padding:26px 24px; display:flex; flex-direction:column; }
+    .ag-dots{ display:flex; gap:8px; } .ag-dots i{ width:12px; height:12px; border-radius:50%; background:#2B323A; }
+    .ag-folder{ margin-top:26px; font-size:15px; font-weight:700; color:#7C8792; letter-spacing:.02em; }
+    .ag-files{ margin:10px 0 0; padding:0; list-style:none; font-family:"D2Coding",monospace; font-size:17px; color:#AEB7C0; line-height:1.9; }
+    .ag-files li::before{ content:""; display:inline-block; width:10px; height:12px; margin-right:10px; border:1.5px solid #5B6772; border-radius:2px; vertical-align:-1px; }
+    .ag-files li.hot{ color:#7DE0EC; } .ag-files li.hot::before{ border-color:#7DE0EC; }
+    .ag-sth{ margin-top:34px; font-size:15px; font-weight:700; color:#7C8792; letter-spacing:.02em; }
+    .ag-stages{ margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
+    .slide.agx .ag-stages li{ display:flex !important; align-items:center; gap:12px; padding:9px 12px; border-radius:12px; font-size:20px; font-weight:700; color:#5F6A75; transition:background-color .3s, color .3s; }
+    .ag-stages li b{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:800; background:#1B2026; color:#7C8792; transition:background-color .3s, color .3s; }
+    .ag-stages li.sq-on{ background:#16323A; color:#FFFFFF; } .ag-stages li.sq-on b{ background:#7DE0EC; color:#06262E; }
+    .ag-stages li.sq-done{ color:#9AA6B1; } .ag-stages li.sq-done b{ background:#234A54; color:#BFEFF5; }
+    .ag-main{ display:flex; flex-direction:column; min-width:0; min-height:0; }
+    .ag-bar{ flex:none; height:58px; display:flex; align-items:center; gap:12px; padding:0 44px; border-bottom:1px solid #1A2026; font-size:17px; font-weight:700; color:#8B96A1; }
+    .ag-bar em{ font-style:normal; color:#E6E8EB; }
+    .ag-log{ flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:16px; padding:0 44px 18px; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 70px); mask-image:linear-gradient(to bottom, transparent 0, #000 70px); }
+    .ag-msg{ flex:none; font-size:22px; line-height:1.5; font-weight:500; }
+    .ag-msg.ag-me{ align-self:flex-end; max-width:660px; padding:12px 20px; border-radius:20px 20px 6px 20px; background:#22303A; color:#FFFFFF; font-weight:600; }
+    .ag-msg.ag-ai{ align-self:flex-start; max-width:800px; display:grid; grid-template-columns:34px 1fr; column-gap:14px; color:#D9DEE3; }
+    .ag-msg.ag-ai::before{ content:""; width:30px; height:30px; margin-top:2px; border-radius:9px; background:#7DE0EC; box-shadow:inset 0 0 0 9px #0E4A5A; }
+    .ag-msg.ag-ai p{ margin:0; } .ag-msg.ag-ai p + p{ margin-top:4px; }
+    .ag-msg.ag-ai .ag-q{ color:#FFFFFF; font-weight:600; } .ag-msg.ag-ai .ag-q i{ font-style:normal; color:#7DE0EC; font-weight:800; margin-right:8px; }
+    .ag-msg.ag-ai .ag-hl{ color:#7DE0EC; font-weight:700; }
+    .ag-msg.ag-ai .ag-ok{ display:inline-flex; gap:10px; margin-top:10px; }
+    .ag-msg.ag-ai .ag-ok span{ padding:6px 18px; border-radius:999px; font-size:18px; font-weight:800; background:#7DE0EC; color:#06262E; } .ag-msg.ag-ai .ag-ok span + span{ background:#1E252C; color:#AEB7C0; }
+    .ag-msg.sq-now{ animation:sq-up .38s cubic-bezier(.2,.8,.2,1) backwards; } .ag-msg.ag-ai.sq-now{ animation-delay:.42s; }
+    .ag-in{ flex:none; margin:0 44px 30px; height:62px; display:flex; align-items:center; gap:14px; padding:0 12px 0 24px; border-radius:18px; background:#151A1F; border:1px solid #262D35; font-size:20px; font-weight:500; color:#6F7A85; }
+    .ag-in b{ margin-left:auto; width:40px; height:40px; border-radius:12px; background:#7DE0EC; display:grid; place-items:center; }
+    .slide.agx.sq-end .ag-in span::after{ content:" — 대화가 끝났습니다"; }
+
+    /* ── ③ 다음 말 예측(밝은 장) ── */
+    .slide[data-steps] .sq-hint{ color:var(--gray-400); }
+    .slide.agx .sq-hint{ color:rgba(255,255,255,.42); }
+    .pd-qrow{ margin-top:18px; display:flex; align-items:center; justify-content:space-between; }
+    .pd-q{ display:inline-flex; align-items:center; gap:12px; padding:8px 20px; border-radius:999px; background:var(--t-mist); font-size:22px; font-weight:600; color:var(--ink); }
+    .pd-q b{ color:var(--blue); font-weight:800; }
+    .pd-note{ font-size:16px; font-weight:600; color:var(--gray-400); }
+    .pd-line{ margin-top:18px; min-height:66px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:46px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink); }
+    .pd-line .pd-fix{ color:var(--gray-700); }
+    .pd-tok{ padding:2px 16px; border-radius:14px; background:var(--blue); color:var(--white); }
+    .pd-tok.sq-now{ animation:pd-drop .5s cubic-bezier(.2,.8,.2,1) 1.5s backwards; }
+    @keyframes pd-drop{ from{ opacity:0; transform:translateY(46px) scale(.8); } }
+    .pd-cur{ width:120px; height:58px; border-radius:14px; border:3px dashed var(--gray-400); animation:pd-blink 1.1s steps(2) infinite; }
+    @keyframes pd-blink{ 50%{ border-color:var(--blue); } }
+    .slide.pdx.sq-end .pd-cur{ display:none; }
+    .pd-stage{ position:relative; margin-top:18px; height:206px; }
+    .pd-set{ position:absolute; inset:0; padding:18px 28px 16px; border-radius:22px; background:var(--t-mist); }
+    .pd-set.sq-now{ animation:sq-in .3s backwards; }
+    .pd-cap{ font-size:20px; font-weight:700; color:var(--gray-700); } .pd-cap b{ color:var(--ink); }
+    .pd-rows{ margin-top:10px; display:grid; gap:10px; }
+    .pd-row{ display:grid; grid-template-columns:230px 1fr 84px; align-items:center; column-gap:18px; font-size:24px; font-weight:700; color:var(--gray-700); }
+    .pd-row .pd-b{ height:30px; border-radius:10px; background:var(--white); overflow:hidden; }
+    .pd-row .pd-b i{ display:block; height:100%; width:var(--p); border-radius:10px; background:#A9BEC6; transform-origin:left center; }
+    .pd-row .pd-pc{ text-align:right; font-variant-numeric:tabular-nums; }
+    .pd-row.pd-win{ color:var(--ink); } .pd-row.pd-win .pd-b i{ background:var(--blue); } .pd-row.pd-win .pd-pc{ color:var(--blue); }
+    .pd-set.sq-now .pd-b i{ animation:pd-grow .7s cubic-bezier(.2,.8,.2,1) .15s backwards; }
+    .pd-set.sq-now .pd-row.pd-win{ animation:pd-win .5s ease 1s backwards; } .pd-set.sq-now .pd-row.pd-win .pd-b i{ animation:pd-grow .7s cubic-bezier(.2,.8,.2,1) .15s backwards, pd-winbar .5s ease 1s backwards; }
+    @keyframes pd-grow{ from{ transform:scaleX(0); } }
+    @keyframes pd-win{ from{ color:var(--gray-700); } }
+    @keyframes pd-winbar{ from{ background:#A9BEC6; } }
+    .pd-idle{ position:absolute; inset:0; display:grid; place-items:center; border-radius:22px; border:2px dashed var(--gray-400); font-size:24px; font-weight:700; color:var(--gray-700); }
+    .pd-take{ margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .pd-take div{ padding:14px 22px; border-radius:18px; background:var(--t-mint); font-size:22px; font-weight:600; line-height:1.45; color:var(--gray-700); animation:sq-up .4s backwards; }
+    .pd-take div + div{ background:var(--t-apricot); }
+    .pd-take div b{ color:var(--ink); font-weight:800; } .pd-take div em{ font-style:normal; color:#B8431F; font-weight:800; }
+
+    /* ── ④ 노트 한 장(밝은 장) ── */
+    .nt-stage{ position:absolute; left:56px; top:60px; width:600px; height:590px; }
+    .nt-stage::before{ content:""; position:absolute; left:-56px; top:-60px; width:680px; height:720px; background:var(--t-mist); z-index:-1; }
+    .nt-page{ position:absolute; left:0; top:0; width:372px; height:520px; padding:22px 26px; border-radius:6px 18px 18px 6px; background:var(--white); color:var(--ink); box-shadow:var(--sh-pop); border-left:14px solid #FF8A5C;
+      transform-origin:left top; transform:translate(104px,10px) rotate(-2deg); transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+    .nt-page h4{ margin:0 0 8px; font-size:16px; font-weight:800; letter-spacing:.02em; color:var(--gray-700); }
+    .nt-sec{ display:grid; gap:7px; margin-bottom:14px; transition:opacity .6s, max-height .6s, margin .6s, filter .6s; max-height:260px; overflow:hidden; }
+    .nt-sec i{ display:block; height:11px; border-radius:7px; width:var(--w); background:var(--c); transform-origin:left center; }
+    .nt-sec i.sq-on.sq-now{ animation:pd-grow .45s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards; }
+    .k-me{ --c:#FF8A5C; } .k-file{ --c:#6FA9DC; } .k-ai{ --c:var(--blue); }
+    .nt-gap{ display:none; margin:2px 0 14px; padding:8px 0; border-top:2px dashed var(--gray-400); border-bottom:2px dashed var(--gray-400); font-size:16px; font-weight:800; color:var(--gray-700); text-align:center; }
+    .nt-full{ position:absolute; right:-22px; top:16px; display:none; padding:6px 18px; border-radius:10px; background:#B8431F; color:#FFFFFF; font-size:17px; font-weight:800; transform:rotate(5deg); box-shadow:var(--sh-card); }
+    .slide.ntx[data-step="2"] .nt-full, .slide.ntx[data-step="3"] .nt-full{ display:block; animation:sq-up .35s backwards; }
+    .slide.ntx[data-step="3"] .nt-mid, .slide.ntx[data-step="4"] .nt-mid{ opacity:.2; filter:blur(1.6px); }
+    .slide.ntx[data-step="4"] .nt-a, .slide.ntx[data-step="5"] .nt-a{ transform:translate(0,46px) scale(.8) rotate(-4deg); }
+    .slide.ntx[data-step="5"] .nt-mid{ max-height:0; opacity:0; margin:0; }
+    .slide.ntx[data-step="5"] .nt-gap{ display:block; animation:sq-in .5s .3s backwards; }
+    .nt-b{ left:auto; right:0; width:300px; height:420px; border-left-color:var(--blue); transform:translate(0,130px) rotate(3deg); }
+    .nt-b.sq-now{ animation:nt-new .7s cubic-bezier(.2,.8,.2,1) backwards; }
+    @keyframes nt-new{ from{ opacity:0; transform:translate(120px,150px) rotate(12deg); } }
+    .nt-gauge{ position:absolute; left:104px; top:552px; width:372px; transition:opacity .4s; }
+    .nt-gauge p{ margin:0 0 6px; display:flex; justify-content:space-between; font-size:17px; font-weight:800; color:var(--gray-700); }
+    .nt-gauge div{ height:12px; border-radius:6px; background:var(--white); overflow:hidden; } .nt-gauge div i{ display:block; height:100%; width:4%; border-radius:6px; background:var(--blue); transition:width .8s cubic-bezier(.2,.8,.2,1), background-color .4s; }
+    .slide.ntx[data-step="1"] .nt-gauge i{ width:48%; }
+    .slide.ntx[data-step="2"] .nt-gauge i, .slide.ntx[data-step="3"] .nt-gauge i{ width:100%; background:#FF8A5C; }
+    .slide.ntx[data-step="4"] .nt-gauge, .slide.ntx[data-step="5"] .nt-gauge{ opacity:0; }
+    .nt-txt{ position:absolute; left:720px; right:72px; top:56px; bottom:60px; display:flex; flex-direction:column; }
+    .nt-txt .s-title{ font-size:44px; }
+    .nt-lede{ margin:14px 0 0; font-size:23px; font-weight:500; line-height:1.5; color:var(--gray-700); }
+    .nt-legend{ margin-top:12px; display:flex; gap:18px; font-size:17px; font-weight:700; color:var(--gray-700); }
+    .nt-legend span::before{ content:""; display:inline-block; width:22px; height:10px; margin-right:7px; border-radius:5px; background:var(--c); }
+    .nt-pts{ margin-top:auto; display:grid; gap:12px; }
+    .nt-pt{ padding:13px 20px; border-radius:18px; background:var(--t-mint); font-size:22px; font-weight:600; line-height:1.45; color:var(--gray-700); }
+    .nt-pt b{ color:var(--ink); font-weight:800; } .nt-pt em{ font-style:normal; font-weight:800; color:var(--blue); }
+    .nt-pt.nt-warn{ background:var(--t-apricot); } .nt-pt.nt-warn b{ color:#B8431F; }
+    .nt-pt.sq-now{ animation:sq-up .4s backwards; }
+
+    /* ── ⑤ 실습 허브 「궤도에서 정렬로」(2026-10-20 · plans/FRAME-실습강화/PLAN.md §4-0) ──
+       페트롤 우주에서 FRAME 별을 가운데 두고 행성이 3초 돌다가, 고를 수 있는 판으로 내려앉는다.
+       화면은 시각 t 하나로 정해진다(아래 스크립트 render). 감사 · 감소 움직임 · 인쇄 · 실습에서 돌아올 때는 최종 판.
+       읽을 정보는 흰 카드 + 잉크 글자(2026-10-20 사용자 「가독성 챙겨」). 판은 카드 수로 4열(8개 이하) · 5열을 고른다. */
+    .slide.orb{ --orb-sh:0 10px 26px rgba(0,0,0,.28); --orb-sh-up:0 16px 34px rgba(0,0,0,.36); }
+    .slide.orb{ background:var(--t-dark); color:var(--white); padding:0; overflow:hidden; isolation:isolate; }
+    @media screen{ html:has(.slide.orb.is-active) body{ background:var(--navy); } }
+    .slide.orb .s-head{ z-index:7; }
+    .orb-sky, .orb-orbits{ position:absolute; left:0; top:0; width:1280px; height:720px; pointer-events:none; overflow:visible; }
+    .orb-sky{ z-index:0; } .orb-sky circle{ fill:var(--t-dark-soft); }
+    .orb-orbits{ z-index:1; } .orb-orbits ellipse{ fill:none; stroke:var(--t-dark-3); stroke-width:1.5; }
+    .orb-sun{ position:absolute; left:0; top:0; width:132px; height:132px; margin:-66px 0 0 -66px; z-index:3; pointer-events:none; overflow:visible; }
+    .orb-sun .cn{ fill:none; stroke:var(--t-dark-ink); stroke-width:5; stroke-linecap:square; }
+    .orb-sun .core{ fill:var(--mint); } .orb-sun .ring{ fill:none; stroke:var(--mint); stroke-width:1.2; } .orb-sun .glow{ fill:var(--mint); }
+    .orb-pl{ position:absolute; left:0; top:0; width:64px; height:64px; margin:-32px 0 0 -32px; z-index:2; pointer-events:none; will-change:transform, opacity; }
+    .orb-disc{ display:block; width:64px; height:64px; overflow:visible; }
+    .orb-disc .face{ fill:var(--white); stroke:var(--blue-line-strong); stroke-width:1.5; }
+    .orb-disc .shade{ fill:var(--blue-line); }
+    .orb-disc .halo{ fill:none; stroke:var(--mint-deep); stroke-width:2.5; opacity:0; transform-origin:32px 32px; transform:scale(.86); transition:opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+    .orb-disc .ic *{ fill:none; stroke:var(--blue); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+    .orb-disc .ic .fill{ fill:var(--blue); stroke:none; }
+    .orb-disc .ic{ transform-origin:32px 32px; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+    .orb-pl.is-done .face, .mini-card.is-done .orb-disc .face{ fill:var(--mint); stroke:var(--mint-deep); }
+    .orb-pl.is-done .shade, .mini-card.is-done .orb-disc .shade{ opacity:0; }
+    .orb-pl.is-done .ic *, .mini-card.is-done .orb-disc .ic *{ stroke:var(--on-mint); }
+    .orb-pl.is-done .ic .fill, .mini-card.is-done .orb-disc .ic .fill{ fill:var(--on-mint); }
+    .orb-pl.is-hot .halo{ opacity:1; transform:scale(1.14); }
+    .orb-pl.is-hot .ic{ transform:rotate(-8deg) scale(1.06); }
+    .orb-pl.is-hot .ic *:not(.fill){ stroke-dasharray:1; animation:orb-draw .7s cubic-bezier(.3,.7,.2,1) both; }
+    @keyframes orb-draw{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
+    .orb-top{ position:absolute; left:72px; top:56px; z-index:7; }
+    .slide.orb .orb-top .kick{ margin:0; height:26px; padding-left:32px; line-height:26px; }
+    .slide.orb .orb-top .s-title{ margin:8px 0 0; }
+    .slide.orb .orb-top .s-title .kw{ color:var(--mint); }
+    .orb-tools{ position:absolute; right:72px; top:62px; z-index:7; display:flex; gap:12px; }
+    .orb-btn{ font:inherit; font-size:17px; font-weight:700; line-height:1; padding:12px 20px; border-radius:var(--r-pill); cursor:pointer; border:1.5px solid var(--t-dark-2); background:none; color:var(--t-dark-ink); transition:background .2s, border-color .2s, box-shadow .2s; }
+    .orb-btn:hover, .orb-btn:focus-visible{ border-color:var(--t-dark-3); background:var(--t-dark-2); }
+    .orb-btn.is-back{ border-color:var(--mint); background:var(--mint); color:var(--on-mint); }
+    .orb-btn.is-back:hover, .orb-btn.is-back:focus-visible{ background:var(--mint); box-shadow:0 0 0 4px var(--t-glow); }
+    .slide.orb .orb-btn:focus-visible, .slide.orb .orb-card:focus-visible{ outline:2px dashed var(--white); outline-offset:4px; }
+    .orb-grid{ position:absolute; inset:0; z-index:5; pointer-events:none; }
+    .slide.orb.is-ready .orb-grid{ pointer-events:auto; }
+    .orb-card{ position:absolute; z-index:5; display:block; padding:0; margin:0; border:0; border-radius:20px; background:var(--white); box-shadow:var(--orb-sh); font:inherit; color:inherit; text-align:center; cursor:pointer; opacity:0; }
+    .slide.orb.is-ready .orb-card{ transition:box-shadow .25s, translate .3s cubic-bezier(.2,.8,.2,1); }   /* 시간축이 쓰는 opacity · transform은 전환하지 않는다 — 호버는 translate 속성으로 따로 */
+    .orb-card .lab{ position:absolute; left:14px; right:14px; top:100px; display:grid; gap:4px; justify-items:center; }
+    .orb-card .no{ font-size:17px; font-weight:800; line-height:1.2; letter-spacing:.02em; font-variant-numeric:tabular-nums; color:var(--mint-deep); }
+    .orb-card .nm{ font-size:22px; font-weight:800; line-height:1.3; letter-spacing:-.02em; color:var(--ink); }
+    .orb-card .mt{ margin-top:2px; display:grid; font-size:18px; font-weight:500; line-height:1.38; color:var(--gray-700); }
+    .orb-card .mt .ln{ display:block; white-space:nowrap; }
+    .orb-card .fl{ position:absolute; inset:0; border:3px solid var(--mint); border-radius:20px; opacity:0; pointer-events:none; }
+    .orb-card .dn{ display:none; position:absolute; top:12px; right:12px; padding:3px 10px; border-radius:var(--r-pill); background:var(--mint); color:var(--on-mint); font-size:14px; font-weight:800; line-height:1.3; }
+    .orb-card.is-done{ box-shadow:0 0 0 3px var(--mint), var(--orb-sh); }
+    .orb-card.is-done .dn{ display:block; }
+    .orb-card:hover, .orb-card:focus-visible{ box-shadow:0 0 0 3px var(--mint), var(--orb-sh-up); translate:0 -6px; }
+    /* SLOT · SLOT-B 미니 카드 — 허브와 같은 행성 원판(40px) + 작은 번호 + 이름 */
+    .slot-mini.m7 .mini-card{ grid-template-columns:40px auto 1fr; gap:10px; padding:11px 14px; }
+    .slot-mini.m7 .mini-no{ font-size:17px; font-weight:800; color:var(--mint-deep); letter-spacing:.02em; }
+    .mini-card .orb-disc{ width:40px; height:40px; }
+    .slot-mini.m7 .mini-card.is-done .mini-name::after{ content:none; }   /* 진행함 ✓는 이름 뒤가 아니라 원판 모서리 표로 — 이름이 두 줄로 꺾이지 않게 */
+    .slot-mini.m7 .mini-card.is-done::after{ content:"✓"; position:absolute; left:40px; top:5px; width:20px; height:20px; border-radius:50%; background:var(--mint-deep); color:var(--white); font-size:13px; font-weight:800; line-height:20px; text-align:center; }
+    /* 실습 9개(5줄)일 때 — 안내 문구가 바닥 진행 표와 겹치지 않게 카드 여백 · 간격을 줄인다(2026-10-21) */
+    .slot-mini.m7.m9{ gap:8px; }
+    .slot-mini.m7.m9 .mini-card{ padding:6px 14px; }
+    @media screen{ html:has(.slide.agx.is-active) body{ background:linear-gradient(90deg, #111418 50%, #0B0D10 50%); } }
+    .slide.agx{ box-shadow:none; border-radius:0; overflow:visible; }
+    .agx .cxw::before{ content:""; position:absolute; left:0; right:0; top:-400px; height:400px; background:linear-gradient(90deg, #111418 286px, #0B0D10 286px); }
+    .agx .cxw::after{ content:""; position:absolute; left:0; right:0; bottom:-400px; height:400px; background:linear-gradient(90deg, #111418 286px, #0B0D10 286px); }
+    @media print{ .agx .cxw::before, .agx .cxw::after{ display:none; } }
+    .ag-re{ margin-top:auto; align-self:flex-start; padding:8px 16px; border-radius:999px; border:1px solid #2B323A; background:none; font:inherit; font-size:16px; font-weight:700; color:#8B96A1; cursor:pointer; }
+    .ag-re:hover{ color:#FFFFFF; border-color:#7DE0EC; }
+    .flow button{ cursor:default; }
+  </style>
+  <script>
+  /* 단계 넘김 — data-steps="N"인 장은 →·Space·클릭으로 한 단계씩 나오고, 다 나온 뒤에 다음 장으로 간다.
+     인쇄 · 감사(no-anim) · 움직임 줄이기에서는 처음부터 끝 상태다. */
+  (function(){
+    var root = document.documentElement;
+    var list = [].slice.call(document.querySelectorAll('.slide[data-steps]'));
+    if (!list.length) return;
+    var still = root.classList.contains('no-anim') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function max(s){ return +s.getAttribute('data-steps'); }
+    function get(s){ return +(s.getAttribute('data-step') || 0); }
+    function set(s, k){
+      k = Math.max(0, Math.min(max(s), k)); var was = get(s);
+      s.setAttribute('data-step', k); s.classList.toggle('sq-end', k === max(s));
+      [].forEach.call(s.querySelectorAll('[data-s]'), function(e){
+        var a = +e.getAttribute('data-s'), u = e.getAttribute('data-until');
+        e.classList.toggle('sq-on', k >= a && (u === null || k < +u));
+        e.classList.toggle('sq-done', u !== null && k >= +u);
+        e.classList.toggle('sq-now', k === a && k > was);
+      });
+    }
+    function cur(){ return list.filter(function(s){ return s.classList.contains('is-active'); })[0]; }
+    function fwd(){ var s = cur(); if (!s || get(s) >= max(s)) return false; set(s, get(s) + 1); return true; }
+    function back(){ var s = cur(); if (!s || get(s) <= 0) return false; set(s, get(s) - 1); return true; }
+    list.forEach(function(s){
+      set(s, max(s));
+      new MutationObserver(function(ms){ ms.forEach(function(m){
+        if (s.classList.contains('is-active') && (m.oldValue || '').indexOf('is-active') < 0 && !still) set(s, 0);
+      }); }).observe(s, { attributes:true, attributeFilter:['class'], attributeOldValue:true });
+      s.addEventListener('click', function(e){ var c = e.target.closest ? e.target : null; if (c && c.closest('[data-seq-reset]')){ set(s, 0); return; } if (c && c.closest('button, a, [data-go]')) return; fwd(); });
+    });
+    var c = cur(); if (c && !still) set(c, 0);
+    window.addEventListener('beforeprint', function(){ list.forEach(function(s){ set(s, max(s)); }); });
+    document.addEventListener('keydown', function(e){
+      var t = e.target; if (t && t.closest && t.closest('input, textarea, select')) return;
+      var k = e.key, hit = false;
+      if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Spacebar') hit = fwd();
+      else if (k === 'ArrowLeft' || k === 'PageUp') hit = back();
+      if (hit){ e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    window.FRAME_SEQ = { set:set, get:get, list:list, fwd:fwd, back:back };
+    window.__deckStep = function(dir){ return dir > 0 ? fwd() : back(); };   /* presenter runtime hook */
+  })();
+  </script>
+  <script>
+  /* 실습 허브 「궤도에서 정렬로」 — plans/FRAME-실습강화/PLAN.md §4-0.
+     ① 점화: FRAME 모서리 넷이 모이고 핵이 켜진다 ② 궤도: 행성이 기울어진 궤도를 돈다 ③ 정렬: 행성이 카드 자리로 내려앉고 카드가 펼쳐진다.
+     화면 전체를 시각 t 하나로 그린다(render). 끝없이 도는 것은 없다. 이동 · 진행함 · 복귀는 FRAME 엔진이 data-go · data-pr · data-return으로 처리한다.
+     실습 장(P…)에서 돌아오거나 감사 · 감소 움직임 · 인쇄면 오프닝 없이 최종 판. 미니 카드(.mini-card[data-ic])에도 같은 원판을 그린다. */
+  (function(){
+    var IC = {
+      board:  '<rect x="17" y="20" width="8" height="24" rx="2" pathLength="1"/><rect x="28" y="20" width="8" height="16" rx="2" pathLength="1"/><rect x="39" y="20" width="8" height="20" rx="2" pathLength="1"/>',
+      brain:  '<path d="M22 24 L33 19 L43 27 L36 40 L24 38 Z M33 19 L36 40" pathLength="1"/><circle class="fill" cx="22" cy="24" r="3.2"/><circle class="fill" cx="33" cy="19" r="3.2"/><circle class="fill" cx="43" cy="27" r="3.2"/><circle class="fill" cx="36" cy="40" r="3.2"/><circle class="fill" cx="24" cy="38" r="3.2"/>',
+      chat:   '<path d="M18 21 H46 V38 H30 L23 44 V38 H18 Z" pathLength="1"/><path d="M24 27 H40 M24 32 H35" pathLength="1"/>',
+      bars:   '<path d="M18 45 H46" pathLength="1"/><path d="M22 45 V34 M30 45 V27 M38 45 V31 M44 45 V22" pathLength="1"/>',
+      video:  '<rect x="23" y="16" width="18" height="32" rx="3" pathLength="1"/><path d="M29.5 26.5 L36.5 32 L29.5 37.5 Z" pathLength="1"/>',
+      papers: '<rect x="20" y="22" width="20" height="24" rx="2" pathLength="1"/><path d="M25 17 H44 V41" pathLength="1"/><path d="M25 29 H35 M25 34 H35 M25 39 H31" pathLength="1"/>',
+      quiz:   '<rect x="18" y="18" width="28" height="28" rx="6" pathLength="1"/><path d="M27.5 28 A4.5 4.5 0 1 1 33 32.4 C32 32.8 32 33.6 32 35.2" pathLength="1"/><circle class="fill" cx="32" cy="40" r="1.9"/>',
+      skill:  '<path d="M17 23 H27 L30.5 27 H47 V45 H17 Z" pathLength="1"/><path d="M23 34 H41 M23 39 H35" pathLength="1"/>',
+      slides: '<rect x="16" y="22" width="32" height="20" rx="2" pathLength="1"/><path d="M21 28 H33 M21 33 H38 M21 37 H30" pathLength="1"/><path d="M28 46 H36" pathLength="1"/>',
+      receipt:'<path d="M22 16 H42 V46 L38.7 43.5 L35.3 46 L32 43.5 L28.7 46 L25.3 43.5 L22 46 Z" pathLength="1"/><path d="M26 24 H38 M26 29 H38 M26 35 H33" pathLength="1"/>',
+      card:   '<rect x="18" y="18" width="28" height="28" rx="4" pathLength="1"/><path d="M32 38.5 C25 33.5 24.5 28.5 28 26.8 C30 25.8 31.6 27 32 28.6 C32.4 27 34 25.8 36 26.8 C39.5 28.5 39 33.5 32 38.5 Z" pathLength="1"/>'
+    };
+    function disc(name){ return '<svg class="orb-disc" viewBox="0 0 64 64" aria-hidden="true"><circle class="halo" cx="32" cy="32" r="31"/><circle class="face" cx="32" cy="32" r="28"/>' +
+      '<path class="shade" d="M47.8 9.9 A28 28 0 0 1 9.9 47.8 A24 24 0 0 0 47.8 9.9 Z"/><g class="ic">' + (IC[name] || '') + '</g></svg>'; }
+    [].forEach.call(document.querySelectorAll('.mini-card[data-ic]'), function(m){ m.insertAdjacentHTML('afterbegin', disc(m.getAttribute('data-ic'))); });
+
+    var slide = document.querySelector('.slide.orb'); if (!slide) return;
+    var root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
+    var cards = [].slice.call(slide.querySelectorAll('.orb-card')), n = cards.length; if (!n) return;
+    var cols = n > 8 ? 5 : 4, rows = Math.ceil(n / cols), gapX = cols === 5 ? 19 : 20;
+    var GRID = { left:72, top:176, w:(1136 - gapX * (cols - 1)) / cols, h:236, gapX:gapX, gapY:18, disc:22 };
+    function box(i){ var c = i % cols, r = (i / cols) | 0, x = GRID.left + c * (GRID.w + GRID.gapX), y = GRID.top + r * (GRID.h + GRID.gapY);
+      return { x:x, y:y, cx:x + GRID.w / 2, cy:y + GRID.disc + 32 }; }
+    var C = { x:640, y:396 }, TILT = -7 * Math.PI / 180, ORB = [ { rx:292, ry:84, w:.92 }, { rx:520, ry:150, w:.56 } ];
+    var ON = [], SEED = [], cnt = [0, 0], k2 = [0, 0];
+    for (var i = 0; i < n; i++){ ON[i] = (i % 3 === 1) ? 0 : 1; cnt[ON[i]]++; }
+    for (i = 0; i < n; i++){ var o = ON[i]; SEED[i] = (k2[o]++ / cnt[o]) * Math.PI * 2 + (o ? .35 : 1.1); }
+    function orbit(i, t){ var o = ORB[ON[i]], th = SEED[i] + o.w * t, ex = o.rx * Math.cos(th), ey = o.ry * Math.sin(th);
+      return { x:C.x + ex * Math.cos(TILT) - ey * Math.sin(TILT), y:C.y + ex * Math.sin(TILT) + ey * Math.cos(TILT), z:Math.sin(th) }; }
+    var T = { cornerIn:[0, .7], core:[.35, .75], ring:[.45, 1.25], glow:[.3, 1.1], ellipse:[.3, 1.0], plIn:.55, plStep:.07, plDur:.4,
+              align:2.6, alStep:.04, alDur:.6, sun:[2.3, 2.9], title:[2.8, 3.25], tools:[3.25, 3.65] };
+    T.flash = .35; T.end = Math.max(3.8, T.align + (n - 1) * T.alStep + T.alDur + T.flash);   /* 마지막 착지 빛까지 덮는다 */
+    function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function seg(t, a){ return cl((t - a[0]) / (a[1] - a[0])); }
+    function outC(p){ return 1 - Math.pow(1 - p, 3); }
+    function inOutC(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+    function outBack(p){ return 1 + 2.5 * Math.pow(p - 1, 3) + 1.5 * Math.pow(p - 1, 2); }
+    function lerp(a, b, p){ return a + (b - a) * p; }
+
+    /* ── 무대 만들기 — 별 · 궤도 · FRAME 별 · 행성(카드마다 하나) ── */
+    var first = slide.querySelector('.orb-top');
+    var seed = 20261020, rnd = function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var sky = '';
+    for (i = 0; i < 78; i++){ sky += '<circle cx="' + (rnd() * 1280).toFixed(1) + '" cy="' + (rnd() * 720).toFixed(1) + '" r="' + (.6 + rnd() * 1.2).toFixed(2) + '" opacity="' + (.12 + rnd() * .42).toFixed(2) + '"/>'; }
+    var rot = 'rotate(' + (TILT * 180 / Math.PI) + ' ' + C.x + ' ' + C.y + ')';
+    first.insertAdjacentHTML('beforebegin',
+      '<svg class="orb-sky" viewBox="0 0 1280 720" aria-hidden="true">' + sky + '</svg>' +
+      '<svg class="orb-orbits" viewBox="0 0 1280 720" aria-hidden="true">' + ORB.map(function(o){ return '<ellipse pathLength="1" cx="' + C.x + '" cy="' + C.y + '" rx="' + o.rx + '" ry="' + o.ry + '" transform="' + rot + '" style="stroke-dasharray:1"/>'; }).join('') + '</svg>' +
+      '<svg class="orb-sun" viewBox="0 0 48 48" aria-hidden="true"><circle class="glow" cx="24" cy="24" r="30"/><circle class="glow" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="20"/>' +
+      '<path class="cn" d="M8 18 V8 H18"/><path class="cn" d="M30 8 H40 V18"/><path class="cn" d="M40 30 V40 H30"/><path class="cn" d="M18 40 H8 V30"/><rect class="core" x="19" y="19" width="10" height="10"/></svg>');
+    var ell = [].slice.call(slide.querySelectorAll('.orb-orbits ellipse')), sun = slide.querySelector('.orb-sun');
+    var cn = [].slice.call(sun.querySelectorAll('.cn')), core = sun.querySelector('.core'), ring = sun.querySelector('.ring'), glow = [].slice.call(sun.querySelectorAll('.glow'));
+    var top = slide.querySelector('.orb-top'), tools = slide.querySelector('.orb-tools');
+    var PL = [], FL = [];
+    cards.forEach(function(c, i){
+      var b = box(i); c.style.left = b.x + 'px'; c.style.top = b.y + 'px'; c.style.width = GRID.w + 'px'; c.style.height = GRID.h + 'px';
+      var d = document.createElement('div'); d.className = 'orb-pl'; d.setAttribute('aria-hidden', 'true');
+      if (c.hasAttribute('data-pr')) d.setAttribute('data-pr', c.getAttribute('data-pr'));   /* 엔진 applyMarks가 is-done을 함께 붙인다 */
+      d.innerHTML = disc(c.getAttribute('data-ic'));
+      slide.insertBefore(d, top); PL.push(d); FL.push(c.querySelector('.fl'));
+      function hot(on){ if (slide.classList.contains('is-ready')) d.classList.toggle('is-hot', on); }
+      c.addEventListener('mouseenter', function(){ hot(true); }); c.addEventListener('mouseleave', function(){ hot(false); });
+      c.addEventListener('focus', function(){ hot(true); }); c.addEventListener('blur', function(){ hot(false); });
+    });
+
+    /* ── 그리기 ── */
+    var SUN_END = { x:72 + 11, y:56 + 13, s:22 / 132 };
+    function render(t){
+      var pc = outC(seg(t, T.cornerIn)), off = (1 - pc) * 26, sg = [[-1,-1],[1,-1],[1,1],[-1,1]];
+      cn.forEach(function(e, j){ e.setAttribute('transform', 'translate(' + (sg[j][0] * off).toFixed(2) + ',' + (sg[j][1] * off).toFixed(2) + ')'); e.style.opacity = pc; });
+      var pg = outC(seg(t, T.glow)), gf = 1 - seg(t, [T.sun[0], T.sun[0] + .3]);
+      glow[1].style.opacity = (pg * .10 * gf).toFixed(3); glow[0].style.opacity = (pg * .05 * gf).toFixed(3);
+      glow[1].setAttribute('r', (12 + pg * 9).toFixed(2)); glow[0].setAttribute('r', (16 + pg * 14).toFixed(2));
+      core.setAttribute('transform', 'translate(24 24) scale(' + outBack(seg(t, T.core)).toFixed(3) + ') translate(-24 -24)');
+      var pr = seg(t, T.ring); ring.setAttribute('r', (8 + pr * 34).toFixed(2)); ring.style.opacity = (pr > 0 && pr < 1) ? ((1 - pr) * .9).toFixed(3) : 0;
+      var ps = inOutC(seg(t, T.sun));
+      sun.style.transform = 'translate(' + lerp(C.x, SUN_END.x, ps).toFixed(2) + 'px,' + lerp(C.y, SUN_END.y, ps).toFixed(2) + 'px) scale(' + lerp(1, SUN_END.s, ps).toFixed(4) + ')';
+      var pe = outC(seg(t, T.ellipse)), fade = 1 - seg(t, [T.align, T.align + .55]);
+      ell.forEach(function(e){ e.style.strokeDashoffset = (1 - pe).toFixed(4); e.style.opacity = fade.toFixed(3); });
+      for (var i = 0; i < n; i++){
+        var a0 = T.align + i * T.alStep, pa = inOutC(seg(t, [a0, a0 + T.alDur])), o = orbit(i, Math.min(t, a0)), dep = (o.z + 1) / 2;
+        var i0 = T.plIn + i * T.plStep, sIn = outBack(seg(t, [i0, i0 + T.plDur])), aIn = seg(t, [i0, i0 + T.plDur * .6]);
+        var so = .66 + .46 * dep, oo = .5 + .5 * dep, x = o.x, y = o.y, s = so * sIn, op = oo * aIn;
+        if (pa > 0){
+          var b = box(i), mx = (o.x + b.cx) / 2, my = (o.y + b.cy) / 2, nx = my - C.y, ny = -(mx - C.x), nl = Math.hypot(nx, ny) || 1, bend = 90 * (i % 2 ? 1 : -1);
+          var kx = mx + nx / nl * bend, ky = my + ny / nl * bend - 40, u = 1 - pa;
+          x = u * u * o.x + 2 * u * pa * kx + pa * pa * b.cx; y = u * u * o.y + 2 * u * pa * ky + pa * pa * b.cy; s = lerp(so, 1, pa); op = lerp(oo, 1, pa);
+        }
+        PL[i].style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+        PL[i].style.opacity = op.toFixed(3); PL[i].style.zIndex = pa > 0 ? 6 : (o.z >= 0 ? 4 : 2);
+        var land = a0 + T.alDur, pl = outC(seg(t, [land - .2, land + .2]));
+        cards[i].style.opacity = pl.toFixed(3); cards[i].style.transform = pl < 1 ? 'translateY(' + ((1 - pl) * 14).toFixed(2) + 'px)' : '';
+        if (FL[i]) FL[i].style.opacity = (t < land ? 0 : (1 - seg(t, [land, land + T.flash])) * .9).toFixed(3);
+      }
+      var pt = outC(seg(t, T.title)); top.style.opacity = pt; top.style.transform = pt < 1 ? 'translateY(' + ((1 - pt) * 12).toFixed(2) + 'px)' : '';
+      if (tools){ tools.style.opacity = seg(t, T.tools); tools.style.pointerEvents = t >= T.end ? '' : 'none'; }
+      slide.classList.toggle('is-ready', t >= T.end);
+    }
+    function settle(){ cancelAnimationFrame(raf); render(T.end); }
+    function reduced(){ return root.classList.contains('no-anim') || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    var raf = 0;
+    function play(){
+      cancelAnimationFrame(raf); PL.forEach(function(p){ p.classList.remove('is-hot'); });
+      if (reduced()) return settle();
+      var t0 = performance.now();
+      (function step(now){ var t = (now - t0) / 1000; render(Math.min(t, T.end)); if (t < T.end && slide.classList.contains('is-active')) raf = requestAnimationFrame(step); else if (t < T.end) settle(); })(t0);
+    }
+
+    /* ── 장이 켜질 때 — 실습 장(P숫자…)에서 왔으면 판을 바로 보이고, 아니면 오프닝 ── */
+    var slides = [].slice.call(document.querySelectorAll('.deck .slide')), prevId = null;
+    var mo = new MutationObserver(function(list){
+      list.forEach(function(m){
+        var s = m.target, was = (m.oldValue || '').indexOf('is-active') >= 0, now = s.classList.contains('is-active');
+        if (was && !now) prevId = s.getAttribute('data-slide');
+      });
+      list.forEach(function(m){
+        var s = m.target, was = (m.oldValue || '').indexOf('is-active') >= 0;
+        if (s !== slide) return;
+        if (!was && s.classList.contains('is-active')){ if (/^P\d+-/.test(prevId || '')) settle(); else play(); }
+        else if (was && !s.classList.contains('is-active')) settle();
+      });
+    });
+    slides.forEach(function(s){ mo.observe(s, { attributes:true, attributeFilter:['class'], attributeOldValue:true }); });
+    window.addEventListener('beforeprint', settle);
+    settle();
+    if (slide.classList.contains('is-active') && !/^P\d+-/.test(prevId || '')) play();
+    window.FRAME_ORB = { render:render, play:play, settle:settle, T:T, GRID:GRID };
   })();
   </script>
 </body>

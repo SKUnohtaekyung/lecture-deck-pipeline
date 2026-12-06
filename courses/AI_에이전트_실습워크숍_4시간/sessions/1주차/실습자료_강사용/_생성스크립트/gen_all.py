@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """실습 자료 전체를 다시 만들고 zip 아홉 개(메인 과제 1 + 실습 8)로 묶는다. 실습자료 안의 다른 폴더(여행 앱 · 유형 테스트 메인 과제)는 다시 만들지 않고 zip만 다시 묶는다.
-실습 5(영상_틀.html) · 6(게임_틀.html)은 맨 위 설정 칸만 비운 빈 틀 html 한 개를 주고, 실습 7 · 8은 md만 준다(완성 도구 HTML 없음). 파일 이름의 P9는 내부 ID이고 화면 번호로는 ⑧이다.
+실습 5(영상_틀.html)는 맨 위 설정 칸만 비운 빈 틀 html 한 개를 주고, 실습 6(3D 게임 · 2026-11-28 틀 없음) · 7 · 8은 md만 준다(완성 도구 HTML 없음). 파일 이름의 P9는 내부 ID이고 화면 번호로는 ⑧이다.
 실행: python gen_all.py   (필요: openpyxl · python-docx · python-pptx)"""
 import os
 import shutil
@@ -131,7 +131,7 @@ def zip_dir(folder, zip_path):
 
 def main():
     for name in ('실습1_실행보드', '실습2_세컨드브레인', '실습3_응대센터', '실습4_주간대시보드',
-                 '실습5_모션그래픽', '실습6_달리기게임', '실습7_강의교안스킬', '실습8_카드뉴스', '메인과제_AI습관점검'):
+                 '실습5_모션그래픽', '실습6_3D게임', '실습7_강의교안스킬', '실습8_카드뉴스', '메인과제_AI습관점검'):
         p = os.path.join(BASE, name)
         if os.path.isdir(p):
             shutil.rmtree(p)
@@ -150,7 +150,7 @@ def main():
             zip_dir(p, p + '.zip')
             n = sum(len(f) for _, _, f in os.walk(p))
             print('zip %s.zip  파일 %d개  %.0f KB' % (name, n, os.path.getsize(p + '.zip') / 1024))
-    gen_p8.verify_zip(os.path.join(BASE, '실습7_강의교안스킬.zip'))     # zip 항목이 md 네 파일뿐인지(스킬 폴더는 참가자가 만든다)
+    gen_p8.verify_zip(os.path.join(BASE, '실습7_강의교안스킬.zip'))     # zip 항목이 md 두 파일뿐인지(스킬 폴더는 참가자가 만든다)
     print('zip 실습7_강의교안스킬.zip  md 네 파일만 확인')
 
 
