@@ -1,0 +1,175 @@
+{
+  "week": "1주차",
+  "frozen": false,
+  "_readme": "새 주차 구조 계약 골격(배치1 P1 · 2026-08-17). 규약 정본은 sessions/README.md 「주차 구조 계약」. 조립 단계에서 값을 채운다 — 빈 채로 두면 verify_deck 보존 게이트(공동화 금지·양방향 완전성·절대사수)가 FAIL을 낸다. 이것은 결함이 아니라 강제 장치다: 검사를 끄려면 known_violations에 reason(사유)+date(YYYY-MM-DD)를 담은 waiver를 등재해야 하고, 무사유 waiver는 작동하지 않으며 pre-commit이 커밋을 차단한다.",
+  "decks": {
+    "강의덱": {
+      "slides": 58,
+      "dividers": 6,
+      "intro": [
+        "M0-1",
+        "M0-2",
+        "M0-3",
+        "M0-4",
+        "M0-5"
+      ],
+      "sequences": {
+        "PART1": [
+          "M1-1",
+          "M1-2",
+          "M1-3",
+          "M1-4",
+          "M1-12",
+          "M1-5",
+          "M1-6",
+          "M1-13",
+          "M1-7",
+          "M1-8",
+          "M1-11",
+          "M1-9",
+          "M1-10"
+        ],
+        "PART2": [
+          "M2-1",
+          "M2-2",
+          "M2-9",
+          "M2-3",
+          "M2-8",
+          "M2-4",
+          "M2-5",
+          "M2-6",
+          "M2-7",
+          "MB-1"
+        ],
+        "PART3": [
+          "M3-1",
+          "M3-6",
+          "M3-4",
+          "M3-7",
+          "MF-4",
+          "MF-1",
+          "MF-3"
+        ],
+        "PART4": [
+          "M4-1",
+          "M4-8",
+          "M4-9",
+          "M4-10",
+          "M4-11",
+          "MB-2"
+        ],
+        "PART5": [
+          "M5-1",
+          "M5-2",
+          "M5-5",
+          "M5-7",
+          "M5-8",
+          "M5-11",
+          "M5-13"
+        ],
+        "PART6": [
+          "M6-1",
+          "M6-2",
+          "M6-3",
+          "M7-1",
+          "M7-2",
+          "M7-3",
+          "M7-4",
+          "MX-1",
+          "MX-2",
+          "MX-3"
+        ]
+      },
+      "must_keep": {},
+      "note": "slides·dividers·intro·sequences는 결정표/초안 기준으로 채운다. sequences는 intro를 제외한 전 슬라이드를 PART별로 선언한다(도합 = 덱 전체 data-slide 집합). must_keep은 초안의 「절대 사수」 목록을 data-slide ID로 이관한다 — 초안에 표지가 있는데 비어 있으면 FAIL이다."
+    }
+  },
+  "known_violations": {
+    "render_stretchX": {
+      "count": 7,
+      "slides": [
+        "M1-9",
+        "M1-10",
+        "M2-5",
+        "M2-7",
+        "M5-5",
+        "M6-2"
+      ],
+      "reason": "「이렇게 말해 보세요」 흰 카드(.say)가 글 열 폭을 채우는 템플릿이라 짧은 한마디면 가로가 남는다(M2-5는 게이트 C 승인 견본 · 같은 부품). M1-10은 프로젝트 안·밖 답 상자 둘(P×2) — 오른쪽 답이 〔폰 테스트 후〕 자리라 빈다. 실제 답과 캡처가 들어오면 다시 잰다.",
+      "date": "2026-12-05"
+    },
+    "render_wideEmpty": {
+      "count": 2,
+      "slides": [
+        "M1-6",
+        "MX-3"
+      ],
+      "reason": "말해 보세요를 장 폭으로 크게 둔 실습 장(.say.big). 말할 문장이 이 장의 주인공이라 카드를 장 폭으로 둔다 — 강사 승인 견본 템플릿.",
+      "date": "2026-12-05"
+    },
+    "render_stretchY": {
+      "count": 1,
+      "slides": [
+        "M1-10"
+      ],
+      "reason": "프로젝트 안의 답 상자가 〔폰 테스트 후〕 자리표시라 세로가 빈다. 폰 테스트(12-06) 뒤 실제 답으로 채우고 다시 잰다.",
+      "date": "2026-12-05"
+    },
+    "render_lowFill": {
+      "count": 7,
+      "slides": [
+        "M1-10",
+        "M4-2",
+        "M4-3",
+        "M4-4",
+        "M4-6",
+        "M4-7",
+        "M6-3"
+      ],
+      "reason": "[영상] · [정지 화면] 틀과 답 자리표시(PLAN §0-3 「틀만 둔다」). 폰 테스트 뒤 영상 · 정지 화면을 끼우면 채워진다 — 그때 다시 재고 이 waiver를 지운다.",
+      "date": "2026-12-05"
+    }
+  },
+  "warn_baseline": {
+    "static_gates": 0,
+    "date": "2026-12-05",
+    "note": "run_deck_checks 구조 WARN 래칫 기준선. 신규 주차는 0에서 시작한다 — 구조 WARN이 생기면 원인을 없애거나, 없앨 수 없는 사유를 적고 이 값을 올린다(조용한 증가는 FAIL). / 2026-12-05 본 조립: 품질 WARN 2 = R-QC-02 의미 블록<5 13/51장(간지성 쉬는 시간·질문·대기 장과 [영상]·[정지 화면] 자리 장) · R-QC-01 본문<76자 6/51장(같은 장들 · 정보 단위를 늘리는 게 아니라 장의 성격). 렌더 WARN 16(레드팀 반영 뒤 19→16으로 낮춤) = waiver 강등 4종(stretchX·wideEmpty·stretchY·lowFill — known_violations 사유 참조) + 폰트하한 6(폰 캡처 자리 화면 이름 .ph 등 캡처로 바뀔 글자 · 견본 M5-4 예시 캡션) + 자간 보정 누락 6(32~40px 강조 글자).",
+    "quality": 2,
+    "render": 16
+  },
+  "layout_families": {
+    "cover": "cover",
+    "part-divider": "divider",
+    "pl-phone1": "phone1",
+    "pl-phones": "phones",
+    "pl-say": "say",
+    "pl-swap": "swap",
+    "pl-chat": "chat",
+    "pl-chatphone": "chatphone",
+    "pl-ladder": "ladder",
+    "pl-answers": "answers",
+    "pl-drawer": "drawer",
+    "pl-contrast": "contrast",
+    "pl-persona": "persona",
+    "pl-unknown": "unknown",
+    "pl-persona-table": "persona-table",
+    "pl-newscard": "newscard",
+    "pl-newscard-pair": "newscard-pair",
+    "pl-route": "route",
+    "pl-branch": "branch",
+    "pl-media2": "media2",
+    "pl-still3": "still3",
+    "pl-still1": "still1",
+    "pl-matrix": "matrix",
+    "pl-scene": "scene",
+    "pl-flow": "flow",
+    "pl-timebar": "timebar",
+    "pl-ask": "ask",
+    "pl-fill": "fill",
+    "pl-wait": "wait",
+    "pl-check3": "check3",
+    "pl-fix": "fix",
+    "pl-break": "break",
+    "pl-end": "end"
+  }
+}

@@ -1,0 +1,305 @@
+<!-- part-02 · W1-1~W1-7 (파트 1 · 밖에서 본 내 가게) -->
+<style data-part="02">
+  /* 공용 */
+  .deck .p02-ln{ display:block; }
+  .deck .p02-nw{ white-space:nowrap; }
+  .deck .p02-dec{ display:inline-flex; align-items:center; height:36px; padding:0 12px; margin-left:6px; border-radius:var(--r-sm); background:var(--blue-panel-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); vertical-align:middle; }
+  .deck .pic .w-pill{ fill:var(--white); stroke:var(--blue-line-strong); stroke-width:3; }
+  .deck .pic .w-pl{ fill:none; stroke:var(--blue); stroke-width:3; stroke-linecap:round; }
+  .deck .p02-ck{ display:inline-block; flex:none; width:28px; height:28px; vertical-align:middle; margin-left:8px; fill:none; stroke:var(--blue); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* W1-2 폰 속 대화 · 안내판 */
+  .deck .slide[data-slide="W1-2"] > .phone{ left:64px; top:72px; width:400px; height:576px; }
+  .deck .slide[data-slide="W1-2"] > .pl-head{ left:536px; right:64px; }
+  .deck .slide[data-slide="W1-2"] > .col{ left:536px; top:196px; justify-content:flex-start; gap:30px; }
+  .deck .p02-q{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+  .deck .p02-x{ display:inline-block; width:30px; height:30px; margin-left:10px; vertical-align:middle; fill:none; stroke:var(--coral); stroke-width:2.6; stroke-linecap:round; }
+  .deck .p02-sign{ position:relative; align-self:flex-start; display:flex; flex-direction:column; gap:6px; padding:22px 40px 18px; background:var(--white); border-radius:var(--r-md); box-shadow:inset 0 0 0 3px var(--gray-700); }
+  .deck .p02-sign::before, .deck .p02-sign::after{ content:""; position:absolute; top:10px; width:10px; height:10px; border-radius:50%; background:var(--gray-700); }
+  .deck .p02-sign::before{ left:12px; } .deck .p02-sign::after{ right:12px; }
+  .deck .p02-sign small{ font-size:var(--fs-22); font-weight:700; color:var(--gray-700); }
+  .deck .p02-sign b{ font-size:var(--fs-32); line-height:1.2; font-weight:800; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; }
+  .deck .p02-bub{ align-self:flex-start; padding:16px 28px 18px; background:var(--white); border-radius:28px 28px 28px 6px; box-shadow:var(--pl-shadow); font-size:var(--fs-32); line-height:1.3; font-weight:800; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; }
+
+  /* W1-3 개념 · 출처 칩이 달린 답 */
+  .deck .slide[data-slide="W1-3"] > .pl-rows{ top:222px; gap:22px; }
+  .deck .slide[data-slide="W1-3"] > .chat{ top:196px; }
+  .deck .p02-use{ position:absolute; right:56px; width:520px; top:496px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:20px 26px 22px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+  .deck .p02-use p{ font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--ink); }
+
+  /* W1-4 비교 · 한 답 안 두 문장 */
+  .deck .slide[data-slide="W1-4"] > .chat{ position:absolute; left:64px; right:64px; top:176px; }
+  .deck .p02-rows{ display:flex; flex-direction:column; }
+  .deck .p02-r{ display:grid; grid-template-columns:minmax(0,1fr) 440px; align-items:center; }
+  .deck .p02-r + .p02-r{ border-top:2px solid var(--line); }
+  .deck .p02-r > p{ padding:54px 36px; font-size:var(--fs-27); line-height:1.6; font-weight:600; color:var(--ink); }
+  .deck .p02-mk{ display:flex; flex-direction:column; gap:6px; align-self:stretch; justify-content:center; padding:36px 28px; border-left:2px solid var(--line); }
+  .deck .p02-mk b{ font-size:var(--fs-box-title); line-height:1.3; font-weight:800; letter-spacing:-.02em; color:var(--gray-700); }
+  .deck .p02-mk span{ font-size:var(--fs-24); line-height:1.4; font-weight:600; color:var(--gray-700); }
+  .deck .p02-mk.ok{ border-left-color:var(--blue); box-shadow:inset 3px 0 0 var(--blue); background:var(--blue-soft); }
+  .deck .p02-mk.ok b{ color:var(--ink); }
+  .deck .p02-mk.ok span{ color:var(--ink); }
+  .deck .p02-warn{ position:absolute; left:64px; right:64px; bottom:72px; display:flex; align-items:center; gap:20px; font-size:var(--fs-32); line-height:1.3; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+
+  /* W1-5 실습 · 폰 한 대 */
+  .deck .slide[data-slide="W1-5"]{ --bw:400px; --lc:760px; --hw:700px; --mt:142px; }
+  .deck .slide[data-slide="W1-5"] > .phone{ right:60px; top:140px; width:250px; height:510px; }
+  .deck .slide[data-slide="W1-5"] .pl-main{ gap:10px; }
+  .deck .slide[data-slide="W1-5"] .pl-steps{ gap:8px; }
+  .deck .slide[data-slide="W1-5"] .pl-steps > li > p{ font-size:var(--fs-body); line-height:1.3; padding-top:8px; }
+  .deck .slide[data-slide="W1-5"] .say{ padding:10px 22px 14px; }
+  .deck .slide[data-slide="W1-5"] .say p{ margin-top:4px; font-size:28px; }
+  .deck .slide[data-slide="W1-5"] .pl-main > .pl-stuck{ margin-top:0; }
+  .deck .slide[data-slide="W1-5"] .pl-stuck > p{ font-size:var(--fs-22); line-height:1.45; }
+  .deck .slide[data-slide="W1-5"] .phone .chat.sm .w-src{ margin-left:4px; margin-top:6px; }
+
+  /* W1-6 실습 · 폰 두 대 (답 → 열린 출처 페이지) */
+  .deck .slide[data-slide="W1-6"]{ --bw:640px; --lc:540px; --hw:540px; --mt:150px; }
+  .deck .slide[data-slide="W1-6"] .pl-steps{ gap:12px; }
+  .deck .slide[data-slide="W1-6"] .pl-main{ gap:12px; }
+  .deck .slide[data-slide="W1-6"] .pl-stuck > p{ font-size:var(--fs-22); line-height:1.45; }
+  .deck .slide[data-slide="W1-6"] .w-page{ --hero-h:120px; }
+  .deck .p02-rv{ flex:1; }
+  .deck .slide[data-slide="W1-6"] .phones{ right:44px; top:112px; width:560px; grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); gap:10px; align-items:start; }
+  .deck .slide[data-slide="W1-6"] .phones > .arr{ width:36px; margin-top:250px; justify-self:center; }
+  .deck .slide[data-slide="W1-6"] .pcol .phone{ width:244px; height:500px; }
+  .deck .slide[data-slide="W1-6"] .pcol .phone .no{ width:40px; height:40px; font-size:var(--fs-24); }
+  .deck .slide[data-slide="W1-6"] .phone .chat.sm .w-src{ margin-left:4px; margin-top:6px; }
+  .deck .slide[data-slide="W1-6"] .w-page .w-h{ display:flex; align-items:center; }
+
+  /* W1-7 실습 · 대표 손님 전/후 */
+  .deck .slide[data-slide="W1-7"]{ --lc:560px; --mt:262px; --hw:1152px; }
+  .deck .slide[data-slide="W1-7"] > .say.row{ position:absolute; left:64px; right:64px; top:176px; }
+  .deck .slide[data-slide="W1-7"] .pl-steps{ gap:10px; }
+  .deck .slide[data-slide="W1-7"] .pl-steps > li > p{ font-size:var(--fs-body); line-height:1.38; }
+  .deck .slide[data-slide="W1-7"] > .ba{ left:664px; right:64px; top:262px; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); align-items:start; }
+  .deck .slide[data-slide="W1-7"] .ba .arr{ width:32px; margin-top:120px; }
+  .deck .slide[data-slide="W1-7"] .profile{ padding:14px 20px 10px; }
+  .deck .slide[data-slide="W1-7"] .profile dl{ display:block; }
+  .deck .slide[data-slide="W1-7"] .profile dt{ padding:8px 0 0; border-top:2px solid var(--line); font-size:var(--fs-box-desc); color:var(--gray-700); }
+  .deck .slide[data-slide="W1-7"] .profile dd{ padding:2px 0 10px; border-top:0; font-size:var(--fs-24); line-height:1.35; }
+  .deck .slide[data-slide="W1-7"] .profile dd.chg{ margin-top:4px; padding:8px 10px; border-radius:var(--r-sm); background:var(--blue-soft); box-shadow:inset 0 0 0 2px var(--blue-line-strong); color:var(--blue); font-weight:800; }
+  .deck .slide[data-slide="W1-7"] > .pl-stuck{ position:absolute; left:64px; right:64px; bottom:54px; }
+  .deck .slide[data-slide="W1-7"] > .pl-stuck > p{ font-size:var(--fs-22); line-height:1.45; }
+</style>
+
+<!-- ============ W1-1 · 간지 「밖에서 본 내 가게」 (파트 1 / 6) ============ -->
+<section class="slide part-divider" data-slide="W1-1" data-shape="declaration">
+  <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
+  <div class="pd-dots" aria-hidden="true"></div>
+  <p class="pd-eyebrow">PART</p>
+  <div class="dv-head"><p class="pl-dv-no">1</p><div class="dv-txt"><p class="dv-of">파트 1 / 6</p><h2 class="pd-title">밖에서 본 내 가게</h2></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 1번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-halo" cx="150" cy="582" r="34"/><circle class="w-now" cx="150" cy="582" r="21"/><circle class="w-next" cx="334" cy="530" r="12"/><circle class="w-next" cx="518" cy="526" r="12"/><circle class="w-next" cx="702" cy="444" r="12"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:150px; top:496px">지금 · 파트 1</p><ol><li data-st="now" style="left:150px; top:626px"><b>1</b> 밖에서 본 내 가게</li><li data-st="next" style="left:334px; top:574px"><b>2</b> 우리 동네</li><li data-st="next" style="left:518px; top:570px"><b>3</b> 가게 분위기 그림</li><li data-st="next" style="left:702px; top:488px"><b>4</b> 안내 페이지 만들기</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 고치고 주소 받기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 맡기기</li></ol></div>
+</section>
+
+<!-- ============ W1-2 · 이 답, 맞을까요? (pl-chatphone · 단계 불편) ============ -->
+<section class="slide pl-chatphone" data-slide="W1-2" data-shape="declaration">
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
+    <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 사장님이 우리 가게 영업시간을 묻자 ChatGPT가 매일 오전 9시부터 오후 10시까지라고 답한다. 답 옆에 틀렸다는 표시가 붙어 있다">
+      <div class="bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        ChatGPT
+      </div>
+      <div class="log">
+        <div class="cx-me msg" style="--t:.4s">우리 가게 영업시간 알려 줘</div>
+        <div class="cx-ai msg" style="--t:1.2s">
+          <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+          <p>매일 오전 9시부터 오후 10시까지 영업합니다.<svg class="p02-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="pl-head">
+    <p class="pl-sec">파트 1 · 밖에서 본 내 가게</p>
+    <h2 class="pl-title">이 답, <span class="kw">맞을까요</span>?</h2>
+  </div>
+  <div class="col">
+    <div class="p02-q"><span class="lab">불편</span>
+      <p class="ask"><span class="p02-ln">답은 자신 있게 나왔습니다</span><span class="p02-ln">그런데 <span class="em-line">안내판과 다릅니다</span></span></p></div>
+    <figure class="p02-sign" role="img" aria-label="가게 앞 안내판: 오전 10시~오후 8시"><small>가게 앞 안내판</small><b>오전 10시~오후 8시</b></figure>
+    <p class="p02-bub">틀린 걸 어떻게 알아요?</p>
+  </div>
+</section>
+
+<!-- ============ W1-3 · 웹 검색은 출처를 붙여 답합니다 (pl-chat · 단계 특징 → 사용법) ============ -->
+<section class="slide pl-chat" data-slide="W1-3" data-shape="concept">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">파트 1 · 밖에서 본 내 가게</p>
+    <h2 class="pl-title">답이 맞는지는 <span class="kw p02-nw">웹 검색</span>으로 확인합니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">불편</span>
+      <p>AI는 모르는 것도 아는 것처럼 매끄럽게 말해서, <span class="mk">답이 맞는지 알기 어렵습니다</span></p></div>
+    <div class="pl-row"><span class="lab">정의</span>
+      <p><b>웹 검색</b>: 인터넷에서 지금 정보를 찾아, 가져온 곳의 링크(출처)를 붙여 답하는 것입니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span>
+      <div class="with-pic">
+        <svg class="pic" width="150" height="170" viewBox="0 0 150 170" role="img" aria-label="영수증 그림. 상품과 산 곳 두 줄이 있고, 줄마다 출처 칩과 같은 모양의 알약이 붙어 있다">
+          <path class="fw" d="M18 8H132V150L120 140L108 150L96 140L84 150L72 140L60 150L48 140L36 150L24 140L18 146Z"/>
+          <text x="75" y="38" text-anchor="middle">영수증</text>
+          <text x="28" y="82">상품</text>
+          <rect class="w-pill" x="78" y="62" width="48" height="28" rx="14"/><path class="w-pl" d="M92 76h20"/>
+          <text x="28" y="124">산 곳</text>
+          <rect class="w-pill" x="78" y="104" width="48" height="28" rx="14"/><path class="w-pl" d="M92 118h20"/>
+        </svg>
+        <p><b>영수증</b><br>무엇을 어디서 샀는지 적혀 있어서 나중에 다시 확인할 수 있습니다</p>
+      </div></div>
+  </div>
+  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 웹 검색으로 찾아 달라고 하자 답 문장 끝에 출처 칩 둘이 달려 나온다">
+    <div class="bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      ChatGPT
+    </div>
+    <div class="log">
+      <div class="cx-me msg" style="--t:.4s">웹 검색으로 찾아 줘</div>
+      <div class="cx-ai msg" style="--t:1.2s">
+        <span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+        <p>점심 포장이 빠르고 양이 많다는 후기가 있습니다<span class="w-src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>출처 1</span><span class="w-src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>출처 2</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="p02-use" data-viz="usage-card"><span class="lab">사용법</span>
+    <p>「웹 검색으로 찾아 줘」라고 말하고, 답에 붙은 <b>출처</b>를 눌러 봅니다</p></div>
+</section>
+
+<!-- ============ W1-4 · 확인할 수 있는 말, 없는 말 (pl-answers · 한 답 안 두 문장) ============ -->
+<section class="slide pl-answers" data-slide="W1-4" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 1 · 밖에서 본 내 가게</p>
+    <h2 class="pl-title">답 안에는 <span class="kw">두 가지 말</span>이 섞여 있습니다</h2>
+  </div>
+  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 답 하나에 문장 둘: 위 문장 끝에는 출처가 붙어 있고, 아래 문장에는 출처가 없다">
+    <div class="bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      ChatGPT
+    </div>
+    <div class="p02-rows">
+      <div class="p02-r">
+        <p>점심 포장이 빠르고 양이 많다는 후기가 있습니다<span class="w-src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>출처</span></p>
+        <div class="p02-mk ok"><b>출처가 붙은 말</b><span>눌러서 어디서 왔는지 봅니다</span></div>
+      </div>
+      <div class="p02-r">
+        <p><span class="w-gs">줄 서는 손님이 많은 가게입니다</span></p>
+        <div class="p02-mk"><b>출처가 없는 말</b><span>AI의 짐작일 수 있습니다<br>내가 아는 것과 맞춰 봅니다</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="p02-warn"><span class="lab">출처가 붙어도</span><span>눌러서 우리 가게 것인지 봐야 압니다</span></p>
+</section>
+
+<!-- ============ W1-5 · 웹 검색으로 우리 가게 찾기 (pl-phone1 do · 그린 대화) ============ -->
+<section class="slide pl-phone1 do" data-slide="W1-5" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">웹 검색으로 <span class="kw">우리 가게</span> 찾기</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>「내 가게」 프로젝트에서 새 대화를 엽니다</p></li>
+      <li><span class="no">2</span><p>마이크를 눌러 말합니다(입력창 <span class="em-tag">+</span> 에서 웹 검색을 켤 수도 있습니다 <span class="tbd">〔폰 테스트 후〕</span>)</p></li>
+    </ol>
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>웹 검색으로 ○○동 ○○을 찾아 줘. 손님들이 뭐라고 하는지 출처와 함께 알려 줘</p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">3</span><p>답이 올라올 때까지 기다립니다</p></li>
+      <li><span class="no">4</span><p>문장 끝에 <span class="mk">출처</span>가 붙었는지 봅니다</p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>다른 가게가 나오면 → <b>「○○동 ○○ 분식, 동네와 업종을 붙여서 다시 찾아 줘」</b><br>가게가 안 나오면 → 손님에게 들은 말로 대표 손님을 고칩니다</p></div>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
+    <div class="chat sm" data-viz="chat" role="img" aria-label="「내 가게」 프로젝트 안 새 대화: 웹 검색으로 가게를 찾아 달라고 하자 ChatGPT가 점심 포장이 빠르고 양이 많다는 후기를 답하고 문장 끝에 출처 칩 둘이 붙는다">
+      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
+      <div class="log">
+        <div class="cx-me msg" style="--t:0.4s">웹 검색으로 ○○동 ○○ 분식을 찾아 줘</div>
+        <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>점심 포장이 빠르고 양이 많다는 후기가 있습니다<span class="w-src">출처</span><span class="w-src">출처</span></p></div>
+      </div>
+    </div>
+    <span class="em-ring" style="left:44px;top:312px;width:142px;height:46px"></span>
+    <span class="no" style="left:96px;top:368px">4</span>
+  </div></div>
+</section>
+
+<!-- ============ W1-6 · 출처를 눌러 확인합니다 (pl-phones do · 답 → 열린 출처 페이지) ============ -->
+<section class="slide pl-phones do" data-slide="W1-6" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">출처를 눌러 <span class="kw">확인</span>합니다</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>답 문장 끝에 붙은 출처를 하나 누릅니다</p></li>
+      <li><span class="no">2</span><p>열린 페이지에서 가게 이름과 주소를 봅니다</p></li>
+      <li><span class="no">3</span><p>우리 가게가 맞으면 대화로 돌아옵니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>이건 우리 가게가 아니야.<br>빼고 다시 찾아 줘</p>
+    </div>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>출처가 안 보이면 → <b>「출처 링크를 같이 보여 줘」</b><br>다른 가게 페이지면 → 위 말로 시킵니다</p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="chat sm" data-viz="chat" role="img" aria-label="답 화면: 점심 포장이 빠르고 양이 많다는 후기 문장 끝에 출처 둘이 있고, 첫째 출처를 누른다">
+          <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
+          <div class="log">
+            <div class="cx-ai msg" style="--t:0.4s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>점심 포장이 빠르고 양이 많다는 후기가 있습니다<span class="w-src">출처</span><span class="w-src">출처</span></p></div>
+          </div>
+        </div>
+        <span class="em-ring" style="left:44px;top:186px;width:80px;height:46px"></span>
+        <span class="no" style="left:52px;top:240px">1</span>
+      </div></div>
+    </div>
+    <span class="arr dk" aria-hidden="true"></span>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="w-page in-phone" role="img" aria-label="열린 출처 페이지: 가게 이름 ○○ 분식과 주소에 확인 표시, 후기 한 줄">
+          <div class="w-url"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><i></i></div>
+          <div class="w-hero" aria-hidden="true"></div>
+          <p class="w-h">○○ 분식<svg class="p02-ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></p>
+          <dl class="w-info">
+            <div><dt>주소</dt><dd>○○동 ○○<svg class="p02-ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></dd></div>
+            <div><dt>후기</dt><dd class="p02-rv"><span class="w-ln"></span><span class="w-ln s"></span></dd></div>
+          </dl>
+        </div>
+        <span class="no" style="left:188px;top:226px">2</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ W1-7 · 찾은 말로 대표 손님 고치기 (pl-unknown do · 전/후 카드) ============ -->
+<section class="slide pl-unknown do" data-slide="W1-7" data-shape="before-after">
+  <div class="pl-head">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">찾은 말로 <span class="kw">대표 손님</span> 고치기</h2>
+  </div>
+  <div class="say row">
+    <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+    <p>찾은 후기로 대표 손님 네 관점 중 바꿀 곳을 보기로 알려 줘</p>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>같은 대화에서 위 말을 합니다</p></li>
+      <li><span class="no">2</span><p>보기 가운데 바꿀 곳 하나를 고릅니다 <span class="p02-dec">결정은 내가</span></p></li>
+      <li><span class="no">3</span><p>고른 곳을 반영해 대표 손님을 다시 정리해 달라고 합니다</p></li>
+      <li><span class="no">4</span><p>고친 정리는 이 대화에 남겨 둡니다</p></li>
+    </ol>
+  </div>
+  <div class="ba" data-viz="unknown-ba">
+    <div class="profile"><small>전 · 지난 시간 정리</small>
+      <dl><dt>오는 이유</dt><dd>빠르고 양 많음</dd><dt>불편한 점</dt><dd>점심에 줄 서기 어려움</dd></dl></div>
+    <span class="arr dk" aria-hidden="true"></span>
+    <div class="profile"><small>후 · 찾은 후기 반영</small>
+      <dl><dt>오는 이유</dt><dd>빠르고 양 많음</dd><dt>불편한 점</dt><dd class="chg"><span class="p02-ln">점심에 줄 서기 어려움</span><span class="p02-ln">포장 나오기까지 기다림</span></dd></dl></div>
+  </div>
+  <div class="pl-stuck"><span class="lab">막히면</span>
+    <p>후기가 없으면 → 손님이 보낸 문자 캡처를 올립니다 <span class="tbd">〔폰 테스트 후〕</span> · 기억나는 손님 말은 말로 알려 줍니다<br>보기가 마음에 안 들면 → <b>「다른 보기로 다시 줘」</b></p></div>
+</section>

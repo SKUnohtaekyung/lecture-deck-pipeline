@@ -1,0 +1,157 @@
+/* ============================================================================
+   Theme pulse — token values (2026-12-05)
+   ----------------------------------------------------------------------------
+   소상공인_AI_영상_웹앱 과목 전용 라이트 팔레트. 원본은 강사 졸업작품 PULSE의
+   발표 표준 색(Figma STYLE GUIDE 견본 · 코드 값 대조). 정본 표는
+   plans/소상공인-강의안/PLAN.md §3-1 — 여기는 그 값을 kit 토큰 이름에 옮긴 집행부다.
+   규약 정본은 kit/guide/테마-계약.md — 바꾼 것은 값뿐이고 토큰 이름 100개는
+   default와 같다(frame/tokens.css를 복사해 값만 바꿈).
+
+   PULSE에서 가져온 것은 색 값 · 라운드(24/12/8) · 그림자 색 · 글꼴(Pretendard, kit와 같음)뿐이다.
+   구도 · 장식 · 연출은 가져오지 않는다(PLAN §3-0 DS9 · DS11).
+
+   색 자리(PLAN §3-1):
+   - Navy #002B7A  → --blue(구조 · 주색 · 제목). kit 규칙 R-COLOR-05 「구조=--blue」 자리.
+   - Blue #2F5BD3  → --electric · --mint-deep(두 번째 파랑: 링크 · 진행 · 짚는 표시)
+   - Sky  #8FB6FF  → --periwinkle · --blue-line-strong(보조 데이터 · 점선 자리)
+   - Mist #D0E0FF  → --mint · --ice · --th · --blue-line(옅은 면). 행동 fill 자리도 Navy 계열로 —
+                     초록 · 청록 hue를 새로 들이지 않는다(장당 면 색 2개 · 메모 deck-palette-few-colors).
+   - Orange #FF5A36 → --coral. **면으로 쓰지 않는다**(DS6). 가는 밑줄 · 작은 표시만.
+                     흰 바탕 위 글자로 3.1:1이라 본문 글자색 금지. 글자가 꼭 필요하면 --coral-deep.
+   - Ink #191F28 · Gray #5C6675 · Page #F5F7FA · White #FFFFFF · Line #E2E8F0
+   - Night #070B14 → --navy · --cover-bg(Flow 장 바탕만 · DS3 · DS7)
+   - 오류 #DC2626 → --red. 주황과 색상이 가까워 **항상 ✕ 기호와 함께**(FRAME 해법).
+   - 보라 · 노랑 hue 없음.
+
+   ⚠️ 회색 계열(DS5)은 PULSE tailwind.config의 푸른 회색이 정본인데 이 저장소에 그 파일이 없다.
+      §3-1의 Gray · Line만 옮기고, --gray-700은 Ink와 Gray 사이 값으로 파생했다(새 hue 아님).
+
+   실측 대비비(WCAG, 2026-12-05 계산 · tmp/sbiz/contrast.py):
+     ink/White 16.6 · ink/Page 15.4 · Navy/White 12.9 · Navy/Page 12.0 · Navy/Mist 9.7
+     · gray-700/Page 8.9 · Gray/White 5.8 · Gray/Page 5.4 · Blue/White 5.9 · Blue/Page 5.5
+     · coral-deep/White 5.8 · ink/Orange 5.3 · red/White 4.8(흰 글자/red 4.8)
+     · 흰/Night 19.7 · Mist/Night 14.8 · Sky/Night 9.7 · 흰/Navy 12.9
+     ✗ Orange/White 3.1 · Sky/White 2.0 — 글자 금지(면 · 선 · 점선 전용).
+     ⚠️ red/Page 4.50 — 경계값. 오류 글자는 흰 면 위에 둔다.
+
+   글자 크기: 시니어(40~60대) · 프로젝터 · 폰을 든 채 멀리서 읽기(PLAN §3-3).
+     본문 26px · 18px 미만 값 0. 수치 스케일 이름(--fs-14 · --fs-17)은 계약 고정이라
+     이름을 두고 값만 18px로 올렸다 — 이 테마에서는 「그 이름 = 그 px」가 아니다.
+   ============================================================================ */
+
+:root {
+
+  --sw:1280px; --sh:720px;
+
+  /* ── 브랜드 3색 ── */
+  --blue:#002B7A;         /* PULSE Navy — 구조 · 주색 · 제목 */
+  --blue-rgb:0,43,122;    /* --blue의 채널값 — rgba(var(--blue-rgb),α) 용. --blue와 같은 색이어야 한다 */
+  --mint:#D0E0FF;         /* PULSE Mist — 행동 fill 자리(옅은 면). 위 글자는 --on-mint */
+  --coral:#FF5A36;        /* PULSE Orange — 가는 표시 전용. 면 · 본문 글자 금지(DS6) */
+  --red:#DC2626;          /* 오류 — 항상 ✕ 기호와 함께 */
+
+  /* 밝은 배경용 딥 톤 · fill 위 글자 */
+  --mint-deep:#2F5BD3;    --on-mint:#002B7A;
+  --coral-deep:#B53A1E;   --on-coral:#191F28;
+
+  /* ── 깊이·보조 ── */
+  --navy:#070B14;         /* PULSE Night — Flow 장 바탕만 */
+  --periwinkle:#8FB6FF;   /* PULSE Sky — 비강조 막대 · 보조 · 점선 */
+  --ice:#D0E0FF;          /* 레거시 보조색 — 새 구조 요소에 사용하지 않음 */
+  --electric:#2F5BD3;     /* PULSE Blue — 두 번째 파랑(링크 · 진행) */
+
+  /* ── 중립 ── */
+  --white:#FFFFFF; --black:#000000; --ink:#191F28;
+  --gray-700:#3D4654;     /* Ink와 Gray 사이(파생) — legibility.css 값을 이 테마가 덮는다 */
+  --gray-400:#5C6675;     /* PULSE Gray — 보조 글자 */
+  --surface:#F5F7FA;      /* PULSE Page — 기본 배경 · 패널 */
+  --line:#E2E8F0;         /* PULSE Line — 구분선 */
+  --th:#D0E0FF;           /* 표 헤더 배경(Mist) — Navy 글자 9.7:1 */
+  --surface-alt:#F8FAFC; --surface-row:#F8FAFC; --surface-recap:#F5F7FA;
+  --blue-line:#D0E0FF; --blue-line-strong:#8FB6FF;
+  --blue-panel:#EEF4FF; --blue-panel-alt:#E8F0FF; --blue-panel-strong:#D0E0FF;
+  --coral-line:#FFC9BC; --red-line:#F5C2C2; --mint-line:#D0E0FF;
+  --on-dark-muted:#D0E0FF; --on-dark-caption:#8FB6FF; --on-blue-muted:#D0E0FF;
+  --blue-overlay:rgba(245,247,250,.92);
+  --glass-white:rgba(255,255,255,.26);
+  --glass-thick:rgba(232,235,240,.76);
+  --glass-control:rgba(255,255,255,.22);
+  --glass-control-hover:rgba(255,255,255,.44);
+  --glass-line:rgba(255,255,255,.62);
+  --glass-highlight:rgba(255,255,255,.88);
+  --glass-lowlight:rgba(25,31,40,.12);
+  --glass-shadow:rgba(25,31,40,.30);
+
+  /* ── 소프트 틴트 (콜아웃) — Navy 계열 명도 차이 + 주의 · 오류 ── */
+  --blue-soft:#EEF4FF;  --mint-soft:#EEF4FF;
+  --coral-soft:#FFEEEA; --red-soft:#FDECEC;
+
+  /* ── 표지·클로징 ── */
+  --cover-bg:#070B14;      /* (옵션) 어두운 장 — Night. 이 덱의 표지는 밝은 Page */
+  --paper:#F5F7FA;         /* 표지 배경 = Page */
+
+  /* ── 라운드 (PULSE 24 · 12 · 8) ── */
+  --r-lg:24px; --r-md:12px; --r-sm:8px; --r-pill:999px;
+
+  /* ── 섀도우 (Navy 틴트 · 알파·오프셋·블러는 default와 동일 — 테마-계약 §6 「그림자 색」) ──
+     PULSE의 그림자 하나(0 4px 20px rgba(Navy,.15))는 이 덱 부품 CSS가
+     rgba(var(--blue-rgb),.15)로 파생해 쓴다(raw 색 없음). */
+  --shadow-sm:0 6px 16px rgba(25,31,40,.05);
+  --shadow-md:0 10px 30px rgba(0,43,122,.07);
+  --shadow-lg:0 16px 40px rgba(0,43,122,.10);
+  --shadow-blue:0 10px 26px rgba(0,43,122,.30);
+
+  /* ── 코드 폰트 (default와 같음) ── */
+  --font-mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* ── 폰트 스케일(R-TYPE-02) — 이름은 계약 고정 · 값은 18px 하한(시니어) ── */
+  --fs-14:18px;   /* 이름만 14 — 이 테마는 18px 미만 값을 두지 않는다 */
+  --fs-17:18px;   /* 이름만 17 — 위와 같은 이유 */
+  --fs-19:19px;
+  --fs-22:22px;
+  --fs-24:24px;
+  --fs-27:27px;
+  --fs-32:32px;
+  --fs-40:40px;
+  --fs-52:52px;
+  --fs-64:64px;
+
+  /* ═══ 역할 티어 (R-TYPE-01) — 시니어 수업 값 ═══════════════════════════
+     정본: plans/소상공인-강의안/PLAN.md §3-3(본문 26 · 말해 보세요 한마디 26 이상 · 18 미만 0)
+     · 시안 4장(게이트 A 확정 12-05)의 실측 크기. 하한 판정은 tests/test_theme_contract.py. */
+  --fs-cover:84px;        /* 표지 제목 세 줄 — 시안 ① */
+  --fs-part:64px;         /* 간지 낱말 */
+  --fs-display-lg:64px;   /* 한 문장 중심 디스플레이(질문 한 줄 · 쉬는 시간) */
+  --fs-display:54px;      /* 개념 장 제목 — 시안 ② */
+  --fs-title:42px;        /* 슬라이드 제목 — 시안 ③④ */
+  --fs-box-title:28px;    /* 카드 · 행 제목 — 설명(22)과 차등 */
+  --fs-lead:28px;         /* 핵심 두 줄 — 시안 ② */
+  --fs-body:26px;         /* 본문 — 하한. 하회 금지 */
+  --fs-box-desc:22px;     /* 카드 안 짧은 보조 설명(25자 이내) */
+  --fs-eyebrow:22px;      /* 단계 표시 · 작은 라벨 */
+  --fs-table:22px;        /* 표 */
+  --fs-caption:20px;      /* 장 번호 · 표식 · 캡션 */
+  --fs-badge:18px;        /* 용도가 잠긴 라벨 — 이 테마에서도 18px 아래로 내리지 않는다 */
+
+  /* ═══ 행간 대역 ═════════════════════════════════════════════════════════
+     본문 26px에 1.78을 두면 줄당 46px로 세로 예산(554px)을 넘기 쉽다.
+     시안 실측(26px · 1.45~1.5)을 따른다 — WCAG 1.4.12의 1.5 권장선. */
+  --lh-badge:1.0;
+  --lh-display:1.16;      /* 표지 제목 — 시안 ① */
+  --lh-title:1.2;
+  --lh-box-title:1.25;
+  --lh-caption:1.4;
+  --lh-lead:1.45;
+  --lh-box-desc:1.45;
+  --lh-body:1.5;
+
+  /* ═══ 간격 스케일 (default와 같음) ═════════════════════════════════════ */
+  --sp-4:4px;
+  --sp-8:8px;
+  --sp-12:12px;
+  --sp-16:16px;
+  --sp-18:18px;
+  --sp-24:24px;
+  --sp-32:32px;
+  --sp-48:48px;
+}

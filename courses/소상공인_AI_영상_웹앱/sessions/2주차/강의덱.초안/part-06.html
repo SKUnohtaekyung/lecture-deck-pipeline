@@ -1,0 +1,369 @@
+<style data-part="06">
+/* part-06 — W5-1~W5-4 파트 5 고치고 주소 받기 · W6-1~W6-5 파트 6 맡기기. 선택자는 장 ID로만 묶는다 */
+.deck .p06-sl{ fill:none; stroke:var(--gray-700); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.deck .p06-sf{ fill:var(--white); stroke:var(--gray-700); stroke-width:3; stroke-linejoin:round; }
+.deck .p06-sayrow{ position:absolute; left:64px; right:64px; top:156px; z-index:2; }
+.deck .p06-call{ font-size:var(--fs-24); min-height:84px; flex-direction:column; gap:2px; }
+.deck .p06-call span{ white-space:nowrap; }
+.deck .slide[data-slide="W5-2"] .w-d{ font-size:var(--fs-box-desc); }
+
+/* W5-2 — 왼쪽 단계 열 · 오른쪽 띠 안 전/후 페이지 둘 · 아래 말해 보세요 한 줄 */
+.deck .slide[data-slide="W5-2"]{ --bw:620px; --lc:540px; --hw:590px; --mt:246px; }
+.deck .slide[data-slide="W5-2"] .pl-main{ gap:14px; }
+.deck .slide[data-slide="W5-2"] .pl-steps{ gap:12px; }
+.deck .slide[data-slide="W5-2"] .pl-steps > li > p{ font-size:var(--fs-body); }
+.deck .p06-ba{ position:absolute; left:676px; right:36px; top:240px; bottom:54px; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); align-items:start; }
+.deck .p06-ba > .arr{ justify-self:center; width:28px; margin-top:150px; }
+.deck .p06-pg{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.deck .p06-pg > small{ font-size:var(--fs-caption); font-weight:800; line-height:1.3; color:var(--gray-700); }
+
+/* W5-3 — 폰 세 대 가로 */
+.deck .slide[data-slide="W5-3"]{ --bw:640px; --lc:530px; --hw:540px; --mt:176px; }
+.deck .slide[data-slide="W5-3"] .pl-main{ gap:16px; }
+.deck .slide[data-slide="W5-3"] .pl-steps{ gap:12px; }
+.deck .slide[data-slide="W5-3"] .pl-steps > li > p{ font-size:var(--fs-body); }
+.deck .slide[data-slide="W5-3"] .phones{ right:28px; top:110px; width:592px; gap:16px; }
+.deck .slide[data-slide="W5-3"] .pcol .phone{ width:186px; height:480px; }
+
+.deck .p06-dec{ display:inline-flex; align-items:center; height:36px; padding:0 12px; margin-left:6px; border-radius:var(--r-sm); background:var(--blue-panel-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); vertical-align:middle; }
+/* W5-4 — 폰 두 대(카카오톡 나와의 채팅 → 열린 페이지) */
+.deck .slide[data-slide="W5-4"]{ --bw:650px; --lc:560px; --hw:560px; --mt:176px; }
+.deck .slide[data-slide="W5-4"] .pl-main{ gap:16px; }
+.deck .slide[data-slide="W5-4"] .pl-steps{ gap:12px; }
+.deck .slide[data-slide="W5-4"] .pl-steps > li > p{ font-size:var(--fs-body); }
+.deck .slide[data-slide="W5-4"] .phones{ right:36px; top:104px; width:572px; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:12px; align-items:center; }
+.deck .slide[data-slide="W5-4"] .phones > .arr{ justify-self:center; width:30px; }
+.deck .slide[data-slide="W5-4"] .pcol .phone{ width:240px; height:500px; }
+.deck .w-page .w-btn.p06-callno{ flex-direction:column; align-items:center; gap:2px; padding:6px 30px; }
+.deck .p06-callno span{ white-space:nowrap; }
+.deck .p06-link{ color:var(--blue); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+
+/* W6-2 — 개념 장: 왼쪽 칩 행 · 오른쪽 달력 한 칸 → 알림 */
+.deck .slide[data-slide="W6-2"]{ --bw:600px; --hw:600px; }
+.deck .slide[data-slide="W6-2"] > .pl-rows{ top:256px; gap:26px; }
+.deck .p06-right{ position:absolute; right:56px; width:500px; top:240px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.deck .p06-cal{ width:300px; border-radius:var(--r-md); background:var(--white); box-shadow:var(--pl-shadow); overflow:hidden; }
+.deck .p06-cal-top{ height:34px; background:var(--blue-panel-strong); display:flex; align-items:center; justify-content:space-around; padding:0 56px; }
+.deck .p06-cal-top i{ display:block; width:14px; height:14px; border-radius:50%; background:var(--white); box-shadow:inset 0 0 0 2px var(--gray-700); }
+.deck .p06-cal-body{ padding:22px 16px 26px; text-align:center; font-size:var(--fs-body); font-weight:800; line-height:1.3; color:var(--ink); letter-spacing:-.02em; }
+.deck .p06-dn{ width:300px; height:48px; display:flex; align-items:center; justify-content:center; }
+.deck .p06-dn .arr{ width:36px; }
+.deck .p06-right .w-ntf{ width:440px; align-items:center; }
+.deck .p06-right .w-ntf p{ font-size:var(--fs-body); }
+.deck .p06-lim{ margin-top:14px; font-size:var(--fs-body); line-height:1.4; font-weight:600; color:var(--ink); }
+
+/* W6-3 — 폰 한 대 */
+.deck .slide[data-slide="W6-3"]{ --lc:668px; --mt:176px; }
+.deck .slide[data-slide="W6-3"] .pl-main{ gap:16px; }
+.deck .slide[data-slide="W6-3"] .pl-steps{ gap:10px; }
+.deck .slide[data-slide="W6-3"] .pl-steps > li > p{ font-size:var(--fs-body); }
+.deck .slide[data-slide="W6-3"] .say{ padding:12px 24px 16px; }
+.deck .slide[data-slide="W6-3"] .say p{ font-size:28px; margin-top:4px; }
+
+/* W6-4 — 대화 위젯 + 한 주 달력 */
+.deck .slide[data-slide="W6-4"] > .col{ top:166px; gap:20px; }
+.deck .p06-row{ flex:none; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:28px; align-items:center; }
+.deck .p06-chat .bar{ justify-content:flex-start; }
+.deck .p06-chat .p06-sayl{ margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-size:var(--fs-22); font-weight:700; color:var(--blue); }
+.deck .p06-chat .p06-sayl svg{ stroke:var(--blue); }
+.deck .p06-chat .cx-me{ font-size:30px; font-weight:800; letter-spacing:-.03em; background:var(--blue-panel-strong); }
+.deck .p06-week{ margin:0; padding:22px 20px 62px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+.deck .p06-days{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+.deck .p06-days > span{ position:relative; display:grid; place-items:center; aspect-ratio:1/1; border-radius:10px; background:var(--white); box-shadow:inset 0 0 0 2px var(--line); }
+.deck .p06-wk{ margin-bottom:12px; font-size:var(--fs-box-desc); font-weight:800; color:var(--gray-700); }
+.deck .p06-days > span.on svg{ width:22px; height:22px; stroke:var(--blue); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.deck .p06-days > span.on{ background:var(--blue-panel-strong); box-shadow:inset 0 0 0 3px var(--blue); }
+.deck .p06-days > span.on b{ position:absolute; left:50%; top:calc(100% + 14px); transform:translateX(-50%); white-space:nowrap; font-size:var(--fs-box-desc); font-weight:800; color:var(--ink); }
+.deck .slide[data-slide="W6-4"] .hsteps > li{ padding-right:44px; line-height:1.3; }
+.deck .slide[data-slide="W6-4"] > .col > .pl-stuck{ margin-top:auto; }
+
+/* W6-5 — 폰 두 대(잠금 화면 알림 → 열린 대화) */
+.deck .slide[data-slide="W6-5"]{ --bw:640px; --lc:570px; --hw:570px; --mt:176px; }
+.deck .slide[data-slide="W6-5"] .pl-main{ gap:14px; }
+.deck .slide[data-slide="W6-5"] .pl-steps{ gap:10px; }
+.deck .slide[data-slide="W6-5"] .pl-steps > li > p{ font-size:var(--fs-body); }
+.deck .slide[data-slide="W6-5"] .say{ padding:10px 24px 14px; }
+.deck .slide[data-slide="W6-5"] .say p{ font-size:28px; margin-top:2px; }
+.deck .slide[data-slide="W6-5"] .phones{ right:24px; top:104px; width:600px; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:12px; align-items:center; }
+.deck .slide[data-slide="W6-5"] .phones > .arr{ justify-self:center; width:30px; }
+.deck .slide[data-slide="W6-5"] .pcol .phone{ width:262px; height:500px; }
+.deck .slide[data-slide="W6-5"] .w-ntf{ grid-template-columns:36px minmax(0,1fr); row-gap:6px; }
+.deck .slide[data-slide="W6-5"] .w-ntf .w-ic{ width:36px; height:36px; border-radius:10px; }
+.deck .slide[data-slide="W6-5"] .w-ntf .w-ic svg{ width:22px; height:22px; }
+.deck .slide[data-slide="W6-5"] .w-ntf p{ grid-column:1 / -1; margin-top:0; }
+.deck .p06-now{ margin-left:8px; font-size:var(--fs-caption); font-weight:700; color:var(--gray-400); }
+.deck .p06-sk{ display:block; width:60%; height:12px; border-radius:6px; background:var(--line); }
+</style>
+
+<!-- ============ W5-1 · 간지 · 파트 5 고치고 주소 받기 ============ -->
+<section class="slide part-divider" data-slide="W5-1" data-shape="declaration">
+  <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
+  <div class="pd-dots" aria-hidden="true"></div>
+  <p class="pd-eyebrow">PART</p>
+  <div class="dv-head"><p class="pl-dv-no">5</p><div class="dv-txt"><p class="dv-of">파트 5 / 6</p><h2 class="pd-title">고치고 주소 받기</h2></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 5번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-done" cx="702" cy="444" r="13"/><circle class="w-halo" cx="886" cy="354" r="34"/><circle class="w-now" cx="886" cy="354" r="21"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:886px; top:268px">지금 · 파트 5</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 밖에서 본 내 가게</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 우리 동네</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 가게 분위기 그림</li><li data-st="done" style="left:702px; top:488px"><b>4</b> 안내 페이지 만들기</li><li data-st="now" style="left:886px; top:398px"><b>5</b> 고치고 주소 받기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 맡기기</li></ol></div>
+</section>
+
+<!-- ============ W5-2 · 대표 손님 눈으로 봐 달라고 합니다(pl-unknown · 페이지 전/후 + 걸음 표시) ============
+     강조: 색 글자(제목) · 형광펜(대조) · 고칠 곳 선(주황 가는 선) -->
+<section class="slide pl-unknown do" data-slide="W5-2" data-shape="before-after">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 4번째: 고치기"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><b>고치기</b></span></p>
+    <h2 class="pl-title"><span class="kw">대표 손님</span> 눈으로 봐 달라고 합니다</h2>
+  </div>
+  <div class="say p06-sayrow row">
+    <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+    <p>대표 손님 눈으로 이 페이지를 보고 고칠 곳 세 개를 보기로 줘</p>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>페이지를 만든 대화에서 말합니다</p></li>
+      <li><span class="no">2</span><p>보기 세 개 가운데 하나를 고릅니다 <span class="p06-dec">결정은 내가</span></p></li>
+      <li><span class="no">3</span><p>고르면 그 한 곳만 고치게 합니다</p></li>
+    </ol>
+    <ul class="lines"><li>전화번호 · 가격은 <span class="mk">내 것과 대조</span>합니다</li></ul>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>손님에게 보이면 안 될 말(대표 손님 · 경쟁 가게 이야기)이 들어갔으면 → <b>「그 말은 빼 줘」</b></p></div>
+  </div>
+  <div class="p06-ba" data-viz="page-ba">
+    <div class="p06-pg"><small>전</small>
+      <div class="w-page card" role="img" aria-label="전: 분식집 안내 페이지. 어묵탕 6,000원 아래에 대표 손님과 경쟁 가게 이야기가 작은 글로 섞여 있다">
+        <div class="w-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><i></i></div>
+        <div class="w-hero" style="--hero-h:84px"><svg viewBox="0 0 180 84" aria-hidden="true"><path class="p06-sf" d="M50 44h80c0 20-16 32-40 32S50 64 50 44z"/><path class="p06-sl" d="M72 34c-6-8 6-12 0-20M92 34c-6-8 6-12 0-20M112 34c-6-8 6-12 0-20"/></svg></div>
+        <p class="w-h">어묵탕 6,000원</p>
+        <div class="w-fix"><p class="w-d">대표 손님 · 점심 포장 직장인</p><p class="w-d">경쟁 가게 · 김밥집</p></div>
+      </div></div>
+    <span class="arr dk" aria-hidden="true"></span>
+    <div class="p06-pg"><small>후</small>
+      <div class="w-page card" role="img" aria-label="후: 그 줄이 빠지고 첫 화면에 전화로 포장 주문 02-000-0000 버튼이 크게 보이는 분식집 안내 페이지">
+        <div class="w-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><i></i></div>
+        <div class="w-hero" style="--hero-h:84px"><svg viewBox="0 0 180 84" aria-hidden="true"><path class="p06-sf" d="M50 44h80c0 20-16 32-40 32S50 64 50 44z"/><path class="p06-sl" d="M72 34c-6-8 6-12 0-20M92 34c-6-8 6-12 0-20M112 34c-6-8 6-12 0-20"/></svg></div>
+        <p class="w-h">어묵탕 6,000원</p>
+        <div class="w-btn p06-call"><span>전화로 포장 주문 ·</span><span>02-000-0000</span></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ W5-3 · 게시하고 주소를 받습니다(pl-phones · 폰 세 대 가로 + 걸음 표시) ============
+     화면 이름은 자리표시(.ph) — 버튼 이름과 자리는 〔폰 테스트 후〕 -->
+<section class="slide pl-phones do" data-slide="W5-3" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 5번째: 주소"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><b>주소</b></span></p>
+    <h2 class="pl-title">게시하고 <span class="kw">주소</span>를 받습니다</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p><span class="em-tag">게시</span>를 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p><span class="em-tag">공개</span>로 고릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">3</span><p>주소를 복사합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li class="pl-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p>주소를 아는 사람은 누구나 열 수 있습니다</p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>게시가 안 보이면 → 폰 인터넷 창에서 chatgpt.com으로 같은 대화를 엽니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">게시 버튼이 있는 미리보기 화면</div>
+        <span class="no" style="left:12px;top:40px">1</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">공개를 고르는 화면</div>
+        <span class="no" style="left:12px;top:40px">2</span>
+      </div></div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span><div class="ph">주소가 나온 화면 · 주소 아래 복사 버튼</div>
+        <span class="no" style="left:12px;top:40px">3</span>
+      </div></div>
+    </div>
+  </div>
+  </section>
+
+<!-- ============ W5-4 · 내 폰에서 열어 봅니다(pl-phones · 카카오톡 나와의 채팅 → 열린 페이지 + 걸음 표시) ============ -->
+<section class="slide pl-phones do" data-slide="W5-4" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.6 4 4 6.9 4 10.5c0 2.3 1.5 4.3 3.8 5.5L7 20l4-2.4c.3 0 .7.1 1 .1 4.4 0 8-2.9 8-6.5S16.4 4 12 4z"/></svg>카카오톡</span><span class="w-walk" aria-label="페이지 다섯 걸음 중 5번째: 주소"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><b>주소</b></span></p>
+    <h2 class="pl-title">내 폰에서 <span class="kw">열어</span> 봅니다</h2>
+  </div>
+  <div class="pl-main">
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>카카오톡 「나와의 채팅」에 주소를 보냅니다</p></li>
+      <li><span class="no">2</span><p>보낸 주소를 눌러 카카오톡 안에서 열어 봅니다</p></li>
+      <li><span class="no">3</span><p>내가 고른 버튼을 눌러 봅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">4</span><p>고칠 곳은 페이지를 만든 대화로 돌아가 말로 고칩니다</p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>주소가 열리지 않으면 → <b>「게시한 페이지의 주소를 다시 알려 줘」</b><br>버튼이 안 열리면 → <b>「버튼을 누르면 바로 열리게 고쳐 줘」</b></p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="chat sm" data-viz="chat" role="img" aria-label="카카오톡 나와의 채팅: 주소 한 줄이 말풍선으로 올라온 화면">
+          <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>나와의 채팅</div>
+          <div class="log">
+            <div class="cx-me msg" style="--t:.4s"><span class="p06-link">https://…</span></div>
+          </div>
+        </div>
+        <span class="no" style="left:176px;top:128px">2</span>
+      </div></div>
+    </div>
+    <span class="arr dk" aria-hidden="true"></span>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="w-page in-phone" role="img" aria-label="열린 분식집 안내 페이지 첫 화면: 어묵탕 6,000원, 전화로 포장 주문 02-000-0000 버튼">
+          <div class="w-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><i></i></div>
+          <div class="w-hero" style="--hero-h:96px"><svg viewBox="0 0 180 96" aria-hidden="true"><path class="p06-sf" d="M50 50h80c0 22-16 36-40 36S50 72 50 50z"/><path class="p06-sl" d="M72 40c-6-8 6-12 0-20M92 40c-6-8 6-12 0-20M112 40c-6-8 6-12 0-20"/></svg></div>
+          <p class="w-h">어묵탕 6,000원</p>
+          <div class="w-btn p06-callno"><span>전화로 포장 주문</span><span>02-000-0000</span></div>
+        </div>
+      </div><span class="no" style="right:-22px;left:auto;top:232px">3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ W6-1 · 간지 · 파트 6 맡기기 ============ -->
+<section class="slide part-divider" data-slide="W6-1" data-shape="declaration">
+  <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
+  <div class="pd-dots" aria-hidden="true"></div>
+  <p class="pd-eyebrow">PART</p>
+  <div class="dv-head"><p class="pl-dv-no">6</p><div class="dv-txt"><p class="dv-of">파트 6 / 6</p><h2 class="pd-title">맡기기</h2></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 6번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-done" cx="702" cy="444" r="13"/><circle class="w-done" cx="886" cy="354" r="13"/><circle class="w-halo" cx="1070" cy="274" r="34"/><circle class="w-now" cx="1070" cy="274" r="21"/></svg><p class="dv-now" style="left:1070px; top:188px">지금 · 파트 6</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 밖에서 본 내 가게</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 우리 동네</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 가게 분위기 그림</li><li data-st="done" style="left:702px; top:488px"><b>4</b> 안내 페이지 만들기</li><li data-st="done" style="left:886px; top:398px"><b>5</b> 고치고 주소 받기</li><li data-st="now" style="left:1070px; top:318px"><b>6</b> 맡기기</li></ol></div>
+</section>
+
+<!-- ============ W6-2 · 예약해 두면 정한 시각에 답이 옵니다(pl-chat · 개념 · 칩 행 + 달력 한 칸 → 알림) ============
+     강조: 색 글자(제목) · 형광펜(정의) · 수치 확대(5개) -->
+<section class="slide pl-chat" data-slide="W6-2" data-shape="concept">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half wide">
+    <p class="pl-sec">파트 6 · 맡기기</p>
+    <h2 class="pl-title"><span class="kw">예약</span>해 두면 정한 시각에 답이 옵니다</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">불편</span><p>소식을 올릴 때를 놓칩니다</p></div>
+    <div class="pl-row"><span class="lab">정의</span><p><b>맡기기(예약)</b>: ChatGPT에 할 일과 때를 알려 두면 그때 <span class="mk">답을 보내 주는 것</span>입니다</p></div>
+    <div class="pl-row"><span class="lab">비유</span><p><b>가게 달력에 적어 둔 일</b></p></div>
+    <div class="pl-row"><span class="lab">사용법</span><p>할 일과 시각을 말로 정해 예약합니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+  </div>
+  <div class="p06-right" data-viz="reserve-flow">
+    <div class="p06-cal" role="img" aria-label="가게 달력 한 칸에 소식 보기 받기가 적혀 있다">
+      <div class="p06-cal-top" aria-hidden="true"><i></i><i></i></div>
+      <div class="p06-cal-body">소식 보기 받기</div>
+    </div>
+    <div class="p06-dn" aria-hidden="true"><span class="arr dk down"></span></div>
+    <div class="w-ntf" role="img" aria-label="폰 알림 카드: ChatGPT, 이번 주 소식 보기 세 개">
+      <span class="w-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span>
+      <div><b>ChatGPT</b><p>이번 주 소식 보기 세 개</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ W6-3 · 5분 뒤 한 번 받아 보기(pl-phone1 · 폰 한 대 · 그린 대화) ============ -->
+<section class="slide pl-phone1 do" data-slide="W6-3" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title">5분 뒤 <span class="kw">한 번</span> 받아 보기</h2>
+  </div>
+  <div class="pl-main">
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>5분 뒤에 우리 가게 이번 주 할 일을 한 줄로 알려 줘</p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>새 대화를 열어 말합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p>알림 허용을 묻는 창이 나오면 <span class="em-tag">허용</span>합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">3</span><p>5분이 지날 때까지 다음 장을 이어서 합니다</p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>예약이 안 만들어지면 → 강사 화면을 보고, 다음 장은 보기를 지금 받습니다</p></div>
+  </div>
+  <div class="phone" data-viz="phone"><div class="scr"><span class="notch"></span>
+    <div class="chat sm" data-viz="chat" role="img" aria-label="ChatGPT 대화: 5분 뒤에 이번 주 할 일을 알려 달라고 하자 ChatGPT가 5분 뒤에 알려 드리겠다고 답한다">
+      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>ChatGPT</div>
+      <div class="log">
+        <div class="cx-me msg" style="--t:.4s">5분 뒤에 우리 가게 이번 주 할 일을 한 줄로 알려&nbsp;줘</div>
+        <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>알겠습니다. 5분 뒤에 알려 드립니다 <span class="tbd">〔답 문구 폰 테스트 후〕</span></p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ W6-4 · 매주 다음 소식 보기 받기(pl-say · 대화 위젯 + 한 주 달력) ============ -->
+<section class="slide pl-say do" data-slide="W6-4" data-shape="flow">
+  <div class="pl-head">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title"><span class="kw">매주</span> 다음 소식 보기 받기</h2>
+  </div>
+  <div class="col">
+    <div class="p06-row">
+      <div class="chat p06-chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 매주 한 번 아침 9시에 대표 손님에게 알릴 소식 보기 세 개를 달라고 하자 ChatGPT가 요일을 알려 달라고 묻는 모습">
+        <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>ChatGPT<span class="p06-sayl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</span></div>
+        <div class="log">
+          <div class="cx-me msg" style="--t:.4s">매주 한 번 아침 9시에 대표 손님에게 알릴 소식 보기 세 개를 줘</div>
+          <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>요일을 알려 주세요</p></div>
+        </div>
+      </div>
+      <figure class="p06-week" data-viz="week" role="img" aria-label="한 주 달력 모형: 칸 일곱 개 가운데 한 칸만 내가 정한 날로 표시">
+        <figcaption class="p06-wk">일주일</figcaption><div class="p06-days"><span></span><span></span><span></span><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><b>내가 정한 날</b></span><span></span><span></span><span></span></div>
+      </figure>
+    </div>
+    <ol class="hsteps">
+      <li><span class="no">1</span><span>앞의 알림을 기다리며 같은 대화에서 말합니다</span></li>
+      <li><span class="no">2</span><span>요일과 시각을 고릅니다 <span class="p06-dec">결정은 내가</span></span></li>
+      <li><span class="no">3</span><span>예약이 만들어졌는지 확인합니다 <span class="tbd">〔폰 테스트 후〕</span></span></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>요일을 안 물으면 → <b>「요일과 시각은 내가 정할게. 다시 물어봐 줘」</b></p></div>
+  </div>
+</section>
+
+<!-- ============ W6-5 · 알림이 왔나요?(pl-phones · 폰 두 대 · 잠금 화면 알림 → 열린 대화) ============ -->
+<section class="slide pl-phones do" data-slide="W6-5" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
+    <h2 class="pl-title"><span class="kw">알림</span>이 왔나요?</h2>
+  </div>
+  <div class="pl-main">
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p>내가 예약한 일을 보여 줘 <span class="tbd">〔폰 테스트 후〕</span></p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>폰에 온 알림을 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">2</span><p>열린 대화에서 답을 읽습니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+      <li><span class="no">3</span><p>위 말로 예약 목록을 보고 끄거나 고칠 자리를 봅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab">막히면</span>
+      <p>알림이 안 오면 → 알림 허용을 확인합니다<br>예약이 안 되면 → 폰 캘린더에 「매주 소식 보기 받기」 일정을 넣습니다</p></div>
+  </div>
+  <div class="phones" data-viz="phone">
+    <div class="pcol">
+      <div class="phone"><div class="scr w-lock"><span class="notch"></span>
+        <div class="w-ntf" role="img" aria-label="잠금 화면 알림 카드: ChatGPT, 방금, 이번 주 우리 가게 할 일">
+          <span class="w-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span>
+          <b>ChatGPT<span class="p06-now">방금</span></b>
+          <p>이번 주 우리 가게 할 일</p>
+        </div>
+        <span class="no" style="left:12px;top:46px">1</span>
+      </div></div>
+    </div>
+    <span class="arr dk" aria-hidden="true"></span>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="chat sm" data-viz="chat" role="img" aria-label="알림을 눌러 열린 ChatGPT 대화: 예약한 5분 뒤 알림 요청 아래에 답 한 줄">
+          <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>ChatGPT</div>
+          <div class="log">
+            <div class="cx-me msg" style="--t:.4s">5분 뒤에 우리 가게 이번 주 할 일을 한 줄로 알려&nbsp;줘</div>
+            <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p><span class="p06-sk"></span></p></div>
+          </div>
+        </div>
+        <span class="no" style="left:176px;top:218px">2</span>
+      </div></div>
+    </div>
+  </div>
+</section>
