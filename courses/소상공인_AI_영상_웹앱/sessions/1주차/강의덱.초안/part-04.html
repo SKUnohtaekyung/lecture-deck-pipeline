@@ -1,106 +1,235 @@
-<!-- part-04 · 파트 4 화면 구성 -->
+<!-- part-04 · 파트 4 콘티 · 샷 구성 -->
 <style data-part="04">
-  /* M4-8 — 다섯 가지를 한 장에(8차 · 강사 「한 장에 하나씩이라 흐름이 안 보인다 · 사진이 너무 많다」): 카드 다섯 · 같은 컵 그림 하나로 */
+  /* M4-8 · M4-12 (pl-b-) — 콘티의 세 묶음 SVG 하나 · 묶음 ② 작은 화면 그림 8장 */
   .deck .p04-ln{ display:block; }
-  .deck .p04-five{ position:absolute; left:64px; right:64px; top:186px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
-  .deck .p04-five > li{ display:flex; flex-direction:column; gap:10px; padding:20px 18px 22px; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--pl-shadow); }
-  .deck .p04-five .f5-h{ display:flex; align-items:center; gap:10px; }
-  .deck .p04-five .f5-h .no{ width:38px; height:38px; font-size:var(--fs-22); flex:none; }
-  .deck .p04-five .f5-h b{ font-size:var(--fs-27); line-height:1.2; font-weight:800; color:var(--ink); white-space:nowrap; }
-  .deck .p04-five > li > small{ font-size:var(--fs-22); font-weight:700; color:var(--gray-700); }
-  .deck .p04-five .f5-pic{ width:100%; height:auto; border-radius:var(--r-md); background:var(--surface); }
-  .deck .p04-five ul{ display:flex; flex-direction:column; gap:6px; padding-top:10px; border-top:2px solid var(--line); }
-  .deck .p04-five ul li{ font-size:var(--fs-22); line-height:1.35; font-weight:700; color:var(--ink); }
-  .deck .p04-five ul li::before{ content:"· "; color:var(--blue); }
-  .deck .f5-pic *{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .deck .f5-pic .tb{ stroke:var(--gray-400); stroke-width:3; }
-  .deck .f5-pic .cup{ fill:var(--white); stroke:var(--ink); stroke-width:3; }
-  .deck .f5-pic .st{ stroke:var(--gray-400); stroke-width:2.5; }
-  .deck .f5-pic .fr0{ stroke:var(--gray-400); stroke-width:2; stroke-dasharray:6 5; }
-  .deck .f5-pic .fr1{ stroke:var(--blue-line); stroke-width:3; }
-  .deck .f5-pic .fr2{ stroke:var(--blue); stroke-width:3.5; }
-  .deck .f5-pic .cam rect{ fill:var(--ink); }
-  .deck .f5-pic .sl{ stroke:var(--gray-400); stroke-width:2; stroke-dasharray:4 4; }
-  .deck .f5-pic .sl.on{ stroke:var(--blue); stroke-width:3; stroke-dasharray:none; }
-  .deck .f5-pic .obj{ fill:var(--white); stroke:var(--gray-400); stroke-width:2.5; }
-  .deck .f5-pic .ring{ stroke:var(--blue); stroke-width:3.5; }
-  .deck .f5-pic .mv,.deck .f5-pic .mvh{ stroke:var(--blue); stroke-width:4; }
-  .deck .f5-pic .mv2,.deck .f5-pic .mvh2{ stroke:var(--gray-400); stroke-width:3; }
-  .deck .f5-pic .sun{ fill:var(--blue-panel-strong); stroke:var(--blue); stroke-width:3; }
-  .deck .f5-pic .ray{ stroke:var(--blue); stroke-width:2.5; }
-  .deck .f5-pic .beam{ stroke:var(--blue-line); stroke-width:3; stroke-dasharray:5 5; }
-  .deck .slide[data-slide="M4-8"] .p04-foot{ position:absolute; left:64px; right:64px; bottom:56px; font-size:var(--fs-24); font-weight:600; color:var(--ink); }
-  /* M4-11 — 보기 고르기 + 장면표 승인 한 실습(9차 · 옛 M5-3) */
-  .deck .slide[data-slide="M4-11"]{ --bw:500px; --lc:640px; --hw:640px; --mt:172px; }
-  .deck .slide[data-slide="M4-11"] .pl-main{ gap:14px; }
-  .deck .slide[data-slide="M4-11"] .pl-steps{ gap:10px; }
-  .deck .slide[data-slide="M4-11"] .say{ padding:10px 22px 14px; }
-  .deck .slide[data-slide="M4-11"] .say p{ font-size:var(--fs-body); line-height:1.4; margin-top:4px; }
-  .deck .slide[data-slide="M4-11"] .pl-stuck{ margin-top:auto; }
+  .deck .pl-b-svg text{ font-family:inherit; }
+  .deck .pl-b-conti .pl-b-svg{ position:absolute; left:64px; top:194px; width:1152px; height:472px; }
+  .deck .pl-b-shot .pl-b-svg{ position:absolute; left:64px; top:168px; width:1152px; height:470px; }
+  .deck .pl-b-card{ fill:var(--white); stroke:var(--line); stroke-width:2; }
+  .deck .pl-b-circ{ fill:var(--blue); }
+  .deck .pl-b-no{ font-size:24px; font-weight:800; fill:var(--white); text-anchor:middle; }
+  .deck .pl-b-h{ font-size:28px; font-weight:800; fill:var(--ink); }
+  .deck .pl-b-rule{ stroke:var(--line); stroke-width:2; }
+  .deck .pl-b-nm{ font-size:24px; font-weight:800; fill:var(--ink); }
+  .deck .pl-b-ex{ font-size:22px; font-weight:500; fill:var(--gray-700); }
+  .deck .pl-b-eg{ font-size:22px; font-weight:600; fill:var(--ink); }
+  .deck .pl-b-ic{ fill:none; stroke:var(--blue); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .deck .pl-b-cap{ font-size:22px; font-weight:600; fill:var(--gray-700); }
+  .deck .pl-b-sub{ font-size:22px; font-weight:600; fill:var(--gray-700); }
+  .deck .pl-b-lbl{ font-size:24px; font-weight:800; fill:var(--ink); text-anchor:middle; }
+  /* 작은 화면 그림 안(9:16) */
+  .deck .pl-b-bg{ fill:var(--surface); }
+  .deck .pl-b-tbl{ fill:var(--blue-panel-strong); }
+  .deck .pl-b-frm{ fill:none; stroke:var(--gray-400); stroke-width:2.5; }
+  .deck .pl-b-plate{ fill:var(--white); stroke:var(--ink); stroke-width:2.5; }
+  .deck .pl-b-win{ fill:var(--white); stroke:var(--gray-400); stroke-width:2.5; }
+  .deck .pl-b-beam{ fill:var(--blue-line); stroke:none; }
+  .deck .pl-b-mark{ fill:none; stroke:var(--blue); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+  .deck .pl-b-zoom{ transform:scale(1.35); }
+  /* 움직임은 발표 화면에서 장이 열릴 때만(기본이 최종 상태) */
+  @media screen{
+    .deck:not(.pl-static) .slide.is-active.pl-play .pl-b-rise{ opacity:0; animation:pl-b-in .5s ease-out forwards; animation-delay:var(--t,0s); }
+    .deck:not(.pl-static) .slide.is-active.pl-play .pl-b-zoom{ animation:pl-b-push 3.2s ease-in-out infinite alternate; }
+  }
+  @keyframes pl-b-in{ to{ opacity:1; } }
+  @keyframes pl-b-push{ from{ transform:scale(.85); } to{ transform:scale(1.75); } }
+  @media (prefers-reduced-motion: reduce){
+    .deck .slide .pl-b-rise{ animation:none !important; opacity:1 !important; }
+    .deck .slide .pl-b-zoom{ animation:none !important; transform:scale(1.35); }
+  }
+  /* M4-11 — 장면을 말로 → 콘티 칸으로 정리 → 보기 고르기 → 승인 한 실습(9차 · 12-07 개편) · 콘티 아홉 칸 */
+  .deck .slide[data-slide="M4-11"]{ --bw:540px; --lc:640px; --hw:640px; --mt:150px; }   /* 12-07 오후 「가르친 대로」 요청문 일곱 줄 → 위 여백 · 간격 줄임 */
+  .deck .slide[data-slide="M4-11"] > .scene{ width:460px; right:52px; }   /* 12-07 강사: 표가 띠 밖으로 나와 왼쪽 열과 붙음 */
+  .deck .slide[data-slide="M4-11"] .pl-main{ gap:16px; }   /* 12-07 오후 강사: 「막히면」 세 줄은 노트로 → 빈 자리만큼 간격 넓힘 */   /* 12-07 「이렇게 말해 보세요」를 뜻 단위 네 줄로 · 간격 줄임 */
+  .deck .slide[data-slide="M4-11"] .pl-steps{ gap:14px; }   /* 12-07 오후 강사 「요소가 너무 붙어 있다」 → 간격 넓힘 */
+  .deck .slide[data-slide="M4-11"] .pl-steps > li{ grid-template-columns:40px minmax(0,1fr); column-gap:16px; }
+  .deck .slide[data-slide="M4-11"] .pl-steps > li > .no{ width:40px; height:40px; font-size:var(--fs-22); }
+  .deck .slide[data-slide="M4-11"] .pl-steps > li > p{ padding-top:2px; font-size:var(--fs-24); line-height:1.4; }
+  .deck .slide[data-slide="M4-11"] .say{ padding:10px 22px 12px; }
+  .deck .slide[data-slide="M4-11"] .say p{ font-size:var(--fs-body); line-height:1.32; margin-top:4px; }
+  .deck .slide[data-slide="M4-11"] .scene{ top:112px; }
+  .deck .slide[data-slide="M4-11"] .scene ol > li{ min-height:46px; padding:2px 0; }
   .deck .p04-dec{ display:inline-flex; align-items:center; height:36px; padding:0 12px; margin-left:6px; border-radius:var(--r-sm); background:var(--blue-panel-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); vertical-align:middle; }
   /* M4-9 — 인터뷰로 정하기 */
+  .deck .slide[data-slide="M4-9"] > .chat{ top:96px; }   /* 12-07 오후 강사: 요청문을 콘티 아홉 칸 + 추천으로 → 대화가 길어져 위로 */
+  .deck .slide[data-slide="M4-9"] .chat .log{ padding:20px 24px 22px; gap:16px; }
+  .deck .slide[data-slide="M4-9"] .cx-me{ font-size:var(--fs-22); line-height:1.4; padding:12px 20px; }
+  .deck .slide[data-slide="M4-9"] .cx-ai{ row-gap:4px; }
+  .deck .slide[data-slide="M4-9"] .cx-ai p{ grid-column:2; font-size:var(--fs-24); line-height:1.4; }
+  .deck .slide[data-slide="M4-9"] .cx-ai .qn{ margin-right:10px; font-size:var(--fs-22); font-weight:700; color:var(--gray-700); }
+  .deck .slide[data-slide="M4-9"] .cx-ai .opt{ font-size:var(--fs-22); color:var(--gray-700); }
+  .deck .slide[data-slide="M4-9"] .cx-ai .rec{ justify-self:start; margin-top:4px; padding:2px 12px; border-radius:var(--r-pill); background:var(--coral-soft); font-size:var(--fs-22); font-weight:700; color:var(--coral-deep); }
+  .deck .slide[data-slide="M4-9"] > .pl-rows{ gap:36px; }
   .deck .slide[data-slide="M4-9"] .p04-next{ position:absolute; left:64px; bottom:64px; font-size:var(--fs-24); font-weight:700; color:var(--gray-700); }
+  .deck .slide[data-slide="M4-11"] .scene .sc-head{ font-size:var(--fs-22); line-height:1.3; }   /* 12-07 20px → 22px · 두 줄 */
+  /* M4-13 — TIP: 역할을 주는 대신 정할 것을 묻기(12-07 오후 강사 · 예전 방식 → 이제는 이렇게 비교 두 장) */
+  .deck .slide[data-slide="M4-13"] .p04-tipchip{ display:inline-flex; align-items:center; vertical-align:middle; height:40px; margin-right:6px; padding:0 16px; border-radius:var(--r-pill); background:var(--coral-soft); box-shadow:inset 0 0 0 2px var(--coral-line); font-size:var(--fs-24); font-weight:800; letter-spacing:.02em; color:var(--coral-deep); }
+  .deck .slide[data-slide="M4-13"] .p04-tip{ position:absolute; left:64px; right:64px; top:218px; display:grid; grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr); align-items:stretch; }
+  .deck .slide[data-slide="M4-13"] .p04-tip > .p04-arr{ align-self:center; justify-self:center; width:40px; height:40px; stroke:var(--gray-400); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .deck .slide[data-slide="M4-13"] .p04-tc{ display:flex; flex-direction:column; gap:22px; padding:30px 34px 34px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+  .deck .slide[data-slide="M4-13"] .p04-tc.now{ box-shadow:var(--pl-shadow), inset 0 0 0 3px var(--blue); }
+  .deck .slide[data-slide="M4-13"] .p04-tc .tag{ align-self:flex-start; padding:4px 14px; border-radius:var(--r-pill); background:var(--surface); font-size:var(--fs-22); font-weight:800; color:var(--gray-700); }
+  .deck .slide[data-slide="M4-13"] .p04-tc.now .tag{ background:var(--blue); color:var(--white); }
+  .deck .slide[data-slide="M4-13"] .p04-tc q{ quotes:"「" "」"; font-size:var(--fs-32); line-height:1.4; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+  .deck .slide[data-slide="M4-13"] .p04-tc.old q{ color:var(--gray-400); text-decoration:line-through; text-decoration-thickness:3px; text-decoration-color:var(--gray-400); }
+  .deck .slide[data-slide="M4-13"] .p04-tc .rule{ display:block; margin-top:auto; height:2px; background:var(--line); }   /* 구분선은 빈 요소로(글 상자에 윗선을 주면 가로늘림 검출) */
+  .deck .slide[data-slide="M4-13"] .p04-tc .res{ margin-top:-2px; }
+  .deck .slide[data-slide="M4-13"] .p04-tc .res b{ display:block; font-size:var(--fs-22); font-weight:800; color:var(--gray-700); }
+  .deck .slide[data-slide="M4-13"] .p04-tc.now .res b{ color:var(--blue); }
+  .deck .slide[data-slide="M4-13"] .p04-tc .res p{ margin-top:6px; font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--ink); }
+  /* 주황(12-07 · 강사 「주황이 너무 적다」 — 공통 규칙은 shell 「11. 주황 넓히기」, 파트 4 장별은 여기) */
+  .deck .slide[data-slide="M4-8"] .pl-b-rule{ stroke:var(--coral-line); stroke-width:3; }   /* 세 묶음 머리 아래 옅은 주황 선 */
+  .deck .slide[data-slide="M4-12"] .m4-shot-replay{ border-color:var(--coral); background:var(--coral); opacity:1; }   /* 다시 재생 단추 = 행동 */
 </style>
 
 <section class="slide part-divider" data-slide="M4-1" data-shape="declaration">
   <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
   <div class="pd-dots" aria-hidden="true"></div>
   <p class="pd-eyebrow">PART</p>
-  <div class="dv-head"><p class="pl-dv-no">4</p><div class="dv-txt"><p class="dv-of">파트 4 / 6</p><h2 class="pd-title">화면 구성</h2><p class="pd-sub">크기 · 높이와 각도 · 시선 · 움직임 · 빛</p></div></div>
-  <div class="dv-way" aria-label="파트 6개 가운데 4번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-halo" cx="702" cy="444" r="34"/><circle class="w-now" cx="702" cy="444" r="21"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:702px; top:358px">지금 · 파트 4</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 대표 손님</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 이번 소식</li><li data-st="now" style="left:702px; top:488px"><b>4</b> 화면 구성</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
+  <div class="dv-head"><p class="pl-dv-no">4</p><div class="dv-txt"><p class="dv-of">파트 4 / 6</p><h2 class="pd-title">콘티 · 샷 구성</h2><p class="pd-sub">무엇을 · 어떻게 찍나 · 느낌과 소리</p></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 4번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-halo" cx="702" cy="444" r="34"/><circle class="w-now" cx="702" cy="444" r="21"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 내 가게 프로젝트</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 페르소나</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 이번 소식</li><li data-st="now" style="left:702px; top:488px"><b>4</b> 콘티 · 샷 구성</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 영상 만들기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 두 번째 영상</li></ol></div>
 </section>
 
-<section class="slide pl-matrix" data-slide="M4-8" data-shape="flow">
+<section class="slide pl-matrix pl-b-conti" data-slide="M4-8" data-shape="classification">
   <div class="pl-head">
-    <p class="pl-sec">파트 4 · 화면 구성</p>
-    <h2 class="pl-title">화면 구성은 <span class="kw">다섯 가지</span>를 정합니다</h2>
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성</p>
+    <h2 class="pl-title">콘티는 <span class="kw">세 묶음</span>으로 정합니다</h2>
+    <p class="pl-sub">콘티: 장면을 어떻게 찍을지 칸마다 적어 둔 설계도입니다</p>
   </div>
-  <ol class="p04-five" data-viz="five-pics" aria-label="화면 구성 다섯 가지: 크기, 높이와 각도, 시선, 움직임, 빛 — 가지마다 그림과 고를 수 있는 보기">
-    <li><p class="f5-h"><span class="no">1</span><b>크기</b></p><small>화면에 얼마나 크게</small><svg class="f5-pic" viewBox="0 0 200 140" role="img" aria-label="크기 그림"><rect class="fr0" x="8" y="10" width="184" height="122" rx="6"/><rect class="fr1" x="46" y="34" width="112" height="92" rx="6"/><rect class="fr2" x="72" y="56" width="62" height="66" rx="6"/><path class="tb" d="M14 120h172"/><path class="cup" d="M84 78h34v30a10 10 0 01-10 10H94a10 10 0 01-10-10z"/><path class="cup" d="M118 86h6a8 8 0 010 16h-6"/><path class="st" d="M94 66c-4-6 4-8 0-14M108 66c-4-6 4-8 0-14"/></svg><ul><li>멀리서</li><li>중간</li><li>가까이</li></ul></li>
-    <li><p class="f5-h"><span class="no">2</span><b>높이와 각도</b></p><small>카메라를 어디에</small><svg class="f5-pic" viewBox="0 0 200 140" role="img" aria-label="높이와 각도 그림"><path class="tb" d="M14 120h172"/><path class="cup" d="M84 78h34v30a10 10 0 01-10 10H94a10 10 0 01-10-10z"/><path class="cup" d="M118 86h6a8 8 0 010 16h-6"/><path class="st" d="M94 66c-4-6 4-8 0-14M108 66c-4-6 4-8 0-14"/><g class="cam"><rect x="8" y="22" width="26" height="18" rx="4"/><rect x="8" y="80" width="26" height="18" rx="4"/><rect x="8" y="122" width="26" height="14" rx="4"/></g><path class="sl" d="M36 32L84 84M36 89L84 92M36 128L84 104"/><path class="sl on" d="M36 89L84 92"/></svg><ul><li>눈높이</li><li>위에서</li><li>아래에서</li></ul></li>
-    <li><p class="f5-h"><span class="no">3</span><b>시선</b></p><small>눈이 먼저 가는 곳</small><svg class="f5-pic" viewBox="0 0 200 140" role="img" aria-label="시선 그림"><path class="tb" d="M14 120h172"/><rect class="obj" x="26" y="96" width="34" height="24" rx="4"/><path class="cup" d="M84 78h34v30a10 10 0 01-10 10H94a10 10 0 01-10-10z"/><path class="cup" d="M118 86h6a8 8 0 010 16h-6"/><ellipse class="obj" cx="160" cy="112" rx="22" ry="8"/><circle class="ring" cx="101" cy="96" r="34"/></svg><ul><li>눈이 먼저 갈 곳 하나</li></ul></li>
-    <li><p class="f5-h"><span class="no">4</span><b>움직임</b></p><small>카메라가 어떻게</small><svg class="f5-pic" viewBox="0 0 200 140" role="img" aria-label="움직임 그림"><path class="tb" d="M14 120h172"/><path class="cup" d="M84 78h34v30a10 10 0 01-10 10H94a10 10 0 01-10-10z"/><path class="cup" d="M118 86h6a8 8 0 010 16h-6"/><path class="st" d="M94 66c-4-6 4-8 0-14M108 66c-4-6 4-8 0-14"/><path class="mv" d="M20 98h44"/><path class="mvh" d="M56 90l10 8-10 8"/><path class="mv2" d="M70 30h70"/><path class="mvh2" d="M132 22l10 8-10 8"/></svg><ul><li>고정</li><li>다가가기</li><li>옆으로</li></ul></li>
-    <li><p class="f5-h"><span class="no">5</span><b>빛</b></p><small>어떤 빛으로</small><svg class="f5-pic" viewBox="0 0 200 140" role="img" aria-label="빛 그림"><path class="tb" d="M14 120h172"/><path class="cup" d="M84 78h34v30a10 10 0 01-10 10H94a10 10 0 01-10-10z"/><path class="cup" d="M118 86h6a8 8 0 010 16h-6"/><path class="st" d="M94 66c-4-6 4-8 0-14M108 66c-4-6 4-8 0-14"/><circle class="sun" cx="40" cy="34" r="14"/><path class="ray" d="M40 10v6M40 52v6M16 34h6M58 34h6M23 17l4 4M53 47l4 4M23 51l4-4M53 21l4-4"/><path class="beam" d="M54 46L96 72"/></svg><ul><li>아침 햇살</li><li>따뜻한 조명</li><li>밝고 고른 빛</li></ul></li>
-  </ol>
-  <p class="p04-foot"><span class="mk">소리도</span> 함께 만들어집니다 <span class="tbd">〔폰 테스트 후〕</span></p>
+  <svg class="pl-b-svg" width="1152" height="472" viewBox="0 0 1152 472" role="img" aria-label="콘티의 세 묶음. 첫째 무엇을: 피사체, 동작, 장소와 시간. 둘째 어떻게 찍나: 샷 사이즈, 카메라 앵글, 카메라 무빙, 조명, 선택으로 심도. 셋째 느낌과 소리: 분위기, 사운드">
+    <defs><symbol id="pl-b-ic-subj" viewBox="0 0 40 40"><path d="M10 14h16v12a6 6 0 01-6 6h-4a6 6 0 01-6-6z"/><path d="M26 18h3a4 4 0 010 8h-3"/><path d="M15 9c-2-3 2-3 0-6M21 9c-2-3 2-3 0-6"/></symbol><symbol id="pl-b-ic-act" viewBox="0 0 40 40"><path d="M7 29c4-11 13-15 25-15"/><path d="M26 8l7 6-7 6"/></symbol><symbol id="pl-b-ic-scene" viewBox="0 0 40 40"><path d="M5 20L20 7l15 13"/><path d="M9 18v15h22V18"/><path d="M17 33v-9h6v9"/></symbol><symbol id="pl-b-ic-size" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="28" rx="3"/><rect x="11" y="12" width="18" height="16" rx="2"/><rect x="16" y="17" width="8" height="6" rx="1"/></symbol><symbol id="pl-b-ic-angle" viewBox="0 0 40 40"><rect x="4" y="5" width="18" height="12" rx="2"/><path d="M22 9l8-3v11l-8-3"/><path d="M12 17l10 15"/><path d="M14 34h22"/></symbol><symbol id="pl-b-ic-move" viewBox="0 0 40 40"><rect x="4" y="11" width="15" height="11" rx="2"/><path d="M19 14l6-3v11l-6-3"/><path d="M6 31h22"/><path d="M26 26l7 5-7 5"/></symbol><symbol id="pl-b-ic-light" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M9 9l3.5 3.5M27.5 27.5L31 31M9 31l3.5-3.5M27.5 12.5L31 9"/></symbol><symbol id="pl-b-ic-dof" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="12" stroke-dasharray="3 4"/><circle cx="20" cy="20" r="17" stroke-dasharray="2 5"/></symbol><symbol id="pl-b-ic-mood" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M13 24c3 5 11 5 14 0"/><path d="M14.5 16h.01M25.5 16h.01" stroke-width="4"/></symbol><symbol id="pl-b-ic-sound" viewBox="0 0 40 40"><path d="M6 16h6l9-7v22l-9-7H6z"/><path d="M26 14c3 3 3 9 0 12M30 10c5 5 5 15 0 20"/></symbol></defs>
+    <g class="pl-b-rise" style="--t:0s"><rect class="pl-b-card" x="0" y="0" width="316" height="472" rx="20"/><circle class="pl-b-circ" cx="40" cy="40" r="22"/><text class="pl-b-no" x="40" y="49">1</text><text class="pl-b-h" x="76" y="50">무엇을</text><path class="pl-b-rule" d="M20 80H296"/><use class="pl-b-ic" href="#pl-b-ic-subj" x="16" y="100" width="40" height="40"/><text class="pl-b-nm" x="72" y="126">피사체</text><text class="pl-b-ex" x="72" y="156">화면의 주인공</text><text class="pl-b-eg" x="72" y="186">메뉴 · 상품 · 가게</text><use class="pl-b-ic" href="#pl-b-ic-act" x="16" y="224" width="40" height="40"/><text class="pl-b-nm" x="72" y="250">동작</text><text class="pl-b-ex" x="72" y="280">주인공이 하는 일</text><text class="pl-b-eg" x="72" y="310">김이 오른다</text><use class="pl-b-ic" href="#pl-b-ic-scene" x="16" y="348" width="40" height="40"/><text class="pl-b-nm" x="72" y="374">장소와 시간</text><text class="pl-b-ex" x="72" y="404">어디서 · 언제</text><text class="pl-b-eg" x="72" y="434">가게 안 · 점심 무렵</text></g>
+    <g class="pl-b-rise" style="--t:.35s"><rect class="pl-b-card" x="336" y="0" width="440" height="472" rx="20"/><circle class="pl-b-circ" cx="376" cy="40" r="22"/><text class="pl-b-no" x="376" y="49">2</text><text class="pl-b-h" x="412" y="50">어떻게 찍나</text><path class="pl-b-rule" d="M356 80H756"/><use class="pl-b-ic" href="#pl-b-ic-size" x="352" y="100" width="40" height="40"/><text x="408" y="126"><tspan class="pl-b-nm">샷 사이즈</tspan><tspan class="pl-b-ex" dx="12">얼마나 크게</tspan></text><text class="pl-b-eg" x="408" y="156">풀샷 · 미디엄샷 · 클로즈업</text><use class="pl-b-ic" href="#pl-b-ic-angle" x="352" y="174" width="40" height="40"/><text x="408" y="200"><tspan class="pl-b-nm">카메라 앵글</tspan><tspan class="pl-b-ex" dx="12">어느 높이에서</tspan></text><text class="pl-b-eg" x="408" y="230">아이레벨 · 위에서 · 아래에서</text><use class="pl-b-ic" href="#pl-b-ic-move" x="352" y="248" width="40" height="40"/><text x="408" y="274"><tspan class="pl-b-nm">카메라 무빙</tspan><tspan class="pl-b-ex" dx="12">카메라 움직임</tspan></text><text class="pl-b-eg" x="408" y="304">고정 · 다가가기 · 옆으로 돌기</text><use class="pl-b-ic" href="#pl-b-ic-light" x="352" y="322" width="40" height="40"/><text x="408" y="348"><tspan class="pl-b-nm">조명</tspan><tspan class="pl-b-ex" dx="12">어떤 빛으로</tspan></text><text class="pl-b-eg" x="408" y="378">자연광 · 따뜻한 실내등</text><use class="pl-b-ic" href="#pl-b-ic-dof" x="352" y="396" width="40" height="40"/><text x="408" y="422"><tspan class="pl-b-nm">심도 · 선택</tspan><tspan class="pl-b-ex" dx="12">배경을 흐리게</tspan></text><text class="pl-b-eg" x="408" y="452">아웃포커싱</text></g>
+    <g class="pl-b-rise" style="--t:.7s"><rect class="pl-b-card" x="796" y="0" width="356" height="472" rx="20"/><circle class="pl-b-circ" cx="836" cy="40" r="22"/><text class="pl-b-no" x="836" y="49">3</text><text class="pl-b-h" x="872" y="50">느낌과 소리</text><path class="pl-b-rule" d="M816 80H1132"/><use class="pl-b-ic" href="#pl-b-ic-mood" x="812" y="100" width="40" height="40"/><text class="pl-b-nm" x="868" y="126">분위기</text><text class="pl-b-ex" x="868" y="156">전체 느낌 한 줄</text><text class="pl-b-eg" x="868" y="186">따뜻한 · 깔끔한 · 활기찬</text><use class="pl-b-ic" href="#pl-b-ic-sound" x="812" y="224" width="40" height="40"/><text class="pl-b-nm" x="868" y="250">사운드</text><text class="pl-b-ex" x="868" y="280">소리</text><text class="pl-b-eg" x="868" y="310">효과음 · 배경 소리</text><text class="pl-b-eg" x="868" y="340">오늘은 말소리 · 글자 없이</text></g>
+  </svg>
 </section>
 
-<!-- ============ M4-9 · 다섯 가지는 인터뷰로 정한다(8차 · 강사 「잘 못 정하죠? 그럼 인터뷰」) ============ -->
+<section class="slide pl-matrix pl-b-shot" data-slide="M4-12" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성</p>
+    <h2 class="pl-title"><span class="kw">어떻게 찍나</span>를 그림으로 봅니다</h2>
+  </div>
+  <svg class="pl-b-svg" width="1152" height="470" viewBox="0 0 1152 470" role="group" aria-label="같은 떡볶이 한 접시를 기준별로 나란히 놓은 사진. 샷 사이즈는 풀샷과 클로즈업, 카메라 앵글은 아이레벨과 하이앵글, 카메라 무빙은 고정과 다가가기, 조명은 자연광과 실내등">
+    <g class="pl-b-rise" style="--t:0.0s"><rect class="pl-b-card" x="0" y="0" width="270" height="372" rx="20"/><text class="pl-b-h" x="20" y="46">샷 사이즈</text><text class="pl-b-sub" x="20" y="76">얼마나 크게</text><g transform="translate(12 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/wide.jpg" alt="접시 전체와 테이블, 분식집 배경이 보이는 풀샷"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">풀샷</text></g><g transform="translate(143 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/close.jpg" alt="같은 접시에서 떡과 소스의 질감이 크게 보이는 클로즈업"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">클로즈업</text></g></g><g class="pl-b-rise" style="--t:0.2s"><rect class="pl-b-card" x="294" y="0" width="270" height="372" rx="20"/><text class="pl-b-h" x="314" y="46">카메라 앵글</text><text class="pl-b-sub" x="314" y="76">어느 높이에서</text><g transform="translate(306 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/eye.jpg" alt="낮은 눈높이에서 접시 앞면을 본 아이레벨"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">아이레벨</text></g><g transform="translate(437 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/high.jpg" alt="같은 접시의 윗면을 내려다본 하이앵글"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">하이앵글</text></g></g><g class="pl-b-rise" style="--t:0.4s"><rect class="pl-b-card" x="588" y="0" width="270" height="372" rx="20"/><text class="pl-b-h" x="608" y="46">카메라 무빙</text><text class="pl-b-sub" x="608" y="76">카메라 움직임</text><g transform="translate(600 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><video src="자료/샷비교-M4-12/fixed.mp4" poster="자료/샷비교-M4-12/wide.jpg" muted playsinline preload="auto" aria-label="카메라가 움직이지 않아 접시와 배경의 구도가 유지되는 영상"></video><img class="m4-shot-print" src="자료/샷비교-M4-12/wide.jpg" alt="카메라가 움직이지 않아 접시와 배경의 구도가 유지되는 영상"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">고정</text></g><g transform="translate(731 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><video src="자료/샷비교-M4-12/push.mp4" poster="자료/샷비교-M4-12/wide.jpg" muted loop playsinline preload="auto" aria-label="카메라가 접시에 가까워져 접시와 배경의 크기 차이가 커지는 영상"></video><img class="m4-shot-print" src="자료/샷비교-M4-12/push-end.jpg" alt="카메라가 접시에 가까워져 접시와 배경의 크기 차이가 커지는 영상"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">다가가기</text></g></g><g class="pl-b-rise" style="--t:0.6s"><rect class="pl-b-card" x="882" y="0" width="270" height="372" rx="20"/><text class="pl-b-h" x="902" y="46">조명</text><text class="pl-b-sub" x="902" y="76">어떤 빛으로</text><g transform="translate(894 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/day.jpg" alt="왼쪽 창에서 부드러운 자연광을 받는 떡볶이"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">자연광</text></g><g transform="translate(1025 0)"><foreignObject x="0" y="96" width="115" height="204"><figure xmlns="http://www.w3.org/1999/xhtml" class="asset-slot asset-slot--spot m4-shot-frame" data-asset-kind="photo" data-image-purpose="explanatory" data-image-state="ready"><img src="자료/샷비교-M4-12/lamp.jpg" alt="같은 구도에서 위쪽 실내등이 비추는 떡볶이"></figure></foreignObject><text class="pl-b-lbl" x="57.5" y="338">실내등</text></g></g>
+    <text class="pl-b-cap" x="0" y="418">같은 떡볶이 한 접시를 기준별로 나란히 놓은 사진입니다</text>
+  </svg>
+
+  <style>
+    .deck [data-slide="M4-12"] .m4-shot-frame.asset-slot {
+      position:relative; inset:auto; width:100%; height:100%; max-width:none; max-height:none;
+      display:block; overflow:hidden; border-radius:10px; margin:0;
+    }
+    .deck [data-slide="M4-12"] .m4-shot-frame > :is(img,video) {
+      display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover;
+    }
+    .deck [data-slide="M4-12"] .m4-shot-frame > .m4-shot-print { display:none; }
+    .deck [data-slide="M4-12"] .m4-shot-replay {
+      position:absolute; left:878px; top:270px; z-index:3; width:26px; height:26px; border-radius:50%;
+      border:1px solid var(--white); background:var(--ink); color:var(--white);
+      display:grid; place-items:center; opacity:.88; cursor:pointer;
+    }
+    .deck [data-slide="M4-12"] .m4-shot-replay:focus-visible { outline:2px solid var(--white); outline-offset:2px; }
+    .deck [data-slide="M4-12"] .m4-shot-replay svg { width:12px; height:12px; }
+    @media print {
+      .deck [data-slide="M4-12"] :is(.m4-shot-replay, .m4-shot-frame > video) { display:none; }
+      .deck [data-slide="M4-12"] .m4-shot-frame > .m4-shot-print { display:block; }
+    }
+  </style>
+
+  <button class="m4-shot-replay" type="button" aria-label="고정과 다가가기 영상 다시 재생">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
+  </button>
+
+  <script>
+    (() => {
+      const slide = document.querySelector('[data-slide="M4-12"]');
+      const clips = Array.from(slide.querySelectorAll('.m4-shot-frame video'));
+      const replay = slide.querySelector('.m4-shot-replay');
+      let active = false;
+      function reset() {
+        clips.forEach(clip => { clip.pause(); clip.currentTime = 0; });
+      }
+      function play() {
+        reset();
+        clips.forEach(clip => { clip.play().catch(() => {}); });
+      }
+      function onSlideChange() {
+        const visible = slide.classList.contains('is-active');
+        if (visible === active) return;
+        active = visible;
+        if (!active) reset();
+        else if (!slide.closest('.deck').classList.contains('pl-static') &&
+                 !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+      }
+      replay.addEventListener('click', event => { event.stopPropagation(); play(); });
+      replay.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+      });
+      new MutationObserver(onSlideChange).observe(slide, { attributes:true, attributeFilter:['class'] });
+      onSlideChange();
+    })();
+  </script>
+</section>
+
+<!-- ============ M4-9 · 콘티는 인터뷰로 정한다(8차 · 강사 「잘 못 정하죠? 그럼 인터뷰」 · 12-07 용어) ============ -->
 <section class="slide pl-chat" data-slide="M4-9" data-shape="concept">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half wide">
-    <p class="pl-sec">파트 4 · 화면 구성</p>
-    <h2 class="pl-title">다섯 가지는 <span class="kw">인터뷰</span>로 정합니다</h2>
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성</p>
+    <h2 class="pl-title">콘티는 <span class="kw">인터뷰</span>로 정합니다</h2>
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">질문</span>
-      <p><b>크기부터 빛까지 혼자 정하기 어렵다면?</b></p></div>
+      <p>피사체부터 사운드까지 혼자 정하기 어렵다면?</p></div>
     <div class="pl-row"><span class="lab">인터뷰</span>
-      <p>ChatGPT가 한 가지씩<br>보기를 내며 묻습니다</p></div>
+      <p>ChatGPT가 한 칸씩<br>보기를 내며 묻습니다<br>고르기 어려우면 하나를 추천합니다</p></div>
     <div class="pl-row"><span class="lab">원칙</span>
       <p><b class="p04-ln"><span class="mk-solid">결정은 내가</span></b>보기 가운데 내가 고릅니다</p></div>
   </div>
-  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 화면 구성을 하나씩 보기로 물어봐 달라고 하자 ChatGPT가 크기 보기 세 개를 내고, 사용자가 중간을 고르는 모습">
+  <div class="chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 콘티 아홉 칸을 한 칸씩 보기로 묻고 고르기 어려우면 추천해 달라고 하자, ChatGPT가 피사체부터 보기 세 개와 추천을 내고 사용자가 떡볶이 한 접시를 고르는 모습">
     <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
     <div class="log">
-      <div class="cx-me msg" style="--t:.4s">화면 구성을 보기로 물어봐 줘</div>
-      <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>크기부터 골라 주세요.<br>① 멀리서 ② 중간 ③ 가까이</p></div>
-      <div class="cx-me msg" style="--t:2s">② 중간</div>
+      <div class="cx-me msg" style="--t:.4s">9:16, 8초 영상 콘티를 정하려고 해.<br>피사체 · 동작 · 장소와 시간,<br>샷 사이즈 · 카메라 앵글,<br>카메라 무빙 · 조명,<br>분위기 · 사운드를 한 칸씩 물어봐 줘.<br>칸마다 보기를 2~3개 주고,<br>고르기 어려우면 하나를 추천해 줘</div>
+      <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p><small class="qn">1/9</small>피사체부터 정할게요.</p><p class="opt">① 떡볶이 한 접시 ② 포장 용기 ③ 간판</p><p class="rec">고르기 어려우면 ①을 추천해요</p></div>
+      <div class="cx-me msg" style="--t:2s">① 떡볶이 한 접시</div>
     </div>
   </div>
-  <p class="p04-next">이어서 각자 이 대화로 장면표를 만듭니다</p>
+  <p class="p04-next">이어서 각자 이 대화로 콘티를 만듭니다</p>
 </section>
 
-<!-- ============ M4-10 · 장면표와 요청문 개념(9차 · 파트 5에서 옮김 · 옛 M5-12) ============ -->
+<!-- ============ M4-13 · TIP 역할을 주는 대신 정할 것을 묻기(12-07 오후 강사 · 참고 캡처 「역할극 대신 전문가가 쓰는 것을 먼저 묻기」 비교 카드에서 구도만 빌려 옴) ============ -->
+<section class="slide pl-tip" data-slide="M4-13" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성</p>
+    <h2 class="pl-title"><span class="p04-tipchip">TIP</span> 역할을 주는 대신 <span class="kw">정할 것</span>을 묻습니다</h2>
+  </div>
+  <div class="p04-tip" data-viz="before-after" role="group" aria-label="예전 방식과 이제 쓰는 방식 비교">
+    <div class="p04-tc old">
+      <span class="tag">예전 방식</span>
+      <q>넌 10년 차 영상 감독이야.<br>콘티 짜 줘</q>
+      <i class="rule" aria-hidden="true"></i>
+      <div class="res"><b>이렇게 되기 쉽습니다</b><p>말투만 감독처럼 바뀌고<br>칸은 AI가 알아서 채웁니다</p></div>
+    </div>
+    <svg class="p04-arr" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24M22 10l10 10-10 10"/></svg>
+    <div class="p04-tc now">
+      <span class="tag">이제는 이렇게</span>
+      <q>영상 감독은 콘티를 짤 때<br><span class="mk">무엇부터 정해?</span><br>그 순서대로 하나씩 물어봐 줘</q>
+      <i class="rule" aria-hidden="true"></i>
+      <div class="res"><b>이렇게 바뀝니다</b><p>감독이 정하는 칸을<br>내가 하나씩 고릅니다</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M4-10 · 콘티와 프롬프트 개념(9차 · 파트 5에서 옮김 · 옛 M5-12 · 12-07 용어 · 프롬프트에 「한 장면으로」) ============ -->
 <section class="slide pl-chat" data-slide="M4-10" data-shape="concept">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half wide">
-    <p class="pl-sec">파트 4 · 화면 구성</p>
-    <h2 class="pl-title"><span class="kw">장면표</span>를 정하고 <span class="kw">요청문</span>으로 씁니다</h2>
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성</p>
+    <h2 class="pl-title"><span class="kw">콘티</span>를 정하고 <span class="kw">프롬프트</span>로 씁니다</h2>
   </div>
   <div class="pl-rows">
     <div class="pl-row"><span class="lab">정의</span>
-      <p><b>장면표</b> 여섯 가지를 한 칸씩 정한 표<br><b>요청문</b> 장면표를 <span class="mk">한 문단</span>으로 쓴 글</p></div>
+      <p><b>콘티</b> 세 묶음의 칸을 하나씩 정한 표<br><b>프롬프트</b> AI에게 주는 작업 지시문<br>콘티를 <span class="mk">한 문단</span>으로 쓴 글</p></div>
     <div class="pl-row"><span class="lab">비유</span>
       <div class="with-pic">
         <svg class="pic" width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="왼쪽 주문 메모에서 화살표를 따라 오른쪽 주문서로 옮겨 적는 그림">
@@ -114,24 +243,24 @@
           <text x="167" y="40" text-anchor="middle">주문서</text>
           <path class="ln" d="M142 68h50M142 88h50M142 108h50M142 128h30"/>
         </svg>
-        <p><b>주문 메모와 주문서</b><br>메모로 정하고, 주방에 넘길 때 주문서로 씁니다</p>
+        <p><b>주문 메모와 주문서</b><br>콘티는 메모,<br>프롬프트는 주문서.<br>메모로 정하고<br>주문서로 넘깁니다</p>
       </div></div>
   </div>
-  <div class="cpt" data-viz="usage-card" role="img" aria-label="미용실 예: 장면표 여섯 칸 값과 그것을 한 문단으로 쓴 요청문">
+  <div class="cpt" data-viz="usage-card" role="img" aria-label="미용실 예: 콘티 칸 값과 그것을 한 문단으로 쓴 프롬프트">
     <div class="bar"><span class="lab">사용법</span><span>ChatGPT → 메모장 → Flow</span></div>
     <div class="bd">
-      <div class="fld"><small>장면표 · 보기를 골라 만듭니다(미용실 예)</small><p>크기 중간 · 눈높이 · 거울에 비친 의자 · 고정 · 밝고 고른 빛 · 배경음만</p></div>
-      <div class="fld"><small>요청문 · ChatGPT가 씁니다</small><p>거울 앞 빈 의자를 눈높이에서 중간 크기로 찍습니다. 카메라는 고정하고 밝고 고른 빛으로, 배경음만 넣습니다</p></div>
+      <div class="fld"><small>콘티 · 보기를 골라 만듭니다(미용실 예)</small><p>거울 앞 빈 의자 · 미디엄샷 · 아이레벨 ·<br>고정 · 밝고 고른 빛 · 배경음만</p></div>
+      <div class="fld"><small>프롬프트 · ChatGPT가 씁니다</small><p>거울 앞 빈 의자를 눈높이에서 미디엄샷으로 찍습니다. 한 장면으로, 장면이 바뀌지 않게 하고 카메라는 고정합니다. 밝고 고른 빛에 배경음만 넣습니다</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ M4-11 · 보기를 골라 장면표 만들기(9차 · 쉬는 시간 앞으로 · 옛 M5-3) ============ -->
+<!-- ============ M4-11 · 인터뷰로 콘티 만들기 — 45장(M4-9) 인터뷰 요청문 그대로 → 한 칸씩 보기 · 어려우면 추천 → 승인(12-07 오후 강사 「가르친 대로」) ============ -->
 <section class="slide pl-scene do" data-slide="M4-11" data-shape="structure">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half">
     <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title">보기를 골라 <span class="kw">장면표</span>를 만듭니다</h2>
+    <h2 class="pl-title">인터뷰로 <span class="kw">콘티</span> 만들기</h2>
   </div>
   <div class="pl-main">
     <ol class="pl-steps">
@@ -139,24 +268,26 @@
     </ol>
     <div class="say">
       <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
-      <p>이 소식과 사진으로 8초 영상을 만들려고 해. 크기, 높이와 각도, 시선, 움직임, 빛, 소리를 하나씩 보기로 물어봐 줘</p>
+      <p>우리 페르소나가 좋아할 장면으로<br>9:16, 8초 영상 콘티를 정하려고 해.<br>피사체 · 동작 · 장소와 시간 · 샷 사이즈,<br>카메라 앵글 · 카메라 무빙 · 조명,<br>분위기 · 사운드를 한 칸씩 물어봐 줘.<br>칸마다 보기를 2~3개 주고,<br>고르기 어려우면 하나를 추천해 줘</p>
     </div>
     <ol class="pl-steps" start="2">
-      <li><span class="no">2</span><p>보기 가운데 하나씩 고릅니다 <span class="p04-dec">결정은 내가</span></p></li>
-      <li><span class="no">3</span><p>장면표가 맞으면 「이 장면표로 할게」라고 말합니다</p></li>
+      <li><span class="no">2</span><p>ChatGPT가 한 칸씩 보기를 내며 묻습니다</p></li>
+      <li><span class="no">3</span><p>보기에서 고르거나 추천을 받습니다 <span class="p04-dec">결정은 내가</span></p></li>
+      <li><span class="no">4</span><p>콘티가 맞으면 「이 콘티로 할게」라고 말합니다</p></li>
     </ol>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>보기 없이 혼자 정하면 → <b>「보기 세 개 중에 내가 고를게」</b><br>마음에 안 드는 칸이 있으면 → <b>「빛 칸만 바꿔 줘」</b><br>모르는 말이 나오면 → <b>「○○이 뭐야? 예를 들어 줘」</b></p></div>
   </div>
   <div class="scene" data-viz="scene-table">
-    <p class="sc-head">예시 · 미용실 (사진: 거울 앞 빈 의자)</p>
+    <p class="sc-head">콘티 예시 · 미용실<br>(사진: 거울 앞 빈 의자)</p>
     <ol>
-      <li><b>크기</b><span>중간 · 거울 앞 의자</span></li>
-      <li><b>높이와 각도</b><span>눈높이</span></li>
-      <li><b>시선</b><span>거울에 비친 의자</span></li>
-      <li><b>움직임</b><span>고정</span></li>
-      <li><b>빛</b><span>밝고 고른 빛</span></li>
-      <li><b>소리</b><span>배경음만 · 말소리 없음</span></li>
+      <li><b>피사체</b><span>거울 앞 빈 의자</span></li>
+      <li><b>동작</b><span>빛이 천천히 비친다</span></li>
+      <li><b>장소와 시간</b><span>미용실 · 낮</span></li>
+      <li><b>샷 사이즈</b><span>미디엄샷</span></li>
+      <li><b>카메라 앵글</b><span>아이레벨</span></li>
+      <li><b>카메라 무빙</b><span>고정</span></li>
+      <li><b>조명</b><span>밝고 고른 빛</span></li>
+      <li><b>분위기</b><span>깔끔한</span></li>
+      <li><b>사운드</b><span>배경음만 · 말소리 없음</span></li>
     </ol>
   </div>
 </section>
@@ -164,13 +295,13 @@
 <!-- ============ MB-2 · 쉬는 시간(8차 · 파트 4 뒤로 옮김 — 60 · 50 · 50분 덩어리) ============ -->
 <section class="slide pl-break" data-slide="MB-2" data-shape="declaration">
   <div class="pl-head">
-    <p class="pl-sec">파트 4 · 화면 구성 끝</p>
+    <p class="pl-sec">파트 4 · 콘티 · 샷 구성 끝</p>
     <h2 class="pl-title">쉬는 시간</h2>
     <p class="pl-sub">다시 모이면 파트 5에서 영상을 만듭니다</p>
   </div>
   <div class="brk-day" data-viz="day-progress" aria-label="오늘 진행: 파트 1~4 끝 · 두 번째 쉬는 시간"><span class="sg done"><b>파트 1 · 2</b></span><span class="sg done rest"></span><span class="sg done"><b>파트 3 · 4</b></span><span class="sg now rest"></span><span class="sg"><b>파트 5 · 6</b></span></div>
   <div class="brk-go">
-    <ul class="lines"><li>Flow 설치가 안 끝난 분은 쉬는 동안 마치셔도 됩니다</li><li>다시 모이면 장면표로 요청문을 받습니다</li></ul>
+    <ul class="lines"><li>Flow 설치가 안 끝난 분은 쉬는 동안 마치셔도 됩니다</li><li>다시 모이면 콘티로 프롬프트를 받습니다</li></ul>
   </div>
   <button class="brk-t" type="button" data-sec="600" aria-label="쉬는 시간 10분 타이머 — 누르면 시작, 다시 누르면 멈춤">10:00</button>
 </section>
