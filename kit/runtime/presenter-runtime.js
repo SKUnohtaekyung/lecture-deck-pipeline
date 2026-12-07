@@ -919,7 +919,16 @@
         if (scripts[j].parentNode) scripts[j].parentNode.removeChild(scripts[j]);
       }
       if (role === 'next') prepareEntry(clone, slide, index);
-      host.appendChild(clone);
+      /* 덱 CSS가 `.deck .slide …`처럼 장의 부모 클래스 아래로 짜여 있으면, 복제본만 옮겨서는
+         규칙이 하나도 걸리지 않는다(소상공인 수업 · 규칙 1,020개가 `.deck` 접두 · 12-07 실측: 글자가
+         맨 HTML로, 그림이 검은 덩어리로 나왔다). 부모 클래스를 그대로 가진 상자로 감싸되
+         display:contents(presenter-ui.css)라 상자 자체는 배치에 끼어들지 않는다. */
+      var wrap = pdoc.createElement('div');
+      var parentClass = slide.parentNode && slide.parentNode.getAttribute ? slide.parentNode.getAttribute('class') : '';
+      if (parentClass) wrap.setAttribute('class', parentClass);
+      wrap.setAttribute('data-presenter-deckwrap', '');
+      wrap.appendChild(clone);
+      host.appendChild(wrap);
       /* canvas 그림 · 영상 프레임은 이 자리(장 이동 경로)에서 옮기지 않는다 — 다음 프레임 이후로 미룬다(afterFrame). */
       copyCanvases(slide, clone, host, pdoc);
       if (role === 'now') copyVideoFrames(slide, clone, host, pdoc, true);
