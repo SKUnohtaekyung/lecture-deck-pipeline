@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후기 분석 도구 · 첫 버전</title>
+<style>
+  :root {
+    --main: #1d3f8f;
+    --main-soft: #e8eefb;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ink: #1b2233;
+    --muted: #5b6478;
+    --line: #dde3ee;
+    --bad: #a12a2a;
+    --bad-soft: #fdecec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 18px; line-height: 1.6; word-break: keep-all;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.35; margin: 0 0 4px; color: var(--main); }
+  .lead { margin: 0 0 20px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  label { display: block; font-weight: 700; margin-bottom: 8px; }
+  textarea {
+    width: 100%; min-height: 220px; padding: 12px; font: inherit; font-size: 17px;
+    border: 1px solid var(--line); border-radius: 10px; resize: vertical; color: var(--ink);
+  }
+  .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button {
+    min-height: 52px; padding: 0 20px; font: inherit; font-weight: 700; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--main); background: var(--card); color: var(--main);
+  }
+  button.primary { background: var(--main); color: #fff; flex: 1; }
+  .box h2 { font-size: 20px; margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; }
+  .box h2 .n { font-size: 16px; color: var(--muted); font-weight: 400; }
+  .good { background: var(--main-soft); border-color: transparent; }
+  .bad { background: var(--bad-soft); border-color: transparent; }
+  .bad h2 { color: var(--bad); }
+  .todo h2 { color: var(--main); }
+  .topic { margin: 10px 0 4px; font-weight: 700; }
+  .quote { margin: 2px 0 2px 4px; padding-left: 10px; border-left: 3px solid var(--line); }
+  .good .quote { border-color: #b9c9ee; }
+  .bad .quote { border-color: #efb9b9; }
+  ol { margin: 6px 0 4px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .src { display: block; font-size: 14px; color: var(--muted); }
+  .dont { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+  .empty { color: var(--muted); margin: 0; }
+  .rule { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 14px; padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .foot { font-size: 14px; color: var(--muted); margin-top: 24px; }
+  #result[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>후기 분석 도구</h1>
+  <p class="lead">후기를 붙여 넣으면 좋아하는 점 · 아쉬운 점 · 먼저 할 일로 정리합니다.</p>
+
+  <section class="card">
+    <label for="reviews">후기 (한 줄에 하나씩)</label>
+    <textarea id="reviews" placeholder="배달앱이나 지도앱의 후기를 복사해 붙여 넣으세요."></textarea>
+    <div class="btns">
+      <button type="button" id="sample">예시 후기 넣기</button>
+      <button type="button" id="run" class="primary">정리하기</button>
+    </div>
+  </section>
+
+  <div id="result" hidden>
+    <p class="rule">후기에 없는 것은 단정하지 않습니다. 먼저 할 일은 넣어 둔 자료에서 찾은 것만 보여 줍니다.</p>
+    <section class="card box good"><h2>좋아하는 점 <span class="n" id="goodN"></span></h2><div id="good"></div></section>
+    <section class="card box bad"><h2>아쉬운 점 <span class="n" id="badN"></span></h2><div id="bad"></div></section>
+    <section class="card box todo"><h2>먼저 할 일</h2><div id="todo"></div></section>
+    <section class="card box">
+      <h2>이번에 찾아본 자료</h2>
+      <div class="chips" id="used"></div>
+      <div id="skipped"></div>
+    </section>
+  </div>
+
+  <p class="foot">첫 버전 · 후기의 낱말로 자료를 찾아 정리합니다. 문장을 새로 써 주는 분석은 다음 버전에서 붙입니다.</p>
+</main>
+
+<script src="data.js"></script>
+<script>
+const SAMPLE = [
+  "떡볶이 양이 푸짐하고 사장님이 정말 친절하세요.",
+  "점심에 주문했는데 40분 넘게 기다렸어요. 얼마나 걸리는지 말씀이 없었어요.",
+  "포장해 왔는데 국물이 새서 봉투가 다 젖었어요.",
+  "가게가 깨끗하고 김밥이 금방 나와서 좋았어요.",
+  "예전보다 떡볶이가 너무 짜졌어요. 오늘따라 그런 건지 아쉬워요.",
+  "배달 시간이 진짜 오래 걸렸고 튀김이 눅눅했어요.",
+  "단골인데 갈 때마다 기억해 주셔서 감사해요.",
+  "브레이크타임이 있는 줄 모르고 갔다가 헛걸음했어요."
+];
+
+// 아쉬운 말을 먼저 세고 지운 뒤 좋은 말을 센다(「불친절」 안의 「친절」을 좋은 말로 세지 않게).
+const BAD_WORDS = ["아쉬", "별로", "불친절", "늦", "오래", "비싸", "적었", "적어서", "더럽", "지저분", "식었", "식어",
+  "짜졌", "짰", "싱겁", "없었", "실망", "불편", "불쾌", "최악", "헛걸음", "헤맸", "새서", "샜", "쏟", "누락", "빠졌",
+  "눅눅", "불어", "무뚝뚝", "퉁명", "반말", "냄새", "머리카락", "벌레", "달라졌", "변했", "미지근", "힘들", "젖었",
+  "망쳤", "상했", "답이 없", "안 받", "맛없"];
+const GOOD_WORDS = ["좋", "맛있", "친절", "깨끗", "빨리", "금방", "감사", "최고", "추천", "또 올", "또 오", "만족",
+  "넉넉", "푸짐", "편하", "편했", "예쁘", "따뜻", "정성", "기억해", "알아봐", "든든", "신선", "맛나", "훌륭", "괜찮"];
+
+function parseDoc(d) {
+  const lines = d.text.split(/\r?\n/);
+  const doc = { file: d.file, title: "", words: [], actions: [], donts: [] };
+  let sec = "";
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line.startsWith("# ")) doc.title = line.slice(2).trim();
+    else if (line.startsWith("찾는 낱말:")) doc.words = line.slice(6).split(",").map(w => w.trim()).filter(Boolean);
+    else if (line.startsWith("## ")) sec = line.slice(3).trim();
+    else if (sec === "먼저 할 일" && /^\d+\.\s/.test(line)) doc.actions.push(line.replace(/^\d+\.\s*/, ""));
+    else if (sec === "하지 말 것" && line.startsWith("- ")) doc.donts.push(line.slice(2));
+  }
+  return doc;
+}
+
+function hasWord(text, w) {
+  // 한 글자 낱말은 낱말 첫머리에 올 때만 센다(「시간」의 「간」, 「배달」의 「달」, 「진짜」의 「짜」 제외).
+  if (w.length === 1) return new RegExp("(^|[\\s,.!?~「\"'(])" + w).test(text);
+  return text.includes(w);
+}
+
+// 찾는 낱말이 가장 많이 나온 주제를 고른다. 같은 개수면 그 주제들을 모두 넣는다(「깨끗하고 금방」 → 청결 · 대기).
+function bestTopics(text, docs) {
+  const hits = docs.map(doc => ({ doc, n: doc.words.filter(w => hasWord(text, w)).length })).filter(h => h.n);
+  if (!hits.length) return [];
+  const top = Math.max(...hits.map(h => h.n));
+  return hits.filter(h => h.n === top).map(h => h.doc);
+}
+
+function feeling(text) {
+  let rest = text, bad = 0, good = 0;
+  for (const w of BAD_WORDS) {
+    const parts = rest.split(w);
+    bad += parts.length - 1;
+    rest = parts.join(" ");
+  }
+  for (const w of GOOD_WORDS) good += rest.split(w).length - 1;
+  if (bad === 0 && good === 0) return null;
+  return bad >= good ? "bad" : "good";
+}
+
+function splitSource(t) {
+  const m = t.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  return m ? [m[1], m[2]] : [t, ""];
+}
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function groupHtml(map) {
+  if (!map.size) return '<p class="empty">후기에서 찾지 못했습니다.</p>';
+  return [...map.entries()].sort((a, b) => b[1].length - a[1].length).map(([doc, qs]) =>
+    `<p class="topic">${esc(doc.title)} · ${qs.length}건</p>` +
+    qs.map(q => `<p class="quote">「${esc(q)}」</p>`).join("")
+  ).join("");
+}
+
+function actionHtml(doc, label) {
+  const items = doc.actions.slice(0, 2).map(a => {
+    const [body, src] = splitSource(a);
+    return `<li>${esc(body)}${src ? `<span class="src">근거: ${esc(src)}</span>` : ""}</li>`;
+  }).join("");
+  const dont = doc.donts[0] ? `<p class="dont">하지 말 것 · ${esc(splitSource(doc.donts[0])[0])}</p>` : "";
+  return `<p class="topic">${esc(label)}</p><ol>${items}</ol>${dont}<span class="src">자료: ${esc(doc.file)}</span>`;
+}
+
+const DOCS = (window.REVIEW_DOCS || []).map(parseDoc);
+
+function run() {
+  const lines = document.getElementById("reviews").value
+    .split(/\r?\n/).map(l => l.replace(/^[\s\-•*·\d.)★☆]+/, "").trim()).filter(Boolean);
+  const good = new Map(), bad = new Map(), skipped = [], used = new Set();
+  for (const line of lines) {
+    const docs = bestTopics(line, DOCS);
+    const f = feeling(line);
+    if (!docs.length || !f) { skipped.push([line, !docs.length ? "맞는 자료를 찾지 못함" : "좋은지 아쉬운지 판단하지 못함"]); continue; }
+    const map = f === "good" ? good : bad;
+    map.lines = (map.lines || 0) + 1;
+    for (const doc of docs) {
+      used.add(doc.file);
+      if (!map.has(doc)) map.set(doc, []);
+      map.get(doc).push(line);
+    }
+  }
+  const count = m => m.lines || 0;
+  document.getElementById("good").innerHTML = groupHtml(good);
+  document.getElementById("bad").innerHTML = groupHtml(bad);
+  document.getElementById("goodN").textContent = count(good);
+  document.getElementById("badN").textContent = count(bad);
+
+  let todo;
+  if (bad.size) {
+    todo = [...bad.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 3)
+      .map(([doc, qs]) => actionHtml(doc, `${doc.title} — 아쉬운 후기 ${qs.length}건`)).join("");
+  } else {
+    const reply = DOCS.find(d => d.file.startsWith("11_"));
+    todo = '<p class="empty">아쉬운 후기가 없습니다. 좋아하는 점을 답글로 한 번 더 알려 보세요.</p>' +
+      (reply ? actionHtml(reply, reply.title) : "");
+    if (reply) used.add(reply.file);
+  }
+  document.getElementById("todo").innerHTML = todo;
+  document.getElementById("used").innerHTML = used.size
+    ? [...used].sort().map(f => `<span class="chip">${esc(f)}</span>`).join("")
+    : '<p class="empty">찾아본 자료가 없습니다.</p>';
+  document.getElementById("skipped").innerHTML = skipped.length
+    ? '<p class="topic">따로 둔 후기</p>' + skipped.map(([l, why]) => `<p class="quote">「${esc(l)}」<span class="src">${why}</span></p>`).join("")
+    : "";
+  const box = document.getElementById("result");
+  box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("sample").addEventListener("click", () => {
+  document.getElementById("reviews").value = SAMPLE.join("\n");
+});
+document.getElementById("run").addEventListener("click", run);
+if (!DOCS.length) {
+  document.querySelector(".foot").textContent = "자료(data.js)를 읽지 못했습니다. 자료_묶기.py를 실행해 주세요.";
+}
+</script>
+</body>
+</html>

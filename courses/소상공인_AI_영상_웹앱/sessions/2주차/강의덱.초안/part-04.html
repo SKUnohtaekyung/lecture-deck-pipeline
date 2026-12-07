@@ -1,246 +1,469 @@
-<!-- part-04 · 파트 3 가게 분위기 그림 (W3-1~W3-6) -->
+<!-- part-04 · W4-1 ~ W4-9 · 파트 4 기획서와 design.md · 구도 `자료/2주차_구도배정.md` §2 · 움직임 없음(전부 정지) -->
 <style data-part="04">
-/* part-04 — 수요일 파트 3. 클래스 접두 p04- · 선택자는 장 ID로 묶는다 */
-.deck .p04-ln{ display:block; }
-.deck .p04-skel{ display:grid; gap:10px; padding-top:8px; }
-.deck .p04-skel i{ display:block; height:10px; border-radius:5px; background:var(--line); }
-.deck .p04-skel i.s{ width:62%; }
+  /* 파트 4 공통 — 〔강사 확인〕 표시는 18px 아래로 내려가지 않게 */
+  .deck .slide[data-slide^="W4-"] .tbd{ font-size:20px; }
+  .deck .p04-file{ flex:none; width:24px; height:24px; fill:none; stroke:var(--blue); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-/* W3-2 · 개념 — 왼쪽 라벨 칩 행 · 오른쪽 띠 안 그림 카드 여섯 장(두 줄) */
-.deck .slide[data-slide="W3-2"]{ --bw:600px; --hw:600px; }
-.deck .slide[data-slide="W3-2"] > .pl-rows{ top:206px; width:600px; gap:16px; }
-.deck .slide[data-slide="W3-2"] .pl-row p{ font-size:var(--fs-24); line-height:1.4; }
-.deck .p04-imgs{ position:absolute; right:32px; width:536px; top:206px; display:flex; flex-direction:column; gap:22px; z-index:1; }
-.deck .p04-row{ display:flex; flex-direction:column; gap:8px; }
-.deck .p04-stp{ margin-left:22px; padding-left:22px; border-left:2px solid var(--line); font-size:var(--fs-22); font-weight:700; color:var(--gray-700); }
-.deck .p04-note{ display:block; margin-top:4px; letter-spacing:0; font-size:var(--fs-22); line-height:1.35; font-weight:600; color:var(--gray-700); }
-.deck .p04-heavy .g-ln, .deck .p04-heavy .g-fill, .deck .p04-heavy .g-acc{ stroke-width:7; }
-.deck .slide[data-slide="W3-2"] .with-pic{ gap:14px; }
-.deck .slide[data-slide="W3-2"] .with-pic p{ font-size:var(--fs-24); line-height:1.4; }
-.deck .p04-rh{ font-size:var(--fs-24); line-height:1.3; font-weight:800; color:var(--ink); }
-.deck .p04-three{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.deck .slide[data-slide="W3-2"] .w-cap{ left:6px; bottom:6px; padding:2px 7px; letter-spacing:-.03em; }
+  /* W4-2 「만들어 줘」 한 줄이면(pl-unknown) — 위 라벨 줄 셋 · 아래 그림 두 줄(말풍선 → 엉뚱한 화면 / 다섯 칸 카드 → 세 칸 화면) */
+  .deck .slide[data-slide="W4-2"] > .pl-rows{ position:absolute; left:64px; right:64px; top:164px; gap:8px; }
+  .deck .slide[data-slide="W4-2"] .pl-row p{ font-size:var(--fs-24); line-height:1.5; }
+  .deck .slide[data-slide="W4-2"] > .w-fig > img.w-gen{ position:absolute; right:64px; top:34px; height:148px; }
+  .deck .p04-ba{ position:absolute; left:64px; right:64px; top:306px; display:flex; flex-direction:column; gap:14px; }
+  .deck .p04-r1{ display:flex; align-items:center; gap:22px; height:76px; }
+  .deck .p04-bub{ padding:14px 26px; border-radius:30px 30px 30px 8px; background:var(--white); box-shadow:var(--pl-shadow); font-size:var(--fs-24); line-height:1.3; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+  .deck .p04-wrong{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:var(--r-md); background:var(--surface); box-shadow:inset 0 0 0 2px var(--line); }
+  .deck .p04-wrong > span{ display:inline-flex; align-items:center; height:46px; padding:0 16px; border-radius:var(--r-sm); background:var(--white); box-shadow:inset 0 0 0 2px var(--line); font-size:var(--fs-22); font-weight:700; color:var(--gray-700); white-space:nowrap; }
+  .deck .p04-q{ display:grid; place-items:center; width:56px; height:56px; border-radius:50%; box-shadow:inset 0 0 0 4px var(--blue-line-strong); font-size:var(--fs-32); font-weight:800; letter-spacing:-.03em; color:var(--blue); }
+  .deck .p04-r2{ display:flex; align-items:center; gap:22px; }
+  .deck .p04-card{ flex:none; width:820px; padding:6px 16px 8px; border-radius:var(--r-lg); background:var(--white); box-shadow:var(--pl-shadow); }
+  .deck .p04-card > div{ display:grid; grid-template-columns:174px minmax(0,1fr); align-items:baseline; min-height:38px; padding:4px 0; border-top:2px solid var(--line); font-size:var(--fs-22); line-height:1.35; }
+  .deck .p04-card > div:first-child{ border-top:0; }
+  .deck .p04-card > div > b{ font-weight:800; color:var(--gray-700); }
+  .deck .p04-card > div > span{ font-weight:600; color:var(--ink); }
+  .deck .p04-card > div.add{ margin-top:4px; padding-top:8px; border-top:3px solid var(--blue-line-strong); }
+  .deck .p04-card > div.add > b{ color:var(--ink); }
+  .deck .p04-ok{ position:relative; flex:none; width:170px; height:206px; }
+  .deck .p04-ok .w-app{ height:100%; }
+  .deck .p04-ok .w-app > .r3{ grid-template-columns:1fr; }
+  .deck .p04-tick{ position:absolute; right:-14px; top:-14px; width:50px; height:50px; padding:7px; border-radius:50%; background:var(--white); box-shadow:inset 0 0 0 4px var(--blue); fill:none; stroke:var(--blue); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
 
-/* W3-3 · 네 칸 카드 */
-.deck .p04-four{ position:absolute; left:64px; right:64px; top:184px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-.deck .p04-four > li{ display:flex; flex-direction:column; gap:8px; padding:18px 18px 20px; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--pl-shadow); }
-.deck .p04-four .p04-h{ display:flex; align-items:center; gap:10px; }
-.deck .p04-four .p04-h .no{ width:38px; height:38px; font-size:var(--fs-22); flex:none; }
-.deck .p04-four .p04-h b{ font-size:var(--fs-27); line-height:1.2; font-weight:800; color:var(--ink); white-space:nowrap; letter-spacing:-.02em; }
-.deck .p04-picw{ border-radius:var(--r-md); background:var(--surface); }
-.deck .p04-pic{ display:block; width:100%; height:auto; }
-.deck .p04-k{ font-size:var(--fs-box-desc); line-height:1.3; font-weight:800; color:var(--gray-400); }
-.deck .p04-d{ font-size:var(--fs-24); line-height:1.35; font-weight:600; color:var(--ink); }
-.deck .p04-eg{ padding-top:8px; border-top:2px solid var(--line); display:flex; flex-direction:column; gap:4px; }
-.deck .p04-eg b{ font-size:var(--fs-27); line-height:1.3; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
-.deck .p04-pic *{ stroke-linecap:round; stroke-linejoin:round; }
-.deck .p04-pic .pc-fill{ fill:var(--white); stroke:var(--gray-700); stroke-width:3; }
-.deck .p04-pic .pc-acc{ fill:var(--blue-panel-strong); stroke:var(--gray-700); stroke-width:3; }
-.deck .p04-pic .pc-soft{ fill:var(--blue-soft); stroke:var(--gray-700); stroke-width:3; }
-.deck .p04-pic .pc-ln{ fill:none; stroke:var(--gray-700); stroke-width:4; }
-.deck .p04-pic .pc-tb{ fill:none; stroke:var(--gray-400); stroke-width:3; }
-.deck .p04-pic .pc-beam{ fill:none; stroke:var(--gray-400); stroke-width:3; stroke-dasharray:5 6; }
-.deck .p04-pic .pc-dash{ fill:var(--white); stroke:var(--gray-400); stroke-width:3; stroke-dasharray:7 6; }
-.deck .p04-pic .pc-no{ fill:none; stroke:var(--coral); stroke-width:4; }
-.deck .p04-pic .pc-t{ fill:var(--ink); font-size:24px; font-weight:800; font-family:inherit; }
-.deck .slide[data-slide="W3-3"] .p04-foot{ position:absolute; left:64px; right:64px; bottom:58px; font-size:var(--fs-24); line-height:1.45; font-weight:600; color:var(--ink); }
+  /* W4-3 인터뷰로 채워 기획서로(pl-route) — 위 라벨 줄 셋 · 아래 장 폭 세 단(요청 다섯 칸 → 인터뷰 → prd.md) */
+  .deck .slide[data-slide="W4-3"] > .pl-rows{ position:absolute; left:64px; right:64px; top:162px; gap:6px; }
+  .deck .slide[data-slide="W4-3"] .pl-row p{ font-size:var(--fs-24); line-height:1.4; }
+  .deck .slide[data-slide="W4-3"] > .w-fig > img.w-gen{ position:absolute; right:64px; top:30px; height:148px; }
+  .deck .p04-tri{ position:absolute; left:64px; right:64px; top:362px; height:296px; display:grid; grid-template-columns:196px 48px minmax(0,1fr) 48px 300px; align-items:center; }
+  .deck .p04-tri > .arr{ justify-self:center; }
+  .deck .p04-ask{ display:flex; flex-direction:column; gap:6px; }
+  .deck .p04-ask > li{ display:flex; align-items:center; height:38px; padding:0 14px; border-radius:var(--r-sm); background:var(--white); box-shadow:inset 0 0 0 2px var(--blue-line-strong); font-size:var(--fs-22); font-weight:700; color:var(--ink); white-space:nowrap; }
+  .deck .p04-ask > li.add{ box-shadow:none; border:2px dashed var(--blue-line-strong); color:var(--gray-700); }
+  .deck .p04-iv{ display:flex; flex-direction:column; gap:14px; }
+  .deck .p04-iv > li{ display:flex; flex-direction:column; gap:6px; }
+  .deck .p04-iv .q{ align-self:flex-start; padding:5px 16px; border-radius:18px 18px 18px 6px; background:var(--surface); font-size:var(--fs-22); line-height:1.3; font-weight:700; color:var(--gray-700); }
+  .deck .p04-iv .a{ position:relative; align-self:flex-end; max-width:100%; padding:7px 56px 7px 16px; border-radius:var(--r-md); background:var(--white); box-shadow:inset 0 0 0 3px var(--blue); font-size:var(--fs-22); line-height:1.3; font-weight:700; color:var(--ink); }
+  .deck .p04-iv .a::after{ content:""; position:absolute; right:20px; top:50%; width:10px; height:20px; border:solid var(--blue); border-width:0 4px 4px 0; transform:translateY(-62%) rotate(45deg); }
+  .deck .p04-pd.w-doc{ gap:6px; padding:14px 20px 16px; }
+  .deck .p04-pd .w-doc-h{ padding-bottom:8px; }
+  .deck .p04-pd .w-doc-l{ align-items:center; min-height:32px; }
+  .deck .p04-pd .w-doc-l .w-bar{ flex:1 1 auto; }
 
-/* W3-4 · 말하기 실습 — 왼쪽 단계 · 막히면 / 오른쪽 대화 */
-.deck .slide[data-slide="W3-4"] > .col{ top:176px; display:grid; grid-template-columns:540px minmax(0,1fr); column-gap:48px; gap:0 48px; align-items:stretch; }
-.deck .p04-left{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-.deck .p04-left .pl-steps{ gap:14px; }
-.deck .p04-left .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
-.deck .p04-left .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
-.deck .p04-left .pl-steps > li > p{ padding-top:4px; font-size:var(--fs-24); line-height:1.4; }
-.deck .p04-left > .pl-stuck{ margin-top:auto; }
-.deck .p04-chat{ align-self:start; }
-.deck .p04-chat .bar{ justify-content:flex-start; }
-.deck .p04-chat .p04-sayl{ margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-size:var(--fs-22); font-weight:700; color:var(--blue); }
-.deck .p04-chat .p04-sayl svg{ stroke:var(--blue); }
-.deck .p04-chat .cx-me{ font-size:var(--fs-27); line-height:1.4; font-weight:800; letter-spacing:-.02em; background:var(--blue-panel-strong); }
-.deck .p04-chat .cx-ai p{ font-size:var(--fs-24); line-height:1.45; }
+  /* W4-4 인터뷰로 기획서를 씁니다(pl-scene do) — 왼쪽 말해 보세요 · 단계 · 막히면 / 띠 안 Codex 대화 → 폴더 가로 칩 줄 */
+  .deck .slide[data-slide="W4-4"]{ --bw:540px; --lc:640px; --hw:640px; --mt:150px; }
+  .deck .slide[data-slide="W4-4"] .pl-main{ gap:10px; }
+  .deck .slide[data-slide="W4-4"] .pl-steps{ gap:8px; }
+  .deck .slide[data-slide="W4-4"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
+  .deck .slide[data-slide="W4-4"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
+  .deck .slide[data-slide="W4-4"] .pl-steps > li > p{ padding-top:2px; font-size:var(--fs-24); line-height:1.35; }
+  .deck .slide[data-slide="W4-4"] .say{ padding:10px 22px 12px; }
+  .deck .slide[data-slide="W4-4"] .say p{ margin-top:4px; font-size:var(--fs-24); line-height:1.36; }
+  .deck .slide[data-slide="W4-4"] .say em{ display:block; margin-top:6px; font-style:normal; font-size:var(--fs-22); font-weight:800; color:var(--blue); }
+  .deck .slide[data-slide="W4-4"] .pl-stuck{ padding-top:8px; padding-bottom:8px; }
+  .deck .slide[data-slide="W4-4"] .pl-stuck > p{ font-size:var(--fs-22); line-height:1.4; }
+  .deck .p04-rt{ position:absolute; right:40px; top:28px; width:480px; display:flex; flex-direction:column; gap:10px; }
+  .deck .p04-rt .chat .bar{ height:50px; padding:0 18px; }
+  .deck .p04-rt .chat.sm2 .log{ padding:12px 18px 14px; gap:8px; }
+  .deck .p04-rt .chat.sm2 .cx-ai > .w-pick{ grid-column:2; }
+  .deck .p04-rt .w-pick{ gap:6px; }
+  .deck .p04-rt .w-pick > li{ min-height:40px; padding:3px 14px; }
+  .deck .p04-rt .w-pick > li.ck::after{ width:10px; height:20px; }
 
-/* W3-5 · 폰 두 대 — 왼쪽 대화 · 오른쪽 그림 두 장 */
-.deck .slide[data-slide="W3-5"]{ --lc:564px; --mt:186px; }
-.deck .slide[data-slide="W3-5"] .phones{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
-.deck .slide[data-slide="W3-5"] .pcol .phone{ width:224px; height:440px; }
-.deck .slide[data-slide="W3-5"] .pl-main{ gap:12px; }
-.deck .slide[data-slide="W3-5"] .pl-steps{ gap:8px; }
-.deck .slide[data-slide="W3-5"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
-.deck .slide[data-slide="W3-5"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
-.deck .slide[data-slide="W3-5"] .pl-steps > li > p{ padding-top:4px; font-size:var(--fs-24); line-height:1.4; }
-.deck .p04-stack{ position:absolute; left:10px; right:10px; top:42px; display:flex; flex-direction:column; gap:10px; }
-.deck .p04-stack .w-img{ --ar:4/3; }
+  /* W4-5 「좋네요」만 들었다면(pl-answers) — 위 라벨 줄 셋 · 눈금 한 줄 · 질문 줄 · 두 답 카드 */
+  .deck .slide[data-slide="W4-5"] > .pl-rows{ position:absolute; left:64px; right:64px; top:162px; gap:6px; }
+  .deck .slide[data-slide="W4-5"] .pl-row{ grid-template-columns:96px minmax(0,1fr); }
+  .deck .slide[data-slide="W4-5"] .pl-row p{ font-size:var(--fs-24); line-height:1.5; }
+  .deck .p04-f5{ position:absolute; left:64px; right:64px; top:304px; display:flex; flex-direction:column; gap:14px; }
+  .deck .p04-sc{ position:relative; height:84px; }
+  .deck .p04-sc > .cap{ position:absolute; top:0; font-size:var(--fs-22); font-weight:800; color:var(--gray-700); }
+  .deck .p04-sc > .cap.l{ left:0; }
+  .deck .p04-sc > .cap.r{ right:0; }
+  .deck .p04-sc > .trk{ position:absolute; left:16px; right:16px; top:42px; height:4px; border-radius:2px; background:var(--blue-line-strong); }
+  .deck .p04-sc > .dot{ position:absolute; top:29px; width:30px; height:30px; border-radius:50%; background:var(--white); box-shadow:inset 0 0 0 4px var(--blue-line-strong); }
+  .deck .p04-sc > .dot.d1{ left:0; }
+  .deck .p04-sc > .dot.d2{ left:calc(50% - 15px); }
+  .deck .p04-sc > .dot.d3{ right:0; background:var(--blue); box-shadow:none; }
+  .deck .p04-sc > .nm{ position:absolute; top:60px; line-height:1.2; }
+  .deck .p04-sc > .nm.n1{ left:0; }
+  .deck .p04-sc > .nm.n2{ left:50%; transform:translateX(-50%); }
+  .deck .p04-sc > .nm.n3{ right:0; }
+  .deck .p04-qr{ display:flex; align-items:center; gap:16px; height:52px; }
+  .deck .p04-qr .qc{ flex:none; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px 0 12px; border-radius:var(--r-sm); background:var(--white); box-shadow:inset 0 0 0 2px var(--blue-line-strong); font-size:var(--fs-22); font-weight:800; color:var(--blue); }
+  .deck .p04-qr .qb{ flex:none; padding:7px 24px; border-radius:26px 26px 26px 8px; background:var(--white); box-shadow:var(--pl-shadow); font-size:var(--fs-24); font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+  .deck .p04-an{ display:grid; grid-template-columns:420px minmax(0,1fr); gap:28px; align-items:start; }
+  .deck .p04-an .ans > small{ font-size:var(--fs-22); }
+  .deck .p04-an .ans > p{ min-height:0; padding:14px 22px; font-size:var(--fs-22); line-height:1.4; font-weight:600; }
+  .deck .p04-an .ans > ul{ display:flex; flex-direction:column; gap:6px; padding:12px 22px 14px; border-radius:var(--r-lg); background:var(--white); box-shadow:inset 0 0 0 3px var(--blue); }
+  .deck .p04-an .ans > ul > li{ display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:10px; font-size:var(--fs-22); line-height:1.38; font-weight:600; color:var(--ink); }
+  .deck .p04-an .ans > ul > li .no{ width:28px; height:28px; margin-top:2px; font-size:var(--fs-19); }
 
-/* W3-6 · 짚기 → 결과 두 폰 */
-.deck .slide[data-slide="W3-6"]{ --bw:540px; --lc:640px; --hw:640px; --mt:150px; }
-.deck .slide[data-slide="W3-6"] .pl-main{ gap:14px; }
-.deck .slide[data-slide="W3-6"] .pl-steps{ gap:6px; }
-.deck .slide[data-slide="W3-6"] .say{ padding:10px 22px 14px; }
-.deck .slide[data-slide="W3-6"] .say p{ margin-top:4px; font-size:var(--fs-27); line-height:1.35; }
-.deck .p04-two{ position:absolute; left:772px; right:56px; top:150px; display:flex; align-items:center; justify-content:space-between; }
-.deck .p04-two .phone{ position:relative; width:200px; height:430px; padding:10px; }
-.deck .p04-two .phone .notch{ top:10px; width:52px; height:10px; }
-.deck .p04-two .w-img{ position:absolute; left:0; right:0; top:40px; }
-.deck .p04-two .cx-me{ position:absolute; right:10px; top:234px; width:150px; font-size:var(--fs-22); line-height:1.35; padding:8px 12px; }
-.deck .p04-two .p04-skel{ position:absolute; left:14px; right:14px; top:240px; }
-.deck .p04-two .no{ width:38px; height:38px; font-size:var(--fs-22); }
-.deck .p04-two .w-img .g-fill.p04-blue{ fill:var(--electric); } /* 「후」 그림: 의자만 덱 주색으로 채운다 · 선은 g-fill 그대로 */
+  /* W4-6 기획서를 따져 봅니다(pl-swap do) — 띠 안 보기 카드 넷(첫째 · 셋째 체크) → prd.md 문서 */
+  .deck .slide[data-slide="W4-6"]{ --bw:580px; --lc:600px; --hw:600px; --mt:152px; }
+  .deck .slide[data-slide="W4-6"] .pl-main{ gap:12px; }
+  .deck .slide[data-slide="W4-6"] .pl-steps{ gap:8px; }
+  .deck .slide[data-slide="W4-6"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
+  .deck .slide[data-slide="W4-6"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
+  .deck .slide[data-slide="W4-6"] .pl-steps > li > p{ padding-top:2px; font-size:var(--fs-24); line-height:1.35; }
+  .deck .slide[data-slide="W4-6"] .say{ padding:10px 22px 12px; }
+  .deck .slide[data-slide="W4-6"] .say p{ margin-top:4px; font-size:var(--fs-24); line-height:1.36; }
+  .deck .slide[data-slide="W4-6"] .pl-stuck{ padding-top:8px; padding-bottom:8px; }
+  .deck .slide[data-slide="W4-6"] .pl-stuck > p{ font-size:var(--fs-22); line-height:1.4; }
+  .deck .p04-pk{ position:absolute; right:40px; top:104px; width:500px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+  .deck .p04-pk .w-pick{ gap:8px; }
+  .deck .p04-pk .w-pick > li{ min-height:52px; padding:6px 18px; }
+  .deck .p04-pk .dn{ display:flex; justify-content:center; height:40px; align-items:center; }
+  .deck .p04-pk .dn .arr{ transform:rotate(90deg); }
+  .deck .p04-pk .w-doc{ gap:4px; padding:14px 20px 16px; }
+  .deck .p04-pk .w-doc-h{ padding-bottom:8px; }
+  .deck .p04-pk .dcols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px; row-gap:2px; }
+  .deck .p04-pk .w-doc-l{ align-items:center; min-height:34px; }
+  .deck .p04-pk .w-doc-l .w-bar{ flex:1 1 auto; }
+
+  /* W4-7 · W4-8 design.md 문서 ↔ 폰 화면 · 줄마다 이음선 */
+  .deck .slide[data-slide="W4-7"] > .pl-rows{ position:absolute; left:64px; right:64px; top:164px; gap:8px; }
+  .deck .slide[data-slide="W4-7"] .pl-row{ grid-template-columns:128px minmax(0,1fr); }
+  .deck .slide[data-slide="W4-7"] .pl-row p{ font-size:var(--fs-24); line-height:1.5; }
+  .deck .p04-dm{ position:absolute; left:128px; top:312px; width:1024px; height:350px; }
+  .deck .p04-dm .w-doc{ position:absolute; left:40px; top:0; width:520px; height:350px; gap:8px; }
+  .deck .p04-dm .w-doc-l{ align-items:center; height:58px; flex:none; font-size:var(--fs-24); }
+  .deck .p04-dm .w-doc-l > span{ color:var(--gray-700); }
+  .deck .p04-dm .w-doc-l .w-ln{ font-size:var(--fs-22); line-height:1.3; }
+  .deck .p04-dm > svg.lk{ position:absolute; left:560px; top:0; width:250px; height:350px; overflow:visible; }
+  .deck .p04-dm .ph{ left:810px; top:0; width:214px; height:350px; }
+  .deck .p04-ph{ position:absolute; border-radius:30px; background:var(--white); box-shadow:inset 0 0 0 4px var(--gray-700); }
+  .deck .p04-ph > i, .deck .p04-ph > b{ position:absolute; display:block; border-radius:8px; }
+  .deck .p04-ph > .t{ left:16px; right:16px; top:52px; height:26px; background:var(--blue); }
+  .deck .p04-ph > .go{ left:16px; right:16px; top:88px; height:30px; display:flex; align-items:center; justify-content:center; background:var(--blue); font-size:20px; font-weight:800; color:var(--white); }
+  .deck .p04-ph > .tx{ left:16px; height:10px; background:var(--line); }
+  .deck .p04-ph > .st{ left:16px; right:16px; height:40px; background:var(--blue-panel); box-shadow:inset 0 3px 0 var(--blue-line-strong); }
+  .deck .p04-ph > .bg{ left:16px; right:16px; top:14px; height:22px; border-radius:11px; background:var(--surface); }
+  .deck .lk path{ fill:none; stroke:var(--gray-400); stroke-width:3; stroke-linecap:round; }
+  .deck .lk circle{ fill:var(--gray-400); }
+
+  .deck .slide[data-slide="W4-8"]{ --bw:520px; --lc:640px; --hw:640px; --mt:160px; }
+  .deck .slide[data-slide="W4-8"] .pl-main{ gap:12px; }
+  .deck .slide[data-slide="W4-8"] .pl-steps{ gap:8px; }
+  .deck .slide[data-slide="W4-8"] .pl-steps > li{ grid-template-columns:44px minmax(0,1fr); column-gap:16px; }
+  .deck .slide[data-slide="W4-8"] .pl-steps > li > .no{ width:44px; height:44px; font-size:var(--fs-24); }
+  .deck .slide[data-slide="W4-8"] .pl-steps > li > p{ padding-top:2px; font-size:var(--fs-24); line-height:1.35; }
+  .deck .slide[data-slide="W4-8"] .say{ padding:10px 22px 12px; }
+  .deck .slide[data-slide="W4-8"] .say p{ margin-top:4px; font-size:var(--fs-24); line-height:1.36; }
+  .deck .slide[data-slide="W4-8"] .pl-stuck{ padding-top:8px; padding-bottom:8px; }
+  .deck .slide[data-slide="W4-8"] .pl-stuck > p{ font-size:var(--fs-22); line-height:1.4; }
+  .deck .p04-dm.s{ left:auto; right:34px; top:150px; width:452px; height:320px; }
+  .deck .p04-dm.s .w-doc{ width:236px; height:320px; padding:14px 18px 16px; gap:6px; }
+  .deck .p04-dm.s .w-doc-l{ height:52px; font-size:var(--fs-22); }
+  .deck .p04-dm.s > svg.lk{ left:236px; width:86px; height:320px; }
+  .deck .p04-dm.s .ph{ left:322px; top:0; width:130px; height:300px; }
+  .deck .p04-dm.s .p04-ph{ border-radius:22px; }
+  .deck .p04-dm.s .p04-ph > .t{ left:12px; right:12px; top:38px; height:18px; }
+  .deck .p04-dm.s .p04-ph > .go{ left:12px; right:12px; top:64px; height:18px; }
+  .deck .p04-dm.s .p04-ph > .tx{ left:12px; height:8px; }
+  .deck .p04-dm.s .p04-ph > .st{ left:12px; right:12px; height:34px; }
+  .deck .p04-dm.s .p04-ph > .bg{ left:12px; right:12px; top:12px; height:16px; }
+
+  /* W4-9 두 파일대로 만들기 시작(pl-say do) — 위 큰 말해 보세요 · 아래 왼쪽 단계 둘 + 막히면 · 오른쪽 폴더 모형 + 톱니 */
+  .deck .slide[data-slide="W4-9"] > .col{ top:154px; gap:16px; }
+  .deck .slide[data-slide="W4-9"] .say.big{ padding:14px 36px 18px; }
+  .deck .slide[data-slide="W4-9"] .say.big p{ margin-top:6px; font-size:var(--fs-32); line-height:1.32; }
+  .deck .p04-lo{ display:grid; grid-template-columns:minmax(0,1fr) 520px; column-gap:44px; align-items:start; }
+  .deck .p04-lo .lt{ display:flex; flex-direction:column; gap:26px; }
+  .deck .p04-lo .pl-steps{ gap:16px; }
+  .deck .p04-lo .pl-steps > li > p{ font-size:var(--fs-27); }
+  .deck .p04-lo .pl-stuck{ margin-top:0; }
+  .deck .p04-lo .rt{ position:relative; }
+  .deck .p04-lo .rt .w-fold{ width:420px; }
+  .deck .p04-lo .rt .w-fold.sm .w-file{ height:38px; }
+  .deck .p04-lo .rt .w-fold.sm .w-files{ gap:6px; }
+  .deck .p04-lo .rt .w-gear{ position:absolute; right:0; top:0; width:72px; height:72px; }
+  /* 말해 보세요 카드를 글 길이에 맞춘다(렌더 감사 가로 늘림 · 메인 12-07) */
+  .deck .slide[data-slide="W4-4"] .say, .deck .slide[data-slide="W4-6"] .say, .deck .slide[data-slide="W4-8"] .say, .deck .slide[data-slide="W4-9"] .say{ width:fit-content; max-width:100%; align-self:flex-start; }
 </style>
 
-<section class="slide part-divider" data-slide="W3-1" data-shape="declaration">
+<!-- ============ W4-1 · 간지 파트 4 ============ -->
+<section class="slide part-divider" data-slide="W4-1" data-shape="declaration">
   <svg class="dv-hero" viewBox="0 0 1280 720" fill="none" aria-hidden="true"></svg>
   <div class="pd-dots" aria-hidden="true"></div>
   <p class="pd-eyebrow">PART</p>
-  <div class="dv-head"><p class="pl-dv-no">3</p><div class="dv-txt"><p class="dv-of">파트 3 / 6</p><h2 class="pd-title">가게 분위기 그림</h2></div></div>
-  <div class="dv-way" aria-label="파트 6개 가운데 3번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-halo" cx="518" cy="526" r="34"/><circle class="w-now" cx="518" cy="526" r="21"/><circle class="w-next" cx="702" cy="444" r="12"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:518px; top:440px">지금 · 파트 3</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 밖에서 본 내 가게</li><li data-st="done" style="left:334px; top:574px"><b>2</b> 우리 동네</li><li data-st="now" style="left:518px; top:570px"><b>3</b> 가게 분위기 그림</li><li data-st="next" style="left:702px; top:488px"><b>4</b> 안내 페이지 만들기</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 고치고 주소 받기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 맡기기</li></ol></div>
+  <div class="dv-head"><p class="pl-dv-no">4</p><div class="dv-txt"><p class="dv-of">파트 4 / 6</p><h2 class="pd-title">기획서와 design.md</h2></div></div>
+  <div class="dv-way" aria-label="파트 6개 가운데 4번째"><svg class="dv-way-svg" viewBox="0 0 1280 720" aria-hidden="true"><path class="w-band" d="M-40 620 C-8 614 88 597 150 582 C212 567 273 539 334 530 C395 521 457 540 518 526 C579 512 641 473 702 444 C763 415 825 382 886 354 C947 326 998 306 1070 274 C1142 242 1278 179 1320 160"/><circle class="w-done" cx="150" cy="582" r="13"/><circle class="w-done" cx="334" cy="530" r="13"/><circle class="w-done" cx="518" cy="526" r="13"/><circle class="w-halo" cx="702" cy="444" r="34"/><circle class="w-now" cx="702" cy="444" r="21"/><circle class="w-next" cx="886" cy="354" r="12"/><circle class="w-next" cx="1070" cy="274" r="12"/></svg><p class="dv-now" style="left:702px; top:358px">지금 · 파트 4</p><ol><li data-st="done" style="left:150px; top:626px"><b>1</b> 강사 시연</li><li data-st="done" style="left:334px; top:574px"><b>2</b> Codex 열기</li><li data-st="done" style="left:518px; top:570px"><b>3</b> 내 불편 찾기</li><li data-st="now" style="left:702px; top:488px"><b>4</b> 기획서와 design.md</li><li data-st="next" style="left:886px; top:398px"><b>5</b> 고치고 배포하기</li><li data-st="next" style="left:1070px; top:318px"><b>6</b> 첫 버전 다음</li></ol></div>
 </section>
 
-<!-- ============ W3-2 · 개념 장(불편 → 특징 → 정의 → 비유 → 사용법) + 그림 카드 여섯 장 ============ -->
-<section class="slide pl-chat" data-slide="W3-2" data-shape="concept">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half">
-    <p class="pl-sec">파트 3 · 가게 분위기 그림</p>
-    <h2 class="pl-title"><span class="kw">그림 분위기</span>는 지침에 둡니다</h2>
+<!-- ============ W4-2 · 「만들어 줘」 한 줄이면(pl-unknown · 전/후) — 말풍선 → 엉뚱한 화면 · 다섯 칸 카드 + 덧칸 → 세 칸 화면 ============ -->
+<section class="slide pl-unknown" data-slide="W4-2" data-shape="before-after">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 기획서와 design.md</p>
+    <h2 class="pl-title">「만들어 줘」 <span class="kw">한 줄이면</span></h2>
   </div>
   <div class="pl-rows">
-    <div class="pl-row"><span class="lab">불편</span><p>분위기를 말하지 않으면 그림을 뽑을 때마다 느낌이 달라질 수 있습니다</p></div>
-    <div class="pl-row"><span class="lab">정의</span><p><b><span class="mk-solid">그림 분위기</span></b><br>여러 그림이 한 가게 것으로 보이게 색 · 빛 · 그리는 방식을 같게 지키는 것입니다</p></div>
-    <div class="pl-row"><span class="lab">비유</span><div class="with-pic"><svg class="pic" width="170" height="110" viewBox="0 0 170 110" role="img" aria-label="같은 색 앞치마 두 벌 그림"><path class="ln" d="M38 14q12-12 24 0M118 14q12-12 24 0"/><path class="fw" d="M38 14h24v20h16v72H22V34h16zM118 14h24v20h16v72h-56V34h16z"/><rect class="tagbg" x="36" y="62" width="28" height="22" rx="4"/><rect class="tagbg" x="116" y="62" width="28" height="22" rx="4"/></svg><p><b>가게 앞치마</b><br>앞치마 색이 같으면 한 가게로 보입니다</p></div></div>
-    <div class="pl-row"><span class="lab">사용법</span><p>색 · 빛 · 그리는 방식을 정해 한 줄로 넣고 그림을 뽑습니다 <span class="tbd">〔폰 테스트 후〕</span></p></div>
+    <div class="pl-row"><span class="lab">질문</span><p>한 줄로 시켰더니 엉뚱한 것이 나온 적 있으시죠?</p></div>
+    <div class="pl-row"><span class="lab">정의</span><p><b>프롬프트</b>(요청문): AI에게 일을 맡기며 주는 지시 글</p></div>
+    <div class="pl-row"><span class="lab">사용법</span><p>다섯 칸을 채워 보냅니다 · 에이전트에게는 하나 더, 다 하면 무엇으로 <b>확인</b>할지</p></div>
   </div>
-  <div class="p04-imgs" data-viz="mood-cards" role="img" aria-label="같은 어묵탕 소식을 그린 작은 그림 여섯 장 두 줄: 위 줄은 지침에 분위기가 없을 때 사진 같은 그림 · 만화 같은 그림 · 어두운 그림으로 서로 느낌이 다르고, 아래 줄은 지침에 분위기를 적었을 때 어묵탕 그릇 · 포장 용기 · 가게 앞 입간판으로 소재는 다르지만 세 장 모두 같은 색 · 빛 · 색연필 그림이라 한 가게 것으로 보인다">
-    <div class="p04-row"><p class="p04-rh">지침에 분위기가 없을 때</p><div class="p04-three"><div class="w-img v1 p04-heavy"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="30" cy="34" r="20"/><path class="g-fill" d="M52 58H124V104Q124 112 116 112H60Q52 112 52 104Z"/><ellipse class="g-acc" cx="88" cy="58" rx="36" ry="9"/><path class="g-ln" d="M52 70H40M124 70H136"/><path class="g-ln" d="M70 56L96 30M88 56L112 34"/><rect class="g-fill" x="70" y="44" width="24" height="10" rx="5" transform="rotate(-34 82 49)"/></svg><span class="w-cap">사진 같은 그림</span></div><div class="w-img v2"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><ellipse class="g-fill" cx="80" cy="98" rx="66" ry="16"/><ellipse class="g-acc" cx="80" cy="94" rx="46" ry="9"/><rect class="g-fill" x="46" y="76" width="34" height="12" rx="6" transform="rotate(-6 63 82)"/><rect class="g-fill" x="82" y="72" width="34" height="12" rx="6" transform="rotate(8 99 78)"/><path class="g-ln" d="M70 60c-6-8 6-12 0-20M96 58c-6-8 6-12 0-20"/></svg><span class="w-cap">만화 같은 그림</span></div><div class="w-img v3"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><path class="g-fill" d="M50 84Q80 130 110 84Z"/><ellipse class="g-acc" cx="80" cy="84" rx="30" ry="8"/><path class="g-ln" d="M66 80L96 56"/><rect class="g-fill" x="66" y="64" width="22" height="9" rx="4.5" transform="rotate(-24 77 68)"/></svg><span class="w-cap">어두운 그림</span></div></div></div>
-    <div class="p04-row"><p class="p04-rh">지침에 분위기를 적었을 때</p><div class="p04-three"><div class="w-img v1"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="128" cy="28" r="13"/><path class="g-fill" d="M32 70Q80 138 128 70Z"/><ellipse class="g-acc" cx="80" cy="70" rx="48" ry="11"/><path class="g-ln" d="M54 66L92 36M72 68L112 42"/><rect class="g-fill" x="58" y="52" width="28" height="11" rx="5.5" transform="rotate(-24 72 57)"/><rect class="g-fill" x="84" y="56" width="28" height="11" rx="5.5" transform="rotate(-8 98 61)"/><path class="g-ln" d="M64 40c-6-8 6-12 0-20M86 36c-6-8 6-12 0-20"/></svg><span class="w-cap">색연필 그림</span></div><div class="w-img v1"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="128" cy="28" r="13"/><path class="g-fill" d="M42 70H118L110 112H50Z"/><rect class="g-acc" x="34" y="56" width="92" height="14" rx="5"/><path class="g-ln" d="M64 44c-6-8 6-12 0-20M86 40c-6-8 6-12 0-20"/></svg><span class="w-cap">색연필 그림</span></div><div class="w-img v1"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="128" cy="28" r="13"/><path class="g-ln" d="M52 96L44 112M108 96L116 112"/><path class="g-fill" d="M54 22H106L114 96H46Z"/><rect class="g-acc" x="60" y="32" width="40" height="28" rx="5"/><path class="g-ln" d="M62 72H98M64 84H96"/></svg><span class="w-cap">색연필 그림</span></div></div></div>
-  </div>
-</section>
-
-<!-- ============ W3-3 · 개념 장(네 칸 · 이름 → 정의 → 예) ============ -->
-<section class="slide pl-matrix" data-slide="W3-3" data-shape="classification">
-  <div class="pl-head">
-    <p class="pl-sec">파트 3 · 가게 분위기 그림</p>
-    <h2 class="pl-title">분위기 칸에 적는 <span class="kw">네 가지</span></h2>
-  </div>
-  <ol class="p04-four" data-viz="four-cells" aria-label="분위기 칸에 적는 네 가지: 색, 빛, 그리는 방식, 넣지 않을 것 — 칸마다 그림과 정의와 분식집 예">
-    <li><p class="p04-h"><span class="no">1</span><b>색</b></p><div class="p04-picw"><svg class="p04-pic" viewBox="0 0 200 90" role="img" aria-label="색 그림: 색 동그라미 셋"><circle class="pc-acc" cx="40" cy="45" r="28"/><circle class="pc-soft" cx="100" cy="45" r="28"/><circle class="pc-fill" cx="160" cy="45" r="28"/></svg></div><p class="p04-k">정의</p><p class="p04-d">그림에 많이 쓰는 색</p><div class="p04-eg"><p class="p04-k">분식집 예</p><b>따뜻한 주황 · 크림색</b></div></li>
-    <li><p class="p04-h"><span class="no">2</span><b>빛</b></p><div class="p04-picw"><svg class="p04-pic" viewBox="0 0 200 90" role="img" aria-label="빛 그림: 해에서 컵으로 비치는 빛"><path class="pc-tb" d="M10 82H190"/><circle class="pc-acc" cx="44" cy="34" r="15"/><path class="pc-ln" d="M44 8v6M44 54v6M18 34h6M64 34h6M26 16l4 4M58 48l4 4M26 52l4-4M58 20l4-4"/><path class="pc-beam" d="M62 46L118 62"/><rect class="pc-fill" x="120" y="52" width="48" height="28" rx="6"/></svg></div><p class="p04-k">정의</p><p class="p04-d">그림에 비치는 빛</p><div class="p04-eg"><p class="p04-k">분식집 예</p><b>아침 햇살처럼 밝게</b></div></li>
-    <li><p class="p04-h"><span class="no">3</span><b>그리는 방식</b></p><div class="p04-picw"><svg class="p04-pic" viewBox="0 0 200 90" role="img" aria-label="그리는 방식 그림: 연필과 선"><path class="pc-ln" d="M14 62q13-34 26 0t26 0t26 0"/><path class="pc-fill" d="M118 24L160 66L152 74L110 32Z"/><path class="pc-acc" d="M110 32L104 50L122 44Z"/></svg></div><p class="p04-k">정의</p><p class="p04-d">무엇으로 그린 그림처럼 보일지</p><div class="p04-eg"><p class="p04-k">분식집 예</p><b>색연필 그림</b></div></li>
-    <li><p class="p04-h"><span class="no">4</span><b>넣지 않을 것</b></p><div class="p04-picw"><svg class="p04-pic" viewBox="0 0 200 90" role="img" aria-label="넣지 않을 것 그림: 글자와 사람 얼굴에 빗금"><rect class="pc-dash" x="10" y="16" width="84" height="58" rx="10"/><text class="pc-t" x="52" y="54" text-anchor="middle">글자</text><path class="pc-no" d="M16 70L88 20"/><circle class="pc-dash" cx="150" cy="45" r="30"/><circle class="pc-t" cx="139" cy="39" r="3.5"/><circle class="pc-t" cx="161" cy="39" r="3.5"/><path class="pc-dash" d="M138 55q12 9 24 0"/><path class="pc-no" d="M118 72L182 18"/></svg></div><p class="p04-k">정의</p><p class="p04-d">그림에서 빼 달라고 정해 두는 것</p><div class="p04-eg"><p class="p04-k">분식집 예</p><b>글자 · 사람 얼굴<span class="p04-note">(글자는 깨질 수 있어 날짜와 가격은 페이지에)</span></b></div></li>
-  </ol>
-</section>
-
-<!-- ============ W3-4 · 실습(pl-say · 대화 위젯) ============ -->
-<section class="slide pl-say do" data-slide="W3-4" data-shape="flow">
-  <div class="pl-head">
-    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title"><span class="kw">인터뷰</span>로 분위기 정하기</h2>
-  </div>
-  <div class="col">
-    <div class="p04-left">
-      <ol class="pl-steps">
-        <li><span class="no">1</span><p>「내 가게」 안에서 새 대화를 열고 말합니다</p></li>
-        <li><span class="no">2</span><p>색 · 빛 · 그리는 방식 · 넣지 않을 것을 보기에서 하나씩 고릅니다 · 보기에 없으면 내 말로 정합니다</p></li>
-        <li><span class="no">3</span><p>「지침에 넣을 한 줄로 줘」라고 말해 한 줄을 받습니다</p></li>
-        <li><span class="no">4</span><p>지침 칸의 맨 아래에 덧붙여 붙여 넣습니다 <span class="tbd">〔메뉴 이름 폰 테스트 후〕</span></p></li>
-      </ol>
-      <div class="pl-stuck"><span class="lab">막히면</span>
-        <p>보기가 한꺼번에 나옴 → <b>「한 번에 하나만 물어봐 줘」</b></p></div>
+  <figure class="asset-slot asset-slot--spot w-fig" data-asset-kind="paper-cut-v1" data-image-purpose="explanatory" data-image-state="ready"><img class="w-gen" src="자료/images/w4-2-new-staff-brief-paper-cut-v1-transparent-trim.png" alt="가게 주인이 새 직원 로봇에게 체크 표시가 있는 설명서 한 장을 건네는 장면"></figure>
+  <div class="p04-ba" data-viz="before-after" role="img" aria-label="전후 비교. 위 줄: 말풍선 「후기 정리 앱 만들어 줘」를 보내자 로그인 창 · 별점 그래프 · 영어 단추가 있는 엉뚱한 작은 화면이 나오고 물음표가 붙는다. 아래 줄: 목표 · 우리 가게 상황 · 받을 모양 · 지킬 것 · 예시 다섯 칸을 채운 프롬프트 카드와 덧칸 확인 방법이 세 칸 화면과 체크로 이어진다">
+    <div class="p04-r1">
+      <p class="p04-bub">후기 정리 앱 만들어 줘</p>
+      <span class="arr dk"></span>
+      <div class="p04-wrong"><span>로그인 창</span><span>별점 그래프</span><span>영어 단추</span></div>
+      <span class="p04-q">?</span>
     </div>
-    <div class="chat p04-chat" data-viz="chat" role="img" aria-label="ChatGPT 대화: 「우리 가게 그림 분위기를 정하려고 해. 네 가지를 보기 세 개씩 하나씩 물어봐 줘」라고 말하자 ChatGPT가 색부터 보기 세 개를 내고, 사용자가 ① 로 고른다">
-      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게<span class="p04-sayl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</span></div>
+    <div class="p04-r2">
+      <div class="p04-card">
+        <div><b>목표</b><span>후기를 좋아하는 점 · 아쉬운 점 · 먼저 할 일로 나눠 보기</span></div>
+        <div><b>우리 가게 상황</b><span>동네 분식집 · 사장이 폰으로 봄</span></div>
+        <div><b>받을 모양</b><span>한 화면 · 세 칸 · 큰 글씨</span></div>
+        <div><b>지킬 것</b><span>로그인 · 결제 없이 · 후기에 있는 말로만 정리</span></div>
+        <div><b>예시(있으면)</b><span>40분 넘게 기다렸어요 → 아쉬운 점</span></div>
+        <div class="add"><b class="em-line">확인 방법</b><span>예시 후기 8줄을 넣으면 세 칸이 다 채워짐</span></div>
+      </div>
+      <span class="arr dk"></span>
+      <div class="p04-ok"><div class="w-app sm"><i class="t"></i><div class="in"></div><div class="go"></div><div class="r3"><span></span><span></span><span></span></div></div>
+        <svg class="p04-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ W4-3 · 인터뷰로 채워 기획서로(pl-route) — 요청 다섯 칸(이름만) → 인터뷰 줄 셋 → prd.md 여섯 칸 · 단 사이 묶음 화살표 ============ -->
+<section class="slide pl-route" data-slide="W4-3" data-shape="mapping">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 기획서와 design.md</p>
+    <h2 class="pl-title">인터뷰로 채워 <span class="kw">기획서</span>로</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">질문</span><p><span class="w-ln">다섯 칸을 혼자 다 적으려니 막막하시죠?</span><span class="w-ln">→ AI가 나에게 묻게 합니다 · <b>인터뷰</b> · <b>결정은 내가</b></span></p></div>
+    <div class="pl-row"><span class="lab">정의</span><p><span class="w-ln">기획서(prd.md): 무엇을 · 왜 · 어떻게 만드는지 적은 문서 ·</span><span class="w-ln">업계에서는 PRD(제품 요구사항 문서)</span></p></div>
+    <div class="pl-row"><span class="lab">사용법</span><p>Codex가 이 문서를 보고 만들고, 고칠 때도 이 문서를 기준으로 삼게 합니다</p></div>
+  </div>
+  <figure class="asset-slot asset-slot--spot w-fig" data-asset-kind="paper-cut-v1" data-image-purpose="explanatory" data-image-state="ready"><img class="w-gen" src="자료/images/w4-3-interview-owner-decides-paper-cut-v1-transparent-trim.png" alt="로봇이 질문하고 가게 주인이 펼쳐 놓은 카드 세 장 가운데 하나를 골라 체크한다. 앞의 탁자에는 문서 한 장이 있다"></figure>
+  <div class="p04-tri" data-viz="map-3col" role="img" aria-label="연결 그림. 왼쪽 프롬프트 다섯 칸(목표 · 상황 · 모양 · 지킬 것 · 예시)과 덧칸 확인 방법이 가운데 인터뷰 세 줄로 이어지고, 인터뷰의 고른 답마다 체크가 붙어 오른쪽 prd.md 문서 여섯 칸(누구의 불편 · 하는 일 한 줄 · 화면 · 규칙 · 다음 버전 · 확인 방법)으로 이어진다">
+    <ul class="p04-ask"><li>목표</li><li>상황</li><li>모양</li><li>지킬 것</li><li>예시</li><li class="add">확인 방법</li></ul>
+    <span class="arr dk"></span>
+    <ol class="p04-iv">
+      <li><p class="q">누가 쓰나요?</p><p class="a">동네 가게 사장님 · 폰으로 봐요</p></li>
+      <li><p class="q">무엇을 하려고 쓰나요?</p><p class="a">후기를 다 읽을 시간이 없어서요</p></li>
+      <li><p class="q">무엇이 나오면 되나요?</p><p class="a">좋아하는 점 · 아쉬운 점 · 먼저 할 일</p></li>
+    </ol>
+    <span class="arr dk"></span>
+    <div class="w-doc p04-pd"><p class="w-doc-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>prd.md</p>
+      <div class="w-doc-l"><b>누구의 불편</b><i class="w-bar on" style="--w:100%"></i></div>
+      <div class="w-doc-l"><b>하는 일 한 줄</b><i class="w-bar" style="--w:100%"></i></div>
+      <div class="w-doc-l"><b>화면</b><i class="w-bar on" style="--w:100%"></i></div>
+      <div class="w-doc-l"><b>규칙</b><i class="w-bar" style="--w:100%"></i></div>
+      <div class="w-doc-l"><b>다음 버전</b><i class="w-bar on" style="--w:100%"></i></div>
+      <div class="w-doc-l"><b>확인 방법</b><i class="w-bar" style="--w:100%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ W4-4 · 인터뷰로 기획서를 씁니다(pl-scene do) — 띠 안 Codex 대화 → 폴더 가로 칩 줄 ============ -->
+<section class="slide pl-scene do" data-slide="W4-4" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>Codex</span></p>
+    <h2 class="pl-title">인터뷰로 <span class="kw">기획서</span>를 씁니다</h2>
+  </div>
+  <div class="pl-main">
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p><span class="w-ln">「(고른 불편)을 푸는 웹앱을 만들고 싶어.</span><span class="w-ln">만들기 전에 기획서 prd.md를</span><span class="w-ln">쓸 수 있게 하나씩 물어봐 줘.</span><span class="w-ln">내가 정할 것은 보기로 주고,</span><span class="w-ln">확인 방법도 넣어 줘」</span></p>
+      <em>+ 찾은 재료와 떠오르는 것을 생각나는 대로</em>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p><span class="w-ln">묻는 대로 답하고 보기에서 고릅니다 ·</span><span class="w-ln"><b>결정은 내가</b></span></p></li>
+      <li><span class="no">2</span><p><span class="w-ln">폴더에 <b>prd.md</b>가 생기면</span><span class="w-ln">Codex에 prd.md를 보여 달라고 합니다</span></p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab w-stuck">막히면</span>
+      <p><span class="w-ln">바로 만들기 시작하면 →</span><span class="w-ln w-nw">「아직 만들지 말고 기획서부터 쓰자」</span></p></div>
+  </div>
+  <div class="p04-rt">
+    <div class="chat w-cx sm2" data-viz="chat" role="img" aria-label="Codex 대화. Codex가 「이 웹앱은 누가 쓰나요?」 하고 묻고 보기 카드 세 장(사장님 혼자 · 직원도 함께 · 손님)을 보여 주면 나는 ①을 고른다. 이어 Codex가 「무엇이 나오면 된 건가요?」 하고 묻고 나는 한 줄로 답한다">
+      <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><b>Codex</b><small>내 웹앱</small></div>
       <div class="log">
-        <div class="cx-me msg" style="--t:.4s">우리 가게 그림 분위기를 정하려고 해. 네 가지를 보기 세 개씩 하나씩 물어봐&nbsp;줘</div>
-        <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><p>좋아요. 먼저 색부터 정할게요.<br>① 따뜻한 주황 · 크림색<br>② 연한 초록 · 흰색<br>③ 짙은 파랑 · 회색</p></div>
-        <div class="cx-me msg" style="--t:2.0s">① 로 할게요</div>
+        <div class="cx-ai"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l4 3-4 3M13 16h4"/></svg></span><p>이 웹앱은 누가 쓰나요?</p>
+          <ol class="w-pick"><li class="ck"><span class="no">1</span>사장님 혼자</li><li><span class="no">2</span>직원도 함께</li><li><span class="no">3</span>손님</li></ol></div>
+        <div class="cx-me">1</div>
+        <div class="cx-ai"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l4 3-4 3M13 16h4"/></svg></span><p>무엇이 나오면 된 건가요?</p></div>
+        <div class="cx-me">좋아하는 점 · 아쉬운 점 · 먼저 할 일</div>
       </div>
     </div>
+    <figure class="w-fold row" data-viz="folder" role="img" aria-label="폴더 「내 웹앱」 다섯 자리 가운데 가게설명.md · 페르소나.md · prd.md 세 자리가 찼다">
+      <p class="w-fold-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>내 웹앱</p>
+      <ol class="w-files">
+        <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>가게설명.md</span></li>
+        <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>페르소나.md</span></li>
+        <li class="w-file on new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>prd.md</span></li>
+        <li class="w-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>design.md</span></li>
+        <li class="w-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>웹앱 파일 묶음</span></li>
+      </ol>
+    </figure>
   </div>
 </section>
 
-<!-- ============ W3-5 · 실습(pl-phones · 폰 두 대 · 그림 두 장) ============ -->
-<section class="slide pl-phones do" data-slide="W3-5" data-shape="screen-operation">
-  <div class="pl-band" aria-hidden="true"></div>
-  <div class="pl-head half">
-    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title">이번 소식 그림 <span class="kw">두 장</span></h2>
+<!-- ============ W4-5 · 「좋네요」만 들었다면(pl-answers) — 눈금 한 줄 · 질문 줄 · 두 답 카드 ============ -->
+<section class="slide pl-answers" data-slide="W4-5" data-shape="comparison">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 기획서와 design.md</p>
+    <h2 class="pl-title">「좋네요」만 <span class="kw">들었다면</span></h2>
   </div>
-  <div class="pl-main">
-    <ol class="pl-steps">
-      <li><span class="no">1</span><p>「내 가게」 안에서 새 대화를 엽니다</p></li>
-    </ol>
-    <div class="say">
-      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
-      <p>이번 소식 그림 두 장 만들어 줘</p>
-    </div>
-    <ol class="pl-steps" start="2">
-      <li><span class="no">2</span><p>위 말을 합니다</p></li>
-      <li><span class="no">3</span><p>두 장이 같은 분위기인지 봅니다 · 색 · 빛 · 그리는 방식</p></li>
-      <li><span class="no">4</span><p>마음에 드는 한 장을 폰에 저장합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
-    </ol>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>분위기가 다름 → <b>「지침에 적은 분위기로 다시 만들어 줘」</b></p></div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">질문</span><p>AI가 「좋은 계획이네요」만 한 적 있으시죠?</p></div>
+    <div class="pl-row"><span class="lab">정의</span><p><b>추론 강도</b> · 답하기 전에 얼마나 따져 볼지 고르는 것</p></div>
+    <div class="pl-row"><span class="lab">사용법</span><p>가볍게 물을 때는 낮게 · 따져 볼 때는 <b>높게</b> <span class="tbd">〔강사 확인: 메뉴 이름〕</span></p></div>
   </div>
-  <div class="phones" data-viz="phone">
-    <div class="pcol">
-      <div class="phone"><div class="scr"><span class="notch"></span>
-        <div class="chat sm" data-viz="chat" role="img" aria-label="「내 가게」 프로젝트 안 새 대화: 「이번 소식 그림 두 장 만들어 줘」라고 말한 모습">
-          <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>내 가게</div>
-          <div class="log">
-            <div class="cx-me msg" style="--t:.4s">이번 소식 그림 두 장 만들어 줘</div>
-            <div class="cx-ai msg" style="--t:1.2s"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="p04-skel"><i></i><i class="s"></i></span></div>
-          </div>
-        </div>
-        <span class="no" style="left:150px;top:36px">1</span>
-        <span class="no" style="left:0px;top:122px">2</span>
-      </div></div>
+  <div class="p04-f5">
+    <div class="p04-sc" data-viz="depth-scale" role="img" aria-label="한 줄 눈금. 왼쪽 빠름(낮음)에서 오른쪽 깊음(높음)으로 점 셋. 점 이름은 강사 화면의 Codex 메뉴 이름으로 채운다">
+      <span class="cap l">빠름(낮음)</span><span class="cap r">깊음(높음)</span>
+      <span class="trk"></span><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <span class="nm n1 tbd">〔강사 확인〕</span><span class="nm n2 tbd">〔강사 확인〕</span><span class="nm n3 tbd">〔강사 확인〕</span>
     </div>
-    <div class="pcol">
-      <div class="phone"><div class="scr"><span class="notch"></span>
-        <div class="p04-stack" data-viz="pic-pair" role="img" aria-label="같은 분위기로 그린 어묵탕 그림 두 장이 나란히 놓인 화면: 위는 옆에서 본 그릇, 아래는 위에서 내려다본 그릇"><div class="w-img v1"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="128" cy="28" r="13"/><path class="g-fill" d="M32 70Q80 138 128 70Z"/><ellipse class="g-acc" cx="80" cy="70" rx="48" ry="11"/><path class="g-ln" d="M54 66L92 36M72 68L112 42"/><rect class="g-fill" x="58" y="52" width="28" height="11" rx="5.5" transform="rotate(-24 72 57)"/><rect class="g-fill" x="84" y="56" width="28" height="11" rx="5.5" transform="rotate(-8 98 61)"/><path class="g-ln" d="M64 40c-6-8 6-12 0-20M86 36c-6-8 6-12 0-20"/></svg></div><div class="w-img v1"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="g-sun" cx="128" cy="28" r="13"/><circle class="g-fill" cx="76" cy="94" r="50"/><circle class="g-acc" cx="76" cy="94" r="36"/><path class="g-ln" d="M62 102L116 48M78 110L132 56"/><rect class="g-fill" x="58" y="86.5" width="28" height="11" rx="5.5" transform="rotate(-45 72 92)"/><rect class="g-fill" x="76" y="92.5" width="28" height="11" rx="5.5" transform="rotate(-45 90 98)"/><path class="g-ln" d="M56 34c-6-8 6-12 0-20M80 30c-6-8 6-12 0-20"/></svg></div></div>
-        <span class="no" style="left:6px;top:44px">3</span>
-        <span class="em-ring" style="left:4px;top:190px;width:196px;height:146px;border-radius:16px"></span>
-        <span class="no" style="left:160px;top:184px">4</span>
-      </div></div>
+    <div class="p04-qr"><span class="qc"><svg class="p04-file" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>prd.md</span><span class="qb">「이 기획서 어때?」</span></div>
+    <div class="p04-an" data-viz="answers">
+      <div class="ans"><small>낮음</small><p>「좋아 보입니다. <span class="em-line">이대로 만들어도 됩니다</span>」</p></div>
+      <div class="ans on"><small>높음</small>
+        <ul>
+          <li><span class="no">1</span><span>「좋은 말과 아쉬운 말이 같은 수인 후기는 어느 칸으로?」</span></li>
+          <li><span class="no">2</span><span>「한 번에 넣을 수 있는 후기 수」</span></li>
+          <li><span class="no">3</span><span>「후기 속 손님 이름 · 전화번호는?」</span></li>
+        </ul></div>
     </div>
   </div>
 </section>
 
-<!-- ============ W3-6 · 실습(pl-swap · 짚기 → 결과) ============ -->
-<section class="slide pl-swap do" data-slide="W3-6" data-shape="flow">
+<!-- ============ W4-6 · 기획서를 따져 봅니다(pl-swap do) — 띠 안 보기 카드 넷(첫째 · 셋째 체크) → prd.md ============ -->
+<section class="slide pl-swap do" data-slide="W4-6" data-shape="screen-operation">
   <div class="pl-band" aria-hidden="true"></div>
   <div class="pl-head half">
-    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>ChatGPT</span></p>
-    <h2 class="pl-title"><span class="kw">한 곳만</span> 고칩니다</h2>
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>Codex · 추론 강도 높게</span></p>
+    <h2 class="pl-title"><span class="kw">기획서</span>를 따져 봅니다</h2>
   </div>
   <div class="pl-main">
-    <ol class="pl-steps">
-      <li><span class="no">1</span><p>그림을 만든 대화에서 그림을 누릅니다</p></li>
-      <li><span class="no">2</span><p>고치기(Edit)를 누릅니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
-      <li><span class="no">3</span><p>바꿀 곳 하나를 손가락으로 짚습니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
-    </ol>
     <div class="say">
       <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
-      <p>여기 의자만 파란색으로 바꿔 줘</p>
+      <p><span class="w-ln">「이 기획서에서 빠진 것과</span><span class="w-ln">쓰는 사람이 헷갈릴 곳을</span><span class="w-ln">보기로 알려 줘.</span><span class="w-ln">고칠지는 내가 정할게」</span></p>
     </div>
-    <ol class="pl-steps" start="4">
-      <li><span class="no">4</span><p>위 말을 합니다(한 번에 한 곳만)</p></li>
-      <li><span class="no">5</span><p>고친 그림을 다시 폰에 저장합니다 <span class="tbd">〔폰 테스트 후〕</span></p></li>
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>보기를 읽습니다</p></li>
+      <li><span class="no">2</span><p>고칠 것만 고릅니다 · <b>결정은 내가</b></p></li>
+      <li><span class="no">3</span><p><b>prd.md</b>에 반영합니다</p></li>
     </ol>
-    <div class="pl-stuck"><span class="lab">막히면</span>
-      <p>다른 곳도 바뀜 →<br><b>「짚은 곳만 바꾸고 나머지는 그대로 둬 줘」</b></p></div>
+    <div class="pl-stuck"><span class="lab w-stuck">막히면</span>
+      <p><span class="w-ln">추론 강도 메뉴를 못 찾으면 →</span><span class="w-ln">ChatGPT 채팅에 기획서를 붙이고</span><span class="w-ln">답의 깊이 High로 같은 말</span></p></div>
   </div>
-  <div class="p04-two" data-viz="phone-pair">
-    <div class="phone"><div class="scr"><span class="notch"></span>
-      <div class="w-img v1" role="img" aria-label="어묵탕 그림 위 의자를 손가락으로 짚은 표시"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="40" cy="28" r="13"/><path class="g-fill" d="M14 74Q54 134 94 74Z"/><ellipse class="g-acc" cx="54" cy="74" rx="40" ry="10"/><path class="g-ln" d="M36 70L74 44M54 72L88 50"/><rect class="g-fill" x="44" y="58" width="26" height="10" rx="5" transform="rotate(-24 57 63)"/><path class="g-ln" d="M120 96V112M146 96V112"/><path class="g-fill" d="M116 54H131V82H150V96H116Z"/><path class="g-ln" d="M40 40c-6-8 6-12 0-20M60 36c-6-8 6-12 0-20"/></svg></div>
-      <span class="em-ring" style="left:122px;top:98px;width:54px;height:76px"></span>
-      <span class="no" style="left:76px;top:50px">3</span>
-      <div class="cx-me msg" style="--t:.4s">여기 의자만 파란색으로 바꿔 줘</div>
-      <span class="no" style="left:138px;top:220px">4</span>
-    </div></div>
-    <span class="arr dk" aria-hidden="true"></span>
-    <div class="phone"><div class="scr"><span class="notch"></span>
-      <div class="w-img v1" role="img" aria-label="의자만 파란색으로 바뀌고 나머지는 그대로인 어묵탕 그림"><svg viewBox="0 0 160 160" aria-hidden="true"><path class="g-ln" d="M8 112H152"/><circle class="g-sun" cx="40" cy="28" r="13"/><path class="g-fill" d="M14 74Q54 134 94 74Z"/><ellipse class="g-acc" cx="54" cy="74" rx="40" ry="10"/><path class="g-ln" d="M36 70L74 44M54 72L88 50"/><rect class="g-fill" x="44" y="58" width="26" height="10" rx="5" transform="rotate(-24 57 63)"/><path class="g-ln" d="M120 96V112M146 96V112"/><path class="g-fill p04-blue" d="M116 54H131V82H150V96H116Z"/><path class="g-ln" d="M40 40c-6-8 6-12 0-20M60 36c-6-8 6-12 0-20"/></svg></div>
-      <span class="p04-skel"><i></i><i class="s"></i></span>
-    </div></div>
+  <div class="p04-pk" data-viz="pick-to-doc" role="img" aria-label="보기 카드 넷 가운데 첫째와 셋째에 체크가 붙고, 아래 prd.md 문서로 반영된다">
+    <ol class="w-pick">
+      <li class="ck"><span class="no">1</span>입력 칸이 비었을 때 무엇이 나오나</li>
+      <li><span class="no">2</span>결과가 길면 어디까지 보이나</li>
+      <li class="ck"><span class="no">3</span>손님 개인정보가 들어가면</li>
+      <li><span class="no">4</span>확인 방법이 하나뿐</li>
+    </ol>
+    <div class="dn"><span class="arr dk"></span></div>
+    <div class="w-doc"><p class="w-doc-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>prd.md</p>
+      <div class="dcols">
+        <div class="w-doc-l"><b>누구의 불편</b></div><div class="w-doc-l"><b>화면</b></div>
+        <div class="w-doc-l"><b>하는 일 한 줄</b></div><div class="w-doc-l"><b>규칙</b></div>
+        <div class="w-doc-l"><b>다음 버전</b></div><div class="w-doc-l"><b>확인 방법</b></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ W4-7 · 만들 때마다 색이 바뀐다면(pl-c-fig) — design.md 네 줄 → 폰 화면 · 줄마다 이음선 ============ -->
+<section class="slide pl-c-fig" data-slide="W4-7" data-shape="mapping">
+  <div class="pl-head">
+    <p class="pl-sec">파트 4 · 기획서와 design.md</p>
+    <h2 class="pl-title">만들 때마다 <span class="kw">색</span>이 바뀐다면</h2>
+  </div>
+  <div class="pl-rows">
+    <div class="pl-row"><span class="lab">질문</span><p>고칠 때마다 색과 글씨가 달라지면 곤란하겠죠?</p></div>
+    <div class="pl-row"><span class="lab">정의</span><p><b>design.md</b> · 화면을 어떻게 보이게 할지 적은 규칙 문서</p></div>
+    <div class="pl-row"><span class="lab">들어갈 것</span><p>분위기 · 주 색 · 글씨 크기 · 폰 화면 먼저</p></div>
+  </div>
+  <div class="p04-dm" data-viz="doc-to-screen" role="img" aria-label="규칙에서 화면으로 이어지는 그림. 왼쪽 design.md 네 줄(분위기 · 차분한 장부 느낌, 주 색 · 남색 하나, 글씨 크기 · 18px 이상, 폰 화면 먼저 · 가로 스크롤 없음)에서 선이 오른쪽 폰 화면의 바탕, 제목, 본문 글씨, 한 줄로 내려가는 칸으로 이어진다">
+    <div class="w-doc"><p class="w-doc-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>design.md</p>
+      <div class="w-doc-l"><b>분위기</b><span>· 차분한 장부 느낌</span></div>
+      <div class="w-doc-l"><b>주 색</b><span>· 남색 하나</span></div>
+      <div class="w-doc-l"><b>글씨 크기</b><span>· 18px 이상</span></div>
+      <div class="w-doc-l"><b>폰 화면 먼저</b><span><span class="w-ln">· 가로 스크롤 없음</span><span class="w-ln">(예: 버튼은 손가락 크기)</span></span></div>
+    </div>
+    <svg class="lk" viewBox="0 0 250 350" aria-hidden="true">
+      <path d="M0 94C125 94 125 25 250 25"/><circle cx="250" cy="25" r="6"/>
+      <path d="M0 160C125 160 125 65 250 65"/><circle cx="250" cy="65" r="6"/>
+      <path d="M0 160C125 160 125 103 250 103"/><circle cx="250" cy="103" r="6"/>
+      <path d="M0 226C125 226 125 150 250 150"/><circle cx="250" cy="150" r="6"/>
+      <path d="M0 292C125 292 125 252 250 252"/><circle cx="250" cy="252" r="6"/>
+    </svg>
+    <div class="ph p04-ph"><i class="bg"></i><i class="t"></i><b class="go">정리하기</b><i class="tx" style="top:134px;right:60px"></i><i class="tx" style="top:150px;right:30px"></i><i class="tx" style="top:166px;right:90px"></i><i class="st" style="top:186px"></i><i class="st" style="top:232px"></i><i class="st" style="top:278px"></i></div>
+  </div>
+</section>
+
+<!-- ============ W4-8 · design.md도 인터뷰로(pl-phone1 do) — 띠 안 design.md 네 줄 ↔ 작은 폰 화면 ============ -->
+<section class="slide pl-phone1 do" data-slide="W4-8" data-shape="screen-operation">
+  <div class="pl-band" aria-hidden="true"></div>
+  <div class="pl-head half">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>Codex</span></p>
+    <h2 class="pl-title"><span class="kw">design.md</span>도 인터뷰로</h2>
+  </div>
+  <div class="pl-main">
+    <div class="say">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p><span class="w-ln">「이 웹앱의 design.md를 쓰자.</span><span class="w-ln">먼저 기본값으로 써 주고,</span><span class="w-ln">분위기, 주 색 하나, 글씨 크기 중</span><span class="w-ln">내가 고를 것만 물어봐 줘」</span></p>
+    </div>
+    <ol class="pl-steps">
+      <li><span class="no">1</span><p>답합니다</p></li>
+      <li><span class="no">2</span><p>색은 <b class="em-line">하나</b>만 고릅니다</p></li>
+      <li><span class="no">3</span><p><span class="w-ln">폴더에 <b>design.md</b>가 생기면</span><span class="w-ln">Codex에 design.md를 보여 달라고 합니다</span></p></li>
+    </ol>
+    <div class="pl-stuck"><span class="lab w-stuck">막히면</span>
+      <p>고르기 어려우면 → <b class="w-nw">「기본값 그대로 둬」</b></p></div>
+  </div>
+  <div class="p04-dm s" data-viz="doc-to-screen" role="img" aria-label="문서와 화면 짝. 왼쪽 design.md 네 줄(분위기 · 주 색 · 글씨 크기 · 폰 화면 먼저)에서 선이 작은 폰 화면으로 이어진다. 분위기는 바탕, 주 색은 제목과 버튼, 글씨 크기는 본문, 폰 화면 먼저는 한 줄로 내려가는 칸">
+    <div class="w-doc"><p class="w-doc-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>design.md</p>
+      <div class="w-doc-l"><b>분위기</b></div>
+      <div class="w-doc-l"><b>주 색</b></div>
+      <div class="w-doc-l"><b>글씨 크기</b></div>
+      <div class="w-doc-l"><b>폰 화면 먼저</b></div>
+    </div>
+    <svg class="lk" viewBox="0 0 86 320" aria-hidden="true">
+      <path d="M0 92C43 92 43 22 86 22"/><circle cx="86" cy="22" r="5"/>
+      <path d="M0 152C43 152 43 47 86 47"/><circle cx="86" cy="47" r="5"/>
+      <path d="M0 152C43 152 43 73 86 73"/><circle cx="86" cy="73" r="5"/>
+      <path d="M0 212C43 212 43 108 86 108"/><circle cx="86" cy="108" r="5"/>
+      <path d="M0 272C43 272 43 200 86 200"/><circle cx="86" cy="200" r="5"/>
+    </svg>
+    <div class="ph p04-ph"><i class="bg"></i><i class="t"></i><i class="go" style="background:var(--blue)"></i><i class="tx" style="top:96px;right:30px"></i><i class="tx" style="top:108px;right:14px"></i><i class="tx" style="top:120px;right:40px"></i><i class="st" style="top:144px"></i><i class="st" style="top:184px"></i><i class="st" style="top:224px"></i></div>
+  </div>
+</section>
+
+<!-- ============ W4-9 · 두 파일대로 만들기 시작(pl-say do) — 위 큰 말해 보세요 · 아래 왼쪽 단계 둘 + 막히면 · 오른쪽 폴더 모형(넷 참 + 다섯째 반쯤) + 작은 톱니 ============ -->
+<section class="slide pl-say do" data-slide="W4-9" data-shape="screen-operation">
+  <div class="pl-head">
+    <p class="pl-badge"><span class="do">실습</span><span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>Codex</span></p>
+    <h2 class="pl-title">두 파일대로 <span class="kw">만들기</span> 시작</h2>
+  </div>
+  <div class="col">
+    <div class="say big">
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>이렇게 말해 보세요</small>
+      <p><span class="w-ln">「prd.md와 design.md대로 첫 버전을 만들어 줘.</span><span class="w-ln">다 만들면 prd.md의 확인 방법대로 확인하고,</span><span class="w-ln">여는 방법을 알려 줘」</span></p>
+    </div>
+    <div class="p04-lo">
+      <div class="lt">
+        <ol class="pl-steps">
+          <li><span class="no">1</span><p>허락 창을 읽고 누릅니다</p></li>
+          <li><span class="no">2</span><p>만들기가 시작되면 쉬러 갑니다</p></li>
+        </ol>
+        <div class="pl-stuck"><span class="lab w-stuck">막히면</span>
+          <p><span class="w-ln">design.md가 아직이면 →</span><span class="w-ln w-nw">「design.md는 기본값으로 써 두고 만들어 줘」</span></p></div>
+      </div>
+      <div class="rt">
+        <figure class="w-fold sm" data-viz="folder" role="img" aria-label="폴더 「내 웹앱」 다섯 자리. 가게설명.md · 페르소나.md · prd.md · design.md 네 자리는 찼고, 다섯째 웹앱 파일 묶음 자리는 반쯤 채워졌다. 옆에 작은 톱니">
+          <p class="w-fold-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>내 웹앱</p>
+          <ol class="w-files">
+            <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>가게설명.md</span></li>
+            <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>페르소나.md</span></li>
+            <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>prd.md</span></li>
+            <li class="w-file on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>design.md</span></li>
+            <li class="w-file half"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>웹앱 파일 묶음</span></li>
+          </ol>
+        </figure>
+        <svg class="w-gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+    </div>
   </div>
 </section>
