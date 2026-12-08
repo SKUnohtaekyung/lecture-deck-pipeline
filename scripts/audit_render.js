@@ -46,7 +46,7 @@
      만들면 여기에 등재하라 — 안 하면 신규 주차가 첫날 FAIL한다.** */
   var CODE_BOX = ['pre', 'code', '.terminal-copy', '.terminal-bar', '.terminal-dark',
     '.viz-code', '.code-chart', '.code-diagram',
-    '.cover-terminal', '.tree-window-bar'];
+    '.cover-terminal', '.tree-window-bar', '.wx-cmd', '.rs-bd'];
   var OCCLUSION_COVERED = 60;   /* % · 글자가 다른 요소에 가려진 비율 */
 
   var slides = [].slice.call(document.querySelectorAll('.slide'));
